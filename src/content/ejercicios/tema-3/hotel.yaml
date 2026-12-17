@@ -1,0 +1,52 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- participacion-obligatoria
+enunciado:
+  es: 'Cada habitación es de un hotel, y todo hotel tiene al menos una. Cada habitación es de un tipo,
+    como "doble" o "individual". Hay tipos a los que aún no pertenece ninguna habitación.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'Each room belongs to one hotel, and every hotel has at least one. Each room is of one type, such
+    as "double" or "single". There are types that no room belongs to yet.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  nombre: nombre|name
+  hotel: hotel|hotel
+  codigo: código|code
+  metros: metros|metres
+  habitacion: habitación|room
+  nomtipo: nombre|name
+  precio: precio|price
+  tipo: tipo|type
+solucion:
+  entidades:
+    hotel:
+    - nombre*
+    habitacion:
+    - codigo*
+    - metros
+    tipo:
+    - nomtipo*
+    - precio
+  relaciones:
+  - hotel 1 - 1..* habitacion
+  - tipo 1 - 0..* habitacion
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Una habitación tiene un hotel y un tipo: 1 en los dos. Un hotel tiene una o más habitaciones (1..*),
+    y un tipo, cero o más (0..*). Entre hotel y tipo no se dice nada: se sabe a través de las habitaciones.'
+  en: 'A room has one hotel and one type: 1 in both. A hotel has one or more rooms (1..*), and a type,
+    zero or more (0..*). Nothing is said between hotel and type: it is known through the rooms.'

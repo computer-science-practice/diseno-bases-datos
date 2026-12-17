@@ -1,0 +1,46 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- clases-de-relacion
+- participacion-obligatoria
+enunciado:
+  es: 'Una empresa tiene un aparcamiento. Cada empleado tiene como mucho una plaza, y hay quien no tiene.
+    Cada plaza es como mucho de un empleado, y quedan plazas libres.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'A company has a car park. Each employee has at most one space, and some have none. Each space belongs
+    to at most one employee, and some spaces are free.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  codigo: código|code
+  nombre: nombre|name
+  empleado: empleado|employee
+  numero: número|number
+  plaza: plaza|space
+solucion:
+  entidades:
+    empleado:
+    - codigo*
+    - nombre
+    plaza:
+    - numero*
+  relaciones:
+  - empleado 0..1 - 0..1 plaza
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: '"Como mucho" pone el máximo en 1 en los dos lados. Hay empleados sin plaza y plazas sin empleado,
+    así que los dos mínimos son 0.'
+  en: '"At most" sets the maximum to 1 on both sides. There are employees without a space and spaces without
+    an employee, so both minimums are 0.'

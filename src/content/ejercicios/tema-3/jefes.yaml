@@ -1,0 +1,49 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- relacion-reflexiva
+- participacion-obligatoria
+enunciado:
+  es: 'Cada empleado trabaja en un solo departamento, y en todos hay al menos uno. Cada empleado tiene
+    un solo jefe, que es otro empleado, excepto la directora general, que no tiene. Muchos empleados no
+    son jefes de nadie.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'Each employee works in a single department, and there is at least one in each. Each employee has
+    a single boss, who is another employee, except for the general manager, who has none. Many employees
+    are nobody''s boss.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  codigo: código|code
+  nombre: nombre|name
+  empleado: empleado|employee
+  nomdep: nombre|name
+  departamento: departamento|department
+solucion:
+  entidades:
+    empleado:
+    - codigo*
+    - nombre
+    departamento:
+    - nomdep*
+  relaciones:
+  - departamento 1 - 1..* empleado
+  - empleado 0..1 - 0..* empleado
+dado: true
+pistas:
+- es: ¿De qué entidad es ocurrencia un jefe?
+  en: Which entity is a boss an occurrence of?
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'El jefe también es un empleado: la relación une Empleado consigo misma. Alguien tiene cero jefes
+    (la directora) o uno: 0..1. Y es jefe de cero o más: 0..*.'
+  en: 'The boss is an employee too: the relationship joins Employee to itself. Someone has zero bosses
+    (the general manager) or one: 0..1. And is the boss of zero or more: 0..*.'

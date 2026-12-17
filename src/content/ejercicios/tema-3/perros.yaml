@@ -1,0 +1,47 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- participacion-obligatoria
+enunciado:
+  es: 'Una guardería canina apunta a los dueños cuando traen a su primer perro, así que no hay ninguno
+    sin perro. Después pueden traer más. Cada perro está a nombre de un solo dueño.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'A dog day care registers owners when they bring their first dog, so there are none without a dog.
+    They may bring more later. Each dog is in the name of a single owner.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  chip: chip|chip
+  nomperro: nombre|name
+  perro: perro|dog
+  dni: DNI|ID card
+  telefono: teléfono|phone
+  dueno: dueño|owner
+solucion:
+  entidades:
+    perro:
+    - chip*
+    - nomperro
+    dueno:
+    - dni*
+    - telefono
+  relaciones:
+  - dueno 1 - 1..* perro
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Un perro tiene un dueño: 1, junto a Dueño. Un dueño tiene uno o más perros, nunca cero: 1..*, junto
+    a Perro.'
+  en: 'A dog has one owner: 1, next to Owner. An owner has one or more dogs, never zero: 1..*, next to
+    Dog.'

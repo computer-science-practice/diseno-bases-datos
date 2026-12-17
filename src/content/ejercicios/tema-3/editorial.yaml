@@ -1,0 +1,45 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- participacion-obligatoria
+enunciado:
+  es: 'Cada libro lo publica una sola editorial, que puede publicar muchos. Se dan de alta editoriales
+    que aún no han publicado nada.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'Each book is published by a single publisher, which can publish many. Publishers that have not
+    published anything yet are also registered.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  isbn: ISBN|ISBN
+  titulo: título|title
+  libro: libro|book
+  nombre: nombre|name
+  editorial: editorial|publisher
+solucion:
+  entidades:
+    libro:
+    - isbn*
+    - titulo
+    editorial:
+    - nombre*
+  relaciones:
+  - editorial 1 - 0..* libro
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Un libro tiene exactamente una editorial: 1, junto a Editorial. Una editorial tiene muchos libros
+    o ninguno: 0..*, junto a Libro.'
+  en: 'A book has exactly one publisher: 1, next to Publisher. A publisher has many books or none: 0..*,
+    next to Book.'

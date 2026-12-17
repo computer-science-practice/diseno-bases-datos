@@ -1,0 +1,48 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- clases-de-relacion
+- participacion-obligatoria
+enunciado:
+  es: 'En cada película trabaja al menos un actor, y puede haber muchos. Un actor puede trabajar en varias
+    películas, o en ninguna todavía.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'At least one actor works in each film, and there may be many. An actor may work in several films,
+    or in none yet.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  codigo: código|code
+  titulo: título|title
+  pelicula: película|film
+  numero: número|number
+  nombre: nombre|name
+  actor: actor|actor
+solucion:
+  entidades:
+    pelicula:
+    - codigo*
+    - titulo
+    actor:
+    - numero*
+    - nombre
+  relaciones:
+  - pelicula 0..* - 1..* actor
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Una película tiene uno o más actores: 1..*, junto a Actor. Un actor tiene cero o más películas:
+    0..*, junto a Película. Es de varios a varios.'
+  en: 'A film has one or more actors: 1..*, next to Actor. An actor has zero or more films: 0..*, next
+    to Film. It is many to many.'

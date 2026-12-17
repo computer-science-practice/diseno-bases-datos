@@ -1,0 +1,66 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- relacion
+- multiplicidad
+- leer-un-enunciado
+- entidad-o-atributo
+- participacion-obligatoria
+enunciado:
+  es: 'Un ayuntamiento hace el inventario de sus árboles. Cada árbol tiene una chapa con un número único
+    y se apunta su altura. Cada árbol es de una especie. De cada especie se guarda el nombre científico,
+    que no se repite, y cada cuántos meses hay que regarla; hay especies apuntadas que aún no se han plantado.
+    Cada árbol está en un parque. De los parques se guarda el nombre, que no se repite, y el barrio, del
+    que no interesa nada más. Hay parques sin árboles.
+
+
+    Decide qué es cada palabra y une las entidades. La clave de cada entidad es la que dice el texto.
+    Lo que no se pide guardar, sobra.'
+  en: 'A city council is making an inventory of its trees. Each tree has a tag with a unique number, and
+    its height is noted down. Each tree is of one species. For each species, the scientific name, which
+    is not repeated, and how often it must be watered, in months, are stored; some registered species
+    have not been planted yet. Each tree is in one park. For parks, the name, which is not repeated, and
+    the district are stored, and nothing else about the district matters. There are parks without trees.
+
+
+    Decide what each word is and join the entities. The key of each entity is the one the text gives.
+    Whatever nobody asks to store is left out.'
+palabras:
+  altura: altura|height
+  arbol: árbol|tree
+  ayuntamiento: ayuntamiento|city council
+  barrio: barrio|district
+  chapa: número de chapa|tag number
+  cientifico: nombre científico|scientific name
+  especie: especie|species
+  nomparque: nombre del parque|park name
+  parque: parque|park
+  riego: riego|watering
+solucion:
+  entidades:
+    arbol:
+    - chapa*
+    - altura
+    especie:
+    - cientifico*
+    - riego
+    parque:
+    - nomparque*
+    - barrio
+  relaciones:
+  - especie 1 - 0..* arbol
+  - parque 1 - 0..* arbol
+pistas:
+- es: ¿De qué cosas hay que guardar varios datos? Esas son las cajas.
+  en: What things have several pieces of data to store? Those are the boxes.
+- es: ¿Tiene el barrio algún dato propio? ¿Y la especie?
+  en: Does the district have any data of its own? And the species?
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'La especie tiene un dato propio, el riego, así que es una entidad. Del barrio solo se guarda cuál
+    es: es un atributo del parque. Un árbol es de una especie y está en un parque; las especies y los
+    parques pueden no tener árboles.'
+  en: 'The species has a piece of data of its own, the watering, so it is an entity. Of the district only
+    which one it is gets stored: it is an attribute of the park. A tree is of one species and is in one
+    park; species and parks may have no trees.'

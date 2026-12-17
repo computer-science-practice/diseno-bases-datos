@@ -6,11 +6,15 @@ sidebar:
 tableOfContents: false
 ---
 
-Interactive exercises, each linked to the concepts it practises. Some are multiple choice; in the
-normalisation ones you also work with the dependencies of a table: you find its keys, say which normal form it is in or
-divide it.
+Interactive exercises, each linked to the concepts it practises. Besides multiple-choice questions, there
+are two kinds: in some you build a diagram, which is drawn as you choose, and in the normalisation ones you work with the
+dependencies of a table: you find its keys, say which normal form it is in or divide it.
 
-For now there are exercises for the normalisation topics. The others are in preparation.
+The missing topics are in preparation, and topic 3 has only a few exercises for now.
+
+## From the problem to the diagram
+
+3. [Relationships](tema-3/) · [exam](tema-3/examen/)
 
 ## Normalisation
 

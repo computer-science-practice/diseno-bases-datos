@@ -1,0 +1,53 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: 'Un jugador está en un equipo como mucho, y puede estar sin equipo. Un equipo recién creado aún
+    no tiene jugadores. Todo equipo tiene un solo entrenador. Cada entrenador lleva un equipo como mucho,
+    y algunos esperan a que les den uno.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'A player is in at most one team, and may have no team. A newly created team has no players yet.
+    Every team has a single coach. Each coach runs at most one team, and some are waiting to be given
+    one.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  ficha: ficha|card
+  nomjugador: nombre|name
+  jugador: jugador|player
+  nomequipo: nombre|name
+  equipo: equipo|team
+  licencia: licencia|licence
+  entrenador: entrenador|coach
+solucion:
+  entidades:
+    jugador:
+    - ficha*
+    - nomjugador
+    equipo:
+    - nomequipo*
+    entrenador:
+    - licencia*
+  relaciones:
+  - equipo 0..1 - 0..* jugador
+  - entrenador 1 - 0..1 equipo
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: Un jugador tiene cero o un equipo, y un equipo, cero o más jugadores. Un equipo tiene exactamente
+    un entrenador, y un entrenador, cero o un equipo.
+  en: A player has zero or one team, and a team, zero or more players. A team has exactly one coach, and
+    a coach, zero or one team.

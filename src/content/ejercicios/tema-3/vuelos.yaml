@@ -1,0 +1,56 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- papel-en-una-relacion
+- participacion-obligatoria
+enunciado:
+  es: 'Cada vuelo sale de un aeropuerto y llega a otro. Lo hace un solo avión. Se dan de alta aeropuertos
+    y aviones que todavía no tienen vuelos, y después pueden tener muchos.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'Each flight leaves from one airport and arrives at another. It is made by a single plane. Airports
+    and planes that have no flights yet are registered, and later they may have many.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  numero: número|number
+  fecha: fecha|date
+  vuelo: vuelo|flight
+  siglas: siglas|code
+  ciudad: ciudad|city
+  aeropuerto: aeropuerto|airport
+  matricula: matrícula|registration
+  avion: avión|plane
+solucion:
+  entidades:
+    vuelo:
+    - numero*
+    - fecha
+    aeropuerto:
+    - siglas*
+    - ciudad
+    avion:
+    - matricula*
+  relaciones:
+  - aeropuerto 1 - 0..* vuelo
+  - aeropuerto 1 - 0..* vuelo
+  - avion 1 - 0..* vuelo
+dado: true
+pistas:
+- es: ¿Cuántas cosas distintas es un aeropuerto para un vuelo?
+  en: How many different things is an airport to a flight?
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: La salida y la llegada son dos relaciones distintas entre Aeropuerto y Vuelo, con papeles distintos.
+    En cada una, un vuelo tiene un aeropuerto, y un aeropuerto, cero o más vuelos. Con el avión pasa lo
+    mismo.
+  en: Departure and arrival are two different relationships between Airport and Flight, with different
+    roles. In each one, a flight has one airport, and an airport, zero or more flights. The same goes
+    for the plane.

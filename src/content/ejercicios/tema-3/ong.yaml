@@ -1,0 +1,63 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- relacion
+- multiplicidad
+- leer-un-enunciado
+- clases-de-relacion
+- participacion-obligatoria
+- entidad-o-atributo
+enunciado:
+  es: 'Una ONG organiza proyectos. De cada proyecto guarda un código único, el presupuesto y el país en
+    el que se hace, del que solo interesa el nombre. De cada voluntario, el correo, que lo identifica,
+    y el nombre. Un voluntario puede participar en varios proyectos, o estar apuntado sin participar en
+    ninguno. Un proyecto empieza sin voluntarios y puede llegar a tener muchos. Además, cada proyecto
+    lo coordina un voluntario, que puede coordinar varios; la mayoría no coordina ninguno.
+
+
+    Decide qué es cada palabra y une las entidades. La clave de cada entidad es la que dice el texto.
+    Lo que no se pide guardar, sobra.'
+  en: 'An NGO runs projects. For each project it stores a unique code, the budget and the country where
+    it takes place, of which only the name matters. For each volunteer, the email, which identifies them,
+    and the name. A volunteer may take part in several projects, or be registered without taking part
+    in any. A project starts without volunteers and may end up with many. In addition, each project is
+    coordinated by one volunteer, who may coordinate several; most coordinate none.
+
+
+    Decide what each word is and join the entities. The key of each entity is the one the text gives.
+    Whatever nobody asks to store is left out.'
+palabras:
+  ONG: ONG|NGO
+  codigo: código|code
+  correo: correo|email
+  nombre: nombre|name
+  pais: país|country
+  presupuesto: presupuesto|budget
+  proyecto: proyecto|project
+  voluntario: voluntario|volunteer
+solucion:
+  entidades:
+    proyecto:
+    - codigo*
+    - presupuesto
+    - pais
+    voluntario:
+    - correo*
+    - nombre
+  relaciones:
+  - voluntario 0..* - 0..* proyecto
+  - voluntario 1 - 0..* proyecto
+pistas:
+- es: ¿De qué cosas hay que guardar varios datos? Esas son las cajas.
+  en: What things have several pieces of data to store? Those are the boxes.
+- es: ¿De cuántas maneras distintas se unen un voluntario y un proyecto?
+  en: In how many different ways are a volunteer and a project joined?
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Participar y coordinar son dos relaciones distintas entre las mismas entidades. Participar es de
+    varios a varios, con mínimo 0 en los dos lados. Cada proyecto lo coordina un voluntario, y un voluntario
+    coordina cero o más. Del país solo se guarda el nombre: es un atributo.'
+  en: 'Taking part and coordinating are two different relationships between the same entities. Taking
+    part is many to many, with a minimum of 0 on both sides. Each project is coordinated by one volunteer,
+    and a volunteer coordinates zero or more. Only the name of the country is stored: it is an attribute.'

@@ -1,0 +1,60 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- relacion
+- multiplicidad
+- leer-un-enunciado
+- entidad-o-atributo
+- participacion-obligatoria
+enunciado:
+  es: 'Un puerto deportivo guarda sus barcas, los dueños y los amarres. De cada barca, la matrícula, que
+    la identifica, y la eslora. De cada dueño, el DNI y un teléfono. De cada amarre, su número, que no
+    se repite. Una barca es de un solo dueño, y solo se guardan dueños que tengan alguna barca, una o
+    más. Cada barca ocupa siempre un amarre; en un amarre cabe una sola, y algunos están vacíos.
+
+
+    Decide qué es cada palabra y une las entidades. La clave de cada entidad es la que dice el texto.
+    Lo que no se pide guardar, sobra.'
+  en: 'A marina stores its boats, their owners and the berths. For each boat, the registration, which
+    identifies it, and the length. For each owner, the ID card number and a phone number. For each berth,
+    its number, which is not repeated. A boat has a single owner, and only owners with one or more boats
+    are stored. Each boat always takes up one berth; a berth holds only one, and some are empty.
+
+
+    Decide what each word is and join the entities. The key of each entity is the one the text gives.
+    Whatever nobody asks to store is left out.'
+palabras:
+  amarre: amarre|berth
+  barca: barca|boat
+  dni: DNI|ID card
+  dueno: dueño|owner
+  eslora: eslora|length
+  matricula: matrícula|registration
+  numero: número|number
+  puerto: puerto|marina
+  telefono: teléfono|phone
+solucion:
+  entidades:
+    barca:
+    - matricula*
+    - eslora
+    dueno:
+    - dni*
+    - telefono
+    amarre:
+    - numero*
+  relaciones:
+  - dueno 1 - 1..* barca
+  - amarre 1 - 0..1 barca
+pistas:
+- es: ¿De qué cosas hay que guardar varios datos? Esas son las cajas.
+  en: What things have several pieces of data to store? Those are the boxes.
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: Hay tres entidades; el puerto es uno solo y no se guarda. Un dueño tiene una o más barcas, y una
+    barca, un dueño. Una barca ocupa exactamente un amarre, y un amarre tiene una barca o ninguna.
+  en: There are three entities; there is only one marina, and it is not stored. An owner has one or more
+    boats, and a boat, one owner. A boat takes up exactly one berth, and a berth has one boat or none.

@@ -1,0 +1,58 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- relacion
+- multiplicidad
+- leer-un-enunciado
+- relacion-reflexiva
+- participacion-obligatoria
+enunciado:
+  es: 'Una plataforma ofrece cursos, cada uno con un código único y un precio. Para hacer un curso puede
+    hacer falta haber aprobado antes otros, varios incluso, y un curso puede ser necesario para otros
+    muchos; hay cursos que ni piden nada ni hacen falta para nada. Cada curso lo ha creado un autor, del
+    que se guardan el correo, que lo identifica, y el nombre. Solo se guardan autores que hayan creado
+    algún curso.
+
+
+    Decide qué es cada palabra y une las entidades. La clave de cada entidad es la que dice el texto.
+    Lo que no se pide guardar, sobra.'
+  en: 'A platform offers courses, each with a unique code and a price. To take a course it may be necessary
+    to have passed others first, even several, and a course may be needed for many others; some courses
+    neither ask for anything nor are needed for anything. Each course was created by one author, of whom
+    the email, which identifies them, and the name are stored. Only authors who have created some course
+    are stored.
+
+
+    Decide what each word is and join the entities. The key of each entity is the one the text gives.
+    Whatever nobody asks to store is left out.'
+palabras:
+  autor: autor|author
+  codigo: código|code
+  correo: correo|email
+  curso: curso|course
+  nombre: nombre|name
+  plataforma: plataforma|platform
+  precio: precio|price
+solucion:
+  entidades:
+    curso:
+    - codigo*
+    - precio
+    autor:
+    - correo*
+    - nombre
+  relaciones:
+  - autor 1 - 1..* curso
+  - curso 0..* - 0..* curso
+pistas:
+- es: ¿De qué cosas hay que guardar varios datos? Esas son las cajas.
+  en: What things have several pieces of data to store? Those are the boxes.
+- es: ¿Qué es lo que hace falta aprobar antes de un curso?
+  en: What is it that must be passed before a course?
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'Un curso pide otros cursos: es una relación de Curso consigo misma, de cero a muchos en los dos
+    sentidos. Un curso tiene un autor, y un autor, uno o más cursos.'
+  en: 'A course asks for other courses: it is a relationship from Course to itself, from zero to many
+    in both directions. A course has one author, and an author, one or more courses.'

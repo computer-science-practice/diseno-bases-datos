@@ -6,11 +6,15 @@ sidebar:
 tableOfContents: false
 ---
 
-Ejercicios interactivos, cada uno ligado a los conceptos que practica. Unos son de tipo test; en los de
-normalización también trabajas con las dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la
-divides.
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de preguntas de tipo test, hay
+dos clases: en unos construyes un diagrama, que se dibuja mientras eliges, y en los de normalización trabajas con las
+dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la divides.
 
-De momento hay ejercicios de los temas de normalización. Los demás están en preparación.
+Los temas que faltan están en preparación, y el 3 tiene de momento pocos ejercicios.
+
+## Del problema al diagrama
+
+3. [Relaciones](tema-3/) · [examen](tema-3/examen/)
 
 ## Normalización
 

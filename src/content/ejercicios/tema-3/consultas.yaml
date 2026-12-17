@@ -1,0 +1,46 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- multiplicidad
+- leer-las-multiplicidades
+- clases-de-relacion
+- participacion-obligatoria
+enunciado:
+  es: 'En un centro de salud, cada médico tiene siempre una consulta propia, y cada consulta es siempre
+    de un médico. Ni se comparten ni quedan vacías.
+
+
+    Une las entidades con las relaciones que salen de este texto.'
+  en: 'In a health centre, each doctor always has their own office, and each office always belongs to
+    one doctor. Offices are neither shared nor left empty.
+
+
+    Join the entities with the relationships that follow from this text.'
+palabras:
+  colegiado: colegiado|licence
+  nombre: nombre|name
+  medico: médico|doctor
+  numero: número|number
+  planta: planta|floor
+  consulta: consulta|office
+solucion:
+  entidades:
+    medico:
+    - colegiado*
+    - nombre
+    consulta:
+    - numero*
+    - planta
+  relaciones:
+  - medico 1 - 1 consulta
+dado: true
+pistas:
+- es: Ponte en una sola ocurrencia de un lado y pregúntate con cuántas del otro puede estar unida.
+  en: Stand on a single occurrence of one side and ask how many of the other it can be joined to.
+- es: La respuesta a "¿con cuántas?" se escribe en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is written at the end you are looking at, far from where you stand.
+- es: 'Para el mínimo, piensa en el primer día: ¿puede existir una sin estar unida a nada?'
+  en: 'For the minimum, think of the first day: can one exist without being joined to anything?'
+explicacion:
+  es: 'En los dos sentidos hay exactamente una: 1 en cada extremo.'
+  en: 'In both directions there is exactly one: 1 at each end.'
