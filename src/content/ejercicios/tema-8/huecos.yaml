@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-en-una-tabla
+enunciado:
+  es: ¿Qué precio se paga por guardar una jerarquía en una sola tabla?
+  en: What price is paid for storing a hierarchy in a single table?
+opciones:
+- texto:
+    es: Datos repetidos en varias filas
+    en: Data repeated in several rows
+  porque:
+    es: Cada ocurrencia tiene una sola fila.
+    en: Each occurrence has a single row.
+- texto:
+    es: No se puede apuntar a la general
+    en: You cannot point to the general one
+  porque:
+    es: 'Sí: está todo en esa tabla.'
+    en: 'You can: everything is in that table.'
+- texto:
+    es: Hay que unir tablas en cada consulta
+    en: Tables have to be joined in each query
+  porque:
+    es: 'Al revés: es la forma más directa.'
+    en: 'The other way round: it is the most direct one.'
+- texto:
+    es: Muchas casillas con NULL
+    en: Many cells with NULL
+  correcta: true
+  porque:
+    es: Cada fila deja vacío lo que no es de su tipo.
+    en: Each row leaves empty whatever does not belong to its type.
+pistas:
+- es: Escribe una fila y mira qué columnas no usa.
+  en: Write a row and see which columns it does not use.
+explicacion:
+  es: Con un `CHECK` se puede exigir que cada tipo tenga sus datos, y solo los suyos.
+  en: A `CHECK` can require each type to have its own data, and only its own.

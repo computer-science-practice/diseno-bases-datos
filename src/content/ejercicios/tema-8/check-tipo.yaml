@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- restriccion-check
+- jerarquia-en-una-tabla
+enunciado:
+  es: Una tabla tiene `CHECK (tipo IN ('libre', 'guardado'))`, y `tipo` no tiene `NOT NULL`. En otro `CHECK`
+    se exige `(tipo = 'libre' AND precio IS NULL) OR (tipo = 'guardado' AND precio IS NOT NULL)`. ¿Qué
+    pasa con una fila con `tipo` NULL y `precio` 20?
+  en: A table has `CHECK (type IN ('free', 'staffed'))`, and `type` has no `NOT NULL`. Another `CHECK`
+    requires `(type = 'free' AND price IS NULL) OR (type = 'staffed' AND price IS NOT NULL)`. What happens
+    with a row with `type` NULL and `price` 20?
+opciones:
+- texto:
+    es: Da un error, porque no se puede comparar NULL
+    en: It gives an error, because NULL cannot be compared
+  porque:
+    es: 'Se puede: el resultado es desconocido.'
+    en: 'It can: the result is unknown.'
+- texto:
+    es: Se acepta, porque ninguno de los dos es falso
+    en: It is accepted, because neither of them is false
+  correcta: true
+  porque:
+    es: Con el tipo desconocido, las dos condiciones quedan sin decidir.
+    en: With the type unknown, both conditions are left undecided.
+- texto:
+    es: Se rechaza por el segundo, porque no cumple ninguna mitad
+    en: It is rejected by the second, because it meets neither half
+  porque:
+    es: 'Una es falsa y la otra, desconocida: el total es desconocido.'
+    en: 'One is false and the other unknown: the total is unknown.'
+- texto:
+    es: Se rechaza por el primero, porque NULL no está en la lista
+    en: It is rejected by the first, because NULL is not in the list
+  porque:
+    es: Comparar con NULL no da falso.
+    en: Comparing with NULL does not give false.
+pistas:
+- es: 'Evalúa cada trozo con tres valores: verdadero, falso y desconocido.'
+  en: 'Evaluate each piece with three values: true, false and unknown.'
+explicacion:
+  es: Por eso las columnas que entran en un `CHECK` suelen llevar `NOT NULL`.
+  en: That is why columns used in a `CHECK` usually carry `NOT NULL`.

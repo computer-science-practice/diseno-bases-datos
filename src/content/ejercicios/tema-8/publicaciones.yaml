@@ -1,0 +1,103 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Pasa este diagrama a tablas, con **una tabla para cada entidad**. Las columnas propias ya están
+    puestas: añade lo que falte y marca las claves y lo que admite NULL.'
+  en: 'Turn this diagram into tables, with **one table for each entity**. Their own columns are already
+    there: add what is missing and mark the keys and what allows NULL.'
+figura:
+  diagrama:
+    entidades:
+      publicacion:
+        nombre: Publicacion|Publication
+        en:
+        - 1
+        - 0
+        atributos:
+        - codigo {id}|code {id}
+        - titulo|title
+      novela:
+        nombre: Novela|Novel
+        en:
+        - 0
+        - 1
+        atributos:
+        - genero|genre
+      revista:
+        nombre: Revista|Magazine
+        en:
+        - 2
+        - 1
+        atributos:
+        - numero|issue
+        - tema [0..1]|subject [0..1]
+      socia:
+        nombre: Socia|Member
+        en:
+        - 0
+        - 0
+        atributos:
+        - carne {id}|card {id}
+    relaciones:
+    - de: socia
+      a: publicacion
+      m:
+      - 0..1
+      - 0..*
+      nombre: tiene prestada ▸|has on loan ▸
+    jerarquias:
+    - general: publicacion
+      especificas:
+      - novela
+      - revista
+      restriccion: '{disjunta, incompleta}|{disjoint, incomplete}'
+tablas:
+  publicacion:
+    nombre: Publicacion|Publication
+    columnas:
+      codigo: codigo|code
+      titulo: titulo|title
+  novela:
+    nombre: Novela|Novel
+    columnas:
+      genero: genero|genre
+  revista:
+    nombre: Revista|Magazine
+    columnas:
+      numero: numero|issue
+      tema: tema|subject
+  socia:
+    nombre: Socia|Member
+    columnas:
+      carne: carne|card
+nombres:
+  novela>publicacion:
+  - codigo|code
+  revista>publicacion:
+  - codigo|code
+solucion:
+  publicacion:
+  - codigo*
+  - titulo
+  - '>socia?'
+  novela:
+  - '>publicacion*'
+  - genero
+  revista:
+  - '>publicacion*'
+  - numero
+  - tema?
+  socia:
+  - carne*
+pistas:
+- es: ¿Cómo se sabe qué fila de la general va con cada fila de una específica?
+  en: How do you know which row of the general table goes with each row of a specific one?
+- es: Lo que identifica a una específica lo hereda.
+  en: A specific entity inherits what identifies it.
+- es: Cada relación apunta a la tabla de la que sale la línea, no siempre a la general.
+  en: Each relationship points to the table the line comes from, which is not always the general one.
+explicacion:
+  es: Se presta cualquier publicación, así que la clave foránea va en la tabla general, y admite NULL.
+  en: Any publication can be lent, so the foreign key goes in the general table, and allows NULL.

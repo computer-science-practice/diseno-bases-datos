@@ -7,8 +7,9 @@ tableOfContents: false
 ---
 
 Interactive exercises, each linked to the concepts it practises. Besides multiple-choice questions, there
-are two kinds: in some you build a diagram, which is drawn as you choose, and in the normalisation ones you work with the
-dependencies of a table: you find its keys, say which normal form it is in or divide it.
+are three kinds: in some you build a diagram, which is drawn as you choose; in others you turn a diagram into
+tables; and in the normalisation ones you work with the dependencies of a table: you find its keys, say which normal form it
+is in or divide it.
 
 The missing topics are in preparation.
 
@@ -23,6 +24,8 @@ The missing topics are in preparation.
 ## From the diagram to the tables
 
 6. [Reviewing the diagram](tema-6/) · [exam](tema-6/examen/)
+7. [Turning it into tables](tema-7/) · [exam](tema-7/examen/)
+8. [Hierarchies and constraints in tables](tema-8/) · [exam](tema-8/examen/)
 
 ## Normalisation
 

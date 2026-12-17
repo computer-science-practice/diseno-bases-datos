@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- disjunta-en-tablas
+enunciado:
+  es: ¿Para qué se lleva la columna `tipo` a las tablas específicas, con una clave foránea a `(codigo,
+    tipo)`?
+  en: Why is the `type` column carried to the specific tables, with a foreign key to `(code, type)`?
+opciones:
+- texto:
+    es: Para que un mismo código no esté en dos específicas
+    en: So that the same code is not in two specific ones
+  correcta: true
+  porque:
+    es: Cada código tiene un solo tipo en la general.
+    en: Each code has a single type in the general table.
+- texto:
+    es: Para que todo código esté en alguna específica
+    en: So that every code is in some specific one
+  porque:
+    es: Eso sigue sin estar garantizado.
+    en: That is still not guaranteed.
+- texto:
+    es: Para poder consultar las específicas sin la general
+    en: To be able to query the specific ones without the general one
+  porque:
+    es: Lo común sigue estando en la general.
+    en: What is common is still in the general one.
+- texto:
+    es: Para que el código se pueda repetir en la general
+    en: So that the code can be repeated in the general one
+  porque:
+    es: Sigue siendo su clave.
+    en: It is still its key.
+pistas:
+- es: Intenta meter el mismo código en las dos tablas. ¿Qué tipo tendría en cada una?
+  en: Try to put the same code in both tables. Which type would it have in each?
+explicacion:
+  es: Recupera que sea disjunta. Que sea completa se sigue perdiendo.
+  en: It recovers disjointness. Completeness is still lost.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- requisitos-que-se-pierden
+enunciado:
+  es: Una receta tiene pasos `{ordenada}`. ¿Cómo se guarda el orden?
+  en: A recipe has steps marked `{ordered}`. How is the order stored?
+opciones:
+- texto:
+    es: 'No se puede: ese requisito se pierde'
+    en: 'It cannot be done: that requirement is lost'
+  porque:
+    es: Se puede.
+    en: It can.
+- texto:
+    es: Con el orden en que se insertan las filas
+    en: With the order in which the rows are inserted
+  porque:
+    es: Una tabla no tiene orden.
+    en: A table has no order.
+- texto:
+    es: Con `ORDER BY` al consultar, y nada más
+    en: With `ORDER BY` when querying, and nothing else
+  porque:
+    es: ¿Ordenar por qué? Hace falta la columna.
+    en: Order by what? The column is needed.
+- texto:
+    es: Con una columna para la posición
+    en: With a column for the position
+  correcta: true
+  porque:
+    es: Es un dato más.
+    en: It is one more piece of data.
+pistas:
+- es: ¿Se puede contar con el orden de las filas de una tabla?
+  en: Can you rely on the order of a table's rows?
+explicacion:
+  es: ParadaDeTravesia(travesia, posicion, ruta) es el ejemplo del tema.
+  en: TrekStop(trek, position, route) is the topic's example.

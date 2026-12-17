@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos-que-se-pierden
+enunciado:
+  es: Un equipo tiene `1..*` socias y cada socia es de `1` equipo. Al pasar a tablas, Socia tiene `equipo
+    NOT NULL`. ¿Qué se conserva?
+  en: A team has `1..*` members and each member belongs to `1` team. In the tables, Member has `team NOT
+    NULL`. What is kept?
+opciones:
+- texto:
+    es: Ninguna de las dos, porque los mínimos no se pueden declarar
+    en: Neither, because minimums cannot be declared
+  porque:
+    es: 'Uno sí: `NOT NULL`.'
+    en: 'One can: `NOT NULL`.'
+- texto:
+    es: Las dos cosas, porque la clave foránea une las dos tablas
+    en: Both things, because the foreign key joins the two tables
+  porque:
+    es: Se puede crear un equipo vacío.
+    en: An empty team can be created.
+- texto:
+    es: Que cada equipo tiene alguna socia, pero no que cada socia tiene un equipo
+    en: That each team has a member, but not that each member has a team
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: Que cada socia tiene un equipo, pero no que cada equipo tiene alguna socia
+    en: That each member has a team, but not that each team has a member
+  correcta: true
+  porque:
+    es: El mínimo del lado de varios se pierde.
+    en: The minimum of the many side is lost.
+pistas:
+- es: Intenta guardar una socia sin equipo, y luego un equipo sin socias.
+  en: Try to store a member without a team, and then a team without members.
+explicacion:
+  es: El que se pierde hay que apuntarlo en la lista que se entrega con el esquema.
+  en: The one that is lost has to be written in the list delivered with the schema.

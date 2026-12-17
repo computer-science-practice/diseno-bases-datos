@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- restriccion-diferida
+- claves-foraneas-en-circulo
+enunciado:
+  es: Club apunta a su presidente y Montañero apunta a su club, las dos claves foráneas `DEFERRABLE INITIALLY
+    DEFERRED`. ¿Cuándo da error esta transacción? `BEGIN`, insertar a la montañera 31 del club Alba, insertar
+    a la 32 del mismo club, `COMMIT`. El club Alba no existe.
+  en: Club points to its chair and Hiker points to their club, both foreign keys `DEFERRABLE INITIALLY
+    DEFERRED`. When does this transaction give an error? `BEGIN`, insert hiker 31 of the Alba club, insert
+    32 of the same club, `COMMIT`. The Alba club does not exist.
+opciones:
+- texto:
+    es: Al insertar a la 31, que es la primera que falla
+    en: When inserting 31, which is the first to fail
+  porque:
+    es: La comprobación está aplazada.
+    en: The check is deferred.
+- texto:
+    es: En el `COMMIT`, y no se guarda nada
+    en: At the `COMMIT`, and nothing is stored
+  correcta: true
+  porque:
+    es: Es entonces cuando se comprueba.
+    en: That is when it is checked.
+- texto:
+    es: 'Nunca: con `DEFERRED` no se comprueba'
+    en: 'Never: with `DEFERRED` it is not checked'
+  porque:
+    es: Se comprueba más tarde, no nunca.
+    en: It is checked later, not never.
+- texto:
+    es: En el `COMMIT`, pero la 31 se queda guardada
+    en: At the `COMMIT`, but 31 stays stored
+  porque:
+    es: Una transacción se acepta entera o nada.
+    en: A transaction is accepted as a whole or not at all.
+pistas:
+- es: ¿Hasta cuándo puede estar mal el dato?
+  en: Until when can the data be wrong?
+explicacion:
+  es: Diferir deja que los datos estén mal a mitad de la transacción, pero no al acabar.
+  en: Deferring lets the data be wrong halfway through the transaction, but not at the end.

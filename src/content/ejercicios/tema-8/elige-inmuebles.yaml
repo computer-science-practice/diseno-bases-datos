@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-pasar-una-jerarquia
+enunciado:
+  es: '¿Qué forma conviene más?
+
+
+    Pisos, locales y naves, cada uno con diez datos propios. Los contratos apuntan a un inmueble cualquiera.'
+  en: 'Which way is most advisable?
+
+
+    Flats, shops and warehouses, each with ten pieces of data of their own. Contracts point to any property.'
+opciones:
+- texto:
+    es: Una sola tabla para todo
+    en: A single table for everything
+  porque:
+    es: Tendría muchas columnas vacías.
+    en: It would have many empty columns.
+- texto:
+    es: Una tabla por cada específica
+    en: One table per specific entity
+  porque:
+    es: No vale si es incompleta o si algo apunta a la general, y no ayuda a consultarlas juntas.
+    en: It is not valid if it is incomplete or if something points to the general one, and does not help
+      to query them together.
+- texto:
+    es: Una tabla para cada entidad
+    en: One table for each entity
+  correcta: true
+  porque:
+    es: Los contratos necesitan una tabla con todos, y juntarlo todo dejaría veinte huecos por fila.
+    en: Contracts need a table with all of them, and putting everything together would leave twenty gaps
+      per row.
+pistas:
+- es: Mira cuánto tiene cada una de propio, si algo apunta a la general y cómo se van a consultar.
+  en: Look at how much each one has of its own, whether something points to the general one and how they
+    will be queried.
+explicacion:
+  es: Los contratos necesitan una tabla con todos, y juntarlo todo dejaría veinte huecos por fila.
+  en: Contracts need a table with all of them, and putting everything together would leave twenty gaps
+    per row.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-pasar-una-jerarquia
+enunciado:
+  es: '¿Qué forma conviene más?
+
+
+    Facturas de compra y de venta: disjunta y completa, con muchos datos propios. Las llevan dos departamentos,
+    nunca se miran juntas y nada apunta a "una factura".'
+  en: 'Which way is most advisable?
+
+
+    Purchase and sales invoices: disjoint and complete, with a lot of their own data. Two departments
+    handle them, they are never looked at together and nothing points to "an invoice".'
+opciones:
+- texto:
+    es: Una sola tabla para todo
+    en: A single table for everything
+  porque:
+    es: Tendría muchas columnas vacías.
+    en: It would have many empty columns.
+- texto:
+    es: Una tabla por cada específica
+    en: One table per specific entity
+  correcta: true
+  porque:
+    es: Se cumplen todas las condiciones, y cada departamento tiene lo suyo en una sola tabla.
+    en: All the conditions are met, and each department has its own data in a single table.
+- texto:
+    es: Una tabla para cada entidad
+    en: One table for each entity
+  porque:
+    es: Funciona, pero obliga a unir tablas sin necesidad.
+    en: It works, but forces you to join tables unnecessarily.
+pistas:
+- es: Mira cuánto tiene cada una de propio, si algo apunta a la general y cómo se van a consultar.
+  en: Look at how much each one has of its own, whether something points to the general one and how they
+    will be queried.
+explicacion:
+  es: Se cumplen todas las condiciones, y cada departamento tiene lo suyo en una sola tabla.
+  en: All the conditions are met, and each department has its own data in a single table.

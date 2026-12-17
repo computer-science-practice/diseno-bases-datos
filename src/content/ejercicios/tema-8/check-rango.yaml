@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-check
+enunciado:
+  es: Una columna tiene `CHECK (nota BETWEEN 0 AND 10)` y nada más. ¿Qué valores **acepta**? Marca todos.
+  en: A column has `CHECK (mark BETWEEN 0 AND 10)` and nothing else. Which values does it **accept**?
+    Select all that apply.
+opciones:
+- texto:
+    es: El valor `10`
+    en: The value `10`
+  correcta: true
+  porque:
+    es: La condición es verdadera.
+    en: The condition is true.
+- texto:
+    es: El valor `11`
+    en: The value `11`
+  porque:
+    es: 'La condición es falsa: se rechaza.'
+    en: 'The condition is false: it is rejected.'
+- texto:
+    es: El valor `NULL`
+    en: The value `NULL`
+  correcta: true
+  porque:
+    es: No es ni verdadero ni falso, y solo se rechaza lo falso.
+    en: It is neither true nor false, and only what is false is rejected.
+- texto:
+    es: El valor `0`
+    en: The value `0`
+  correcta: true
+  porque:
+    es: La condición es verdadera.
+    en: The condition is true.
+pistas:
+- es: Para cada valor, di si la condición es verdadera, falsa o ninguna de las dos.
+  en: For each value, say whether the condition is true, false or neither.
+explicacion:
+  es: Un `CHECK` deja pasar lo que no es falso, también `NULL`. Para impedirlo hace falta `NOT NULL`.
+  en: A `CHECK` lets through whatever is not false, including `NULL`. To prevent it, `NOT NULL` is needed.

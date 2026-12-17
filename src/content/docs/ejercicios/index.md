@@ -7,8 +7,9 @@ tableOfContents: false
 ---
 
 Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de preguntas de tipo test, hay
-dos clases: en unos construyes un diagrama, que se dibuja mientras eliges, y en los de normalización trabajas con las
-dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la divides.
+tres clases: en unos construyes un diagrama, que se dibuja mientras eliges; en otros pasas un diagrama a tablas, y
+en los de normalización trabajas con las dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la
+divides.
 
 Los temas que faltan están en preparación.
 
@@ -23,6 +24,8 @@ Los temas que faltan están en preparación.
 ## Del diagrama a las tablas
 
 6. [Revisar el diagrama](tema-6/) · [examen](tema-6/examen/)
+7. [Pasar a tablas](tema-7/) · [examen](tema-7/examen/)
+8. [Jerarquías y restricciones en tablas](tema-8/) · [examen](tema-8/examen/)
 
 ## Normalización
 

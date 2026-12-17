@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-como-pasar-una-jerarquia
+enunciado:
+  es: '¿Qué forma conviene más?
+
+
+    Avisos por correo y por mensaje. Solo los de correo tienen algo propio, el asunto. Se miran siempre
+    todos juntos.'
+  en: 'Which way is most advisable?
+
+
+    Alerts by email and by text message. Only email ones have something of their own, the subject. They
+    are always looked at all together.'
+opciones:
+- texto:
+    es: Una tabla para cada entidad
+    en: One table for each entity
+  porque:
+    es: Funciona, pero obliga a unir tablas sin necesidad.
+    en: It works, but forces you to join tables unnecessarily.
+- texto:
+    es: Una sola tabla para todo
+    en: A single table for everything
+  correcta: true
+  porque:
+    es: Hay una sola columna con huecos, y todo se consulta en un sitio.
+    en: There is a single column with gaps, and everything is queried in one place.
+- texto:
+    es: Una tabla por cada específica
+    en: One table per specific entity
+  porque:
+    es: No vale si es incompleta o si algo apunta a la general, y no ayuda a consultarlas juntas.
+    en: It is not valid if it is incomplete or if something points to the general one, and does not help
+      to query them together.
+pistas:
+- es: Mira cuánto tiene cada una de propio, si algo apunta a la general y cómo se van a consultar.
+  en: Look at how much each one has of its own, whether something points to the general one and how they
+    will be queried.
+explicacion:
+  es: Hay una sola columna con huecos, y todo se consulta en un sitio.
+  en: There is a single column with gaps, and everything is queried in one place.

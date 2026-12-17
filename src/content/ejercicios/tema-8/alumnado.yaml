@@ -1,0 +1,101 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Pasa este diagrama a tablas, con **una tabla para cada entidad**. Las columnas propias ya están
+    puestas: añade lo que falte y marca las claves y lo que admite NULL.'
+  en: 'Turn this diagram into tables, with **one table for each entity**. Their own columns are already
+    there: add what is missing and mark the keys and what allows NULL.'
+figura:
+  diagrama:
+    entidades:
+      alumna:
+        nombre: Alumna|Student
+        en:
+        - 1
+        - 0
+        atributos:
+        - numero {id}|number {id}
+        - nombre|name
+      becaria:
+        nombre: Becaria|Trainee
+        en:
+        - 0
+        - 1
+        atributos:
+        - horas|hours
+      externa:
+        nombre: Externa|External
+        en:
+        - 2
+        - 1
+        atributos:
+        - ciudad|city
+      tutor:
+        nombre: Tutor|Tutor
+        en:
+        - 0
+        - 2
+        atributos:
+        - dni {id}|idCard {id}
+    relaciones:
+    - de: tutor
+      a: becaria
+      m:
+      - '1'
+      - 0..*
+    jerarquias:
+    - general: alumna
+      especificas:
+      - becaria
+      - externa
+      restriccion: '{solapada, incompleta}|{overlapping, incomplete}'
+tablas:
+  alumna:
+    nombre: Alumna|Student
+    columnas:
+      numero: numero|number
+      nombre: nombre|name
+  becaria:
+    nombre: Becaria|Trainee
+    columnas:
+      horas: horas|hours
+  externa:
+    nombre: Externa|External
+    columnas:
+      ciudad: ciudad|city
+  tutor:
+    nombre: Tutor|Tutor
+    columnas:
+      dni: dni|idCard
+nombres:
+  becaria>alumna:
+  - numero|number
+  externa>alumna:
+  - numero|number
+solucion:
+  alumna:
+  - numero*
+  - nombre
+  becaria:
+  - '>alumna*'
+  - horas
+  - '>tutor'
+  externa:
+  - '>alumna*'
+  - ciudad
+  tutor:
+  - dni*
+pistas:
+- es: ¿Cómo se sabe qué fila de la general va con cada fila de una específica?
+  en: How do you know which row of the general table goes with each row of a specific one?
+- es: Lo que identifica a una específica lo hereda.
+  en: A specific entity inherits what identifies it.
+- es: Cada relación apunta a la tabla de la que sale la línea, no siempre a la general.
+  en: Each relationship points to the table the line comes from, which is not always the general one.
+explicacion:
+  es: 'Solo las becarias tienen tutor, y todas: la clave foránea va en Becaria y no admite NULL. En la
+    tabla general habría que dejarla vacía para las demás.'
+  en: 'Only trainees have a tutor, and they all do: the foreign key goes in Trainee and does not allow
+    NULL. In the general table it would have to be left empty for the others.'

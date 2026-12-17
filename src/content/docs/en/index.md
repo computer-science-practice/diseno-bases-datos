@@ -43,8 +43,8 @@ previous ones, so it is best to follow the order.
 ### From the diagram to the tables
 
 6. [Reviewing the diagram](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. [Turning it into tables](temario/tema-7/) · [summary](resumen/tema-7/)
-8. [Hierarchies and constraints in tables](temario/tema-8/) · [summary](resumen/tema-8/)
+7. [Turning it into tables](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
+8. [Hierarchies and constraints in tables](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
 
 ### Normalisation
 

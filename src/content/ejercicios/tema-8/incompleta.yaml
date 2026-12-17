@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-tabla-por-especifica
+- completa-o-incompleta
+enunciado:
+  es: Una jerarquía es incompleta. ¿Qué forma de pasarla a tablas queda descartada?
+  en: A hierarchy is incomplete. Which way of turning it into tables is ruled out?
+opciones:
+- texto:
+    es: Una tabla para la general y una para cada específica
+    en: One table for the general one and one for each specific one
+  porque:
+    es: Lo que no es de ninguna está solo en la general.
+    en: Whatever belongs to none is only in the general one.
+- texto:
+    es: Una tabla por cada específica, sin tabla general
+    en: One table per specific entity, with no general table
+  correcta: true
+  porque:
+    es: Lo que no es de ninguna no tendría dónde ir.
+    en: Whatever belongs to none would have nowhere to go.
+- texto:
+    es: 'Ninguna: las tres valen siempre'
+    en: 'None: all three are always valid'
+  porque:
+    es: Una necesita que sea completa.
+    en: One needs it to be complete.
+- texto:
+    es: Una tabla para todo, con una columna para el tipo
+    en: One table for everything, with a column for the type
+  porque:
+    es: El tipo puede quedar vacío, o ser "otro".
+    en: The type can be left empty, or be "other".
+pistas:
+- es: ¿Dónde guardarías una ocurrencia que no es de ninguna clase?
+  en: Where would you store an occurrence that belongs to no kind?
+explicacion:
+  es: Sin tabla general, solo se puede guardar lo que es de alguna específica.
+  en: Without a general table, you can only store what belongs to a specific one.

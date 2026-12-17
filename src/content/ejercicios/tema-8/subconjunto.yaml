@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- claves-foraneas-en-circulo
+enunciado:
+  es: La delegada de un grupo tiene que ser alumna de ese grupo. Alumna(<u>numero</u>, grupo) y Grupo(<u>codigo</u>,
+    delegada). ¿Qué lo garantiza?
+  en: A class's representative has to be a student of that class. Student(<u>number</u>, class) and Class(<u>code</u>,
+    representative). What guarantees it?
+opciones:
+- texto:
+    es: En Grupo, una clave foránea (codigo, delegada) que apunta a Alumna (grupo, numero)
+    en: In Class, a foreign key (code, representative) pointing to Student (class, number)
+  correcta: true
+  porque:
+    es: La pareja tiene que existir en Alumna.
+    en: The pair has to exist in Student.
+- texto:
+    es: En Alumna, una clave foránea `grupo` que apunta a Grupo (codigo)
+    en: In Student, a foreign key `class` pointing to Class (code)
+  porque:
+    es: Solo dice que su grupo existe.
+    en: It only says that her class exists.
+- texto:
+    es: En Grupo, `delegada` con `NOT NULL` y `UNIQUE`, sin más
+    en: In Class, `representative` with `NOT NULL` and `UNIQUE`, nothing else
+  porque:
+    es: Cada grupo tendría una distinta, pero no sería de ese grupo.
+    en: Each class would have a different one, but not from that class.
+- texto:
+    es: En Grupo, una clave foránea `delegada` que apunta a Alumna (numero)
+    en: In Class, a foreign key `representative` pointing to Student (number)
+  porque:
+    es: Podría ser de otro grupo.
+    en: She could be from another class.
+pistas:
+- es: 'La clave foránea tiene que comprobar dos cosas a la vez: quién es y de qué grupo.'
+  en: 'The foreign key has to check two things at once: who she is and which class she is in.'
+explicacion:
+  es: Además, (grupo, numero) tiene que estar declarada `UNIQUE` en Alumna, aunque `numero` ya lo sea.
+  en: Also, (class, number) has to be declared `UNIQUE` in Student, even though `number` already is.

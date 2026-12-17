@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jerarquia-en-una-tabla
+- disjunta-o-solapada
+enunciado:
+  es: Una jerarquía solapada se guarda en una sola tabla, con una columna `tipo`. ¿Qué falla?
+  en: An overlapping hierarchy is stored in a single table, with a `type` column. What goes wrong?
+opciones:
+- texto:
+    es: Que quien no es de ninguna clase no cabe
+    en: That whoever belongs to no kind does not fit
+  porque:
+    es: Cabe, con el tipo vacío.
+    en: They fit, with the type empty.
+- texto:
+    es: Que sobrarían las columnas de las específicas
+    en: That the columns of the specific ones would be unnecessary
+  porque:
+    es: Siguen haciendo falta.
+    en: They are still needed.
+- texto:
+    es: Que la clave primaria se repetiría
+    en: That the primary key would be repeated
+  porque:
+    es: Cada ocurrencia sigue en una fila.
+    en: Each occurrence is still in one row.
+- texto:
+    es: Que quien es de dos clases solo puede apuntar una
+    en: That whoever belongs to two kinds can only record one
+  correcta: true
+  porque:
+    es: Hace falta una columna de sí o no por cada clase.
+    en: A yes-or-no column is needed for each kind.
+pistas:
+- es: ¿Cuántos valores caben en la columna `tipo`?
+  en: How many values fit in the `type` column?
+explicacion:
+  es: '`tipo` guarda un valor: vale para una jerarquía disjunta.'
+  en: '`type` stores one value: it is right for a disjoint hierarchy.'

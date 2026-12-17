@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- claves-foraneas-en-circulo
+enunciado:
+  es: Curso apunta a Profesor (quien lo coordina) y Profesor apunta a Curso (el que imparte). ¿Cómo se
+    crean las dos tablas?
+  en: Course points to Teacher (who coordinates it) and Teacher points to Course (the one they teach).
+    How are the two tables created?
+opciones:
+- texto:
+    es: Se juntan las dos tablas en una sola, con todas las columnas de las dos
+    en: The two tables are merged into one, with all the columns of both
+  porque:
+    es: Son cosas distintas, y se repetirían datos.
+    en: They are different things, and data would be repeated.
+- texto:
+    es: 'No se puede: hay que quitar para siempre una de las dos claves foráneas'
+    en: 'It cannot be done: one of the two foreign keys has to be removed for good'
+  porque:
+    es: Se puede añadir después.
+    en: It can be added afterwards.
+- texto:
+    es: Se crean en cualquier orden, porque el SGBD espera a que estén las dos tablas
+    en: They are created in any order, because the DBMS waits until both tables are there
+  porque:
+    es: Da error con la primera.
+    en: It gives an error with the first one.
+- texto:
+    es: Se crea una sin su clave foránea, luego la otra, y se añade con `ALTER TABLE`
+    en: One is created without its foreign key, then the other, and it is added with `ALTER TABLE`
+  correcta: true
+  porque:
+    es: Cuando se añade, ya existen las dos.
+    en: When it is added, both already exist.
+pistas:
+- es: ¿A qué puede apuntar la primera tabla que se crea?
+  en: What can the first table created point to?
+explicacion:
+  es: Las claves foráneas en círculo obligan a crear una de ellas al final.
+  en: Circular foreign keys force one of them to be created at the end.

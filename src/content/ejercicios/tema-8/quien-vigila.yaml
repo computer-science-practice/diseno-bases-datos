@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- disparador
+- requisitos-que-se-pierden
+enunciado:
+  es: Se pierde la regla "cada barrio tiene al menos una farmacia". No corre prisa y casi nunca falla.
+    ¿Qué es lo más sencillo?
+  en: The rule "each neighbourhood has at least one pharmacy" is lost. It is not urgent and is hardly
+    ever broken. What is the simplest thing?
+opciones:
+- texto:
+    es: Nada, porque una regla que se pierde no se puede comprobar de ninguna forma
+    en: Nothing, because a rule that is lost cannot be checked in any way
+  porque:
+    es: Se puede comprobar con una consulta.
+    en: It can be checked with a query.
+- texto:
+    es: Un `CHECK` en Barrio que cuente sus farmacias cada vez que se cambia una fila
+    en: A `CHECK` in Neighbourhood that counts its pharmacies each time a row changes
+  porque:
+    es: '`CHECK` no puede mirar otras tablas.'
+    en: '`CHECK` cannot look at other tables.'
+- texto:
+    es: Una consulta cada cierto tiempo que busque barrios sin farmacia
+    en: A query every so often that looks for neighbourhoods without a pharmacy
+  correcta: true
+  porque:
+    es: Basta para algo que no corre prisa.
+    en: It is enough for something that is not urgent.
+- texto:
+    es: Un disparador que se ejecute cada vez que se guarda algo en la base de datos
+    en: A trigger that runs every time something is stored in the database
+  porque:
+    es: Es caro, y complica todo lo demás.
+    en: It is expensive, and complicates everything else.
+pistas:
+- es: ¿Qué pasa si se tarda un día en darse cuenta?
+  en: What happens if it takes a day to notice?
+explicacion:
+  es: Los disparadores se dejan para lo importante.
+  en: Triggers are kept for what matters.

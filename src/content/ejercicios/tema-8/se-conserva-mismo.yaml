@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos-que-se-pierden
+- restriccion-check
+enunciado:
+  es: '¿Se puede garantizar esta regla en las tablas, sin disparadores?
+
+
+    Cada sala tiene como mucho una pantalla. La pantalla apunta a su sala.'
+  en: 'Can this rule be guaranteed in the tables, without triggers?
+
+
+    Each room has at most one screen. The screen points to its room.'
+opciones:
+- texto:
+    es: 'No: se pierde'
+    en: 'No: it is lost'
+  porque:
+    es: Sí se puede declarar.
+    en: It can indeed be declared.
+- texto:
+    es: Sí, con `NOT NULL`
+    en: Yes, with `NOT NULL`
+  porque:
+    es: No se trata de que un dato no falte.
+    en: It is not about data not being missing.
+- texto:
+    es: Sí, con `UNIQUE`
+    en: Yes, with `UNIQUE`
+  correcta: true
+  porque:
+    es: Que la sala no se repita en Pantalla es lo que dice el máximo 1.
+    en: The room not being repeated in Screen is what the maximum of 1 says.
+- texto:
+    es: Sí, con un `CHECK`
+    en: Yes, with a `CHECK`
+  porque:
+    es: '`CHECK` solo ve la fila que se guarda.'
+    en: '`CHECK` only sees the row being stored.'
+pistas:
+- es: ¿Basta con mirar la fila que se está guardando?
+  en: Is it enough to look at the row being stored?
+explicacion:
+  es: Que la sala no se repita en Pantalla es lo que dice el máximo 1.
+  en: The room not being repeated in Screen is what the maximum of 1 says.

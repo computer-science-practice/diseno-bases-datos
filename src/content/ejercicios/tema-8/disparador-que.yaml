@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disparador
+enunciado:
+  es: ¿Cuándo se ejecuta un disparador?
+  en: When does a trigger run?
+opciones:
+- texto:
+    es: Solo, cada vez que cambia lo que vigila
+    en: By itself, each time what it watches changes
+  correcta: true
+  porque:
+    es: Nadie tiene que llamarlo.
+    en: Nobody has to call it.
+- texto:
+    es: Solo al crear la tabla
+    en: Only when the table is created
+  porque:
+    es: Entonces no vigilaría nada.
+    en: Then it would watch nothing.
+- texto:
+    es: Una vez al día, a la hora que se le diga
+    en: Once a day, at the time it is told
+  porque:
+    es: Eso sería una revisión periódica.
+    en: That would be a periodic check.
+- texto:
+    es: Cuando el programa lo llama por su nombre
+    en: When the program calls it by name
+  porque:
+    es: Eso es una función normal.
+    en: That is an ordinary function.
+pistas:
+- es: ¿Puede saltárselo un programa que se olvide de él?
+  en: Can a program that forgets about it skip it?
+explicacion:
+  es: Por eso protege aunque haya varios programas, y por eso mismo cuesta verlo cuando falla algo.
+  en: That is why it protects even if there are several programs, and also why it is hard to notice when
+    something fails.

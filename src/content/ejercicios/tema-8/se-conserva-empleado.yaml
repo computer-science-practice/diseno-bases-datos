@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos-que-se-pierden
+- restriccion-check
+enunciado:
+  es: '¿Se puede garantizar esta regla en las tablas, sin disparadores?
+
+
+    Cada empleado trabaja en una tienda. El empleado apunta a su tienda.'
+  en: 'Can this rule be guaranteed in the tables, without triggers?
+
+
+    Each employee works in a shop. The employee points to their shop.'
+opciones:
+- texto:
+    es: Sí, con `NOT NULL`
+    en: Yes, with `NOT NULL`
+  correcta: true
+  porque:
+    es: Es que la clave foránea no quede vacía.
+    en: It means the foreign key is not left empty.
+- texto:
+    es: 'No: se pierde'
+    en: 'No: it is lost'
+  porque:
+    es: Sí se puede declarar.
+    en: It can indeed be declared.
+- texto:
+    es: Sí, con `UNIQUE`
+    en: Yes, with `UNIQUE`
+  porque:
+    es: No se trata de que algo no se repita.
+    en: It is not about something not being repeated.
+- texto:
+    es: Sí, con un `CHECK`
+    en: Yes, with a `CHECK`
+  porque:
+    es: '`CHECK` solo ve la fila que se guarda.'
+    en: '`CHECK` only sees the row being stored.'
+pistas:
+- es: ¿Basta con mirar la fila que se está guardando?
+  en: Is it enough to look at the row being stored?
+explicacion:
+  es: Es que la clave foránea no quede vacía.
+  en: It means the foreign key is not left empty.

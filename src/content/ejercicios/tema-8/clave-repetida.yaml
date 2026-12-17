@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- jerarquia-tabla-por-especifica
+enunciado:
+  es: Con una tabla por cada específica, Gato(chip, …) y Perro(chip, …), ¿puede haber un gato y un perro
+    con el mismo chip?
+  en: With one table per specific entity, Cat(chip, …) and Dog(chip, …), can there be a cat and a dog
+    with the same chip?
+opciones:
+- texto:
+    es: 'Sí: cada clave primaria vigila solo su tabla'
+    en: 'Yes: each primary key only watches its own table'
+  correcta: true
+  porque:
+    es: Haría falta una tabla con todos.
+    en: A table with all of them would be needed.
+- texto:
+    es: 'No: lo impide la clave foránea a Animal'
+    en: 'No: the foreign key to Animal prevents it'
+  porque:
+    es: En esta forma no hay tabla Animal.
+    en: In this way there is no Animal table.
+- texto:
+    es: 'No: el chip es clave primaria en las dos'
+    en: 'No: the chip is the primary key in both'
+  porque:
+    es: Son dos claves distintas.
+    en: They are two different keys.
+- texto:
+    es: Sí, pero solo si el chip admite NULL
+    en: Yes, but only if the chip allows NULL
+  porque:
+    es: Una clave primaria nunca lo admite.
+    en: A primary key never does.
+pistas:
+- es: ¿Qué tabla sabría que el chip ya está usado?
+  en: Which table would know that the chip is already used?
+explicacion:
+  es: Es uno de los límites de esta forma.
+  en: It is one of the limits of this way.

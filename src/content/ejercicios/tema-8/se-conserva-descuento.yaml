@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos-que-se-pierden
+- restriccion-check
+enunciado:
+  es: '¿Se puede garantizar esta regla en las tablas, sin disparadores?
+
+
+    El descuento está entre 0 y 50.'
+  en: 'Can this rule be guaranteed in the tables, without triggers?
+
+
+    The discount is between 0 and 50.'
+opciones:
+- texto:
+    es: Sí, con `UNIQUE`
+    en: Yes, with `UNIQUE`
+  porque:
+    es: No se trata de que algo no se repita.
+    en: It is not about something not being repeated.
+- texto:
+    es: Sí, con un `CHECK`
+    en: Yes, with a `CHECK`
+  correcta: true
+  porque:
+    es: Solo hay que mirar un valor de la fila.
+    en: Only one value in the row has to be looked at.
+- texto:
+    es: 'No: se pierde'
+    en: 'No: it is lost'
+  porque:
+    es: Sí se puede declarar.
+    en: It can indeed be declared.
+- texto:
+    es: Sí, con `NOT NULL`
+    en: Yes, with `NOT NULL`
+  porque:
+    es: No se trata de que un dato no falte.
+    en: It is not about data not being missing.
+pistas:
+- es: ¿Basta con mirar la fila que se está guardando?
+  en: Is it enough to look at the row being stored?
+explicacion:
+  es: Solo hay que mirar un valor de la fila.
+  en: Only one value in the row has to be looked at.

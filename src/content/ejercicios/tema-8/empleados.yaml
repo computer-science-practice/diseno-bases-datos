@@ -1,0 +1,104 @@
+tipo: tablas
+dificultad: alta
+conceptos:
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Pasa este diagrama a tablas, con **una tabla para cada entidad**. Las columnas propias ya están
+    puestas: añade lo que falte y marca las claves y lo que admite NULL.'
+  en: 'Turn this diagram into tables, with **one table for each entity**. Their own columns are already
+    there: add what is missing and mark the keys and what allows NULL.'
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+        en:
+        - 1
+        - 0
+        atributos:
+        - dni {id}|idCard {id}
+        - nombre|name
+        abstracta: true
+      piloto:
+        nombre: Piloto|Pilot
+        en:
+        - 0
+        - 1
+        atributos:
+        - licencia {alt}|licence {alt}
+      tecnica:
+        nombre: Tecnica|Technician
+        en:
+        - 2
+        - 1
+        atributos:
+        - taller|workshop
+      avion:
+        nombre: Avion|Plane
+        en:
+        - 1
+        - 2
+        atributos:
+        - matricula {id}|registration {id}
+    relaciones:
+    - de: piloto
+      a: avion
+      m:
+      - 0..*
+      - 0..*
+    jerarquias:
+    - general: persona
+      especificas:
+      - piloto
+      - tecnica
+      restriccion: '{solapada, completa}|{overlapping, complete}'
+tablas:
+  persona:
+    nombre: Persona|Person
+    columnas:
+      dni: dni|idCard
+      nombre: nombre|name
+  piloto:
+    nombre: Piloto|Pilot
+    columnas:
+      licencia: licencia|licence
+  tecnica:
+    nombre: Tecnica|Technician
+    columnas:
+      taller: taller|workshop
+  avion:
+    nombre: Avion|Plane
+    columnas:
+      matricula: matricula|registration
+nombres:
+  piloto>persona:
+  - dni|idCard
+  tecnica>persona:
+  - dni|idCard
+solucion:
+  persona:
+  - dni*
+  - nombre
+  piloto:
+  - '>persona*'
+  - licencia!
+  tecnica:
+  - '>persona*'
+  - taller
+  avion:
+  - matricula*
+  nuevas:
+  - - '>piloto*'
+    - '>avion*'
+pistas:
+- es: ¿Cómo se sabe qué fila de la general va con cada fila de una específica?
+  en: How do you know which row of the general table goes with each row of a specific one?
+- es: Lo que identifica a una específica lo hereda.
+  en: A specific entity inherits what identifies it.
+- es: Cada relación apunta a la tabla de la que sale la línea, no siempre a la general.
+  en: Each relationship points to the table the line comes from, which is not always the general one.
+explicacion:
+  es: 'La tabla nueva apunta a Piloto, no a Persona: así nadie que no sea piloto puede llevar un avión.
+    La licencia es una clave alternativa, porque la principal la hereda.'
+  en: 'The new table points to Pilot, not to Person: that way nobody who is not a pilot can fly a plane.
+    The licence is an alternative key, because the main one is inherited.'

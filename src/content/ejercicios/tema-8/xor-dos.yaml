@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- xor-en-tablas
+enunciado:
+  es: 'Multa tiene dos claves foráneas, `coche` y `bici`, que admiten NULL, y este control:
+
+
+    `CHECK ((coche IS NULL) <> (bici IS NULL))` ¿Qué pasa con la fila `(3, ''C7'', ''B2'')`, de número,
+    coche y bici?'
+  en: 'Fine has two foreign keys, `car` and `bike`, which allow NULL, and this check:
+
+
+    `CHECK ((car IS NULL) <> (bike IS NULL))` What happens with the row `(3, ''C7'', ''B2'')`, of number,
+    car and bike?'
+opciones:
+- texto:
+    es: Se rechaza
+    en: It is rejected
+  correcta: true
+  porque:
+    es: 'Ninguna está vacía: falso no es distinto de falso.'
+    en: 'Neither is empty: false is not different from false.'
+- texto:
+    es: Se acepta
+    en: It is accepted
+  porque:
+    es: Tiene que haber exactamente una vacía.
+    en: Exactly one has to be empty.
+pistas:
+- es: Contesta primero, para cada columna, si está vacía. Después mira si las dos respuestas son distintas.
+  en: First answer, for each column, whether it is empty. Then see whether the two answers are different.
+explicacion:
+  es: 'Ninguna está vacía: falso no es distinto de falso.'
+  en: 'Neither is empty: false is not different from false.'

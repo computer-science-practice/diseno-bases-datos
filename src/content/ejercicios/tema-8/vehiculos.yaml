@@ -1,0 +1,80 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Pasa este diagrama a tablas, con **una tabla para cada entidad**. Las columnas propias ya están
+    puestas: añade lo que falte y marca las claves y lo que admite NULL.'
+  en: 'Turn this diagram into tables, with **one table for each entity**. Their own columns are already
+    there: add what is missing and mark the keys and what allows NULL.'
+figura:
+  diagrama:
+    entidades:
+      coche:
+        nombre: Coche|Car
+        en:
+        - 0
+        - 1
+        atributos:
+        - plazas|seats
+      furgoneta:
+        nombre: Furgoneta|Van
+        en:
+        - 1
+        - 1
+        atributos:
+        - carga|load
+      vehiculo:
+        nombre: Vehiculo|Vehicle
+        en:
+        - 0.5
+        - 0
+        abstracta: true
+        atributos:
+        - matricula {id}|registration {id}
+        - marca|make
+    jerarquias:
+    - general: vehiculo
+      especificas:
+      - coche
+      - furgoneta
+      restriccion: '{disjunta, completa}|{disjoint, complete}'
+tablas:
+  coche:
+    nombre: Coche|Car
+    columnas:
+      plazas: plazas|seats
+  furgoneta:
+    nombre: Furgoneta|Van
+    columnas:
+      carga: carga|load
+  vehiculo:
+    nombre: Vehiculo|Vehicle
+    columnas:
+      matricula: matricula|registration
+      marca: marca|make
+nombres:
+  coche>vehiculo:
+  - matricula|registration
+  furgoneta>vehiculo:
+  - matricula|registration
+solucion:
+  vehiculo:
+  - matricula*
+  - marca
+  coche:
+  - '>vehiculo*'
+  - plazas
+  furgoneta:
+  - '>vehiculo*'
+  - carga
+pistas:
+- es: ¿Cómo se sabe qué fila de la general va con cada fila de una específica?
+  en: How do you know which row of the general table goes with each row of a specific one?
+- es: Lo que identifica a una específica lo hereda.
+  en: A specific entity inherits what identifies it.
+- es: Cada relación apunta a la tabla de la que sale la línea, no siempre a la general.
+  en: Each relationship points to the table the line comes from, which is not always the general one.
+explicacion:
+  es: La clave de cada específica es la matrícula, que es a la vez clave foránea a Vehículo.
+  en: The key of each specific table is the registration, which is also a foreign key to Vehicle.

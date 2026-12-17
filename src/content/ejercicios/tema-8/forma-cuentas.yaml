@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-en-una-tabla
+- jerarquia-tabla-por-especifica
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Una jerarquía se ha pasado a tablas. ¿Qué forma se ha usado?
+
+
+    Cuenta(<u>numero</u>, saldo), CuentaJoven(<u>numero</u>, tutor), CuentaEmpresa(<u>numero</u>, sector)'
+  en: 'A hierarchy has been turned into tables. Which way has been used?
+
+
+    Account(<u>number</u>, balance), YouthAccount(<u>number</u>, guardian), BusinessAccount(<u>number</u>,
+    sector)'
+opciones:
+- texto:
+    es: Una sola tabla para todo
+    en: A single table for everything
+  porque:
+    es: Todo estaría en el mismo sitio, con huecos en lo que no es de cada tipo.
+    en: Everything would be in the same place, with gaps in whatever does not belong to each type.
+- texto:
+    es: Una tabla por cada específica
+    en: One table per specific entity
+  porque:
+    es: No habría ninguna tabla con todas las ocurrencias.
+    en: There would be no table with all the occurrences.
+- texto:
+    es: Una tabla para cada entidad
+    en: One table for each entity
+  correcta: true
+  porque:
+    es: Lo común está en Cuenta, y cada específica tiene solo lo suyo.
+    en: What is common is in Account, and each specific one has only its own.
+pistas:
+- es: ¿Hay una tabla para la general? ¿Y para las específicas?
+  en: Is there a table for the general entity? And for the specific ones?
+explicacion:
+  es: Lo común está en Cuenta, y cada específica tiene solo lo suyo.
+  en: What is common is in Account, and each specific one has only its own.

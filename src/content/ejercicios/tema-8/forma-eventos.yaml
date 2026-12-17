@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia-en-una-tabla
+- jerarquia-tabla-por-especifica
+- jerarquia-tabla-para-cada-una
+enunciado:
+  es: 'Una jerarquía se ha pasado a tablas. ¿Qué forma se ha usado?
+
+
+    Evento(<u>id</u>, fecha, tipo, aforo, enlace)'
+  en: 'A hierarchy has been turned into tables. Which way has been used?
+
+
+    Event(<u>id</u>, date, type, capacity, link)'
+opciones:
+- texto:
+    es: Una tabla para cada entidad
+    en: One table for each entity
+  porque:
+    es: Los datos de una ocurrencia estarían en dos tablas.
+    en: The data of an occurrence would be in two tables.
+- texto:
+    es: Una sola tabla para todo
+    en: A single table for everything
+  correcta: true
+  porque:
+    es: Está todo junto, con una columna que dice el tipo.
+    en: Everything is together, with a column that gives the type.
+- texto:
+    es: Una tabla por cada específica
+    en: One table per specific entity
+  porque:
+    es: No habría ninguna tabla con todas las ocurrencias.
+    en: There would be no table with all the occurrences.
+pistas:
+- es: ¿Hay una tabla para la general? ¿Y para las específicas?
+  en: Is there a table for the general entity? And for the specific ones?
+explicacion:
+  es: Está todo junto, con una columna que dice el tipo.
+  en: Everything is together, with a column that gives the type.
