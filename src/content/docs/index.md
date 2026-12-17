@@ -8,7 +8,8 @@ Una tienda, un hospital o una biblioteca guardan miles de datos relacionados ent
 trata de cómo organizarlos: entender qué hace falta guardar, dibujarlo en un diagrama, convertirlo en
 tablas que no repitan datos sin necesidad y conseguir que las consultas respondan rápido.
 
-Se da por sabido lo básico de SQL: crear una tabla, meter datos y consultarlos. Los diagramas se dibujan en
+Se da por sabido lo básico de SQL: crear una tabla, meter datos y consultarlos. Si lo tienes olvidado, en
+[Recursos](recursos/) hay con qué repasarlo. Los diagramas se dibujan en
 UML y el SQL es el de PostgreSQL, con un aviso cuando en Oracle cambie algo.
 
 Según la universidad, esta materia no siempre tiene asignatura propia: puede formar parte de otras, como
@@ -22,7 +23,8 @@ guía docente de tu asignatura.
   ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
 - **[Ejercicios](ejercicios/)**: con corrección al momento, pistas y solución razonada, y un examen por tema.
-  De momento, los de normalización.
+  De momento, los de normalización y unos primeros de construir diagramas.
+- **[Recursos](recursos/)**: herramientas de fuera de esta web, para repasar SQL y dibujar diagramas.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
 El temario está completo; los ejercicios de los demás temas, en preparación. Cada tema se apoya en los
@@ -34,7 +36,7 @@ anteriores, así que lo mejor es seguir el orden.
 
 1. [Cómo se diseña una base de datos](temario/tema-1/) · [resumen](resumen/tema-1/)
 2. [Entidades, atributos y claves](temario/tema-2/) · [resumen](resumen/tema-2/)
-3. [Relaciones](temario/tema-3/) · [resumen](resumen/tema-3/)
+3. [Relaciones](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
 4. [Entidades asociativas y débiles](temario/tema-4/) · [resumen](resumen/tema-4/)
 5. [Jerarquías y restricciones](temario/tema-5/) · [resumen](resumen/tema-5/)
 

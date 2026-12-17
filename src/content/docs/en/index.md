@@ -8,7 +8,8 @@ A shop, a hospital or a library stores thousands of pieces of related data. This
 organise them: understanding what needs to be stored, drawing it in a diagram, turning it into tables that
 do not repeat data needlessly, and getting queries to answer quickly.
 
-Basic SQL is taken as known: creating a table, adding data and querying it. Diagrams are drawn in UML and
+Basic SQL is taken as known: creating a table, adding data and querying it. If yours is rusty, there is
+something to revise with in [Resources](recursos/). Diagrams are drawn in UML and
 the SQL is PostgreSQL's, with a note whenever something is different in Oracle.
 
 Depending on the university, this material does not always have a subject of its own: it may be part of
@@ -22,7 +23,8 @@ compare it with the syllabus of your own course.
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
 - **[Exercises](ejercicios/)**: checked instantly, with hints and worked solutions, and an exam for each topic.
-  For now, the normalisation ones.
+  For now, the normalisation ones and a first few on building diagrams.
+- **[Resources](recursos/)**: tools from outside this site, to revise SQL and draw diagrams.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
 The syllabus is complete; the exercises for the other topics are in preparation. Each topic builds on the
@@ -34,7 +36,7 @@ previous ones, so it is best to follow the order.
 
 1. [How a database is designed](temario/tema-1/) · [summary](resumen/tema-1/)
 2. [Entities, attributes and keys](temario/tema-2/) · [summary](resumen/tema-2/)
-3. [Relationships](temario/tema-3/) · [summary](resumen/tema-3/)
+3. [Relationships](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
 4. [Associative and weak entities](temario/tema-4/) · [summary](resumen/tema-4/)
 5. [Hierarchies and constraints](temario/tema-5/) · [summary](resumen/tema-5/)
 
