@@ -14,10 +14,11 @@ Web: https://computer-science-practice.github.io/diseno-bases-datos/
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, técnicas, métodos… |
 | Resumen | Versión condensada de cada tema, para repasar. |
+| Ejercicios | Con corrección al momento, pistas y solución razonada, y un examen por tema. De momento, temas 9 a 11. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los ejercicios y los
-exámenes están en preparación.
+Todo está en español y en inglés. El español es la versión de referencia. Los ejercicios de los
+demás temas están en preparación.
 
 ## Temario
 
@@ -55,6 +56,8 @@ Catorce temas en cuatro bloques:
 src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
+src/content/ejercicios/  ← banco de ejercicios (uno por archivo YAML, en los dos idiomas)
+src/normalizacion/       ← cálculo y corrección de los ejercicios de normalización
 astro.config.mjs         ← configuración de la asignatura
 ```
 

@@ -14,10 +14,11 @@ Website: https://computer-science-practice.github.io/diseno-bases-datos/en/
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, techniques, methods… |
 | Summary | A condensed version of each topic, for revision. |
+| Exercises | Checked instantly, with hints and worked solutions, and an exam for each topic. For now, topics 9 to 11. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Exercises and
-exams are in preparation.
+Everything is in Spanish and English. Spanish is the reference version. The exercises for the
+other topics are in preparation.
 
 ## Syllabus
 
@@ -55,6 +56,8 @@ Fourteen topics in four blocks:
 src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+src/content/ejercicios/  ← exercise bank (one YAML file each, in both languages)
+src/normalizacion/       ← calculation and checking of the normalisation exercises
 astro.config.mjs         ← subject configuration
 ```
 

@@ -21,10 +21,12 @@ guía docente de tu asignatura.
 - **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
   ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **[Ejercicios](ejercicios/)**: con corrección al momento, pistas y solución razonada, y un examen por tema.
+  De momento, los de normalización.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-El temario está completo; los ejercicios, en preparación. Cada tema se apoya en los anteriores, así que lo mejor es seguir el
-orden.
+El temario está completo; los ejercicios de los demás temas, en preparación. Cada tema se apoya en los
+anteriores, así que lo mejor es seguir el orden.
 
 ## Los temas
 
@@ -44,9 +46,9 @@ orden.
 
 ### Normalización
 
-9. [Dependencias y claves](temario/tema-9/) · [resumen](resumen/tema-9/)
-10. [Formas normales](temario/tema-10/) · [resumen](resumen/tema-10/)
-11. [Descomponer sin perder nada](temario/tema-11/) · [resumen](resumen/tema-11/)
+9. [Dependencias y claves](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
+10. [Formas normales](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
+11. [Descomponer sin perder nada](temario/tema-11/) · [resumen](resumen/tema-11/) · [ejercicios](ejercicios/tema-11/) · [examen](ejercicios/tema-11/examen/)
 
 ### La base de datos en marcha
 

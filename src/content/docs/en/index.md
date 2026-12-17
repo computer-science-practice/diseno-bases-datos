@@ -21,10 +21,12 @@ compare it with the syllabus of your own course.
 - **Concepts**: one card per definition, technique or method. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **[Exercises](ejercicios/)**: checked instantly, with hints and worked solutions, and an exam for each topic.
+  For now, the normalisation ones.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-The syllabus is complete; the exercises are in preparation. Each topic builds on the previous ones, so it is best to follow the
-order.
+The syllabus is complete; the exercises for the other topics are in preparation. Each topic builds on the
+previous ones, so it is best to follow the order.
 
 ## The topics
 
@@ -44,9 +46,9 @@ order.
 
 ### Normalisation
 
-9. [Dependencies and keys](temario/tema-9/) · [summary](resumen/tema-9/)
-10. [Normal forms](temario/tema-10/) · [summary](resumen/tema-10/)
-11. [Decomposing without losing anything](temario/tema-11/) · [summary](resumen/tema-11/)
+9. [Dependencies and keys](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
+10. [Normal forms](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
+11. [Decomposing without losing anything](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
 
 ### The database at work
 
