@@ -1,0 +1,358 @@
+---
+// Respuesta de un ejercicio de normalización: la tabla con sus dependencias y filas de columnas que se
+// marcan (una por clave, por tabla o por dependencia), o la forma normal. Corrige `src/normalizacion/corregir.js`.
+import { FORMAS } from '../../normalizacion/dependencias.js';
+import { escribe, lee, solucion } from '../../normalizacion/corregir.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	id: string;
+}
+
+const { exercise, lang, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(`dbd.normalizacion.${key}` as any) as string;
+const { pide, tabla, de } = exercise;
+const pick = (texto: string) => {
+	const [es, en = es] = texto.split('|');
+	return lang === 'en' ? en : es;
+};
+const { columnas, deps } = lee(exercise);
+const nombres: Record<string, string> = Object.fromEntries(columnas.map((c, i) => [c, pick(tabla.columnas[i])]));
+const ver = (d: { izq: string[]; der: string[] }) => escribe({ izq: d.izq.map((c) => nombres[c]), der: d.der.map((c) => nombres[c]) });
+const formaVisible = (f: string) => (lang === 'en' ? { '1FN': '1NF', '2FN': '2NF', '3FN': '3NF', FNBC: 'BCNF' }[f] : f) as string;
+
+const dosLados = pide === 'dependencias' || pide === 'recubrimiento';
+const varias = pide !== 'clausura' && pide !== 'forma';
+const motivos = {
+	clausura: ['sobra', 'faltan-columnas'],
+	claves: ['no-determina', 'sobra-en-clave', 'faltan-claves'],
+	forma: ['forma', 'sin-impide', 'impide'],
+	dependencias: ['incompleta', 'trivial', 'falsa', 'faltan-dependencias'],
+	recubrimiento: ['incompleta', 'trivial', 'falsa', 'faltan-dependencias', 'sobra-izquierda', 'redundante'],
+	dividir: ['falta-columna', 'perdida', 'forma-baja', 'no-conserva', 'tabla-de-mas'],
+}[pide as string] as string[];
+const mensajes = Object.fromEntries(motivos.map((m) => [m, t(`motivo.${m}`)]));
+const datos = { pide, tabla: { ...tabla, nombre: '' }, de, hasta: exercise.hasta, conservar: exercise.conservar };
+const etiqueta = varias ? t(`fila.${pide}`) : '';
+const lados = dosLados ? (['izq', 'der'] as const) : (['izq'] as const);
+---
+
+<dbd-normalizacion
+	class="dbd-norm not-content"
+	data-csp-answer
+	data-ejercicio={JSON.stringify(datos)}
+	data-solucion={JSON.stringify(solucion(exercise))}
+	data-nombres={JSON.stringify(nombres)}
+	data-mensajes={JSON.stringify(mensajes)}
+	data-fila={etiqueta}
+	data-quitar={varias ? t('quitar') : undefined}
+>
+	<div class="dbd-norm-tabla">
+		<p><strong>{pick(tabla.nombre)}</strong>({columnas.map((c) => nombres[c]).join(', ')})</p>
+		{
+			pide !== 'dependencias' && pide !== 'forma' && (
+				<ul>
+					{deps.map((d) => (
+						<li>{ver(d)}</li>
+					))}
+				</ul>
+			)
+		}
+		{pide !== 'dependencias' && deps.length === 0 && <p>{t('sin-dependencias')}</p>}
+	</div>
+
+	{
+		pide === 'forma' ? (
+			<>
+				<fieldset class="dbd-norm-fila">
+					<legend>{t('forma')}</legend>
+					<div class="dbd-norm-casillas">
+						{FORMAS.map((f) => (
+							<label>
+								<input type="radio" name={`${id}-forma`} value={f} />
+								<span>{formaVisible(f)}</span>
+							</label>
+						))}
+					</div>
+				</fieldset>
+				{deps.length > 0 && (
+					<fieldset class="dbd-norm-fila">
+						<legend>{t('impide')}</legend>
+						<div class="dbd-norm-columna">
+							{deps.map((d, i) => (
+								<label>
+									<input type="radio" name={`${id}-impide`} value={i} />
+									<span>{ver(d)}</span>
+								</label>
+							))}
+							<label>
+								<input type="radio" name={`${id}-impide`} value="" />
+								<span>{t('ninguna')}</span>
+							</label>
+						</div>
+					</fieldset>
+				)}
+			</>
+		) : (
+			<>
+				<div class="dbd-norm-filas">
+					<fieldset class="dbd-norm-fila">
+						<legend>{varias ? etiqueta.replace('{n}', '1') : t('clausura').replace('{de}', de.map((c: string) => nombres[c]).join(', '))}</legend>
+						{lados.map((lado, i) => (
+							<>
+								{i > 0 && (
+									<span class="dbd-norm-flecha" aria-hidden="true">
+										→
+									</span>
+								)}
+								<div class="dbd-norm-casillas" role={dosLados ? 'group' : undefined} aria-label={dosLados ? t(lado) : undefined} data-lado={lado}>
+									{columnas.map((c) => (
+										<label>
+											<input type="checkbox" value={c} />
+											<span>{nombres[c]}</span>
+										</label>
+									))}
+								</div>
+							</>
+						))}
+					</fieldset>
+				</div>
+				{varias && (
+					<button type="button" class="dbd-norm-boton" data-anadir>
+						{t(`anadir.${pide}`)}
+					</button>
+				)}
+			</>
+		)
+	}
+	<p class="dbd-norm-resultado" aria-live="polite"></p>
+</dbd-normalizacion>
+
+<script>
+	import { corregir } from '../../normalizacion/corregir.js';
+
+	type Fila = { izq: string[]; der?: string[] };
+
+	class Normalizacion extends HTMLElement {
+		ejercicio = JSON.parse(this.dataset.ejercicio ?? '{}');
+		solucion = JSON.parse(this.dataset.solucion ?? '{}');
+		nombres: Record<string, string> = JSON.parse(this.dataset.nombres ?? '{}');
+		mensajes: Record<string, string> = JSON.parse(this.dataset.mensajes ?? '{}');
+		resultado = this.querySelector('.dbd-norm-resultado') as HTMLElement;
+		lista = this.querySelector('.dbd-norm-filas');
+
+		connectedCallback() {
+			this.addEventListener('input', () => this.muestra(''));
+			this.querySelector('[data-anadir]')?.addEventListener('click', () => {
+				this.anade().querySelector('input')?.focus();
+				this.cambia();
+			});
+		}
+
+		get filas() {
+			return [...(this.lista?.children ?? [])] as HTMLElement[];
+		}
+
+		/** Una fila nueva, vacía, con su botón para quitarla. */
+		anade() {
+			const fila = this.filas[0].cloneNode(true) as HTMLElement;
+			for (const campo of fila.querySelectorAll('input')) campo.checked = false;
+			const quitar = document.createElement('button');
+			quitar.type = 'button';
+			quitar.className = 'dbd-norm-boton';
+			quitar.addEventListener('click', () => {
+				fila.previousElementSibling?.querySelector('input')?.focus();
+				fila.remove();
+				this.numera();
+				this.cambia();
+			});
+			fila.append(quitar);
+			this.lista?.append(fila);
+			this.numera();
+			return fila;
+		}
+
+		numera() {
+			this.filas.forEach((fila, i) => {
+				const nombre = (this.dataset.fila ?? '').replace('{n}', String(i + 1));
+				(fila.querySelector('legend') as HTMLElement).textContent = nombre;
+				const quitar = fila.querySelector('button');
+				if (quitar) {
+					quitar.textContent = this.dataset.quitar ?? '';
+					quitar.setAttribute('aria-label', `${this.dataset.quitar}: ${nombre}`);
+				}
+			});
+		}
+
+		/** Añadir o quitar una fila también cambia la respuesta. */
+		cambia() {
+			this.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+
+		marcadas(fila: Element, lado: string) {
+			return [...fila.querySelectorAll<HTMLInputElement>(`[data-lado="${lado}"] input:checked`)].map((campo) => campo.value);
+		}
+
+		elegido(nombre: string) {
+			return this.querySelector<HTMLInputElement>(`input[name$="-${nombre}"]:checked`)?.value;
+		}
+
+		check() {
+			const impide = this.elegido('impide');
+			const correccion = corregir(
+				this.ejercicio,
+				this.ejercicio.pide === 'forma'
+					? { forma: this.elegido('forma'), impide: impide ? Number(impide) : undefined }
+					: { filas: this.filas.map((fila) => ({ izq: this.marcadas(fila, 'izq'), der: this.marcadas(fila, 'der') })) },
+			);
+			if (!correccion) return null;
+			const detalle = (correccion.detalle ?? '').split(/(, | → )/).map((x) => this.nombres[x] ?? x).join('');
+			this.muestra((this.mensajes[correccion.motivo ?? ''] ?? '').replace('{detalle}', detalle));
+			return { correct: correccion.correcta, score: correccion.nota ?? 0 };
+		}
+
+		reveal() {
+			if (this.ejercicio.pide === 'forma') {
+				for (const campo of this.querySelectorAll<HTMLInputElement>('input')) {
+					campo.checked = campo.value === (campo.name.endsWith('-forma') ? this.solucion.forma : String(this.solucion.impide ?? ''));
+				}
+			} else {
+				for (const fila of this.filas.slice(1)) fila.remove();
+				(this.solucion.filas as Fila[]).forEach((bien, i) => {
+					const fila = i ? this.anade() : this.filas[0];
+					for (const lado of ['izq', 'der'] as const) {
+						for (const campo of fila.querySelectorAll<HTMLInputElement>(`[data-lado="${lado}"] input`)) campo.checked = Boolean(bien[lado]?.includes(campo.value));
+					}
+				});
+			}
+			this.muestra('');
+		}
+
+		muestra(mensaje: string) {
+			this.resultado.textContent = mensaje;
+		}
+	}
+
+	if (!customElements.get('dbd-normalizacion')) customElements.define('dbd-normalizacion', Normalizacion);
+</script>
+
+<style>
+	@layer starlight.components {
+		.dbd-norm,
+		.dbd-norm-filas {
+			display: grid;
+			gap: 0.75rem;
+		}
+
+		.dbd-norm {
+			margin-top: 1rem;
+		}
+
+		.dbd-norm-tabla {
+			padding: 0.625rem 0.875rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+			color: var(--sl-color-white);
+		}
+
+		.dbd-norm-tabla p,
+		.dbd-norm-resultado {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.dbd-norm-tabla ul {
+			margin: 0.375rem 0 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.dbd-norm-fila {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem 0.75rem;
+			min-width: 0;
+			margin: 0;
+			padding: 0.5rem 0.75rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+		}
+
+		.dbd-norm-fila legend {
+			padding-inline: 0.25rem;
+			font-size: var(--sl-text-sm);
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+
+		.dbd-norm-casillas {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.375rem;
+		}
+
+		.dbd-norm-columna {
+			display: grid;
+			justify-items: start;
+			gap: 0.375rem;
+		}
+
+		.dbd-norm-fila label {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.375rem;
+			padding: 0.25rem 0.625rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			color: var(--sl-color-white);
+			cursor: pointer;
+		}
+
+		.dbd-norm-fila label:has(:checked) {
+			border-color: var(--sl-color-text-accent);
+			box-shadow: inset 0 0 0 1px var(--sl-color-text-accent);
+		}
+
+		.dbd-norm-fila label:focus-within {
+			outline: 2px solid var(--sl-color-text-accent);
+			outline-offset: 1px;
+		}
+
+		.dbd-norm-fila input {
+			margin: 0;
+			accent-color: var(--sl-color-text-accent);
+		}
+
+		.dbd-norm-flecha {
+			font-size: var(--sl-text-lg);
+			color: var(--sl-color-white);
+		}
+
+		/* También los botones que añade el script, que no llevan la marca de Astro. */
+		:global(.dbd-norm-boton) {
+			justify-self: start;
+			padding: 0.25rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			background: none;
+			font: inherit;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-white);
+			cursor: pointer;
+		}
+
+		:global(.dbd-norm-boton:hover) {
+			border-color: var(--sl-color-text-accent);
+		}
+
+		.dbd-norm-resultado {
+			color: var(--sl-color-red-high);
+		}
+
+		.dbd-norm-resultado:empty {
+			display: none;
+		}
+	}
+</style>

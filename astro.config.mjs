@@ -10,6 +10,7 @@ export default defineSubject({
 		{ label: { es: 'La base de datos en marcha', en: 'The database at work' }, topics: [12, 13, 14] },
 	],
 	name: { es: 'Diseño de Bases de Datos', en: 'Database Design' },
+	exerciseTypes: { normalizacion: './src/components/exercises/Normalizacion.astro' },
 	starlight: { customCss: ['./src/styles/diseno-bases-datos.css'] },
 	description: {
 		es: 'Del problema a una base de datos que funciona: diagramas UML, paso a tablas, normalización, índices, consultas, vistas y permisos.',

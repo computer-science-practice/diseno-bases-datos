@@ -1,8 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { conceptSchema, conceptsLoader } from '@computer-science-practice/toolkit/concepts';
 import {
 	exerciseSchema,
@@ -10,6 +10,7 @@ import {
 	topicSchema,
 	topicsLoader,
 } from '@computer-science-practice/toolkit/exercises';
+import { normalizacion } from './exercises/normalizacion.js';
 
 // Los textos de un diagrama van en los dos idiomas, "español|inglés"; sin barra, valen para los dos.
 const place = z.tuple([z.number(), z.number()]);
@@ -46,14 +47,16 @@ const treeSchema = z.strictObject({ raiz: nodeSchema, hojasEnlazadas: z.boolean(
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+	// Textos propios de la interfaz (respuesta de los ejercicios).
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 	// Fichas de concepto: un YAML por concepto en src/content/conceptos/.
 	conceptos: defineCollection({ loader: conceptsLoader(), schema: conceptSchema }),
 	// Diagramas UML del temario: src/content/diagramas/<tema>/<nombre>.yaml.
 	diagramas: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/diagramas' }), schema: diagramSchema }),
 	// Árboles de índices y de consultas: src/content/arboles/<tema>/<nombre>.yaml.
 	arboles: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/arboles' }), schema: treeSchema }),
-	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/.
-	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema() }),
+	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/. Además de los tipos comunes, los de normalización.
+	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([normalizacion]) }),
 	// Configuración de cada tema (cuántos ejercicios de cada nivel se sortean): src/content/temas/.
 	temas: defineCollection({ loader: topicsLoader(), schema: topicSchema }),
 };
