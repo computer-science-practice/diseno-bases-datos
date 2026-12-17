@@ -13,6 +13,7 @@ export default defineSubject({
 	exerciseTypes: {
 		diagrama: './src/components/exercises/Constructor.astro',
 		normalizacion: './src/components/exercises/Normalizacion.astro',
+		tablas: './src/components/exercises/Tablas.astro',
 	},
 	figures: './src/uml/figura.js',
 	starlight: { customCss: ['./src/styles/diseno-bases-datos.css', './src/styles/figuras.css'] },

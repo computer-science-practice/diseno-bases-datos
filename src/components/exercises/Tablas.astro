@@ -1,0 +1,370 @@
+---
+// Respuesta de un ejercicio de pasar un diagrama a tablas. Cada entidad ya es una tabla: se añaden claves
+// foráneas, datos y tablas, y se marca cada columna. El esquema se escribe solo. Corrige `src/tablas/corregir.js`.
+import { enHtml, esquema, inicio, nombreTabla } from '../../tablas/corregir.js';
+import { pick } from '../../uml/medir.js';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	id: string;
+}
+
+const { exercise, lang } = Astro.props;
+const t = (key: string) => Astro.locals.t(`dbd.tablas.${key}` as any) as string;
+const { tablas, sueltos = {}, nombres, solucion, alternativas } = exercise;
+const datos = { tablas, sueltos, nombres, solucion, alternativas };
+const motivos = ['vacia', 'falta-tabla', 'sobra-tabla', 'falta-foranea', 'sobra-foranea', 'falta-dato', 'sobra-dato', 'clave', 'alternativa', 'nulo'];
+const mensajes = Object.fromEntries(motivos.map((m) => [m, t(`motivo.${m}`)]));
+const textos = { quitar: t('quitar'), apunta: t('apunta') };
+const ids = Object.keys(tablas);
+const marcas = ['pk', 'alt', 'nulo'];
+---
+
+<dbd-tablas
+	class="dbd-tab not-content"
+	data-csp-answer
+	data-ejercicio={JSON.stringify(datos)}
+	data-mensajes={JSON.stringify(mensajes)}
+	data-textos={JSON.stringify(textos)}
+	data-lang={lang}
+>
+	<div class="dbd-tab-tablas" data-tablas>
+		{
+			[...ids, ''].map((tabla) => (
+				<fieldset data-tabla={tabla} hidden={!tabla} disabled={!tabla}>
+					<legend>{tabla && nombreTabla(exercise, tabla, lang)}</legend>
+					<ul>
+						{[...Object.entries(tablas[tabla]?.columnas ?? {}), ['', '']].map(([que, texto]) => (
+							<li data-que={que} hidden={!que}>
+								<span class="dbd-tab-nombre">{que && pick(texto as string, lang)}</span>
+								<span class="dbd-tab-marcas">
+									{marcas.map((m) => (
+										<label>
+											<input type="checkbox" data-marca={m} aria-label={que ? `${t(m)}: ${pick(texto as string, lang)}` : undefined} data-texto={t(m)} />
+											<span>{t(m)}</span>
+										</label>
+									))}
+								</span>
+							</li>
+						))}
+					</ul>
+					<span class="dbd-tab-poner">
+						<select aria-label={t('que-columna')}>
+							<option value="">{t('que-columna')}</option>
+							{ids.map((d) => (
+								<option value={`>${d}`}>{t('apunta').replace('{tabla}', nombreTabla(exercise, d, lang))}</option>
+							))}
+							{Object.entries(sueltos).map(([k, texto]) => (
+								<option value={k}>{pick(texto as string, lang)}</option>
+							))}
+						</select>
+						<button type="button" class="dbd-cons-boton" data-poner>
+							{t('anadir')}
+						</button>
+					</span>
+				</fieldset>
+			))
+		}
+	</div>
+	<button type="button" class="dbd-cons-boton" data-nueva>{t('nueva')}</button>
+	<div class="dbd-tab-esquema">
+		<p class="dbd-tab-titulo">{t('esquema')}</p>
+		<ul data-esquema set:html={enHtml(esquema(exercise, inicio(exercise), lang), lang)} />
+	</div>
+	<p class="dbd-tab-resultado" aria-live="polite"></p>
+</dbd-tablas>
+
+<script>
+	import { comoRespuesta, corregir, enHtml, esquema, nombreTabla } from '../../tablas/corregir.js';
+	import { pick } from '../../uml/medir.js';
+
+	type Columna = { que: string; pk?: boolean; alt?: boolean; nulo?: boolean };
+
+	class Tablas extends HTMLElement {
+		ejercicio = JSON.parse(this.dataset.ejercicio ?? '{}');
+		mensajes: Record<string, string> = JSON.parse(this.dataset.mensajes ?? '{}');
+		textos: Record<string, string> = JSON.parse(this.dataset.textos ?? '{}');
+		lang = this.dataset.lang as 'es' | 'en';
+		lugar = this.querySelector('[data-tablas]') as HTMLElement;
+		molde = this.querySelector('[data-tabla=""]') as HTMLFieldSetElement;
+		resultado = this.querySelector('.dbd-tab-resultado') as HTMLElement;
+
+		connectedCallback() {
+			this.molde.remove();
+			for (const tabla of this.tablas) this.prepara(tabla);
+			this.addEventListener('input', () => this.actualiza());
+			this.querySelector('[data-nueva]')?.addEventListener('click', () => {
+				this.nueva().querySelector('select')?.focus();
+				this.cambia();
+			});
+		}
+
+		get tablas() {
+			return [...this.lugar.children] as HTMLFieldSetElement[];
+		}
+
+		get nuevas() {
+			return this.tablas.filter((t) => t.dataset.tabla?.startsWith('nueva'));
+		}
+
+		filas(tabla: HTMLElement) {
+			return [...tabla.querySelectorAll<HTMLElement>('li')];
+		}
+
+		marca(fila: HTMLElement, m: string) {
+			return fila.querySelector(`[data-marca="${m}"]`) as HTMLInputElement;
+		}
+
+		columnas(tabla: HTMLElement): Columna[] {
+			return this.filas(tabla).map((f) => ({ que: f.dataset.que as string, pk: this.marca(f, 'pk').checked, alt: this.marca(f, 'alt').checked, nulo: this.marca(f, 'nulo').checked }));
+		}
+
+		get respuesta() {
+			const fijas = this.tablas.filter((t) => !this.nuevas.includes(t));
+			return { tablas: Object.fromEntries(fijas.map((t) => [t.dataset.tabla as string, this.columnas(t)])), nuevas: this.nuevas.map((t) => this.columnas(t)) };
+		}
+
+		prepara(tabla: HTMLFieldSetElement) {
+			tabla.querySelector('li[data-que=""]')?.remove();
+			const lista = tabla.querySelector('select') as HTMLSelectElement;
+			tabla.querySelector('[data-poner]')?.addEventListener('click', () => {
+				if (!lista.value) return lista.focus();
+				this.pon(tabla, lista.value);
+				lista.value = '';
+				this.cambia();
+			});
+		}
+
+		/** Añade una columna a una tabla, con su botón para quitarla. */
+		pon(tabla: HTMLFieldSetElement, que: string) {
+			const fila = this.molde.querySelector('li')?.cloneNode(true) as HTMLElement;
+			fila.dataset.que = que;
+			fila.hidden = false;
+			const texto = que[0] === '>' ? this.textos.apunta.replace('{tabla}', nombreTabla(this.ejercicio, que.slice(1), this.lang)) : pick(this.ejercicio.sueltos[que], this.lang);
+			(fila.querySelector('.dbd-tab-nombre') as HTMLElement).textContent = texto;
+			for (const c of fila.querySelectorAll('input')) c.setAttribute('aria-label', `${c.dataset.texto}: ${texto}`);
+			fila.append(this.quitar(texto, () => {
+				tabla.querySelector('select')?.focus();
+				fila.remove();
+			}));
+			tabla.querySelector('ul')?.append(fila);
+			return fila;
+		}
+
+		quitar(texto: string, accion: () => void) {
+			const boton = document.createElement('button');
+			boton.type = 'button';
+			boton.className = 'dbd-cons-boton';
+			boton.textContent = this.textos.quitar;
+			boton.setAttribute('aria-label', `${this.textos.quitar}: ${texto}`);
+			boton.addEventListener('click', () => {
+				accion();
+				this.cambia();
+			});
+			return boton;
+		}
+
+		nueva() {
+			const tabla = this.molde.cloneNode(true) as HTMLFieldSetElement;
+			tabla.hidden = false;
+			tabla.disabled = false;
+			this.prepara(tabla);
+			this.lugar.append(tabla);
+			tabla.dataset.tabla = 'nueva';
+			tabla.append(this.quitar('', () => {
+				(this.querySelector('[data-nueva]') as HTMLElement).focus();
+				tabla.remove();
+			}));
+			this.numera();
+			return tabla;
+		}
+
+		numera() {
+			this.nuevas.forEach((tabla, i) => {
+				tabla.dataset.tabla = `nueva${i + 1}`;
+				const nombre = nombreTabla(this.ejercicio, `nueva${i + 1}`, this.lang);
+				(tabla.querySelector('legend') as HTMLElement).textContent = nombre;
+				tabla.lastElementChild?.setAttribute('aria-label', `${this.textos.quitar}: ${nombre}`);
+			});
+		}
+
+		/** Añadir o quitar algo también cambia la respuesta. */
+		cambia() {
+			this.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+
+		actualiza() {
+			this.numera();
+			(this.querySelector('[data-esquema]') as HTMLElement).innerHTML = enHtml(esquema(this.ejercicio, this.respuesta, this.lang), this.lang);
+			this.resultado.textContent = '';
+		}
+
+		check() {
+			const correccion = corregir(this.ejercicio, this.respuesta);
+			if (!correccion) return null;
+			this.resultado.textContent = (this.mensajes[correccion.motivo ?? ''] ?? '').replace('{tabla}', correccion.detalle ? nombreTabla(this.ejercicio, correccion.detalle, this.lang) : '');
+			return { correct: correccion.correcta, score: correccion.nota };
+		}
+
+		reveal() {
+			const bien = comoRespuesta(this.ejercicio);
+			for (const n of this.nuevas) n.remove();
+			const rellena = (tabla: HTMLFieldSetElement, columnas: Columna[]) => {
+				for (const f of this.filas(tabla)) if (f.querySelector('button')) f.remove();
+				for (const c of columnas) {
+					const fila = this.filas(tabla).find((f) => f.dataset.que === c.que && !f.querySelector('button')) ?? this.pon(tabla, c.que);
+					this.marca(fila, 'pk').checked = Boolean(c.pk);
+					this.marca(fila, 'alt').checked = Boolean(c.alt);
+					this.marca(fila, 'nulo').checked = Boolean(c.nulo);
+				}
+			};
+			for (const tabla of this.tablas) rellena(tabla, bien.tablas[tabla.dataset.tabla as string]);
+			for (const columnas of bien.nuevas) rellena(this.nueva(), columnas);
+			this.actualiza();
+		}
+	}
+
+	if (!customElements.get('dbd-tablas')) customElements.define('dbd-tablas', Tablas);
+</script>
+
+<style>
+	/* Fuera de una capa, para que el estilo de la página no las enseñe. */
+	.dbd-tab [hidden] {
+		display: none;
+	}
+
+	@layer starlight.components {
+		.dbd-tab,
+		.dbd-tab-tablas {
+			display: grid;
+			gap: 0.75rem;
+			min-width: 0;
+		}
+
+		.dbd-tab {
+			margin-top: 1rem;
+			color: var(--sl-color-white);
+		}
+
+		.dbd-tab fieldset {
+			display: grid;
+			gap: 0.5rem;
+			min-width: 0;
+			margin: 0;
+			padding: 0.25rem 0.75rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+		}
+
+		.dbd-tab legend,
+		.dbd-tab-titulo {
+			margin: 0;
+			padding-inline: 0.25rem;
+			font-weight: 600;
+		}
+
+		.dbd-tab ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.dbd-tab fieldset li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.25rem 1rem;
+			min-height: 2.5rem;
+			padding-block: 0.25rem;
+			border-bottom: 1px solid var(--sl-color-gray-5);
+		}
+
+		.dbd-tab-nombre {
+			flex: 1 1 9rem;
+			overflow-wrap: anywhere;
+		}
+
+		.dbd-tab-marcas,
+		.dbd-tab-marcas label,
+		.dbd-tab-poner {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.375rem 0.875rem;
+		}
+
+		.dbd-tab-marcas label {
+			gap: 0.375rem;
+			font-size: var(--sl-text-sm);
+			cursor: pointer;
+		}
+
+		.dbd-tab input {
+			margin: 0;
+			accent-color: var(--sl-color-text-accent);
+		}
+
+		.dbd-tab select {
+			max-width: 100%;
+			padding: 0.25rem 0.375rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			background: var(--sl-color-bg);
+			color: var(--sl-color-white);
+			font: inherit;
+		}
+
+		.dbd-tab select:focus-visible,
+		.dbd-tab input:focus-visible {
+			outline: 2px solid var(--sl-color-text-accent);
+			outline-offset: 1px;
+		}
+
+		.dbd-tab-esquema {
+			padding: 0.5rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+		}
+
+		.dbd-tab-esquema :global(li) {
+			padding: 0.25rem;
+		}
+
+		.dbd-tab-esquema :global(li p) {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.dbd-tab-esquema :global(.dbd-tab-nota) {
+			padding-inline-start: 1.5rem;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-gray-2);
+		}
+
+		.dbd-tab-resultado {
+			margin: 0;
+			color: var(--sl-color-red-high);
+		}
+
+		.dbd-tab-resultado:empty {
+			display: none;
+		}
+
+		:global(.dbd-cons-boton) {
+			justify-self: start;
+			padding: 0.25rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			background: none;
+			font: inherit;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-white);
+			cursor: pointer;
+		}
+
+		:global(.dbd-cons-boton:hover) {
+			border-color: var(--sl-color-text-accent);
+		}
+	}
+</style>
