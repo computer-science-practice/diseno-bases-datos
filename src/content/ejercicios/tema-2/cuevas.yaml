@@ -1,0 +1,54 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-compuesta
+enunciado:
+  es: 'Un club de espeleología numera las cuevas dentro de cada comarca: hay una cueva 1 en varias. De
+    cada cueva guarda la comarca, el número, la profundidad y si está abierta. De cada socio, el número
+    de carné, que no se repite, y el grupo sanguíneo.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A caving club numbers the caves within each district: several of them have a cave 1. For each cave
+    it stores the district, the number, the depth and whether it is open. For each member, the card number,
+    which is not repeated, and the blood group.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  abierta: abierta|open
+  carne: carné|card number
+  club: club|club
+  comarca: comarca|district
+  cueva: cueva|cave
+  gruposanguineo: grupo sanguíneo|blood group
+  numero: número|number
+  profundidad: profundidad|depth
+  socio: socio|member
+solucion:
+  entidades:
+    cueva:
+    - comarca*
+    - numero*
+    - profundidad
+    - abierta
+    socio:
+    - carne*
+    - gruposanguineo
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: Como el número se repite de una comarca a otra, la clave es la comarca y el número juntos.
+  en: As the number is repeated from one district to another, the key is the district and the number together.

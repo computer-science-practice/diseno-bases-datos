@@ -1,0 +1,81 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-candidata
+- clave-compuesta
+enunciado:
+  es: '| sala | pared | cuadro |
+
+    |---|---|---|
+
+    | 1 | norte | Olas |
+
+    | 1 | sur | Trigo |
+
+    | 2 | norte | Nieve |
+
+    | 2 | sur | Fuego |
+
+
+    ¿Qué se puede asegurar, con estas filas, que **no** identifica? Marca todas.'
+  en: '| room | wall | painting |
+
+    |---|---|---|
+
+    | 1 | north | Waves |
+
+    | 1 | south | Wheat |
+
+    | 2 | north | Snow |
+
+    | 2 | south | Fire |
+
+
+    From these rows, what can you be sure does **not** identify a row? Select all that apply.'
+opciones:
+- texto:
+    es: Pared y cuadro
+    en: Wall and painting
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Pared
+    en: Wall
+  correcta: true
+  porque:
+    es: norte sale más de una vez.
+    en: north appears more than once.
+- texto:
+    es: Sala y pared
+    en: Room and wall
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Sala y cuadro
+    en: Room and painting
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Cuadro
+    en: Painting
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Sala
+    en: Room
+  correcta: true
+  porque:
+    es: 1 sale más de una vez.
+    en: 1 appears more than once.
+pistas:
+- es: Busca valores que se repitan. En las parejas, tienen que repetirse los dos a la vez.
+  en: Look for repeated values. For pairs, both have to be repeated at the same time.
+explicacion:
+  es: 'Los datos pueden demostrar que algo no es único, porque se ve repetido. Nunca pueden demostrar
+    que lo sea: eso es una regla.'
+  en: 'Data can prove that something is not unique, because you see it repeated. It can never prove that
+    it is: that is a rule.'

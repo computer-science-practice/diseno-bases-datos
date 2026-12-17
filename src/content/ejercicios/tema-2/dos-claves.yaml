@@ -1,0 +1,63 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-inventada
+- clave-candidata
+enunciado:
+  es: 'Una protectora de aves anilla pájaros. De cada pájaro guarda el peso y el número de anilla. El
+    número de anilla no se repite, y es la clave. De cada observador guarda el nombre y la ciudad; como
+    dos pueden llamarse igual, se le da un número de observador. De cada especie hay que tener también
+    la fecha en que suele llegar, y no hay dos con el mismo nombre científico.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A bird charity rings birds. For each bird it stores the weight and the ring number. The ring number
+    is not repeated, and it is the key. For each observer it stores the name and the city; as two may
+    have the same name, each is given an observer number. For each species, the date on which it usually
+    arrives is also needed, and no two have the same scientific name.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  anilla: anilla|ring
+  ciudad: ciudad|city
+  especie: especie|species
+  llegada: llegada|arrival
+  nombre: nombre|name
+  nombrecientifico: nombre científico|scientific name
+  numero: número|number
+  observador: observador|observer
+  pajaro: pájaro|bird
+  peso: peso|weight
+  protectora: protectora|charity
+solucion:
+  entidades:
+    pajaro:
+    - anilla*
+    - peso
+    observador:
+    - numero*
+    - nombre
+    - ciudad
+    especie:
+    - nombrecientifico*
+    - llegada
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: La especie tiene su propio dato, la fecha de llegada, así que es una entidad. El número de observador
+    es una clave inventada, porque el nombre no identifica.
+  en: The species has data of its own, the arrival date, so it is an entity. The observer number is an
+    invented key, because the name does not identify.

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad-o-atributo
+enunciado:
+  es: '¿Qué es la palabra en negrita?
+
+
+    "De cada puente se guarda la longitud; el **Puente de Triana**, por ejemplo, mide 149 metros."'
+  en: 'What is the word in bold?
+
+
+    "The length of each bridge is stored; **Triana Bridge**, for example, is 149 metres long."'
+opciones:
+- texto:
+    es: Una entidad
+    en: An entity
+  porque:
+    es: No hay datos suyos que guardar, ni existe por su cuenta, ni se relaciona con nada.
+    en: There is no data about it to store, it does not exist on its own and it is not related to anything.
+- texto:
+    es: Nada que haya que dibujar
+    en: Nothing that has to be drawn
+  porque:
+    es: Sí hay que guardarla.
+    en: It does have to be stored.
+- texto:
+    es: Un atributo
+    en: An attribute
+  porque:
+    es: No es un dato suelto de otra cosa.
+    en: It is not a single piece of data about something else.
+- texto:
+    es: Una ocurrencia
+    en: An occurrence
+  correcta: true
+  porque:
+    es: 'Es un puente concreto: una ocurrencia de la entidad Puente.'
+    en: 'It is a specific bridge: an occurrence of the Bridge entity.'
+pistas:
+- es: ¿Se guardan datos de ella, es un dato de otra cosa, es un caso concreto o no hace falta?
+  en: Is data stored about it, is it data about something else, is it a specific case, or is it not needed?
+explicacion:
+  es: 'Es un puente concreto: una ocurrencia de la entidad Puente.'
+  en: 'It is a specific bridge: an occurrence of the Bridge entity.'

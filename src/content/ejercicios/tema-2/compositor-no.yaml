@@ -1,0 +1,54 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- entidad-o-atributo
+enunciado:
+  es: 'Una emisora de radio guarda de cada cuña publicitaria un código, que la identifica, la duración
+    y el anunciante. De los anunciantes, por ahora, solo interesa el nombre. De cada programa guarda el
+    título, que no se repite, y la hora de inicio.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A radio station stores, for each advert, a code, which identifies it, its duration and the advertiser.
+    For now, only the advertisers'' names matter. For each programme it stores the title, which is not
+    repeated, and the start time.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  anunciante: anunciante|advertiser
+  codigo: código|code
+  cuna: cuña|advert
+  duracion: duración|duration
+  emisora: emisora|radio station
+  horadeinicio: hora de inicio|start time
+  programa: programa|programme
+  titulo: título|title
+solucion:
+  entidades:
+    cuna:
+    - codigo*
+    - duracion
+    - anunciante
+    programa:
+    - titulo*
+    - horadeinicio
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: El anunciante no tiene datos propios, así que es un atributo de la cuña. Si hubiera que guardar
+    su teléfono, sería una entidad.
+  en: The advertiser has no data of its own, so it is an attribute of the advert. If its phone number
+    had to be stored, it would be an entity.

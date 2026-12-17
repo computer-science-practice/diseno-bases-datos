@@ -1,0 +1,60 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- nombres-en-el-diagrama
+enunciado:
+  es: 'Un refugio de animales lo cuenta así: "De cada perro apuntamos el número de chip, que no se repite,
+    y el peso. Al animal le ponemos un mote. De cada voluntario, el correo, que es como lo distinguimos,
+    y los días que puede venir. Al colaborador le pedimos también un teléfono. La directora revisa las
+    fichas".
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'An animal shelter puts it like this: "For each dog we write down the microchip number, which is
+    not repeated, and the weight. We give the animal a nickname. For each volunteer, the email, which
+    is how we tell them apart, and the days they can come. We also ask the helper for a phone number.
+    The director checks the records".
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  animal: animal|animal
+  chip: chip|microchip
+  colaborador: colaborador|helper
+  correo: correo|email
+  dias: días|days
+  directora: directora|director
+  mote: mote|nickname
+  perro: perro|dog
+  peso: peso|weight
+  telefono: teléfono|phone
+  voluntario: voluntario|volunteer
+solucion:
+  entidades:
+    perro:
+    - chip*
+    - peso
+    - mote
+    voluntario:
+    - correo*
+    - dias
+    - telefono
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: '"Animal" es otra forma de decir perro, y "colaborador", de decir voluntario: no son entidades nuevas.
+    La directora usa el sistema.'
+  en: '"Animal" is another way of saying dog, and "helper" of saying volunteer: they are not new entities.
+    The director uses the system.'

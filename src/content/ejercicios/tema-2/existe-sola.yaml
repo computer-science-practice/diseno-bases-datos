@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-o-atributo
+enunciado:
+  es: '"Hay que tener la lista de aulas, aunque en algunas este año no haya ningún curso". ¿Qué es el
+    aula?'
+  en: '"We need the list of classrooms, even if this year there is no course in some of them". What is
+    the classroom?'
+opciones:
+- texto:
+    es: Un atributo del curso, porque solo se guarda su nombre
+    en: An attribute of the course, because only its name is stored
+  porque:
+    es: Eso sería suficiente si no hubiera aulas vacías.
+    en: That would be enough if there were no empty classrooms.
+- texto:
+    es: Una entidad, porque existe aunque no haya cursos
+    en: An entity, because it exists even without courses
+  correcta: true
+  porque:
+    es: Como atributo, las vacías no estarían en ningún sitio.
+    en: As an attribute, the empty ones would be nowhere.
+- texto:
+    es: Una enumeración, porque son pocas
+    en: An enumeration, because they are few
+  porque:
+    es: Las aulas pueden cambiar, y son cosas que hay que tener apuntadas.
+    en: Classrooms can change, and they are things that have to be recorded.
+- texto:
+    es: Un atributo opcional del curso, `aula [0..1]`
+    en: An optional attribute of the course, `classroom [0..1]`
+  porque:
+    es: Eso es un curso sin aula, no un aula sin curso.
+    en: That is a course without a classroom, not a classroom without a course.
+pistas:
+- es: Si el aula fuera un atributo del curso, ¿dónde estaría un aula vacía?
+  en: If the classroom were an attribute of the course, where would an empty classroom be?
+explicacion:
+  es: Tener que existir por su cuenta es una de las tres señales de que algo es una entidad.
+  en: Having to exist on its own is one of the three signs that something is an entity.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- atributo-compuesto
+enunciado:
+  es: Una empresa de reparto ordena las entregas por código postal y, dentro, por calle. ¿Cómo conviene
+    guardar la dirección?
+  en: A delivery company sorts its deliveries by postcode and, within it, by street. How should the address
+    be stored?
+opciones:
+- texto:
+    es: En un solo texto, porque es un solo dato
+    en: In a single text, because it is a single piece of data
+  porque:
+    es: Habría que buscar el código postal dentro del texto.
+    en: You would have to look for the postcode inside the text.
+- texto:
+    es: En un atributo multivalor, `direccion [1..*]`
+    en: In a multivalued attribute, `address [1..*]`
+  porque:
+    es: Eso es tener varias direcciones, no una con partes.
+    en: That is having several addresses, not one with parts.
+- texto:
+    es: 'En partes: calle, número, código postal y población'
+    en: 'In parts: street, number, postcode and town'
+  correcta: true
+  porque:
+    es: Se van a usar por separado.
+    en: They are going to be used separately.
+- texto:
+    es: En un atributo derivado, `/direccion`
+    en: In a derived attribute, `/address`
+  porque:
+    es: No se calcula a partir de nada.
+    en: It is not calculated from anything.
+pistas:
+- es: ¿Qué se va a hacer con cada trozo?
+  en: What is going to be done with each piece?
+explicacion:
+  es: Se divide cuando alguna parte se necesita sola.
+  en: You divide it when some part is needed on its own.

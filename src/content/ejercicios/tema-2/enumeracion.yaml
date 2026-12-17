@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio
+enunciado:
+  es: El estado de un envío es siempre "preparado", "en camino" o "entregado". ¿Cuál es el mejor dominio?
+  en: The status of a parcel is always "ready", "on its way" or "delivered". Which is the best domain?
+opciones:
+- texto:
+    es: '`texto`, y que lo escriba cada uno'
+    en: '`text`, and let everyone type it'
+  porque:
+    es: Saldrían "entregado", "Entregado" y "entragado".
+    en: You would get "delivered", "Delivered" and "delivred".
+- texto:
+    es: '`entero`, de 1 a 3'
+    en: '`integer`, from 1 to 3'
+  porque:
+    es: Nadie sabría qué es un 2.
+    en: Nobody would know what a 2 is.
+- texto:
+    es: '`booleano`'
+    en: '`boolean`'
+  porque:
+    es: Solo tiene dos valores.
+    en: It only has two values.
+- texto:
+    es: Una enumeración con esos tres valores
+    en: An enumeration with those three values
+  correcta: true
+  porque:
+    es: Son pocos y se conocen.
+    en: They are few and known.
+pistas:
+- es: ¿Cuántos valores hay, y se conocen todos?
+  en: How many values are there, and are they all known?
+explicacion:
+  es: Una enumeración da nombre a la lista de valores posibles.
+  en: An enumeration gives a name to the list of possible values.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-candidata
+enunciado:
+  es: En un listado de 30 alumnos no hay dos con la misma fecha de nacimiento. ¿Es la fecha una clave
+    candidata?
+  en: In a list of 30 students, no two have the same date of birth. Is the date a candidate key?
+opciones:
+- texto:
+    es: 'Sí: en los datos no se repite'
+    en: 'Yes: it is not repeated in the data'
+  porque:
+    es: Que hoy no pase no quiere decir que no pueda pasar.
+    en: That it does not happen today does not mean it cannot.
+- texto:
+    es: 'No: mañana puede llegar otro que la repita'
+    en: 'No: tomorrow another one may arrive who repeats it'
+  correcta: true
+  porque:
+    es: La unicidad es una regla, no una casualidad.
+    en: Uniqueness is a rule, not a coincidence.
+- texto:
+    es: Sí, mientras el grupo no pase de 365 alumnos
+    en: Yes, as long as the group has no more than 365 students
+  porque:
+    es: Pueden coincidir dos en un grupo de cualquier tamaño.
+    en: Two can coincide in a group of any size.
+- texto:
+    es: 'No: una fecha no puede ser clave'
+    en: 'No: a date cannot be a key'
+  porque:
+    es: Sí puede, si no se repite por regla.
+    en: It can, if by rule it is not repeated.
+pistas:
+- es: ¿Hay alguna regla que lo impida?
+  en: Is there any rule that prevents it?
+explicacion:
+  es: Los datos pueden descartar una clave, pero nunca demostrarla.
+  en: Data can rule out a key, but never prove one.

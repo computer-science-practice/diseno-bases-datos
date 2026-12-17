@@ -1,0 +1,54 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- atributo-derivado
+enunciado:
+  es: 'Una quesería guarda de cada queso el lote, que lo identifica, la fecha de elaboración y el peso.
+    Los días de curación se miran mucho, pero siempre se calculan a partir de la fecha, así que no se
+    guardan. De cada cueva de curación guarda el nombre, que no se repite, y la humedad.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A cheese dairy stores, for each cheese, the batch, which identifies it, the production date and
+    the weight. The days of ageing are looked at a lot, but they are always calculated from the date,
+    so they are not stored. For each ageing cellar it stores the name, which is not repeated, and the
+    humidity.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  cueva: cueva|cellar
+  diasdecuracion: días de curación|days of ageing
+  fechadeelaboracion: fecha de elaboración|production date
+  humedad: humedad|humidity
+  lote: lote|batch
+  nombre: nombre|name
+  peso: peso|weight
+  queseria: quesería|dairy
+  queso: queso|cheese
+solucion:
+  entidades:
+    queso:
+    - lote*
+    - fechadeelaboracion
+    - peso
+    cueva:
+    - nombre*
+    - humedad
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: Los días de curación son un dato derivado, y guardados se quedarían viejos cada día.
+  en: The days of ageing are derived data, and if stored they would be out of date every day.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-o-atributo
+enunciado:
+  es: ¿Qué requisito obliga a que la categoría de un producto sea una entidad?
+  en: Which requirement forces a product's category to be an entity?
+opciones:
+- texto:
+    es: '"Cada categoría tiene un porcentaje de impuestos"'
+    en: '"Each category has a tax percentage"'
+  correcta: true
+  porque:
+    es: 'Es un dato propio: se repetiría en cada producto.'
+    en: 'It is data of its own: it would be repeated in each product.'
+- texto:
+    es: '"Cada producto tiene una sola categoría"'
+    en: '"Each product has a single category"'
+  porque:
+    es: Con un atributo basta.
+    en: An attribute is enough.
+- texto:
+    es: '"Hay que poder listar los productos de una categoría"'
+    en: '"It must be possible to list the products of a category"'
+  porque:
+    es: También se puede con un atributo.
+    en: That is possible with an attribute too.
+- texto:
+    es: '"La categoría no puede quedar vacía"'
+    en: '"The category cannot be left empty"'
+  porque:
+    es: Un atributo sin marca ya es obligatorio.
+    en: An unmarked attribute is already compulsory.
+pistas:
+- es: ¿En cuál se dice algo de la categoría misma, y no del producto?
+  en: Which one says something about the category itself, and not about the product?
+explicacion:
+  es: Es entidad si tiene datos propios, si existe por su cuenta o si se relaciona con otras cosas.
+  en: It is an entity if it has its own data, exists on its own or relates to other things.

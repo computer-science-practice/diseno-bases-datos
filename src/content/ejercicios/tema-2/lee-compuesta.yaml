@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-compuesta
+enunciado:
+  es: ¿Qué dice este diagrama de las aulas?
+  en: What does this diagram say about classrooms?
+figura:
+  diagrama:
+    entidades:
+      aula:
+        nombre: Aula|Classroom
+        atributos:
+        - edificio {id}|building {id}
+        - número {id}|number {id}
+        - plazas|seats
+opciones:
+- texto:
+    es: Que puede haber un aula 3 en dos edificios
+    en: That there can be a classroom 3 in two buildings
+  correcta: true
+  porque:
+    es: Lo que no se repite es la pareja.
+    en: What is not repeated is the pair.
+- texto:
+    es: Que el aula tiene dos claves, y se elige una
+    en: That the classroom has two keys, and one is chosen
+  porque:
+    es: Es una sola clave con dos atributos.
+    en: It is a single key with two attributes.
+- texto:
+    es: Que en cada edificio hay una sola aula
+    en: That there is only one classroom in each building
+  porque:
+    es: El edificio se puede repetir.
+    en: The building can be repeated.
+- texto:
+    es: Que no hay dos aulas con el mismo número
+    en: That no two classrooms have the same number
+  porque:
+    es: Solo dentro de un mismo edificio.
+    en: Only within the same building.
+pistas:
+- es: ¿Se marca cada atributo por separado o los dos juntos?
+  en: Is each attribute marked separately or both together?
+explicacion:
+  es: Una clave compuesta dice que la combinación no se repite, no que lo sea cada parte.
+  en: A composite key says that the combination is not repeated, not that each part is unique.

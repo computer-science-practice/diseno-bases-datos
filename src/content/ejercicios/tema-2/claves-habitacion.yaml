@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-candidata
+- clave-compuesta
+- clave-alternativa
+enunciado:
+  es: En un hotel, cada habitación tiene una planta, un número que empieza de nuevo en cada planta y una
+    extensión de teléfono propia. ¿Cuáles son las claves candidatas?
+  en: In a hotel, each room has a floor, a number that starts again on each floor and its own phone extension.
+    Which are the candidate keys?
+opciones:
+- texto:
+    es: Solo la planta con el número
+    en: Only the floor with the number
+  porque:
+    es: La extensión también identifica.
+    en: The extension identifies too.
+- texto:
+    es: Planta, número y extensión, los tres juntos
+    en: Floor, number and extension, all three together
+  porque:
+    es: Es única, pero sobran atributos.
+    en: It is unique, but there are unnecessary attributes.
+- texto:
+    es: La extensión y el número, cada uno por su cuenta
+    en: The extension and the number, each on its own
+  porque:
+    es: El número se repite en cada planta.
+    en: The number is repeated on each floor.
+- texto:
+    es: La extensión, y la planta con el número
+    en: The extension, and the floor with the number
+  correcta: true
+  porque:
+    es: Las dos son únicas y mínimas.
+    en: Both are unique and minimal.
+pistas:
+- es: Busca qué no se repite, y después si le sobra algo.
+  en: Look for what is not repeated, and then whether anything is unnecessary.
+explicacion:
+  es: Puede haber varias claves candidatas. Una se elige, y la otra queda como alternativa.
+  en: There can be several candidate keys. One is chosen, and the other is left as the alternative.

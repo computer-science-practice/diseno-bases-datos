@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entidad-o-atributo
+enunciado:
+  es: En Playa se guardan `nombre`, `municipio` y `alcalde`. ¿Qué problema tiene?
+  en: Beach stores `name`, `town` and `mayor`. What is the problem?
+opciones:
+- texto:
+    es: El municipio tendría que ser un atributo multivalor
+    en: The town should be a multivalued attribute
+  porque:
+    es: Nada dice que una playa esté en varios.
+    en: Nothing says that a beach is in several.
+- texto:
+    es: El alcalde tendría que ser una enumeración
+    en: The mayor should be an enumeration
+  porque:
+    es: Los alcaldes cambian, y no se conocen todos.
+    en: Mayors change, and they are not all known.
+- texto:
+    es: 'El alcalde es del municipio: se repite en cada playa'
+    en: 'The mayor belongs to the town: it is repeated in each beach'
+  correcta: true
+  porque:
+    es: Municipio tiene un dato propio, y debe ser una entidad.
+    en: Town has data of its own, and should be an entity.
+- texto:
+    es: Falta una clave, y por eso se repite el alcalde
+    en: A key is missing, and that is why the mayor is repeated
+  porque:
+    es: Con clave se repetiría igual.
+    en: With a key it would be repeated just the same.
+pistas:
+- es: Di de quién es cada dato.
+  en: Say whose data each one is.
+explicacion:
+  es: Al cambiar de alcalde habría que cambiar todas las playas del municipio.
+  en: When the mayor changes, every beach in the town would have to be changed.

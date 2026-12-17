@@ -1,0 +1,45 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-candidata
+enunciado:
+  es: 'Un vivero apunta, de cada planta, su código, que no se repite, el nombre y los litros de riego
+    por semana.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A garden centre records, for each plant, its code, which is not repeated, its name and the litres
+    of water per week.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  codigo: código|code
+  nombre: nombre|name
+  planta: planta|plant
+  riego: riego|watering
+  vivero: vivero|garden centre
+solucion:
+  entidades:
+    planta:
+    - codigo*
+    - nombre
+    - riego
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: Solo se guardan datos de las plantas. El vivero es quien encarga la base de datos, y solo hay uno.
+  en: Data is stored only about the plants. The garden centre is the one ordering the database, and there
+    is only one.

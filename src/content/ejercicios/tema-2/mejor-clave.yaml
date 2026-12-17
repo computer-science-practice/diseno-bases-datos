@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-inventada
+enunciado:
+  es: Una clínica dental tiene pacientes de todas las edades y países. ¿Qué clave primaria conviene?
+  en: A dental clinic has patients of all ages and countries. Which primary key is advisable?
+opciones:
+- texto:
+    es: El DNI
+    en: The Spanish national ID number
+  porque:
+    es: Muchos niños y extranjeros no lo tienen.
+    en: Many children and foreigners do not have one.
+- texto:
+    es: El correo electrónico
+    en: The email address
+  porque:
+    es: Cambia, y dos hermanos pueden dar el de su madre.
+    en: It changes, and two siblings may give their mother's.
+- texto:
+    es: Un número de paciente que da la clínica
+    en: A patient number given by the clinic
+  correcta: true
+  porque:
+    es: No cambia, es corto, se conoce siempre y no dice nada.
+    en: It does not change, is short, is always known and gives nothing away.
+- texto:
+    es: El nombre, los apellidos y la fecha de nacimiento
+    en: The name, surnames and date of birth
+  porque:
+    es: Es larga, y se podría repetir.
+    en: It is long, and it could be repeated.
+pistas:
+- es: ¿Cuál se conoce siempre y no cambia nunca?
+  en: Which one is always known and never changes?
+explicacion:
+  es: Si ninguna sirve, se inventa una. Aun así, hay que pensar qué más no se puede repetir.
+  en: If none is suitable, one is invented. Even so, you have to think about what else cannot be repeated.

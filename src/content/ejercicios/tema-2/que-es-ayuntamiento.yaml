@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad-o-atributo
+enunciado:
+  es: '¿Qué es la palabra en negrita?
+
+
+    "El **ayuntamiento** quiere guardar la longitud de cada puente de la ciudad."'
+  en: 'What is the word in bold?
+
+
+    "The **city council** wants to store the length of each bridge in the city."'
+opciones:
+- texto:
+    es: Nada que haya que dibujar
+    en: Nothing that has to be drawn
+  correcta: true
+  porque:
+    es: Es quien encarga la base de datos. Solo hay uno, y nadie pide guardar sus datos.
+    en: It is the one ordering the database. There is only one, and nobody asks to store its data.
+- texto:
+    es: Una ocurrencia
+    en: An occurrence
+  porque:
+    es: Aquí no es un caso concreto.
+    en: Here it is not a specific case.
+- texto:
+    es: Un atributo
+    en: An attribute
+  porque:
+    es: No es un dato suelto de otra cosa.
+    en: It is not a single piece of data about something else.
+- texto:
+    es: Una entidad
+    en: An entity
+  porque:
+    es: No hay datos suyos que guardar, ni existe por su cuenta, ni se relaciona con nada.
+    en: There is no data about it to store, it does not exist on its own and it is not related to anything.
+pistas:
+- es: ¿Se guardan datos de ella, es un dato de otra cosa, es un caso concreto o no hace falta?
+  en: Is data stored about it, is it data about something else, is it a specific case, or is it not needed?
+explicacion:
+  es: Es quien encarga la base de datos. Solo hay uno, y nadie pide guardar sus datos.
+  en: It is the one ordering the database. There is only one, and nobody asks to store its data.

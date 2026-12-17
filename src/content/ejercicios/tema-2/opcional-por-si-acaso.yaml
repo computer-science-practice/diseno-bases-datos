@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- atributo-opcional
+enunciado:
+  es: Al diseñar Vuelo, alguien pone `[0..1]` en todos los atributos "por si falta algún dato". ¿Qué tiene
+    de malo?
+  en: When designing Flight, someone puts `[0..1]` on every attribute "in case some data is missing".
+    What is wrong with that?
+opciones:
+- texto:
+    es: Que `[0..1]` obliga a que el dato falte
+    en: That `[0..1]` forces the data to be missing
+  porque:
+    es: Lo permite, no lo obliga.
+    en: It allows it; it does not force it.
+- texto:
+    es: Que los atributos ocuparán el doble
+    en: That the attributes will take up twice the space
+  porque:
+    es: No tiene que ver con el espacio.
+    en: It has nothing to do with space.
+- texto:
+    es: Que se admitirán vuelos sin hora ni destino
+    en: That flights without a time or a destination will be accepted
+  correcta: true
+  porque:
+    es: El diagrama deja de decir qué es obligatorio.
+    en: The diagram no longer says what is compulsory.
+- texto:
+    es: 'Nada: es la forma más segura'
+    en: 'Nothing: it is the safest way'
+  porque:
+    es: Lo seguro es rechazar lo que no puede ser.
+    en: The safe thing is to reject what cannot be.
+pistas:
+- es: ¿Qué vuelo absurdo quedaría permitido?
+  en: What absurd flight would be allowed?
+explicacion:
+  es: 'Cada `[0..1]` sale de una pregunta: ¿puede haber uno sin este dato?'
+  en: 'Each `[0..1]` comes from a question: can there be one without this data?'

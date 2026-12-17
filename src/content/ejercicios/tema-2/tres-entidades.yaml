@@ -1,0 +1,62 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- entidad-o-atributo
+- clave-compuesta
+enunciado:
+  es: 'Una red de huertos urbanos numera las parcelas dentro de cada huerto. De cada huerto guarda el
+    nombre, que no se repite, y la superficie. De cada hortelano, el DNI, que lo identifica, y el barrio
+    en el que vive; de los barrios no se guarda nada más. De cada herramienta, un código, que la identifica,
+    y el estado. Las parcelas las añadirán más adelante.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A network of urban gardens numbers the plots within each garden. For each garden it stores the
+    name, which is not repeated, and the area. For each gardener, the ID card number, which identifies
+    them, and the neighbourhood they live in; nothing else is stored about neighbourhoods. For each tool,
+    a code, which identifies it, and its condition. Plots will be added later on.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  DNI: DNI|ID card
+  barrio: barrio|neighbourhood
+  codigo: código|code
+  estado: estado|condition
+  herramienta: herramienta|tool
+  hortelano: hortelano|gardener
+  huerto: huerto|garden
+  nombre: nombre|name
+  parcela: parcela|plot
+  red: red|network
+  superficie: superficie|area
+solucion:
+  entidades:
+    huerto:
+    - nombre*
+    - superficie
+    hortelano:
+    - DNI*
+    - barrio
+    herramienta:
+    - codigo*
+    - estado
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: Las parcelas se nombran, pero el texto dice que de momento no se guardan. El barrio es solo un nombre,
+    así que es un atributo.
+  en: Plots are mentioned, but the text says they are not stored for now. The neighbourhood is just a
+    name, so it is an attribute.

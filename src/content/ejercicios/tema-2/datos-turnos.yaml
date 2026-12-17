@@ -1,0 +1,87 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-candidata
+- clave-compuesta
+enunciado:
+  es: '| médica | día | consulta |
+
+    |---|---|---|
+
+    | Sanz | lunes | 4 |
+
+    | Sanz | martes | 4 |
+
+    | Rey | lunes | 5 |
+
+    | Rey | martes | 6 |
+
+    | Gil | lunes | 6 |
+
+
+    ¿Qué se puede asegurar, con estas filas, que **no** identifica? Marca todas.'
+  en: '| doctor | day | room |
+
+    |---|---|---|
+
+    | Sanz | Monday | 4 |
+
+    | Sanz | Tuesday | 4 |
+
+    | Rey | Monday | 5 |
+
+    | Rey | Tuesday | 6 |
+
+    | Gil | Monday | 6 |
+
+
+    From these rows, what can you be sure does **not** identify a row? Select all that apply.'
+opciones:
+- texto:
+    es: Día
+    en: Day
+  correcta: true
+  porque:
+    es: lunes sale más de una vez.
+    en: Monday appears more than once.
+- texto:
+    es: Médica y consulta
+    en: Doctor and room
+  correcta: true
+  porque:
+    es: Sanz, 4 sale más de una vez.
+    en: Sanz, 4 appears more than once.
+- texto:
+    es: Médica
+    en: Doctor
+  correcta: true
+  porque:
+    es: Sanz sale más de una vez.
+    en: Sanz appears more than once.
+- texto:
+    es: Médica y día
+    en: Doctor and day
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Día y consulta
+    en: Day and room
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Consulta
+    en: Room
+  correcta: true
+  porque:
+    es: 4 sale más de una vez.
+    en: 4 appears more than once.
+pistas:
+- es: Busca valores que se repitan. En las parejas, tienen que repetirse los dos a la vez.
+  en: Look for repeated values. For pairs, both have to be repeated at the same time.
+explicacion:
+  es: 'Los datos pueden demostrar que algo no es único, porque se ve repetido. Nunca pueden demostrar
+    que lo sea: eso es una regla.'
+  en: 'Data can prove that something is not unique, because you see it repeated. It can never prove that
+    it is: that is a rule.'

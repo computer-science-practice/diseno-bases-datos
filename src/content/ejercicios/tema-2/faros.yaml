@@ -1,0 +1,49 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-candidata
+enunciado:
+  es: 'De cada faro se guarda el nombre, que no se repite, la altura y el alcance de la luz. De cada farero,
+    su número de empleado, que lo identifica, y el teléfono.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'For each lighthouse, its name, which is not repeated, its height and the range of its light are
+    stored. For each keeper, their employee number, which identifies them, and their phone.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  alcance: alcance|range
+  altura: altura|height
+  farero: farero|keeper
+  faro: faro|lighthouse
+  nombre: nombre|name
+  numero: número|number
+  telefono: teléfono|phone
+solucion:
+  entidades:
+    faro:
+    - nombre*
+    - altura
+    - alcance
+    farero:
+    - numero*
+    - telefono
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: 'Hay dos clases de cosas: faros y fareros. Cada dato es de una de las dos.'
+  en: 'There are two kinds of things: lighthouses and keepers. Each piece of data belongs to one of them.'

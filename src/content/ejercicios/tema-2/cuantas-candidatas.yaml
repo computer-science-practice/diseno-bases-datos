@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-candidata
+- clave-compuesta
+enunciado:
+  es: Una entidad tiene cuatro atributos. Por regla, A no se repite, y la pareja B y C tampoco. ¿Cuántas
+    claves candidatas hay?
+  en: An entity has four attributes. By rule, A is not repeated, and neither is the pair B and C. How
+    many candidate keys are there?
+opciones:
+- texto:
+    es: 'Muchas: A con cualquier otro también es única'
+    en: 'Many: A with any other is unique too'
+  porque:
+    es: Es única, pero no mínima.
+    en: It is unique, but not minimal.
+- texto:
+    es: Dos
+    en: Two
+  correcta: true
+  porque:
+    es: A, y B con C.
+    en: A, and B with C.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Que una sea más corta no quita la otra.
+    en: One being shorter does not remove the other.
+- texto:
+    es: Tres
+    en: Three
+  porque:
+    es: B y C solo identifican juntos.
+    en: B and C only identify together.
+pistas:
+- es: Todo conjunto que contenga a A es único. ¿Cuántos son mínimos?
+  en: Every set that contains A is unique. How many are minimal?
+explicacion:
+  es: Solo cuentan los conjuntos a los que no les sobra nada.
+  en: Only the sets with nothing unnecessary count.

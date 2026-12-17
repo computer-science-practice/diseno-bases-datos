@@ -1,0 +1,55 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-candidata
+enunciado:
+  es: 'Una tienda alquila esquís. De cada par apunta el número de serie, que no se repite, la longitud
+    y la marca. De cada cliente, el DNI, que lo identifica, y el número de pie. El dependiente lo apunta
+    todo en el ordenador.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A shop hires out skis. For each pair it records the serial number, which is not repeated, the length
+    and the brand. For each customer, the ID card number, which identifies them, and the shoe size. The
+    shop assistant enters everything into the computer.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  DNI: DNI|ID card
+  cliente: cliente|customer
+  dependiente: dependiente|shop assistant
+  esquis: par de esquís|pair of skis
+  longitud: longitud|length
+  marca: marca|brand
+  numerodepie: número de pie|shoe size
+  numerodeserie: número de serie|serial number
+  ordenador: ordenador|computer
+solucion:
+  entidades:
+    esquis:
+    - numerodeserie*
+    - longitud
+    - marca
+    cliente:
+    - DNI*
+    - numerodepie
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: 'El dependiente usa el sistema y el ordenador es el sistema: de ellos no se guarda nada. De la marca
+    solo se sabe el nombre, así que es un atributo.'
+  en: 'The shop assistant uses the system and the computer is the system: nothing is stored about them.
+    Only the name of the brand is known, so it is an attribute.'

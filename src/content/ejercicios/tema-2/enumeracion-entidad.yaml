@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio
+enunciado:
+  es: ¿Verdadero o falso? La caja de una enumeración, como los días de la semana, es una entidad más del
+    diagrama.
+  en: True or false? The box of an enumeration, such as the days of the week, is one more entity in the
+    diagram.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Se guarda algún dato de "lunes"?
+  en: Is any data stored about "Monday"?
+explicacion:
+  es: Es solo la lista de valores de un atributo. Si hubiera que guardar datos de cada valor, sería una
+    entidad.
+  en: It is just the list of values of an attribute. If data had to be stored about each value, it would
+    be an entity.

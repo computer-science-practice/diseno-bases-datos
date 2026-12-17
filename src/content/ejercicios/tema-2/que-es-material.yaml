@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad-o-atributo
+enunciado:
+  es: '¿Qué es la palabra en negrita?
+
+
+    "De cada puente se guarda la longitud y el **material**: piedra, hierro u hormigón."'
+  en: 'What is the word in bold?
+
+
+    "The length and the **material** of each bridge are stored: stone, iron or concrete."'
+opciones:
+- texto:
+    es: Un atributo
+    en: An attribute
+  correcta: true
+  porque:
+    es: 'Solo se sabe cuál es, y son pocos valores conocidos: un atributo con una enumeración.'
+    en: 'Only which one it is matters, and the possible values are few and known: an attribute with an
+      enumeration.'
+- texto:
+    es: Una ocurrencia
+    en: An occurrence
+  porque:
+    es: Aquí no es un caso concreto.
+    en: Here it is not a specific case.
+- texto:
+    es: Nada que haya que dibujar
+    en: Nothing that has to be drawn
+  porque:
+    es: Sí hay que guardarla.
+    en: It does have to be stored.
+- texto:
+    es: Una entidad
+    en: An entity
+  porque:
+    es: No hay datos suyos que guardar, ni existe por su cuenta, ni se relaciona con nada.
+    en: There is no data about it to store, it does not exist on its own and it is not related to anything.
+pistas:
+- es: ¿Se guardan datos de ella, es un dato de otra cosa, es un caso concreto o no hace falta?
+  en: Is data stored about it, is it data about something else, is it a specific case, or is it not needed?
+explicacion:
+  es: 'Solo se sabe cuál es, y son pocos valores conocidos: un atributo con una enumeración.'
+  en: 'Only which one it is matters, and the possible values are few and known: an attribute with an enumeration.'

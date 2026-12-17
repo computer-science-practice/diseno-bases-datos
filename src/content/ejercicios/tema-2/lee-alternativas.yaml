@@ -1,0 +1,51 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-alternativa
+- clave-compuesta
+enunciado:
+  es: ¿Cuántas claves candidatas tiene Vuelo según este diagrama?
+  en: How many candidate keys does Flight have according to this diagram?
+figura:
+  diagrama:
+    entidades:
+      vuelo:
+        nombre: Vuelo|Flight
+        atributos:
+        - localizador {id}|reference {id}
+        - código {alt1}|code {alt1}
+        - día {alt1}|day {alt1}
+        - avión {alt2}|plane {alt2}
+        - hora {alt2}|time {alt2}
+opciones:
+- texto:
+    es: Cinco
+    en: Five
+  porque:
+    es: Hay cinco atributos marcados, pero algunos van juntos.
+    en: There are five marked attributes, but some go together.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Las alternativas también lo son.
+    en: The alternative ones count too.
+- texto:
+    es: Tres
+    en: Three
+  correcta: true
+  porque:
+    es: El localizador, código con día y avión con hora.
+    en: The reference, code with day, and plane with time.
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: La elegida también es una clave candidata.
+    en: The chosen one is a candidate key too.
+pistas:
+- es: Los atributos con la misma marca forman una sola.
+  en: Attributes with the same mark form a single one.
+explicacion:
+  es: Una elegida y dos alternativas, cada una de dos atributos.
+  en: One chosen and two alternative ones, each with two attributes.

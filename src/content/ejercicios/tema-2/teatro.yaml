@@ -1,0 +1,50 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- clave-compuesta
+enunciado:
+  es: 'Un teatro identifica cada butaca por su fila y su número juntos. Además, apunta si tiene buena
+    visibilidad. De cada obra guarda el título, que no se repite, y la duración.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A theatre identifies each seat by its row and its number together. It also records whether it has
+    a good view. For each play it stores the title, which is not repeated, and the duration.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  butaca: butaca|seat
+  duracion: duración|duration
+  fila: fila|row
+  numero: número|number
+  obra: obra|play
+  teatro: teatro|theatre
+  titulo: título|title
+  visibilidad: visibilidad|view
+solucion:
+  entidades:
+    butaca:
+    - fila*
+    - numero*
+    - visibilidad
+    obra:
+    - titulo*
+    - duracion
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: En cada fila hay una butaca 1, así que el número solo no identifica. La clave son los dos.
+  en: Every row has a seat 1, so the number alone does not identify. The key is both.

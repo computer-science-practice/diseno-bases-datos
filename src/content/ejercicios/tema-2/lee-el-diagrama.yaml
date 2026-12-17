@@ -1,0 +1,50 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-opcional
+- atributo-multivalor
+enunciado:
+  es: Según este diagrama, ¿qué puede tener un hotel?
+  en: According to this diagram, what can a hotel have?
+figura:
+  diagrama:
+    entidades:
+      hotel:
+        nombre: Hotel|Hotel
+        atributos:
+        - código {id}|code {id}
+        - nombre|name
+        - teléfono [1..*]|phone [1..*]
+        - piscina [0..1]|pool [0..1]
+opciones:
+- texto:
+    es: Un teléfono y dos piscinas
+    en: One phone and two pools
+  porque:
+    es: Como mucho, una piscina.
+    en: At most one pool.
+- texto:
+    es: Dos teléfonos y ninguna piscina
+    en: Two phones and no pool
+  correcta: true
+  porque:
+    es: '`[1..*]` es uno o más; `[0..1]`, uno o ninguno.'
+    en: '`[1..*]` is one or more; `[0..1]`, one or none.'
+- texto:
+    es: Dos nombres y un teléfono
+    en: Two names and one phone
+  porque:
+    es: Sin corchetes es exactamente uno.
+    en: Without brackets it is exactly one.
+- texto:
+    es: Ningún teléfono y una piscina
+    en: No phone and a pool
+  porque:
+    es: Como poco, un teléfono.
+    en: At least one phone.
+pistas:
+- es: El primer número es el mínimo y el segundo, el máximo.
+  en: The first number is the minimum and the second, the maximum.
+explicacion:
+  es: Sin nada detrás, el atributo tiene siempre un valor, y solo uno.
+  en: With nothing after it, the attribute always has a value, and only one.

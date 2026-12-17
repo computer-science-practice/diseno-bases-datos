@@ -1,0 +1,54 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-opcional
+- atributo-multivalor
+- atributo-compuesto
+- atributo-derivado
+enunciado:
+  es: '¿Cómo se escribe este atributo en el diagrama?
+
+
+    De cada paciente, la fecha de nacimiento, que se pide siempre.'
+  en: 'How is this attribute written in the diagram?
+
+
+    For each patient, the date of birth, which is always asked for.'
+opciones:
+- texto:
+    es: '`dato`'
+    en: '`data`'
+  correcta: true
+  porque:
+    es: Siempre hay una y solo una.
+    en: There is always one and only one.
+- texto:
+    es: '`/dato`'
+    en: '`/data`'
+  porque:
+    es: La barra es para lo que se calcula.
+    en: The slash is for what is calculated.
+- texto:
+    es: '`dato [1..*]`'
+    en: '`data [1..*]`'
+  porque:
+    es: Significa uno o más.
+    en: It means one or more.
+- texto:
+    es: '`dato [0..1]`'
+    en: '`data [0..1]`'
+  porque:
+    es: Significa uno o ninguno.
+    en: It means one or none.
+- texto:
+    es: '`dato [0..*]`'
+    en: '`data [0..*]`'
+  porque:
+    es: Significa los que sean, también ninguno.
+    en: It means any number, including none.
+pistas:
+- es: ¿Se calcula? Si no, ¿cuántos puede haber como poco y como mucho?
+  en: Is it calculated? If not, how many can there be at least and at most?
+explicacion:
+  es: Siempre hay una y solo una.
+  en: There is always one and only one.

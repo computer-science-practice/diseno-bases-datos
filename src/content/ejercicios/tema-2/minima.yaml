@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-candidata
+enunciado:
+  es: La matrícula de un coche no se repite. ¿Son matrícula y color, juntos, una clave candidata?
+  en: A car's registration number is not repeated. Are registration number and colour, together, a candidate
+    key?
+opciones:
+- texto:
+    es: No, porque sobra el color
+    en: No, because the colour is unnecessary
+  correcta: true
+  porque:
+    es: Quitándolo, la matrícula sigue identificando.
+    en: Without it, the registration number still identifies.
+- texto:
+    es: Sí, y además es mejor que la matrícula sola
+    en: Yes, and it is also better than the registration number alone
+  porque:
+    es: Más larga no es mejor.
+    en: Longer is not better.
+- texto:
+    es: No, porque la pareja se puede repetir
+    en: No, because the pair can be repeated
+  porque:
+    es: 'No puede: se repetiría la matrícula.'
+    en: 'It cannot: the registration number would be repeated.'
+- texto:
+    es: Sí, porque la pareja no se repite nunca
+    en: Yes, because the pair is never repeated
+  porque:
+    es: Es única, pero falta la otra condición.
+    en: It is unique, but the other condition is missing.
+pistas:
+- es: Una clave candidata cumple dos condiciones. ¿Cumple las dos?
+  en: A candidate key meets two conditions. Does it meet both?
+explicacion:
+  es: Tiene que ser única y mínima.
+  en: It has to be unique and minimal.

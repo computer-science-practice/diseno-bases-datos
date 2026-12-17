@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nombres-en-el-diagrama
+enunciado:
+  es: ¿Qué nombre sigue las costumbres del tema para la entidad que guarda datos de los billetes de tren?
+  en: Which name follows the topic's conventions for the entity that stores data about train tickets?
+opciones:
+- texto:
+    es: '`TablaBillete`'
+    en: '`TicketTable`'
+  porque:
+    es: Todavía no hay tablas.
+    en: There are no tables yet.
+- texto:
+    es: '`Billetes`'
+    en: '`Tickets`'
+  porque:
+    es: 'Cada ocurrencia es un billete: en singular.'
+    en: 'Each occurrence is one ticket: singular.'
+- texto:
+    es: '`Billete`'
+    en: '`Ticket`'
+  correcta: true
+  porque:
+    es: En singular y con mayúscula.
+    en: Singular and capitalised.
+- texto:
+    es: '`unBillete`'
+    en: '`aTicket`'
+  porque:
+    es: Las entidades empiezan con mayúscula.
+    en: Entities start with a capital letter.
+pistas:
+- es: ¿Cómo completarías "cada ocurrencia es un…"?
+  en: How would you complete "each occurrence is a…"?
+explicacion:
+  es: El nombre dice qué es una ocurrencia.
+  en: The name says what one occurrence is.

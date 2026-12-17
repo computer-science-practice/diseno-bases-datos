@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-un-enunciado
+- entidad-o-atributo
+enunciado:
+  es: '¿Qué es la palabra en negrita?
+
+
+    "De cada **puente** se guarda la longitud y el año de construcción."'
+  en: 'What is the word in bold?
+
+
+    "For each **bridge**, the length and the year of construction are stored."'
+opciones:
+- texto:
+    es: Nada que haya que dibujar
+    en: Nothing that has to be drawn
+  porque:
+    es: Sí hay que guardarla.
+    en: It does have to be stored.
+- texto:
+    es: Una entidad
+    en: An entity
+  correcta: true
+  porque:
+    es: Hay que guardar datos de cada puente.
+    en: Data about each bridge has to be stored.
+- texto:
+    es: Un atributo
+    en: An attribute
+  porque:
+    es: No es un dato suelto de otra cosa.
+    en: It is not a single piece of data about something else.
+- texto:
+    es: Una ocurrencia
+    en: An occurrence
+  porque:
+    es: Aquí no es un caso concreto.
+    en: Here it is not a specific case.
+pistas:
+- es: ¿Se guardan datos de ella, es un dato de otra cosa, es un caso concreto o no hace falta?
+  en: Is data stored about it, is it data about something else, is it a specific case, or is it not needed?
+explicacion:
+  es: Hay que guardar datos de cada puente.
+  en: Data about each bridge has to be stored.

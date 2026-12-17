@@ -1,0 +1,54 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-opcional
+- atributo-multivalor
+- atributo-compuesto
+- atributo-derivado
+enunciado:
+  es: '¿Cómo se escribe este atributo en el diagrama?
+
+
+    De cada empleado, los años que lleva en la empresa, además de su fecha de entrada.'
+  en: 'How is this attribute written in the diagram?
+
+
+    For each employee, the years they have been at the company, as well as their start date.'
+opciones:
+- texto:
+    es: '`dato [0..*]`'
+    en: '`data [0..*]`'
+  porque:
+    es: Significa los que sean, también ninguno.
+    en: It means any number, including none.
+- texto:
+    es: '`dato [0..1]`'
+    en: '`data [0..1]`'
+  porque:
+    es: Significa uno o ninguno.
+    en: It means one or none.
+- texto:
+    es: '`dato`'
+    en: '`data`'
+  porque:
+    es: Sin nada, significa exactamente uno.
+    en: With nothing, it means exactly one.
+- texto:
+    es: '`dato [1..*]`'
+    en: '`data [1..*]`'
+  porque:
+    es: Significa uno o más.
+    en: It means one or more.
+- texto:
+    es: '`/dato`'
+    en: '`/data`'
+  correcta: true
+  porque:
+    es: Los años salen de la fecha de entrada.
+    en: The years follow from the start date.
+pistas:
+- es: ¿Se calcula? Si no, ¿cuántos puede haber como poco y como mucho?
+  en: Is it calculated? If not, how many can there be at least and at most?
+explicacion:
+  es: Los años salen de la fecha de entrada.
+  en: The years follow from the start date.

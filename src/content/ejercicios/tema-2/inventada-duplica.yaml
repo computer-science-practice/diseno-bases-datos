@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-inventada
+- clave-alternativa
+enunciado:
+  es: Un club da un `id` a cada socio, y no declara ninguna otra clave. ¿Qué puede pasar?
+  en: A club gives each member an `id`, and declares no other key. What can happen?
+opciones:
+- texto:
+    es: Que un socio se quede sin `id`
+    en: A member being left without an `id`
+  porque:
+    es: La clave primaria nunca está vacía.
+    en: The primary key is never empty.
+- texto:
+    es: Que dos socios distintos tengan el mismo `id`
+    en: Two different members having the same `id`
+  porque:
+    es: Eso sí lo impide la clave.
+    en: The key does prevent that.
+- texto:
+    es: Que el `id` cambie al cambiar el nombre
+    en: The `id` changing when the name changes
+  porque:
+    es: No depende de ningún dato.
+    en: It does not depend on any data.
+- texto:
+    es: Que la misma persona esté dos veces, con dos números
+    en: The same person being there twice, with two numbers
+  correcta: true
+  porque:
+    es: El `id` es distinto, así que nada lo impide.
+    en: The `id` is different, so nothing prevents it.
+pistas:
+- es: ¿Qué impide exactamente una clave inventada?
+  en: What exactly does an invented key prevent?
+explicacion:
+  es: Para evitarlo hace falta una clave alternativa, como el número de documento.
+  en: To avoid it, an alternative key is needed, such as the identity document number.

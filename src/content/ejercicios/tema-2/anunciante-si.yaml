@@ -1,0 +1,54 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- leer-un-enunciado
+- entidad
+- atributo
+- entidad-o-atributo
+enunciado:
+  es: 'Una revista guarda de cada anuncio un número, que lo identifica, y el tamaño. De cada anunciante,
+    el CIF, que no se repite, y el correo, para mandarle las facturas. El número de página en que sale
+    el anuncio no hace falta.
+
+
+    Decide qué es cada palabra. La clave de cada entidad es la que dice el texto. Lo que no se pide guardar,
+    sobra.'
+  en: 'A magazine stores, for each advert, a number, which identifies it, and its size. For each advertiser,
+    the tax number, which is not repeated, and the email, to send them the invoices. The page number where
+    the advert appears is not needed.
+
+
+    Decide what each word is. The key of each entity is the one the text gives. Whatever nobody asks to
+    store is left out.'
+palabras:
+  CIF: CIF|tax number
+  anunciante: anunciante|advertiser
+  anuncio: anuncio|advert
+  correo: correo|email
+  factura: factura|invoice
+  numero: número|number
+  pagina: página|page
+  revista: revista|magazine
+  tamano: tamaño|size
+solucion:
+  entidades:
+    anuncio:
+    - numero*
+    - tamano
+    anunciante:
+    - CIF*
+    - correo
+pistas:
+- es: ¿De qué cosas hay que guardar datos? Empieza por ellas.
+  en: What things does data have to be stored about? Start with them.
+- es: Para cada palabra que quede, pregúntate de quién es ese dato.
+  en: For each remaining word, ask yourself whose data it is.
+- es: 'Puede sobrar algo: quien encarga el trabajo, quien usa el sistema, lo que se calcula o lo que nadie
+    ha pedido guardar.'
+  en: 'Something may be left over: whoever orders the work, whoever uses the system, what is calculated
+    or what nobody asked to store.'
+explicacion:
+  es: El anunciante tiene sus propios datos, así que es una entidad. De las facturas solo se dice para
+    qué sirve el correo; nadie pide guardarlas.
+  en: The advertiser has data of its own, so it is an entity. Invoices are only mentioned to say what
+    the email is for; nobody asks to store them.

@@ -1,0 +1,83 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-candidata
+- clave-compuesta
+enunciado:
+  es: '| código | día | puerta |
+
+    |---|---|---|
+
+    | IB12 | 3 may | A1 |
+
+    | IB12 | 4 may | A1 |
+
+    | VY80 | 3 may | B4 |
+
+    | VY80 | 5 may | A1 |
+
+
+    ¿Qué se puede asegurar, con estas filas, que **no** identifica? Marca todas.'
+  en: '| code | day | gate |
+
+    |---|---|---|
+
+    | IB12 | 3 May | A1 |
+
+    | IB12 | 4 May | A1 |
+
+    | VY80 | 3 May | B4 |
+
+    | VY80 | 5 May | A1 |
+
+
+    From these rows, what can you be sure does **not** identify a row? Select all that apply.'
+opciones:
+- texto:
+    es: Día
+    en: Day
+  correcta: true
+  porque:
+    es: 3 may sale más de una vez.
+    en: 3 May appears more than once.
+- texto:
+    es: Código y puerta
+    en: Code and gate
+  correcta: true
+  porque:
+    es: IB12, A1 sale más de una vez.
+    en: IB12, A1 appears more than once.
+- texto:
+    es: Código y día
+    en: Code and day
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Puerta
+    en: Gate
+  correcta: true
+  porque:
+    es: A1 sale más de una vez.
+    en: A1 appears more than once.
+- texto:
+    es: Día y puerta
+    en: Day and gate
+  porque:
+    es: 'Estas filas no lo repiten: podría ser única.'
+    en: 'These rows do not repeat it: it could be unique.'
+- texto:
+    es: Código
+    en: Code
+  correcta: true
+  porque:
+    es: IB12 sale más de una vez.
+    en: IB12 appears more than once.
+pistas:
+- es: Busca valores que se repitan. En las parejas, tienen que repetirse los dos a la vez.
+  en: Look for repeated values. For pairs, both have to be repeated at the same time.
+explicacion:
+  es: 'Los datos pueden demostrar que algo no es único, porque se ve repetido. Nunca pueden demostrar
+    que lo sea: eso es una regla.'
+  en: 'Data can prove that something is not unique, because you see it repeated. It can never prove that
+    it is: that is a rule.'

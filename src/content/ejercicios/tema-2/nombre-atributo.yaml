@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nombres-en-el-diagrama
+enunciado:
+  es: En la entidad Billete hay que guardar el día del viaje. ¿Qué nombre sigue las costumbres del tema?
+  en: The Ticket entity has to store the day of the journey. Which name follows the topic's conventions?
+opciones:
+- texto:
+    es: '`fechaViaje`'
+    en: '`travelDate`'
+  correcta: true
+  porque:
+    es: En minúscula, y mayúscula a partir de la segunda palabra.
+    en: Lower case, with a capital from the second word on.
+- texto:
+    es: '`fechaViajeBillete`'
+    en: '`ticketTravelDate`'
+  porque:
+    es: Ya se sabe que es del billete.
+    en: It is already known to belong to the ticket.
+- texto:
+    es: '`FechaDeViaje`'
+    en: '`DateOfTravel`'
+  porque:
+    es: Los atributos empiezan en minúscula.
+    en: Attributes start in lower case.
+- texto:
+    es: '`fecha del viaje`'
+    en: '`date of travel`'
+  porque:
+    es: Las palabras van juntas.
+    en: The words go together.
+pistas:
+- es: Mira las mayúsculas, los espacios y lo que sobra.
+  en: Look at the capitals, the spaces and what is unnecessary.
+explicacion:
+  es: Con todos los nombres iguales de forma, el diagrama se lee sin pensar.
+  en: When all the names have the same shape, the diagram can be read without thinking.

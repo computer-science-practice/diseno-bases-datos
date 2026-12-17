@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nombres-en-el-diagrama
+- atributo-derivado
+- atributo-multivalor
+enunciado:
+  es: Un curso tiene un nombre, varias fechas de clase, una fecha de inicio (la primera de esas fechas)
+    y, a veces, una web. ¿Qué diagrama lo cuenta bien?
+  en: A course has a name, several class dates, a start date (the first of those dates) and, sometimes,
+    a website. Which diagram tells it correctly?
+opciones:
+- texto:
+    es: '`nombre`, `fecha [1..*]`, `fechaInicio`, `web [0..1]`'
+    en: '`name`, `date [1..*]`, `startDate`, `website [0..1]`'
+  porque:
+    es: 'La fecha de inicio ya está entre las otras: es derivada.'
+    en: 'The start date is already among the others: it is derived.'
+- texto:
+    es: '`nombre`, `fecha [1..*]`, `/fechaInicio`, `web [1..*]`'
+    en: '`name`, `date [1..*]`, `/startDate`, `website [1..*]`'
+  porque:
+    es: Un curso puede no tener web.
+    en: A course may have no website.
+- texto:
+    es: '`nombre`, `fecha [1..*]`, `/fechaInicio`, `web [0..1]`'
+    en: '`name`, `date [1..*]`, `/startDate`, `website [0..1]`'
+  correcta: true
+  porque:
+    es: La de inicio se calcula, y la web puede faltar.
+    en: The start date is calculated, and the website may be missing.
+- texto:
+    es: '`nombre`, `/fecha [1..*]`, `fechaInicio`, `web [0..1]`'
+    en: '`name`, `/date [1..*]`, `startDate`, `website [0..1]`'
+  porque:
+    es: De la fecha de inicio no se pueden sacar las demás.
+    en: The others cannot be worked out from the start date.
+pistas:
+- es: ¿Cuál de los datos se puede sacar de los demás?
+  en: Which of the data can be worked out from the rest?
+explicacion:
+  es: Si alguien cambiara la primera fecha de clase, la de inicio guardada quedaría mal.
+  en: If someone changed the first class date, the stored start date would be wrong.
