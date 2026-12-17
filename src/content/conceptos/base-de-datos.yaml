@@ -1,0 +1,6 @@
+nombre: { es: "Base de datos", en: "Database" }
+tipo: definicion
+definicion:
+  es: "Conjunto de datos relacionados entre sí, organizado para que lo usen varias personas y programas a la vez."
+  en: "A set of related data, organised so that several people and programs can use it at the same time."
+relacionados: [sistema-gestor-de-bases-de-datos, base-de-datos-relacional, esquema-de-una-base-de-datos]

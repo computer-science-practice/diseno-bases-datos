@@ -1,0 +1,312 @@
+---
+title: 'Topic 1. How a database is designed'
+description: Why a spreadsheet is not enough, a review of tables and keys, and the stages of design, from the requirements to the database in use.
+sidebar:
+  label: '1. How a database is designed'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A bicycle workshop keeps track of its work in a spreadsheet. The first month goes wonderfully. After a year there are customers with two different phone numbers, bikes written in three different ways, and nobody knows which one is right.
+
+The problem is not the spreadsheet, but that nobody thought about **how to organise the data** before starting to store them. That is what this subject is about, and this topic shows the whole path.
+
+## Everything in one table
+
+<Explica concepto="redundancia">
+
+This is the workshop's sheet:
+
+| Date | Customer | Phone | Bike | Fault | Amount |
+|---|---|---|---|---|---|
+| 3 March | Nadia Ferrer | 600 000 001 | Green city bike | Puncture | €12 |
+| 5 March | Óscar Gil | 600 000 002 | Red mountain bike | Brakes | €35 |
+| 9 March | Nadia Ferrer | 600 000 001 | Green city bike | Chain | €28 |
+| 14 March | Nadia Ferrer | 600 000 001 | Blue folding bike | Service | €40 |
+
+Nadia's phone number is there three times. Storing the same piece of data in several places is called **redundancy**, and the bad part is not the space it takes up:
+
+- **When changing it.** If Nadia changes her number, three rows have to be corrected. If one is missed, the workshop has two numbers and does not know which one is valid.
+- **When adding.** A new customer who has not brought in any bike yet has nowhere to be written down, except in a half-empty row.
+- **When deleting.** If Óscar's repair is deleted, his phone number is lost too.
+
+All three problems have the same cause: each row mixes data about **different things**, the customer, the bike and the repair.
+
+</Explica>
+
+## The database and what manages it
+
+<Explica concepto="base-de-datos">
+
+A **database** is a set of related data, organised so that several people and programs can use it at the same time.
+
+In the workshop, the same database would serve the front desk, to write down a repair; the website, so that each customer can see their repairs; and accounting, to add up what has been charged.
+
+</Explica>
+
+<Explica concepto="sistema-gestor-de-bases-de-datos">
+
+Nobody touches the files directly. A program does, the **database management system** (DBMS): PostgreSQL, Oracle, MySQL, SQL Server… You ask it for what you need and it takes care of:
+
+- storing the data and finding them quickly;
+- rejecting those that break the rules;
+- letting several users work at once without spoiling each other's work;
+- controlling who can see or change each thing;
+- recovering the data if the power goes out halfway.
+
+Sometimes people say "the database" to mean the program. It is worth telling them apart: PostgreSQL is the DBMS, and many databases can be created with it.
+
+</Explica>
+
+<Explica concepto="base-de-datos-relacional">
+
+There are several types, depending on how they organise the data. In **relational** databases everything is stored in tables, and the rows of one are joined to those of another through their values. They are the most widely used and the ones in this subject. Others store documents, or graphs.
+
+The language for talking to relational databases is **SQL**.
+
+</Explica>
+
+## Review: tables and keys
+
+This section recalls what you should already know. If something sounds new, spend a while on it before going on.
+
+<Explica concepto="tabla-relacional">
+
+A **table** stores things of the same kind. Each **column** is a feature, with its name and type. Each **row** is one of those things. The workshop's customers:
+
+| id | name | phone |
+|---|---|---|
+| 1 | Nadia Ferrer | 600 000 001 |
+| 2 | Óscar Gil | 600 000 002 |
+
+Each cell holds **a single value**, and the rows **have no order**: if you want one when querying, you ask for it with `ORDER BY`.
+
+</Explica>
+
+<Explica concepto="clave-primaria">
+
+How do you point to one particular row, without mistaking it for another? With its **primary key**: a column, or several together, that identifies each row. It meets two conditions:
+
+- **it does not repeat**: no two rows have the same value;
+- **it is never empty**.
+
+The name will not do, because two people may have the same one. That is why `id` has been added, a number made up by the database. Each table has at most one primary key, and normally they all have one.
+
+</Explica>
+
+<Explica concepto="clave-foranea">
+
+Bikes go in another table, and each one says whose it is:
+
+| id | description | customer_id |
+|---|---|---|
+| 1 | Green city bike | 1 |
+| 2 | Red mountain bike | 2 |
+| 3 | Blue folding bike | 1 |
+
+`customer_id` is a **foreign key**: its values are keys of another table. Bike 3 belongs to customer 1, Nadia.
+
+The DBMS makes sure it points to something that exists. If someone tries to store a bike of customer 7, who is not there, it is rejected. Nor does it let you delete Nadia while she has bikes, unless told otherwise.
+
+</Explica>
+
+With the third table, the one for repairs, each thing is in its place:
+
+| id | date | bike_id | fault | amount |
+|---|---|---|---|---|
+| 1 | 2026-03-03 | 1 | Puncture | 12 |
+| 2 | 2026-03-05 | 2 | Brakes | 35 |
+| 3 | 2026-03-09 | 1 | Chain | 28 |
+| 4 | 2026-03-14 | 3 | Service | 40 |
+
+Check it against the three problems above. Nadia's phone number is there once, a customer without bikes fits in their table, and deleting a repair does not delete anybody.
+
+Nadia's 1 does appear in several places, but it is not the same problem: that number says nothing about her, it only points to her, so there is no reason to change it.
+
+In SQL, the first two tables are created like this:
+
+```sql
+CREATE TABLE customer (
+  id     integer PRIMARY KEY,
+  name   varchar(60) NOT NULL,
+  phone  varchar(15)
+);
+
+CREATE TABLE bike (
+  id           integer PRIMARY KEY,
+  description  varchar(60) NOT NULL,
+  customer_id  integer NOT NULL REFERENCES customer (id)
+);
+```
+
+<Explica concepto="valor-nulo">
+
+`NOT NULL` says that the column cannot be left empty. `phone` does not have it, so it can be **`NULL`**: there is no data. It may be because it is unknown or because it does not exist, and the table does not tell one case from the other.
+
+`NULL` is not a 0 or an empty text, and it is **not equal to anything**, not even another `NULL`. To find the customers without a phone:
+
+```sql
+SELECT name FROM customer WHERE phone IS NULL;
+```
+
+With `phone = NULL` nobody would come out, ever.
+
+In **Oracle** there is a difference: an empty text is stored as `NULL`.
+
+</Explica>
+
+And the spreadsheet we started with? It has not been lost. It is rebuilt by joining the tables through their keys:
+
+```sql
+SELECT r.date, c.name, c.phone, b.description, r.fault, r.amount
+FROM repair r
+JOIN bike b ON b.id = r.bike_id
+JOIN customer c ON c.id = b.customer_id
+ORDER BY r.date;
+```
+
+That is the idea behind the whole subject: **store each piece of data once and put them together when querying**.
+
+<Explica concepto="esquema-de-una-base-de-datos">
+
+The **schema** is the structure: which tables there are, with which columns, keys and rules. The **data** are what is inside at a given moment. Data change every day; the schema, very rarely.
+
+To write it quickly, without types, this form is used, with the primary key underlined and a sentence for each foreign key:
+
+> Customer(<u>id</u>, name, phone)
+>
+> Bike(<u>id</u>, description, customer_id)\
+> &nbsp;&nbsp;&nbsp;customer_id points to Customer
+>
+> Repair(<u>id</u>, date, bike_id, fault, amount)\
+> &nbsp;&nbsp;&nbsp;bike_id points to Bike
+
+Designing a database is **deciding its schema**.
+
+</Explica>
+
+## The stages of design
+
+<Explica concepto="etapas-del-diseno">
+
+With three tables you can go by eye. With fifty, you cannot. That is why the work is divided into stages, and each one answers a single question:
+
+| Stage | Question | What comes out of it | What must already be chosen |
+|---|---|---|---|
+| 1. Requirements | What is needed? | A written list | Nothing |
+| 2. Conceptual design | What things are there and how do they relate? | A diagram | Nothing |
+| 3. Logical design | Which tables come out? | The schema | The **type** of database: here, relational |
+| 4. Physical design | How is it stored so that it runs fast? | The SQL statements, with indexes and views | The particular **DBMS**: here, PostgreSQL |
+| 5. Going live | Does it work with real data? | The database in use | Everything |
+
+What comes out of one stage goes into the next. The last column is the key to telling them apart: the further you go, the more the work depends on the technology.
+
+</Explica>
+
+Let us go through them with the workshop.
+
+### 1. Requirements
+
+<Explica concepto="requisitos">
+
+The **requirements** are everything the database has to satisfy. They are found out by talking to the people who are going to use it and looking at what they use now: spreadsheets, forms, invoices. There are several kinds:
+
+| Kind | In the workshop |
+|---|---|
+| Data | For each customer, the name and the phone number |
+| Rules | The amount is never negative |
+| Operations | Viewing all the repairs of one customer, about a hundred times a day |
+| Performance and security | Accounting sees the amounts, but not the phone numbers |
+
+What people tell you is hardly ever complete. The owner says: "Each bike belongs to one customer". Before accepting it, you have to ask:
+
+- What if someone sells their bike to another customer? Do we need to know whose it was before?
+- Are the workshop's own bikes, the ones for hire, repaired too?
+- Can one repair have several faults?
+
+Each answer changes the tables. We have assumed no, no and no. If something has been assumed, **it is written down**, so that it can be discussed.
+
+</Explica>
+
+### 2. Conceptual design
+
+<Explica concepto="diseno-conceptual">
+
+In **conceptual design** a diagram is drawn with the things whose data must be stored, what is stored about each one and how they relate. In the workshop there are customers, bikes and repairs: a customer can have several bikes and a bike, several repairs.
+
+There are **no tables** yet, nor foreign keys, nor column types. The workshop's owner has to be able to read the diagram, because they are the one who knows whether it is right.
+
+Two notations are widely used for drawing it: **entity-relationship** (ER) diagrams and **UML class** diagrams. They say almost the same with a different drawing. UML is used here, from topic 2.
+
+</Explica>
+
+### 3. Logical design
+
+<Explica concepto="diseno-logico">
+
+In **logical design** the diagram becomes a schema. First it is reviewed, so as not to carry errors along. Then each thing goes into its table following some rules, and finally it is **normalised**: we check that no data are repeated needlessly.
+
+What comes out is the three lines from before: `Customer(…)`, `Bike(…)` and `Repair(…)`. They are valid for any relational DBMS, but no longer for a document one.
+
+</Explica>
+
+### 4. Physical design
+
+<Explica concepto="diseno-fisico">
+
+In **physical design** it is decided how everything is stored in a particular DBMS: the exact type of each column, which **indexes** are created to find the data sooner, and which views and permissions are needed.
+
+Here the operations written down in the first stage are in charge. If a customer's repairs are viewed a hundred times a day, that is the query that has to be fast. Without that information, the choice would be blind.
+
+</Explica>
+
+### 5. Going live
+
+<Explica concepto="puesta-en-marcha">
+
+When **going live**, the database is created, the existing data are loaded and it starts being used. Loading old data usually brings surprises: that is when Nadia's two phone numbers turn up.
+
+Then it is time to **measure and tune**. With a hundred thousand repairs, an index nobody had thought of may be needed.
+
+</Explica>
+
+## Why so many stages
+
+<Explica concepto="volver-a-una-etapa-anterior">
+
+The stages go in order, but they are not one-way. When moving to tables a gap in the diagram may appear, and when drawing, a question nobody had asked. Then you **go back**, fix it there and come down again.
+
+What matters is fixing the error **where it arose**. If it turns out that a repair can have several faults, quickly adding a column is not enough: the requirements, the diagram and the tables are changed. Otherwise, the diagram stops telling the truth.
+
+And the sooner it is found, the better. In the diagram it is a matter of erasing a line. With the database in use, tables full of data have to be changed, and all the programs that use them.
+
+</Explica>
+
+<Explica concepto="independencia-de-los-datos">
+
+Separating the stages has another reward, **data independence**: one level can be changed without touching what is above it.
+
+- **Physical.** An index is created or the disk is changed, and the queries are still the same. Only the time they take changes.
+- **Logical.** A column or a table is added, and the programs that do not need it keep working.
+
+Physical independence is almost always achieved. Logical independence, only in part: if a column is deleted, whatever used it stops working.
+
+</Explica>
+
+To know which stage you are in, look at what you are deciding:
+
+| Decision | Stage | Clue |
+|---|---|---|
+| Do we need to store customers' email addresses? | Requirements | Only whoever is going to use it knows |
+| A bike has several repairs | Conceptual | It is about things, not tables |
+| `bike_id` is a foreign key in `Repair` | Logical | It is about tables, not PostgreSQL |
+| An index on `date` | Physical | Only the time taken changes |
+
+## To practise
+
+1. In the workshop's sheet, write down which rows have to be changed if the workshop made a mistake and the "Green city bike" is actually grey. And in the three tables?
+2. With the three tables of this topic, which of these rows does the DBMS reject? A customer with `id` 2, a bike with `customer_id` 9, and a repair of bike 3 with the same date as another.
+3. Write the schema, in the short form, of a library with members, books and loans. Point out the primary and foreign keys.
+4. A veterinary clinic tells you: "For each animal we keep its owner and its vaccines". Write four questions you would ask before drawing anything.
+5. Say in which stage each thing is decided: that the query for the day's sales takes less time, that an order can have several products, that the postcode is a five-character text in PostgreSQL, and that the data are stored in tables.

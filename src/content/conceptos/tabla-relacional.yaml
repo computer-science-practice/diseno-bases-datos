@@ -1,0 +1,10 @@
+nombre: { es: "Tabla", en: "Table" }
+tipo: definicion
+definicion:
+  es: "Donde se guardan las cosas de una misma clase: cada fila es una de ellas y cada columna, una característica con su nombre y su tipo. En cada casilla hay un solo valor y las filas no tienen orden."
+  en: "Where things of the same kind are stored: each row is one of them and each column is a feature, with its name and type. Each cell holds a single value and rows have no order."
+alias: { es: ["relación", "fila", "columna", "tupla"], en: ["relation", "row", "column", "tuple"] }
+relacionados: [clave-primaria, clave-foranea, valor-nulo]
+errores:
+  - es: "Contar con que las filas salen en el orden en que se guardaron. Si no se pide con `ORDER BY`, pueden salir en cualquiera."
+    en: "Relying on rows coming out in the order they were stored. Without `ORDER BY`, they can come out in any order."

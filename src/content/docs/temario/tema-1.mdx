@@ -1,0 +1,312 @@
+---
+title: 'Tema 1. Cómo se diseña una base de datos'
+description: Por qué no basta con una hoja de cálculo, repaso de tablas y claves, y las etapas del diseño, de los requisitos a la base de datos en marcha.
+sidebar:
+  label: '1. Cómo se diseña una base de datos'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un taller de bicicletas apunta su trabajo en una hoja de cálculo. El primer mes va de maravilla. Al cabo de un año hay clientes con dos teléfonos distintos, bicis que aparecen escritas de tres formas y nadie sabe cuál es la buena.
+
+El problema no es la hoja de cálculo, sino que nadie pensó **cómo organizar los datos** antes de empezar a guardarlos. De eso trata la asignatura, y en este tema se ve el camino completo.
+
+## Todo en una tabla
+
+<Explica concepto="redundancia">
+
+Esta es la hoja del taller:
+
+| Fecha | Cliente | Teléfono | Bici | Avería | Importe |
+|---|---|---|---|---|---|
+| 3 de marzo | Nadia Ferrer | 600 000 001 | Urbana verde | Pinchazo | 12 € |
+| 5 de marzo | Óscar Gil | 600 000 002 | De montaña roja | Frenos | 35 € |
+| 9 de marzo | Nadia Ferrer | 600 000 001 | Urbana verde | Cadena | 28 € |
+| 14 de marzo | Nadia Ferrer | 600 000 001 | Plegable azul | Revisión | 40 € |
+
+El teléfono de Nadia está tres veces. Guardar el mismo dato en varios sitios se llama **redundancia**, y lo malo no es el espacio que ocupa:
+
+- **Al cambiarlo.** Si Nadia cambia de número, hay que corregir tres filas. Si se olvida una, el taller tiene dos teléfonos y no sabe cuál vale.
+- **Al añadir.** Un cliente nuevo que aún no ha traído ninguna bici no tiene dónde apuntarse, salvo en una fila medio vacía.
+- **Al borrar.** Si se borra la reparación de Óscar, se pierde también su teléfono.
+
+Los tres problemas tienen la misma causa: en cada fila se mezclan datos de **cosas distintas**, el cliente, la bici y la reparación.
+
+</Explica>
+
+## La base de datos y quien la gestiona
+
+<Explica concepto="base-de-datos">
+
+Una **base de datos** es un conjunto de datos relacionados entre sí, organizado para que varias personas y programas lo usen a la vez.
+
+En el taller, la misma base de datos serviría al mostrador, para apuntar una reparación; a la web, para que cada cliente vea sus reparaciones, y a la contabilidad, para sumar lo cobrado.
+
+</Explica>
+
+<Explica concepto="sistema-gestor-de-bases-de-datos">
+
+Nadie toca los archivos directamente. Se encarga un programa, el **sistema gestor de bases de datos** (SGBD): PostgreSQL, Oracle, MySQL, SQL Server… Se le pide lo que hace falta y él se ocupa de:
+
+- guardar los datos y encontrarlos rápido;
+- rechazar los que no cumplen las reglas;
+- permitir que trabajen varios a la vez sin estropearse el trabajo;
+- controlar quién puede ver o cambiar cada cosa;
+- recuperar los datos si se va la luz a medias.
+
+A veces se dice "la base de datos" para hablar del programa. Conviene distinguirlos: PostgreSQL es el SGBD, y con él se pueden crear muchas bases de datos.
+
+</Explica>
+
+<Explica concepto="base-de-datos-relacional">
+
+Hay varios tipos, según cómo organizan los datos. En las **relacionales** todo se guarda en tablas, y las filas de una se unen con las de otra por sus valores. Son las más usadas y las de esta asignatura. Otras guardan documentos, o grafos.
+
+El lenguaje para hablar con las relacionales es **SQL**.
+
+</Explica>
+
+## Repaso: tablas y claves
+
+Este apartado recuerda lo que ya deberías conocer. Si algo te suena a nuevo, dedícale un rato antes de seguir.
+
+<Explica concepto="tabla-relacional">
+
+Una **tabla** guarda cosas de una misma clase. Cada **columna** es una característica, con su nombre y su tipo. Cada **fila** es una de esas cosas. Los clientes del taller:
+
+| id | nombre | telefono |
+|---|---|---|
+| 1 | Nadia Ferrer | 600 000 001 |
+| 2 | Óscar Gil | 600 000 002 |
+
+En cada casilla hay **un solo valor**, y las filas **no tienen orden**: si al consultar quieres uno, lo pides con `ORDER BY`.
+
+</Explica>
+
+<Explica concepto="clave-primaria">
+
+¿Cómo se señala una fila concreta, sin confundirla con otra? Con su **clave primaria**: una columna, o varias juntas, que identifica cada fila. Cumple dos cosas:
+
+- **no se repite**: no hay dos filas con el mismo valor;
+- **nunca está vacía**.
+
+El nombre no sirve, porque puede haber dos personas que se llamen igual. Por eso se ha añadido `id`, un número que se inventa la base de datos. Cada tabla tiene como mucho una clave primaria, y lo normal es que todas la tengan.
+
+</Explica>
+
+<Explica concepto="clave-foranea">
+
+Las bicis van en otra tabla, y cada una dice de quién es:
+
+| id | descripcion | cliente_id |
+|---|---|---|
+| 1 | Urbana verde | 1 |
+| 2 | De montaña roja | 2 |
+| 3 | Plegable azul | 1 |
+
+`cliente_id` es una **clave foránea**: sus valores son claves de otra tabla. La bici 3 es del cliente 1, Nadia.
+
+El SGBD vigila que apunte a algo que existe. Si se intenta guardar una bici del cliente 7, que no está, la rechaza. Y tampoco deja borrar a Nadia mientras tenga bicis, si no se le dice otra cosa.
+
+</Explica>
+
+Con la tercera tabla, la de reparaciones, cada cosa está en su sitio:
+
+| id | fecha | bici_id | averia | importe |
+|---|---|---|---|---|
+| 1 | 2026-03-03 | 1 | Pinchazo | 12 |
+| 2 | 2026-03-05 | 2 | Frenos | 35 |
+| 3 | 2026-03-09 | 1 | Cadena | 28 |
+| 4 | 2026-03-14 | 3 | Revisión | 40 |
+
+Compruébalo con los tres problemas de antes. El teléfono de Nadia está una vez, un cliente sin bicis cabe en su tabla, y borrar una reparación no borra a nadie.
+
+El 1 de Nadia sí que aparece en varios sitios, pero no es el mismo problema: ese número no dice nada de ella, solo la señala, así que no hay motivo para cambiarlo.
+
+En SQL, las dos primeras tablas se crean así:
+
+```sql
+CREATE TABLE cliente (
+  id        integer PRIMARY KEY,
+  nombre    varchar(60) NOT NULL,
+  telefono  varchar(15)
+);
+
+CREATE TABLE bici (
+  id           integer PRIMARY KEY,
+  descripcion  varchar(60) NOT NULL,
+  cliente_id   integer NOT NULL REFERENCES cliente (id)
+);
+```
+
+<Explica concepto="valor-nulo">
+
+`NOT NULL` dice que la columna no puede quedar vacía. `telefono` no lo lleva, así que puede valer **`NULL`**: no hay dato. Puede ser porque no se sabe o porque no existe, y la tabla no distingue un caso del otro.
+
+`NULL` no es un 0 ni un texto vacío, y **no es igual a nada**, ni siquiera a otro `NULL`. Para encontrar a los clientes sin teléfono:
+
+```sql
+SELECT nombre FROM cliente WHERE telefono IS NULL;
+```
+
+Con `telefono = NULL` no saldría nadie, nunca.
+
+En **Oracle** hay una diferencia: un texto vacío se guarda como `NULL`.
+
+</Explica>
+
+¿Y la hoja de cálculo del principio? No se ha perdido. Se reconstruye uniendo las tablas por sus claves:
+
+```sql
+SELECT r.fecha, c.nombre, c.telefono, b.descripcion, r.averia, r.importe
+FROM reparacion r
+JOIN bici b ON b.id = r.bici_id
+JOIN cliente c ON c.id = b.cliente_id
+ORDER BY r.fecha;
+```
+
+Esa es la idea que hay detrás de toda la asignatura: **guardar cada dato una vez y juntarlos al consultar**.
+
+<Explica concepto="esquema-de-una-base-de-datos">
+
+El **esquema** es la estructura: qué tablas hay, con qué columnas, claves y reglas. Los **datos** son lo que hay dentro en un momento. Los datos cambian cada día; el esquema, muy pocas veces.
+
+Para escribirlo deprisa, sin tipos, se usa esta forma, con la clave primaria subrayada y una frase para cada clave foránea:
+
+> Cliente(<u>id</u>, nombre, telefono)
+>
+> Bici(<u>id</u>, descripcion, cliente_id)\
+> &nbsp;&nbsp;&nbsp;cliente_id apunta a Cliente
+>
+> Reparacion(<u>id</u>, fecha, bici_id, averia, importe)\
+> &nbsp;&nbsp;&nbsp;bici_id apunta a Bici
+
+Diseñar una base de datos es **decidir su esquema**.
+
+</Explica>
+
+## Las etapas del diseño
+
+<Explica concepto="etapas-del-diseno">
+
+Con tres tablas se puede ir a ojo. Con cincuenta, no. Por eso el trabajo se divide en etapas, y cada una responde a una sola pregunta:
+
+| Etapa | Pregunta | Qué sale de ella | Qué hay que haber elegido ya |
+|---|---|---|---|
+| 1. Requisitos | ¿Qué hace falta? | Una lista escrita | Nada |
+| 2. Diseño conceptual | ¿Qué cosas hay y cómo se relacionan? | Un diagrama | Nada |
+| 3. Diseño lógico | ¿Qué tablas salen? | El esquema | El **tipo** de base de datos: aquí, relacional |
+| 4. Diseño físico | ¿Cómo se guarda para que vaya rápido? | Las órdenes SQL, con índices y vistas | El **SGBD** concreto: aquí, PostgreSQL |
+| 5. Puesta en marcha | ¿Funciona con datos de verdad? | La base de datos en uso | Todo |
+
+Lo que sale de una etapa es la entrada de la siguiente. La última columna es la clave para no confundirlas: cuanto más avanzas, más depende el trabajo de la tecnología.
+
+</Explica>
+
+Vamos a recorrerlas con el taller.
+
+### 1. Requisitos
+
+<Explica concepto="requisitos">
+
+Los **requisitos** son todo lo que la base de datos tiene que cumplir. Se averiguan hablando con quienes la van a usar y mirando lo que usan ahora: hojas, formularios, facturas. Hay de varias clases:
+
+| Clase | En el taller |
+|---|---|
+| Datos | De cada cliente, el nombre y el teléfono |
+| Reglas | El importe nunca es negativo |
+| Operaciones | Ver todas las reparaciones de un cliente, unas cien veces al día |
+| Rendimiento y seguridad | La contabilidad ve los importes, pero no los teléfonos |
+
+Lo que cuenta la gente casi nunca está completo. La dueña dice: "Cada bici es de un cliente". Antes de darlo por bueno, hay que preguntar:
+
+- ¿Y si alguien vende su bici a otro cliente? ¿Hace falta saber de quién era antes?
+- ¿Se reparan bicis del propio taller, las de alquiler?
+- ¿Una reparación puede tener varias averías?
+
+Cada respuesta cambia las tablas. Nosotros hemos supuesto que no, que no y que no. Si se ha supuesto algo, **se escribe**, para que se pueda discutir.
+
+</Explica>
+
+### 2. Diseño conceptual
+
+<Explica concepto="diseno-conceptual">
+
+En el **diseño conceptual** se dibuja un diagrama con las cosas de las que hay que guardar datos, qué se guarda de cada una y cómo se relacionan. En el taller hay clientes, bicis y reparaciones: un cliente puede tener varias bicis y una bici, varias reparaciones.
+
+Todavía **no hay tablas**, ni claves foráneas, ni tipos de columna. El diagrama tiene que poder leerlo la dueña del taller, porque es quien sabe si está bien.
+
+Para dibujarlo hay dos notaciones muy usadas: los diagramas **entidad-relación** (ER) y los de **clases de UML**. Cuentan casi lo mismo con distinto dibujo. Aquí se usa UML, desde el tema 2.
+
+</Explica>
+
+### 3. Diseño lógico
+
+<Explica concepto="diseno-logico">
+
+En el **diseño lógico** el diagrama se convierte en un esquema. Primero se repasa, para no arrastrar errores. Después cada cosa pasa a su tabla siguiendo unas reglas, y por último se **normaliza**: se comprueba que ningún dato se repite sin necesidad.
+
+Lo que sale son las tres líneas de antes: `Cliente(…)`, `Bici(…)` y `Reparacion(…)`. Sirven para cualquier SGBD relacional, pero ya no para uno de documentos.
+
+</Explica>
+
+### 4. Diseño físico
+
+<Explica concepto="diseno-fisico">
+
+En el **diseño físico** se decide cómo se guarda todo en un SGBD concreto: el tipo exacto de cada columna, qué **índices** se crean para encontrar antes los datos y qué vistas y permisos hacen falta.
+
+Aquí mandan las operaciones que se apuntaron en la primera etapa. Si las reparaciones de un cliente se miran cien veces al día, esa consulta es la que tiene que ir rápida. Sin ese dato, se elegiría a ciegas.
+
+</Explica>
+
+### 5. Puesta en marcha
+
+<Explica concepto="puesta-en-marcha">
+
+En la **puesta en marcha** se crea la base de datos, se cargan los datos que ya había y se empieza a usar. Cargar los datos viejos suele dar sorpresas: es cuando aparecen los dos teléfonos de Nadia.
+
+Después toca **medir y ajustar**. Con cien mil reparaciones quizá haga falta un índice en el que nadie había pensado.
+
+</Explica>
+
+## Por qué tantas etapas
+
+<Explica concepto="volver-a-una-etapa-anterior">
+
+Las etapas van en orden, pero no son de un solo sentido. Al pasar a tablas puede aparecer un hueco en el diagrama, y al dibujar, una pregunta que nadie había hecho. Entonces **se vuelve atrás**, se corrige allí y se baja otra vez.
+
+Lo importante es arreglar el error **donde nació**. Si resulta que una reparación puede tener varias averías, no basta con añadir una columna deprisa: se cambian los requisitos, el diagrama y las tablas. Si no, el diagrama deja de contar la verdad.
+
+Y cuanto antes se encuentre, mejor. En el diagrama es borrar una línea. Con la base de datos en uso hay que cambiar tablas llenas de datos y todos los programas que las usan.
+
+</Explica>
+
+<Explica concepto="independencia-de-los-datos">
+
+Separar las etapas tiene otro premio, la **independencia de los datos**: se puede cambiar un nivel sin tocar lo que hay encima.
+
+- **Física.** Se crea un índice o se cambia de disco, y las consultas siguen siendo las mismas. Solo cambia lo que tardan.
+- **Lógica.** Se añade una columna o una tabla, y los programas que no la necesitan siguen funcionando.
+
+La física se consigue casi siempre. La lógica, solo en parte: si se borra una columna, quien la usaba deja de funcionar.
+
+</Explica>
+
+Para saber en qué etapa estás, mira qué estás decidiendo:
+
+| Decisión | Etapa | Pista |
+|---|---|---|
+| ¿Hay que guardar el correo de los clientes? | Requisitos | Solo lo sabe quien la va a usar |
+| Una bici tiene varias reparaciones | Conceptual | Habla de cosas, no de tablas |
+| `bici_id` es clave foránea en `Reparacion` | Lógico | Habla de tablas, no de PostgreSQL |
+| Un índice en `fecha` | Físico | Solo cambia lo que se tarda |
+
+## Para practicar
+
+1. En la hoja del taller, escribe qué filas hay que cambiar si el taller se equivocó y la bici "Urbana verde" es en realidad gris. ¿Y en las tres tablas?
+2. Con las tres tablas del tema, ¿cuáles de estas filas rechaza el SGBD? Un cliente con `id` 2, una bici con `cliente_id` 9 y una reparación de la bici 3 con la misma fecha que otra.
+3. Escribe el esquema, en la forma corta, de una biblioteca con socios, libros y préstamos. Señala las claves primarias y las foráneas.
+4. Una clínica veterinaria te dice: "De cada animal guardamos su dueño y sus vacunas". Escribe cuatro preguntas que harías antes de dibujar nada.
+5. Di en qué etapa se decide cada cosa: que la consulta de ventas del día tarde menos, que un pedido pueda tener varios productos, que el código postal sea un texto de cinco caracteres en PostgreSQL y que los datos se guarden en tablas.

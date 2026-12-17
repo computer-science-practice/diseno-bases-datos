@@ -1,0 +1,10 @@
+nombre: { es: "Independencia de los datos", en: "Data independence" }
+tipo: definicion
+definicion:
+  es: "Poder cambiar un nivel de la base de datos sin tocar los de encima. La física permite cambiar cómo se guardan los datos; la lógica, ampliar el esquema sin tocar los programas que no usan lo nuevo."
+  en: "Being able to change one level of the database without touching those above it. Physical independence allows changing how data are stored; logical independence, extending the schema without touching the programs that do not use the new parts."
+ejemplo:
+  es: "Se crea un índice y las consultas siguen escritas igual."
+  en: "An index is created and the queries are still written the same way."
+alias: { es: ["independencia física", "independencia lógica"], en: ["physical independence", "logical independence"] }
+relacionados: [diseno-fisico, diseno-logico, esquema-de-una-base-de-datos]

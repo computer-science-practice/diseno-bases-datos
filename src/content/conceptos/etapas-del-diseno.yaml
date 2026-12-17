@@ -1,0 +1,6 @@
+nombre: { es: "Etapas del diseño", en: "Stages of database design" }
+tipo: metodo
+definicion:
+  es: "El camino para diseñar una base de datos: requisitos, diseño conceptual, diseño lógico, diseño físico y puesta en marcha. Lo que sale de cada etapa es la entrada de la siguiente."
+  en: "The path for designing a database: requirements, conceptual design, logical design, physical design and going live. What comes out of each stage goes into the next."
+relacionados: [requisitos, diseno-conceptual, diseno-logico, diseno-fisico, puesta-en-marcha]

@@ -1,0 +1,12 @@
+nombre: { es: "Esquema de una base de datos", en: "Database schema" }
+tipo: definicion
+definicion:
+  es: "La estructura de la base de datos: las tablas, con sus columnas, claves y reglas, sin los datos que hay dentro."
+  en: "The structure of the database: the tables, with their columns, keys and rules, without the data inside."
+ejemplo:
+  es: "Cliente(id, nombre, telefono), con clave primaria id."
+  en: "Customer(id, name, phone), with primary key id."
+relacionados: [tabla-relacional, diseno-logico]
+errores:
+  - es: "Confundirlo con los datos. Añadir un cliente no cambia el esquema; añadir una columna, sí."
+    en: "Confusing it with the data. Adding a customer does not change the schema; adding a column does."

@@ -1,0 +1,12 @@
+nombre: { es: "Redundancia", en: "Redundancy" }
+tipo: definicion
+definicion:
+  es: "El mismo dato guardado en varios sitios. Obliga a cambiarlo en todos a la vez y, si se olvida uno, los datos se contradicen."
+  en: "The same piece of data stored in several places. It has to be changed in all of them at once and, if one is missed, the data contradict each other."
+ejemplo:
+  es: "El teléfono de un cliente escrito en cada una de sus reparaciones."
+  en: "A customer's phone number written in each of their repairs."
+relacionados: [clave-foranea, diseno-logico]
+errores:
+  - es: "Pensar que el problema es el espacio que ocupa. Lo grave es que los datos dejen de coincidir."
+    en: "Thinking the problem is the space it takes up. What matters is that the copies stop matching."

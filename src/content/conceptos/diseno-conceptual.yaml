@@ -1,0 +1,10 @@
+nombre: { es: "Diseño conceptual", en: "Conceptual design" }
+tipo: definicion
+definicion:
+  es: "La etapa en la que se dibuja un diagrama con las cosas de las que hay que guardar datos y cómo se relacionan, sin pensar en tablas ni en ningún tipo de base de datos."
+  en: "The stage in which a diagram is drawn with the things whose data must be stored and how they relate, without thinking of tables or any type of database."
+alias: { es: ["modelo conceptual", "entidad-relación"], en: ["conceptual model", "entity-relationship"] }
+relacionados: [requisitos, diseno-logico]
+errores:
+  - es: "Poner claves foráneas en el diagrama. Son de las tablas, y todavía no hay."
+    en: "Putting foreign keys in the diagram. They belong to tables, and there are none yet."

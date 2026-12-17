@@ -10,7 +10,7 @@ A condensed version of each topic, for revision.
 
 ## From the problem to the diagram
 
-1. How a database is designed
+1. [How a database is designed](tema-1/)
 2. Entities, attributes and keys
 3. Relationships
 4. Associative and weak entities

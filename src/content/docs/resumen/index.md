@@ -10,7 +10,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Del problema al diagrama
 
-1. Cómo se diseña una base de datos
+1. [Cómo se diseña una base de datos](tema-1/)
 2. Entidades, atributos y claves
 3. Relaciones
 4. Entidades asociativas y débiles

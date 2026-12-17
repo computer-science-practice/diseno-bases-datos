@@ -1,0 +1,13 @@
+nombre: { es: "Valor nulo", en: "Null value" }
+tipo: definicion
+definicion:
+  es: "La marca `NULL`, que indica que no hay dato, porque no se sabe o porque no existe. No es igual a nada, ni a otro `NULL`: se busca con `IS NULL`."
+  en: "The mark `NULL`, meaning there is no data, either because it is unknown or because it does not exist. It is not equal to anything, not even another `NULL`: it is searched for with `IS NULL`."
+ejemplo:
+  es: "`WHERE telefono IS NULL` encuentra a los clientes sin teléfono."
+  en: "`WHERE phone IS NULL` finds the customers without a phone."
+alias: { es: ["NULL", "NOT NULL"], en: ["NULL", "NOT NULL"] }
+relacionados: [clave-primaria, tabla-relacional]
+errores:
+  - es: "Escribir `= NULL`. La condición no se cumple nunca."
+    en: "Writing `= NULL`. The condition never holds."

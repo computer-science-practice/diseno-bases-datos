@@ -1,0 +1,13 @@
+nombre: { es: "Clave foránea", en: "Foreign key" }
+tipo: definicion
+definicion:
+  es: "La columna, o las columnas juntas, cuyos valores señalan una fila de otra tabla, normalmente por su clave primaria. El SGBD comprueba que esa fila exista."
+  en: "The column, or columns taken together, whose values point to a row of another table, usually through its primary key. The DBMS checks that the row exists."
+ejemplo:
+  es: "`cliente_id` en la tabla `bici` dice de qué cliente es cada una."
+  en: "`customer_id` in the `bike` table says which customer each one belongs to."
+alias: { es: ["FOREIGN KEY", "clave ajena", "clave externa", "REFERENCES"], en: ["FOREIGN KEY", "REFERENCES"] }
+relacionados: [clave-primaria, base-de-datos-relacional]
+errores:
+  - es: "Pensar que no se puede repetir. Dos bicis del mismo cliente tienen el mismo valor."
+    en: "Thinking it cannot repeat. Two bikes of the same customer have the same value."

@@ -1,0 +1,12 @@
+nombre: { es: "Requisitos de una base de datos", en: "Database requirements" }
+tipo: definicion
+definicion:
+  es: "Todo lo que la base de datos tiene que cumplir: los datos, las reglas, las operaciones que se harán, el rendimiento y la seguridad."
+  en: "Everything the database has to satisfy: the data, the rules, the operations to be performed, performance and security."
+ejemplo:
+  es: "Dato: el teléfono de cada cliente. Regla: el importe no es negativo. Operación: ver las reparaciones de un cliente."
+  en: "Data: each customer's phone number. Rule: the amount is not negative. Operation: viewing a customer's repairs."
+relacionados: [etapas-del-diseno, diseno-conceptual]
+errores:
+  - es: "Dar algo por supuesto y no escribirlo."
+    en: "Assuming something and not writing it down."

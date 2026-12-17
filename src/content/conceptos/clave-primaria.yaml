@@ -1,0 +1,13 @@
+nombre: { es: "Clave primaria", en: "Primary key" }
+tipo: definicion
+definicion:
+  es: "La columna, o las columnas juntas, que se eligen para identificar cada fila de una tabla. No se repite y nunca vale `NULL`."
+  en: "The column, or columns taken together, chosen to identify each row of a table. It never repeats and is never `NULL`."
+ejemplo:
+  es: "`id` en la tabla `cliente`."
+  en: "`id` in the `customer` table."
+alias: { es: ["PRIMARY KEY"], en: ["PRIMARY KEY"] }
+relacionados: [clave-foranea, valor-nulo, tabla-relacional]
+errores:
+  - es: "Elegir algo que hoy no se repite, como el nombre, pero que mañana puede repetirse."
+    en: "Choosing something that does not repeat today, such as the name, but may repeat tomorrow."

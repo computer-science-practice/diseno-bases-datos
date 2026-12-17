@@ -1,0 +1,9 @@
+nombre: { es: "Diseño físico", en: "Physical design" }
+tipo: definicion
+definicion:
+  es: "La etapa en la que se decide cómo se guarda todo en un SGBD concreto: tipos exactos, índices, vistas y permisos, según las operaciones más frecuentes."
+  en: "The stage in which it is decided how everything is stored in a particular DBMS: exact types, indexes, views and permissions, depending on the most frequent operations."
+relacionados: [diseno-logico, puesta-en-marcha, sistema-gestor-de-bases-de-datos]
+errores:
+  - es: "Elegir los índices sin saber qué consultas se van a hacer."
+    en: "Choosing indexes without knowing which queries will be run."

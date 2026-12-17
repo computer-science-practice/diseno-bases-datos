@@ -1,0 +1,7 @@
+nombre: { es: "Diseño lógico", en: "Logical design" }
+tipo: definicion
+definicion:
+  es: "La etapa en la que el diagrama se convierte en un esquema. Depende del tipo de base de datos (en las relacionales salen tablas), pero no del SGBD concreto."
+  en: "The stage in which the diagram becomes a schema. It depends on the type of database (tables, if it is relational) but not on the particular DBMS."
+alias: { es: ["modelo lógico"], en: ["logical model"] }
+relacionados: [diseno-conceptual, diseno-fisico, esquema-de-una-base-de-datos]

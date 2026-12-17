@@ -1,0 +1,6 @@
+nombre: { es: "Base de datos relacional", en: "Relational database" }
+tipo: definicion
+definicion:
+  es: "La que guarda todos los datos en tablas, unidas entre sí por los valores de sus columnas. Se maneja con SQL."
+  en: "One that stores all its data in tables, linked to each other through the values in their columns. It is handled with SQL."
+relacionados: [tabla-relacional, clave-foranea, base-de-datos]

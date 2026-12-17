@@ -1,0 +1,13 @@
+nombre: { es: "Sistema gestor de bases de datos", en: "Database management system" }
+tipo: definicion
+definicion:
+  es: "El programa que guarda y gestiona las bases de datos: responde a las consultas, hace cumplir las reglas, controla los permisos y permite trabajar a varios a la vez."
+  en: "The program that stores and manages databases: it answers queries, enforces the rules, controls permissions and lets several users work at once."
+ejemplo:
+  es: "PostgreSQL, Oracle, MySQL y SQL Server."
+  en: "PostgreSQL, Oracle, MySQL and SQL Server."
+alias: { es: ["SGBD"], en: ["DBMS"] }
+relacionados: [base-de-datos, diseno-fisico]
+errores:
+  - es: "Llamar base de datos a PostgreSQL. Es el SGBD; con él se crean bases de datos."
+    en: "Calling PostgreSQL a database. It is the DBMS; databases are created with it."

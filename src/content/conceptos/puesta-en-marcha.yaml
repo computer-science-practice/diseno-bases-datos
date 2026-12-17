@@ -1,0 +1,7 @@
+nombre: { es: "Puesta en marcha", en: "Going live" }
+tipo: definicion
+definicion:
+  es: "La última etapa: se crea la base de datos, se cargan los datos que ya había, se empieza a usar y se ajusta lo que va lento."
+  en: "The last stage: the database is created, existing data are loaded, it starts being used and whatever is slow is tuned."
+alias: { es: ["implementación y optimización"], en: ["implementation and tuning"] }
+relacionados: [diseno-fisico, etapas-del-diseno]

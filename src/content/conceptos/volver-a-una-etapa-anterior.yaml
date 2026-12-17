@@ -1,0 +1,9 @@
+nombre: { es: "Volver a una etapa anterior", en: "Going back to an earlier stage" }
+tipo: metodo
+definicion:
+  es: "Cuando aparece un error de diseño, se corrige en la etapa donde nació y se rehacen las siguientes. Cuanto antes se encuentra, menos cuesta."
+  en: "When a design error appears, it is fixed in the stage where it arose and the later ones are redone. The sooner it is found, the less it costs."
+relacionados: [etapas-del-diseno, requisitos]
+errores:
+  - es: "Arreglar solo las tablas y dejar el diagrama como estaba."
+    en: "Fixing only the tables and leaving the diagram as it was."
