@@ -1,0 +1,15 @@
+/* Estilos propios de Diseño de Bases de Datos. */
+
+/* Paleta: el azul cian de su logo (tono 192). Más claro en modo oscuro y más oscuro en modo claro,
+   para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(194, 60%, 14%);
+	--sl-color-accent: hsl(192, 84%, 43%);
+	--sl-color-accent-high: hsl(191, 90%, 80%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(191, 75%, 91%);
+	--sl-color-accent: hsl(194, 90%, 26%);
+	--sl-color-accent-high: hsl(195, 85%, 18%);
+}
