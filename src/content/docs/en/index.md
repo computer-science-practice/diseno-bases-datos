@@ -1,0 +1,55 @@
+---
+title: Database Design
+description: Study material for designing databases (UML diagrams, tables, normalisation, indexes and views) for Computer Science degree students.
+tableOfContents: false
+---
+
+A shop, a hospital or a library stores thousands of pieces of related data. This subject is about how to
+organise them: understanding what needs to be stored, drawing it in a diagram, turning it into tables that
+do not repeat data needlessly, and getting queries to answer quickly.
+
+Basic SQL is taken as known: creating a table, adding data and querying it. Diagrams are drawn in UML and
+the SQL is PostgreSQL's, with a note whenever something is different in Oracle.
+
+Depending on the university, this material does not always have a subject of its own: it may be part of
+others, called "Bases de Datos" or "Administración de Bases de Datos" in Spanish. The content may also vary:
+compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with original examples.
+- **Concepts**: one card per definition, technique or method. Linked terms in the text open a small
+  window with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
+Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
+order.
+
+## The topics
+
+### From the problem to the diagram
+
+1. How a database is designed
+2. Entities, attributes and keys
+3. Relationships
+4. Associative and weak entities
+5. Hierarchies and constraints
+
+### From the diagram to the tables
+
+6. Reviewing the diagram
+7. Turning it into tables
+8. Hierarchies and constraints in tables
+
+### Normalisation
+
+9. Dependencies and keys
+10. Normal forms
+11. Decomposing without losing anything
+
+### The database at work
+
+12. Tables and indexes
+13. How a query is executed
+14. Views and permissions

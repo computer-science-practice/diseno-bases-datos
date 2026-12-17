@@ -1,0 +1,35 @@
+---
+title: Temario
+description: Temario de Diseño de Bases de Datos, tema a tema.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Explicación completa de cada tema de la asignatura. Los temas se publican uno a uno.
+
+## Del problema al diagrama
+
+1. Cómo se diseña una base de datos
+2. Entidades, atributos y claves
+3. Relaciones
+4. Entidades asociativas y débiles
+5. Jerarquías y restricciones
+
+## Del diagrama a las tablas
+
+6. Revisar el diagrama
+7. Pasar a tablas
+8. Jerarquías y restricciones en tablas
+
+## Normalización
+
+9. Dependencias y claves
+10. Formas normales
+11. Descomponer sin perder nada
+
+## La base de datos en marcha
+
+12. Tablas e índices
+13. Cómo se ejecuta una consulta
+14. Vistas y permisos

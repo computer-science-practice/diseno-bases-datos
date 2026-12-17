@@ -1,0 +1,55 @@
+---
+title: Diseño de Bases de Datos
+description: Material de refuerzo para diseñar bases de datos (diagramas UML, tablas, normalización, índices y vistas) para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Una tienda, un hospital o una biblioteca guardan miles de datos relacionados entre sí. Esta asignatura
+trata de cómo organizarlos: entender qué hace falta guardar, dibujarlo en un diagrama, convertirlo en
+tablas que no repitan datos sin necesidad y conseguir que las consultas respondan rápido.
+
+Se da por sabido lo básico de SQL: crear una tabla, meter datos y consultarlos. Los diagramas se dibujan en
+UML y el SQL es el de PostgreSQL, con un aviso cuando en Oracle cambie algo.
+
+Según la universidad, esta materia no siempre tiene asignatura propia: puede formar parte de otras, como
+"Bases de Datos" o "Administración de Bases de Datos". El contenido también puede variar: compáralo con la
+guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
+  ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
+Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
+orden.
+
+## Los temas
+
+### Del problema al diagrama
+
+1. Cómo se diseña una base de datos
+2. Entidades, atributos y claves
+3. Relaciones
+4. Entidades asociativas y débiles
+5. Jerarquías y restricciones
+
+### Del diagrama a las tablas
+
+6. Revisar el diagrama
+7. Pasar a tablas
+8. Jerarquías y restricciones en tablas
+
+### Normalización
+
+9. Dependencias y claves
+10. Formas normales
+11. Descomponer sin perder nada
+
+### La base de datos en marcha
+
+12. Tablas e índices
+13. Cómo se ejecuta una consulta
+14. Vistas y permisos

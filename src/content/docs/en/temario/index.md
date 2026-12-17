@@ -1,0 +1,35 @@
+---
+title: Lessons
+description: Database Design lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject. Topics are published one at a time.
+
+## From the problem to the diagram
+
+1. How a database is designed
+2. Entities, attributes and keys
+3. Relationships
+4. Associative and weak entities
+5. Hierarchies and constraints
+
+## From the diagram to the tables
+
+6. Reviewing the diagram
+7. Turning it into tables
+8. Hierarchies and constraints in tables
+
+## Normalisation
+
+9. Dependencies and keys
+10. Normal forms
+11. Decomposing without losing anything
+
+## The database at work
+
+12. Tables and indexes
+13. How a query is executed
+14. Views and permissions
