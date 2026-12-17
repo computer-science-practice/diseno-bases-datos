@@ -1,0 +1,55 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- composicion
+- clave-parcial
+enunciado:
+  es: 'Un festival monta escenarios, cada uno con un nombre que no se repite. En cada escenario hay actuaciones,
+    a horas distintas: la hora distingue las del mismo escenario. Si se quita el escenario, se quitan
+    sus actuaciones. Cada actuación es de un grupo, que tiene un nombre único, y un grupo puede actuar
+    varias veces, o ninguna todavía. Hay escenarios aún sin programar.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'A festival sets up stages, each with a name that is not repeated. On each stage there are performances,
+    at different times: the time tells apart those on the same stage. If the stage is removed, so are
+    its performances. Each performance is by one band, which has a unique name, and a band can perform
+    several times, or not at all yet. Some stages have not been scheduled yet.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  actuacion: actuación|performance
+  escenario: escenario|stage
+  festival: festival|festival
+  grupo: grupo|band
+  hora: hora|time
+  nomescenario: nombre del escenario|stage name
+  nomgrupo: nombre del grupo|band name
+solucion:
+  entidades:
+    escenario:
+    - nomescenario*
+    actuacion:
+    - hora*
+    grupo:
+    - nomgrupo*
+  relaciones:
+  - escenario 1 <>- 0..* actuacion
+  - actuacion 0..* - 1 grupo
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'A las diez puede haber una actuación en cada escenario: la hora es una clave parcial. El grupo
+    no desaparece con la actuación ni la identifica aquí.'
+  en: 'At ten there can be a performance on every stage: the time is a partial key. The band does not
+    disappear with the performance, nor does it identify it here.'

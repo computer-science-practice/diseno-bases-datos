@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-debil
+- clave-parcial
+enunciado:
+  es: '¿Cómo es la entidad en negrita?
+
+
+    Las **páginas** de un cuaderno, que empiezan en la 1 en cada cuaderno.'
+  en: 'What is the entity in bold like?
+
+
+    The **pages** of a notebook, which start at 1 in each notebook.'
+opciones:
+- texto:
+    es: 'Débil: necesita la clave de otra'
+    en: 'Weak: it needs the key of another'
+  correcta: true
+  porque:
+    es: Hay una página 1 en cada cuaderno.
+    en: There is a page 1 in each notebook.
+- texto:
+    es: 'Fuerte: se identifica sola'
+    en: 'Strong: it identifies itself'
+  porque:
+    es: Lo que se sabe de ella se repite en otros casos.
+    en: What is known about it is repeated in other cases.
+pistas:
+- es: ¿Puede haber dos con la misma clave en sitios distintos?
+  en: Can there be two with the same key in different places?
+explicacion:
+  es: Hay una página 1 en cada cuaderno.
+  en: There is a page 1 in each notebook.

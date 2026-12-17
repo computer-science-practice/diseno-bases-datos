@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-vez-por-pareja
+- entidad-asociativa
+- relacion-convertida-en-entidad
+- donde-poner-el-atributo
+enunciado:
+  es: '¿Dónde va el dato en negrita?
+
+
+    La **fecha en la que entró** cada jugador en su equipo. Solo interesa el equipo actual, y es uno.'
+  en: 'Where does the data in bold go?
+
+
+    The **date on which** each player **joined** their team. Only the current team matters, and there
+    is one.'
+opciones:
+- texto:
+    es: En una de las dos entidades
+    en: In one of the two entities
+  correcta: true
+  porque:
+    es: Cada jugador tiene un solo equipo, así que hay una sola fecha para cada jugador.
+    en: Each player has a single team, so there is a single date for each player.
+- texto:
+    es: En una entidad nueva, con una relación con cada una
+    en: In a new entity, with a relationship to each
+  porque:
+    es: Hace falta cuando la misma pareja puede repetirse.
+    en: It is needed when the same pair can be repeated.
+- texto:
+    es: En una entidad asociativa, unida a la línea
+    en: In an associative entity, attached to the line
+  porque:
+    es: Solo cabe una vez por pareja, y solo hace falta si los dos máximos son más de uno.
+    en: It only fits once per pair, and is only needed if both maximums are more than one.
+pistas:
+- es: ¿Puede repetirse la misma pareja? ¿Y cuántos hay como mucho en cada lado?
+  en: Can the same pair be repeated? And how many are there at most on each side?
+explicacion:
+  es: Cada jugador tiene un solo equipo, así que hay una sola fecha para cada jugador.
+  en: Each player has a single team, so there is a single date for each player.

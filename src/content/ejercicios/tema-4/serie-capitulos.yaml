@@ -1,0 +1,49 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- entidad-debil
+- clave-parcial
+- composicion
+enunciado:
+  es: 'De cada serie se guarda el título, que no se repite, y el año. Sus capítulos se numeran desde el
+    1, y de cada uno se guarda la duración. Se dan de alta series que aún no tienen ningún capítulo.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'For each series, the title, which is not repeated, and the year are stored. Its episodes are numbered
+    from 1, and the duration of each is stored. Series are registered before they have any episodes.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  ano: año|year
+  capitulo: capítulo|episode
+  duracion: duración|duration
+  numero: número|number
+  serie: serie|series
+  titulo: título|title
+solucion:
+  entidades:
+    serie:
+    - titulo*
+    - ano
+    capitulo:
+    - numero*
+    - duracion
+  relaciones:
+  - serie 1 <>- 0..* capitulo
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'El capítulo 1 existe en todas las series. Para identificarlo hace falta la serie: es una entidad
+    débil.'
+  en: 'Episode 1 exists in every series. The series is needed to identify it: it is a weak entity.'

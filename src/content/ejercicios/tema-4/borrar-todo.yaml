@@ -1,0 +1,58 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: Según este diagrama, ¿qué pasa si se borra una encuesta?
+  en: According to this diagram, what happens if a survey is deleted?
+figura:
+  diagrama:
+    entidades:
+      encuesta:
+        nombre: Encuesta|Survey
+        atributos:
+        - código {id}|code {id}
+      pregunta:
+        nombre: Pregunta|Question
+        atributos:
+        - número {parcial}|number {partial}
+        - texto|text
+    relaciones:
+    - de: encuesta
+      a: pregunta
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+opciones:
+- texto:
+    es: Sus preguntas pasan a otra encuesta
+    en: Its questions move to another survey
+  porque:
+    es: Nada dice eso.
+    en: Nothing says that.
+- texto:
+    es: Sus preguntas se quedan sin encuesta
+    en: Its questions are left without a survey
+  porque:
+    es: Cada pregunta es siempre de una.
+    en: Each question always belongs to one.
+- texto:
+    es: Se borran también sus preguntas
+    en: Its questions are deleted too
+  correcta: true
+  porque:
+    es: Es lo que promete el rombo relleno.
+    en: That is what the filled diamond promises.
+- texto:
+    es: No se puede borrar si tiene preguntas
+    en: It cannot be deleted if it has questions
+  porque:
+    es: La composición dice lo contrario.
+    en: The composition says the opposite.
+pistas:
+- es: Mira junto a qué entidad está el rombo y cómo es.
+  en: Look at which entity the diamond is next to and what it is like.
+explicacion:
+  es: En una composición, las partes no sobreviven al todo.
+  en: In a composition, the parts do not outlive the whole.

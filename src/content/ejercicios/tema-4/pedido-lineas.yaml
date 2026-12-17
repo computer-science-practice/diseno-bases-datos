@@ -1,0 +1,57 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- composicion
+- entidad-debil
+- donde-poner-el-atributo
+enunciado:
+  es: 'Cada pedido tiene un número que no se repite y una fecha, y consta de una o más líneas, numeradas
+    dentro del pedido. En cada línea hay un solo producto y la cantidad. Los productos tienen una referencia,
+    que los identifica, y algunos aún no se han pedido.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'Each order has a number that is not repeated and a date, and consists of one or more lines, numbered
+    within the order. In each line there is a single product and the quantity. Products have a reference,
+    which identifies them, and some have not been ordered yet.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  cantidad: cantidad|quantity
+  fecha: fecha|date
+  linea: línea|line
+  numlinea: número de línea|line number
+  numpedido: número de pedido|order number
+  pedido: pedido|order
+  producto: producto|product
+  referencia: referencia|reference
+solucion:
+  entidades:
+    pedido:
+    - numpedido*
+    - fecha
+    linea:
+    - numlinea*
+    - cantidad
+    producto:
+    - referencia*
+  relaciones:
+  - pedido 1 <>- 1..* linea
+  - linea 0..* - 1 producto
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'La cantidad es de la línea: no es siempre la misma para el pedido ni para el producto. La línea
+    se identifica con el pedido, y muere con él.'
+  en: 'The quantity belongs to the line: it is not always the same for the order or for the product. The
+    line is identified with the order, and dies with it.'

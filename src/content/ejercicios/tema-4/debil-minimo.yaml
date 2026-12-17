@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-debil
+enunciado:
+  es: ¿Verdadero o falso? Una entidad débil puede no estar unida a ninguna fuerte.
+  en: True or false? A weak entity may not be joined to any strong one.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Cómo se identificaría entonces?
+  en: How would it be identified then?
+explicacion:
+  es: Necesita la clave de la fuerte para distinguirse, así que siempre está unida a exactamente una.
+  en: It needs the strong one's key to be told apart, so it is always joined to exactly one.

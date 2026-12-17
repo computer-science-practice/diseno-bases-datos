@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- agregacion
+enunciado:
+  es: '¿Qué relación conviene?
+
+
+    Un cliente y la ciudad donde vive.'
+  en: 'Which relationship is advisable?
+
+
+    A customer and the city where they live.'
+opciones:
+- texto:
+    es: Composición, con el rombo relleno
+    en: Composition, with the filled diamond
+  porque:
+    es: Las partes no son de un solo todo, o no desaparecen con él.
+    en: The parts do not belong to a single whole, or do not disappear with it.
+- texto:
+    es: Agregación, con el rombo hueco
+    en: Aggregation, with the hollow diamond
+  porque:
+    es: No hay un grupo con partes que vivan por su cuenta.
+    en: There is no group whose parts live on their own.
+- texto:
+    es: Una línea normal, sin rombo
+    en: A plain line, with no diamond
+  correcta: true
+  porque:
+    es: 'La ciudad no está hecha de clientes: no hay un todo y sus partes.'
+    en: 'The city is not made of customers: there is no whole with its parts.'
+pistas:
+- es: ¿Una cosa está hecha de las otras? Si se borra, ¿qué les pasa a ellas?
+  en: Is one thing made of the others? If it is deleted, what happens to them?
+explicacion:
+  es: 'La ciudad no está hecha de clientes: no hay un todo y sus partes.'
+  en: 'The city is not made of customers: there is no whole with its parts.'

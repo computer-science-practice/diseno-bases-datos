@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-vez-por-pareja
+- entidad-asociativa
+- relacion-convertida-en-entidad
+- donde-poner-el-atributo
+enunciado:
+  es: '¿Dónde va el dato en negrita?
+
+
+    El **papel** que hace cada actor en cada película. Solo interesa uno.'
+  en: 'Where does the data in bold go?
+
+
+    The **role** each actor plays in each film. Only one matters.'
+opciones:
+- texto:
+    es: En una entidad asociativa, unida a la línea
+    en: In an associative entity, attached to the line
+  correcta: true
+  porque:
+    es: Un valor para cada actor y película, y la pareja no se repite.
+    en: One value for each actor and film, and the pair is not repeated.
+- texto:
+    es: En una entidad nueva, con una relación con cada una
+    en: In a new entity, with a relationship to each
+  porque:
+    es: Hace falta cuando la misma pareja puede repetirse.
+    en: It is needed when the same pair can be repeated.
+- texto:
+    es: En una de las dos entidades
+    en: In one of the two entities
+  porque:
+    es: Ninguna de las dos tiene un solo valor.
+    en: Neither of them has a single value.
+pistas:
+- es: ¿Puede repetirse la misma pareja? ¿Y cuántos hay como mucho en cada lado?
+  en: Can the same pair be repeated? And how many are there at most on each side?
+explicacion:
+  es: Un valor para cada actor y película, y la pareja no se repite.
+  en: One value for each actor and film, and the pair is not repeated.

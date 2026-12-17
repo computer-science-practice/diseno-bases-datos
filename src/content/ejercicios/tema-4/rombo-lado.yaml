@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- composicion
+enunciado:
+  es: En una composición, ¿a qué lado se dibuja el rombo?
+  en: In a composition, on which side is the diamond drawn?
+opciones:
+- texto:
+    es: En el medio de la línea
+    en: In the middle of the line
+  porque:
+    es: Ese es el sitio del nombre.
+    en: That is where the name goes.
+- texto:
+    es: Junto al todo
+    en: Next to the whole
+  correcta: true
+  porque:
+    es: El rombo está en lo que contiene.
+    en: The diamond is at the thing that contains.
+- texto:
+    es: Junto a las partes
+    en: Next to the parts
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: En el lado que tenga el asterisco
+    en: On the side that has the asterisk
+  porque:
+    es: Suele ser justo el otro.
+    en: It is usually the other one.
+pistas:
+- es: 'Piensa en un álbum y sus fotos: ¿quién tiene a quién?'
+  en: 'Think of an album and its photos: which one has which?'
+explicacion:
+  es: Va pegado al todo, y el otro extremo es la parte.
+  en: It goes next to the whole, and the other end is the part.

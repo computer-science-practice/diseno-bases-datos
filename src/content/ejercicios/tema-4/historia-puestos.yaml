@@ -1,0 +1,61 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- guardar-la-historia
+- relacion-convertida-en-entidad
+- entidad-debil
+enunciado:
+  es: 'De cada empleada se guarda el DNI y de cada departamento, el nombre, que no se repite. Se quiere
+    saber por qué departamentos ha pasado cada una: cada contrato va de una fecha de inicio a una de fin,
+    y es de un solo departamento. Una empleada no empieza dos contratos el mismo día, y puede volver a
+    un departamento. Si se borra a la empleada, se borran sus contratos. Todas tienen al menos un contrato;
+    hay departamentos nuevos sin ninguno.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'For each employee, the ID card number is stored, and for each department, the name, which is not
+    repeated. We want to know which departments each one has been through: each contract runs from a start
+    date to an end date, and is for a single department. An employee does not start two contracts on the
+    same day, and can return to a department. If the employee is deleted, so are her contracts. They all
+    have at least one contract; there are new departments without any.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  DNI: DNI|ID card
+  contrato: contrato|contract
+  departamento: departamento|department
+  empleada: empleada|employee
+  fin: fin|end
+  inicio: inicio|start
+  nombre: nombre|name
+solucion:
+  entidades:
+    empleada:
+    - DNI*
+    contrato:
+    - inicio*
+    - fin
+    departamento:
+    - nombre*
+  relaciones:
+  - empleada 1 <>- 1..* contrato
+  - contrato 0..* - 1 departamento
+composicion: true
+pistas:
+- es: Si algo puede pasar varias veces entre los mismos, cada vez es una ocurrencia. ¿Con cuántos de cada
+    lado está unida?
+  en: If something can happen several times between the same ones, each time is an occurrence. How many
+    on each side is it joined to?
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+explicacion:
+  es: 'Como la pareja puede repetirse, cada contrato es una entidad. La fecha de inicio distingue los
+    de una misma empleada: es su clave parcial.'
+  en: 'As the pair can be repeated, each contract is an entity. The start date tells apart those of the
+    same employee: it is its partial key.'

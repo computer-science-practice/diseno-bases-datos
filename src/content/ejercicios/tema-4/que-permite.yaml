@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-asociativa
+- una-vez-por-pareja
+enunciado:
+  es: ¿Qué **no** se puede guardar con este diagrama?
+  en: What can **not** be stored with this diagram?
+figura:
+  diagrama:
+    entidades:
+      corredora:
+        nombre: Corredora|Runner
+        en:
+        - 0
+        - 0
+      carrera:
+        nombre: Carrera|Race
+        en:
+        - 2
+        - 0
+      inscripcion:
+        nombre: Inscripción|Entry
+        atributos:
+        - dorsal|bib number
+        - tiempo [0..1]|time [0..1]
+        en:
+        - 1
+        - 1
+    relaciones:
+    - de: corredora
+      a: carrera
+      m:
+      - 0..*
+      - 0..*
+      asociativa: inscripcion
+opciones:
+- texto:
+    es: Que Inés no tenga tiempo en una carrera
+    en: Inés having no time in a race
+  porque:
+    es: El tiempo es opcional.
+    en: The time is optional.
+- texto:
+    es: Que dos corredoras estén en la misma carrera
+    en: Two runners being in the same race
+  porque:
+    es: Cada una tiene su inscripción.
+    en: Each one has her entry.
+- texto:
+    es: Que Inés corra dos veces la misma carrera
+    en: Inés running the same race twice
+  correcta: true
+  porque:
+    es: La pareja solo cabe una vez.
+    en: The pair only fits once.
+- texto:
+    es: Que Inés tenga dorsales distintos en dos carreras
+    en: Inés having different bib numbers in two races
+  porque:
+    es: Son dos inscripciones.
+    en: They are two entries.
+pistas:
+- es: Intenta apuntar cada caso como un enlace con sus datos.
+  en: Try to write down each case as a link with its data.
+explicacion:
+  es: Si una carrera se repite cada año, hace falta que cada edición sea una ocurrencia distinta.
+  en: If a race is repeated every year, each edition needs to be a different occurrence.

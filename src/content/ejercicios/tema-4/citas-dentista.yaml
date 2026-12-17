@@ -1,0 +1,56 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- una-vez-por-pareja
+- relacion-convertida-en-entidad
+enunciado:
+  es: 'Los pacientes, con su número de historia, piden citas con los dentistas, que tienen un número de
+    colegiado. Cada cita tiene un código que no se repite y una fecha. Un paciente vuelve muchas veces
+    al mismo dentista. Hay pacientes y dentistas recién apuntados, sin citas.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'Patients, with their record number, make appointments with dentists, who have a licence number.
+    Each appointment has a code that is not repeated and a date. A patient comes back many times to the
+    same dentist. There are newly registered patients and dentists without appointments.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  cita: cita|appointment
+  codigo: código|code
+  colegiado: colegiado|licence number
+  dentista: dentista|dentist
+  fecha: fecha|date
+  historia: historia|record number
+  paciente: paciente|patient
+solucion:
+  entidades:
+    paciente:
+    - historia*
+    dentista:
+    - colegiado*
+    cita:
+    - codigo*
+    - fecha
+  relaciones:
+  - paciente 1 - 0..* cita
+  - cita 0..* - 1 dentista
+composicion: true
+pistas:
+- es: Si algo puede pasar varias veces entre los mismos, cada vez es una ocurrencia. ¿Con cuántos de cada
+    lado está unida?
+  en: If something can happen several times between the same ones, each time is an occurrence. How many
+    on each side is it joined to?
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+explicacion:
+  es: 'La misma pareja se repite, así que la cita es una entidad propia. Tiene su código: es fuerte, y
+    no hace falta ninguna composición.'
+  en: 'The same pair is repeated, so the appointment is an entity of its own. It has its code: it is strong,
+    and no composition is needed.'

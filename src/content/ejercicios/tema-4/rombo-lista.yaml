@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- agregacion
+enunciado:
+  es: '¿Qué relación conviene?
+
+
+    Una lista de reproducción y sus canciones, que pueden estar en varias listas.'
+  en: 'Which relationship is advisable?
+
+
+    A playlist and its songs, which can be in several playlists.'
+opciones:
+- texto:
+    es: Una línea normal, sin rombo
+    en: A plain line, with no diamond
+  porque:
+    es: Aquí sí hay un todo con sus partes.
+    en: Here there is a whole with its parts.
+- texto:
+    es: Agregación, con el rombo hueco
+    en: Aggregation, with the hollow diamond
+  correcta: true
+  porque:
+    es: La lista agrupa canciones, que siguen existiendo si se borra.
+    en: The playlist groups songs, which still exist if it is deleted.
+- texto:
+    es: Composición, con el rombo relleno
+    en: Composition, with the filled diamond
+  porque:
+    es: Las partes no son de un solo todo, o no desaparecen con él.
+    en: The parts do not belong to a single whole, or do not disappear with it.
+pistas:
+- es: ¿Una cosa está hecha de las otras? Si se borra, ¿qué les pasa a ellas?
+  en: Is one thing made of the others? If it is deleted, what happens to them?
+explicacion:
+  es: La lista agrupa canciones, que siguen existiendo si se borra.
+  en: The playlist groups songs, which still exist if it is deleted.

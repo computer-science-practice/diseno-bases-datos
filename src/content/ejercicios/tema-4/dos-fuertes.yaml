@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- entidad-debil
+- una-vez-por-pareja
+enunciado:
+  es: Se guardan las lecturas de varios sensores. Una lectura tiene la hora y el valor, y un sensor no
+    hace dos a la misma hora. Los sensores no se repiten de código. ¿Cómo se identifica una lectura?
+  en: The readings of several sensors are stored. A reading has the time and the value, and a sensor does
+    not take two at the same time. Sensors have unique codes. How is a reading identified?
+opciones:
+- texto:
+    es: Con el código del sensor y la hora
+    en: With the sensor's code and the time
+  correcta: true
+  porque:
+    es: 'La hora es una clave parcial: la lectura es débil.'
+    en: 'The time is a partial key: the reading is weak.'
+- texto:
+    es: Con el código, la hora y el valor
+    en: With the code, the time and the value
+  porque:
+    es: 'Sobra el valor: no es mínima.'
+    en: 'The value is unnecessary: it is not minimal.'
+- texto:
+    es: Con la hora y el valor
+    en: With the time and the value
+  porque:
+    es: Dos sensores pueden dar lo mismo a la vez.
+    en: Two sensors can give the same at the same time.
+- texto:
+    es: Con la hora
+    en: With the time
+  porque:
+    es: Dos sensores pueden leer a la vez.
+    en: Two sensors can take readings at the same time.
+pistas:
+- es: ¿Qué no se puede repetir según el texto?
+  en: What cannot be repeated according to the text?
+explicacion:
+  es: El texto dice que la pareja sensor y hora no se repite, y no le sobra nada.
+  en: The text says that the pair of sensor and time is not repeated, and nothing is unnecessary.

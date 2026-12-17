@@ -1,0 +1,48 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- entidad-debil
+- composicion
+enunciado:
+  es: 'Una web guarda recetas, cada una con un código que no se repite y un nombre. Cada receta tiene
+    al menos un paso. Los pasos van numerados dentro de la receta y tienen un texto.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'A website stores recipes, each with a code that is not repeated and a name. Each recipe has at
+    least one step. The steps are numbered within the recipe and have a text.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  codigo: código|code
+  nombre: nombre|name
+  numero: número|number
+  paso: paso|step
+  receta: receta|recipe
+  texto: texto|text
+  web: web|website
+solucion:
+  entidades:
+    receta:
+    - codigo*
+    - nombre
+    paso:
+    - numero*
+    - texto
+  relaciones:
+  - receta 1 <>- 1..* paso
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'Un paso es de una sola receta, y sin ella no significa nada. Como poco hay uno: 1..*.'
+  en: 'A step belongs to a single recipe, and without it means nothing. There is at least one: 1..*.'

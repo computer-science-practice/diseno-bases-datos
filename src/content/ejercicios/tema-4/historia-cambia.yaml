@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- guardar-la-historia
+enunciado:
+  es: Este diagrama solo cuenta en qué oficina está ahora cada empleado. Se quiere saber también en cuáles
+    ha estado y cuándo, y puede volver a una. ¿Qué hace falta?
+  en: This diagram only says which office each employee is in now. We also want to know which ones they
+    have been in and when, and they can return to one. What is needed?
+figura:
+  diagrama:
+    entidades:
+      empleado:
+        nombre: Empleado|Employee
+        atributos:
+        - código {id}|code {id}
+      oficina:
+        nombre: Oficina|Office
+        atributos:
+        - código {id}|code {id}
+    relaciones:
+    - de: empleado
+      a: oficina
+      m:
+      - 0..*
+      - '1'
+opciones:
+- texto:
+    es: Una entidad con inicio y fin, unida a las dos
+    en: An entity with a start and an end, joined to both
+  correcta: true
+  porque:
+    es: Cada periodo es una ocurrencia, y la pareja puede repetirse.
+    en: Each period is an occurrence, and the pair can be repeated.
+- texto:
+    es: Una entidad asociativa con inicio y fin
+    en: An associative entity with a start and an end
+  porque:
+    es: No cabría volver a la misma oficina.
+    en: There would be no room for returning to the same office.
+- texto:
+    es: Cambiar el 1 por 0..*, sin añadir nada más
+    en: Changing the 1 to 0..*, without adding anything else
+  porque:
+    es: No se sabría cuándo, ni si volvió.
+    en: You would not know when, nor whether they returned.
+- texto:
+    es: Una fecha de inicio en Empleado
+    en: A start date in Employee
+  porque:
+    es: Solo guarda la última.
+    en: It only stores the latest.
+pistas:
+- es: ¿Cuántas veces puede aparecer el mismo empleado con la misma oficina?
+  en: How many times can the same employee appear with the same office?
+explicacion:
+  es: Guardar la historia cambia los máximos y añade fechas. Si la pareja se repite, hace falta una entidad.
+  en: Keeping the history changes the maximums and adds dates. If the pair is repeated, an entity is needed.

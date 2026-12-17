@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-debil
+- clave-parcial
+enunciado:
+  es: '¿Cómo es la entidad en negrita?
+
+
+    Los **coches** de una empresa de alquiler, con su matrícula.'
+  en: 'What is the entity in bold like?
+
+
+    The **cars** of a hire company, with their registration number.'
+opciones:
+- texto:
+    es: 'Fuerte: se identifica sola'
+    en: 'Strong: it identifies itself'
+  correcta: true
+  porque:
+    es: La matrícula no se repite.
+    en: The registration number is not repeated.
+- texto:
+    es: 'Débil: necesita la clave de otra'
+    en: 'Weak: it needs the key of another'
+  porque:
+    es: Se identifica sola.
+    en: It identifies itself.
+pistas:
+- es: ¿Puede haber dos con la misma clave en sitios distintos?
+  en: Can there be two with the same key in different places?
+explicacion:
+  es: La matrícula no se repite.
+  en: The registration number is not repeated.

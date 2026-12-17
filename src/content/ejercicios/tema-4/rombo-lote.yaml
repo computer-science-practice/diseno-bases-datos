@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- composicion
+- agregacion
+enunciado:
+  es: '¿Qué relación conviene?
+
+
+    Una cesta de regalo y los productos del catálogo que lleva. Un producto puede ir en varias.'
+  en: 'Which relationship is advisable?
+
+
+    A gift basket and the catalogue products it contains. A product can be in several.'
+opciones:
+- texto:
+    es: Una línea normal, sin rombo
+    en: A plain line, with no diamond
+  porque:
+    es: Aquí sí hay un todo con sus partes.
+    en: Here there is a whole with its parts.
+- texto:
+    es: Agregación, con el rombo hueco
+    en: Aggregation, with the hollow diamond
+  correcta: true
+  porque:
+    es: La cesta reúne productos que existen por su cuenta.
+    en: The basket brings together products that exist on their own.
+- texto:
+    es: Composición, con el rombo relleno
+    en: Composition, with the filled diamond
+  porque:
+    es: Las partes no son de un solo todo, o no desaparecen con él.
+    en: The parts do not belong to a single whole, or do not disappear with it.
+pistas:
+- es: ¿Una cosa está hecha de las otras? Si se borra, ¿qué les pasa a ellas?
+  en: Is one thing made of the others? If it is deleted, what happens to them?
+explicacion:
+  es: La cesta reúne productos que existen por su cuenta.
+  en: The basket brings together products that exist on their own.

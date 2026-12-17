@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- donde-poner-el-atributo
+- atributo-de-una-relacion
+enunciado:
+  es: En un diagrama, Receta e Ingrediente están unidas de varios a varios, y `gramos` está dentro de
+    Ingrediente. ¿Qué pasa con la harina?
+  en: In a diagram, Recipe and Ingredient are joined many to many, and `grams` is inside Ingredient. What
+    happens with flour?
+opciones:
+- texto:
+    es: Que todas las recetas llevarían la misma cantidad
+    en: That every recipe would use the same amount
+  correcta: true
+  porque:
+    es: Hay un solo valor para cada ingrediente.
+    en: There is a single value for each ingredient.
+- texto:
+    es: Que solo podría estar en una receta
+    en: That it could only be in one recipe
+  porque:
+    es: La relación permite varias.
+    en: The relationship allows several.
+- texto:
+    es: Que tendría una cantidad en cada receta
+    en: That it would have an amount in each recipe
+  porque:
+    es: Eso es lo que se quería, y así no sale.
+    en: That is what was wanted, and this does not give it.
+- texto:
+    es: Que todas las recetas tendrían que llevarla
+    en: That every recipe would have to use it
+  porque:
+    es: La relación no obliga a eso.
+    en: The relationship does not require that.
+pistas:
+- es: ¿Cuántos valores de `gramos` caben para la harina?
+  en: How many values of `grams` fit for flour?
+explicacion:
+  es: 'Los gramos dependen de la receta y del ingrediente: van en la relación.'
+  en: 'The grams depend on the recipe and the ingredient: they go in the relationship.'

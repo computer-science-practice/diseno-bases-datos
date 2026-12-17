@@ -1,0 +1,44 @@
+tipo: diagrama
+dificultad: baja
+conceptos:
+- entidad-debil
+- composicion
+enunciado:
+  es: 'Cada cine, que se identifica por su nombre, tiene una o más salas. Las salas se numeran dentro
+    de cada cine, y si el cine cierra desaparecen con él.
+
+
+    Une las entidades con las relaciones que salen de este texto. Marca las que sean composiciones.'
+  en: 'Each cinema, identified by its name, has one or more screens. Screens are numbered within each
+    cinema, and if the cinema closes they disappear with it.
+
+
+    Join the entities with the relationships that follow from this text. Mark the ones that are compositions.'
+palabras:
+  nombre: nombre|name
+  cine: cine|cinema
+  numero: número|number
+  butacas: butacas|seats
+  sala: sala|screen
+solucion:
+  entidades:
+    cine:
+    - nombre*
+    sala:
+    - numero*
+    - butacas
+  relaciones:
+  - cine 1 <>- 1..* sala
+dado: true
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'Todos los cines tienen una sala 1, así que el número es solo una clave parcial. Cada sala es de
+    un único cine, y muere con él: el rombo va junto a Cine.'
+  en: 'Every cinema has a screen 1, so the number is only a partial key. Each screen belongs to a single
+    cinema and dies with it: the diamond goes next to Cinema.'

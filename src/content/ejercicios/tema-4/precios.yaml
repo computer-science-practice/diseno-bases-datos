@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- guardar-la-historia
+- entidad-debil
+enunciado:
+  es: Se quieren guardar todos los precios que ha tenido cada producto. ¿Qué diseño es correcto?
+  en: We want to store all the prices each product has had. Which design is correct?
+opciones:
+- texto:
+    es: Producto con `precio [1..*]`
+    en: Product with `price [1..*]`
+  porque:
+    es: No se sabe cuándo valió cada uno.
+    en: You do not know when each one applied.
+- texto:
+    es: Precio, débil respecto a Producto, con `inicio {parcial}`, `importe` y `fin [0..1]`
+    en: Price, weak with respect to Product, with `start {partial}`, `amount` and `end [0..1]`
+  correcta: true
+  porque:
+    es: Cada periodo es de un producto, y el de ahora no tiene fin.
+    en: Each period belongs to a product, and the current one has no end.
+- texto:
+    es: Producto con `precio`, `inicio` y `fin [0..1]`
+    en: Product with `price`, `start` and `end [0..1]`
+  porque:
+    es: Solo cabe un precio.
+    en: There is only room for one price.
+- texto:
+    es: Precio, débil respecto a Producto, con `importe {parcial}` y `inicio`
+    en: Price, weak with respect to Product, with `amount {partial}` and `start`
+  porque:
+    es: Un producto puede volver a un precio anterior.
+    en: A product may go back to an earlier price.
+pistas:
+- es: '¿Qué distingue dos precios del mismo producto? Cuidado: podría volver a valer lo mismo.'
+  en: 'What tells apart two prices of the same product? Careful: it could cost the same again.'
+explicacion:
+  es: Un producto no empieza dos precios a la vez, así que el inicio es su clave parcial.
+  en: A product does not start two prices at once, so the start is its partial key.

@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- una-vez-por-pareja
+- entidad-asociativa
+- relacion-convertida-en-entidad
+enunciado:
+  es: Un gimnasio apunta cada vez que un socio va a una clase colectiva, con la hora a la que llega. Un
+    diseñador propone Asistencia como entidad asociativa de Socio y Clase, con el atributo `llegada`.
+    ¿Qué requisito lo haría correcto?
+  en: A gym records every time a member goes to a group class, with the time they arrive. A designer proposes
+    Attendance as an associative entity of Member and Class, with the attribute `arrival`. Which requirement
+    would make it correct?
+opciones:
+- texto:
+    es: '"Cada clase se da una sola vez, un día concreto"'
+    en: '"Each class takes place only once, on a specific day"'
+  correcta: true
+  porque:
+    es: Entonces un socio no puede ir dos veces a la misma.
+    en: Then a member cannot go to the same one twice.
+- texto:
+    es: '"Un socio puede ir a varias clases en un día"'
+    en: '"A member can go to several classes in one day"'
+  porque:
+    es: No impide volver a la misma clase otro día.
+    en: It does not prevent going back to the same class another day.
+- texto:
+    es: '"La clase de yoga se repite todos los martes"'
+    en: '"The yoga class is repeated every Tuesday"'
+  porque:
+    es: Justo entonces la pareja se repite.
+    en: That is exactly when the pair is repeated.
+- texto:
+    es: '"La hora de llegada se apunta siempre"'
+    en: '"The arrival time is always recorded"'
+  porque:
+    es: Que sea obligatoria no cambia las veces.
+    en: Being compulsory does not change how many times.
+pistas:
+- es: ¿Con cuál es imposible que el mismo socio y la misma clase salgan dos veces?
+  en: With which one is it impossible for the same member and the same class to appear twice?
+explicacion:
+  es: La entidad asociativa vale solo si la pareja no se repite. Aquí todo depende de si "clase" es la
+    de un día concreto o la que se repite cada semana.
+  en: The associative entity is only valid if the pair is not repeated. Here everything depends on whether
+    "class" means the one on a specific day or the one repeated every week.

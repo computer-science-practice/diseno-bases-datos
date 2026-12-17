@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-parcial
+- entidad-debil
+enunciado:
+  es: ¿Cuántos atributos tiene la clave completa de Hueco?
+  en: How many attributes does the complete key of Slot have?
+figura:
+  diagrama:
+    entidades:
+      almacen:
+        nombre: Almacén|Warehouse
+        atributos:
+        - ciudad {id}|city {id}
+        - número {id}|number {id}
+      pasillo:
+        nombre: Pasillo|Aisle
+        atributos:
+        - letra {parcial}|letter {partial}
+      hueco:
+        nombre: Hueco|Slot
+        atributos:
+        - posición {parcial}|position {partial}
+        - ancho|width
+    relaciones:
+    - de: almacen
+      a: pasillo
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+    - de: pasillo
+      a: hueco
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+opciones:
+- texto:
+    es: Dos
+    en: Two
+  porque:
+    es: 'El pasillo también es débil: necesita el almacén.'
+    en: 'The aisle is weak too: it needs the warehouse.'
+- texto:
+    es: Cuatro
+    en: Four
+  correcta: true
+  porque:
+    es: Ciudad, número, letra y posición.
+    en: City, number, letter and position.
+- texto:
+    es: Uno
+    en: One
+  porque:
+    es: La posición se repite en cada pasillo.
+    en: The position is repeated in each aisle.
+- texto:
+    es: Tres
+    en: Three
+  porque:
+    es: La clave del almacén tiene dos.
+    en: The warehouse's key has two.
+pistas:
+- es: Sube por las composiciones y apunta lo que hace falta en cada una.
+  en: Go up through the compositions and write down what is needed at each.
+explicacion:
+  es: 'Se juntan las claves de toda la cadena: dos del almacén, una del pasillo y una del hueco.'
+  en: 'The keys of the whole chain are put together: two from the warehouse, one from the aisle and one
+    from the slot.'

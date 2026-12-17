@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-debil
+- clave-parcial
+enunciado:
+  es: '¿Cómo es la entidad en negrita?
+
+
+    Las **butacas** de un teatro se conocen por fila y número, y hay muchos teatros.'
+  en: 'What is the entity in bold like?
+
+
+    The **seats** of a theatre are known by row and number, and there are many theatres.'
+opciones:
+- texto:
+    es: 'Débil: necesita la clave de otra'
+    en: 'Weak: it needs the key of another'
+  correcta: true
+  porque:
+    es: En todos los teatros hay una fila 1, butaca 1.
+    en: Every theatre has a row 1, seat 1.
+- texto:
+    es: 'Fuerte: se identifica sola'
+    en: 'Strong: it identifies itself'
+  porque:
+    es: Lo que se sabe de ella se repite en otros casos.
+    en: What is known about it is repeated in other cases.
+pistas:
+- es: ¿Puede haber dos con la misma clave en sitios distintos?
+  en: Can there be two with the same key in different places?
+explicacion:
+  es: En todos los teatros hay una fila 1, butaca 1.
+  en: Every theatre has a row 1, seat 1.

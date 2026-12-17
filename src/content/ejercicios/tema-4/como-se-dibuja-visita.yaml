@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-vez-por-pareja
+- entidad-asociativa
+- relacion-convertida-en-entidad
+- donde-poner-el-atributo
+enunciado:
+  es: '¿Dónde va el dato en negrita?
+
+
+    La **duración** de cada visita de un comercial a una tienda. Va varias veces al mes.'
+  en: 'Where does the data in bold go?
+
+
+    The **duration** of each visit by a sales rep to a shop. They go several times a month.'
+opciones:
+- texto:
+    es: En una entidad nueva, con una relación con cada una
+    en: In a new entity, with a relationship to each
+  correcta: true
+  porque:
+    es: La misma pareja se repite cada mes.
+    en: The same pair is repeated every month.
+- texto:
+    es: En una de las dos entidades
+    en: In one of the two entities
+  porque:
+    es: Ninguna de las dos tiene un solo valor.
+    en: Neither of them has a single value.
+- texto:
+    es: En una entidad asociativa, unida a la línea
+    en: In an associative entity, attached to the line
+  porque:
+    es: Solo cabe una vez por pareja, y solo hace falta si los dos máximos son más de uno.
+    en: It only fits once per pair, and is only needed if both maximums are more than one.
+pistas:
+- es: ¿Puede repetirse la misma pareja? ¿Y cuántos hay como mucho en cada lado?
+  en: Can the same pair be repeated? And how many are there at most on each side?
+explicacion:
+  es: La misma pareja se repite cada mes.
+  en: The same pair is repeated every month.

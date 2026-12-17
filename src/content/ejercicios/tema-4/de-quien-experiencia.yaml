@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- atributo-de-una-relacion
+- donde-poner-el-atributo
+enunciado:
+  es: 'Un cocinero puede saber hacer muchos platos, y un plato lo pueden saber hacer muchos cocineros.
+    ¿Dónde va este dato?
+
+
+    Los años que lleva trabajando en cocinas.'
+  en: 'A cook may know how to make many dishes, and a dish may be known by many cooks. Where does this
+    piece of data go?
+
+
+    The years spent working in kitchens.'
+opciones:
+- texto:
+    es: En la relación entre los dos
+    en: In the relationship between the two
+  porque:
+    es: El valor no depende de los dos a la vez.
+    en: The value does not depend on both at the same time.
+- texto:
+    es: En la entidad Plato
+    en: In the Dish entity
+  porque:
+    es: No hay un solo valor para cada plato.
+    en: There is not a single value for each dish.
+- texto:
+    es: En la entidad Cocinero
+    en: In the Cook entity
+  correcta: true
+  porque:
+    es: Un valor para cada cocinero, sin mirar el plato.
+    en: One value for each cook, regardless of the dish.
+pistas:
+- es: 'Completa: "hay un valor para cada…".'
+  en: 'Complete: "there is one value for each…".'
+explicacion:
+  es: Un valor para cada cocinero, sin mirar el plato.
+  en: One value for each cook, regardless of the dish.

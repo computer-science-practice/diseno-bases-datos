@@ -1,0 +1,60 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-parcial
+- entidad-debil
+enunciado:
+  es: ¿Cuál es la clave completa de Mesa en este diagrama?
+  en: What is the complete key of Table in this diagram?
+figura:
+  diagrama:
+    entidades:
+      restaurante:
+        nombre: Restaurante|Restaurant
+        atributos:
+        - código {id}|code {id}
+        - nombre|name
+      mesa:
+        nombre: Mesa|Table
+        atributos:
+        - número {parcial}|number {partial}
+        - sillas|chairs
+    relaciones:
+    - de: restaurante
+      a: mesa
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+opciones:
+- texto:
+    es: El código del restaurante y el número
+    en: The restaurant's code and the number
+  correcta: true
+  porque:
+    es: La fuerte aporta su clave, y la débil, la parcial.
+    en: The strong one contributes its key, and the weak one, the partial key.
+- texto:
+    es: El número de la mesa y las sillas
+    en: The table's number and the chairs
+  porque:
+    es: Dos restaurantes pueden tener una mesa 1 de cuatro sillas.
+    en: Two restaurants can have a table 1 with four chairs.
+- texto:
+    es: El número de la mesa, que es lo que lleva marca
+    en: The table's number, which is what is marked
+  porque:
+    es: Se repite en cada restaurante.
+    en: It is repeated in each restaurant.
+- texto:
+    es: El código del restaurante
+    en: The restaurant's code
+  porque:
+    es: Es el mismo para todas sus mesas.
+    en: It is the same for all its tables.
+pistas:
+- es: ¿Qué hay que decir para que no haya duda de qué mesa es?
+  en: What do you have to say so there is no doubt about which table it is?
+explicacion:
+  es: 'El código no se copia dentro de Mesa: ya lo aporta la línea.'
+  en: 'The code is not copied into Table: the line already provides it.'

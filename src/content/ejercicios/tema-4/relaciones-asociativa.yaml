@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-asociativa
+enunciado:
+  es: En una red social, un usuario comenta como mucho una vez cada foto. Otros usuarios pueden denunciar
+    ese comentario. ¿A qué se une Denuncia?
+  en: On a social network, a user comments at most once on each photo. Other users can report that comment.
+    What is Report joined to?
+opciones:
+- texto:
+    es: Al comentario, que es la entidad asociativa
+    en: To the comment, which is the associative entity
+  correcta: true
+  porque:
+    es: Se denuncia un comentario concreto.
+    en: A specific comment is reported.
+- texto:
+    es: Al usuario que comentó
+    en: To the user who commented
+  porque:
+    es: No se sabría en qué foto.
+    en: You would not know on which photo.
+- texto:
+    es: A la foto
+    en: To the photo
+  porque:
+    es: No se sabría qué comentario se denuncia.
+    en: You would not know which comment is reported.
+- texto:
+    es: A la foto y al usuario, cada uno por su lado
+    en: To the photo and to the user, each separately
+  porque:
+    es: Podrían no ir con el mismo comentario.
+    en: They might not go with the same comment.
+pistas:
+- es: ¿Qué es exactamente lo que se denuncia?
+  en: What exactly is being reported?
+explicacion:
+  es: Una entidad asociativa también es una entidad, y puede tener sus propias relaciones.
+  en: An associative entity is an entity too, and can have its own relationships.

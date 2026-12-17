@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- guardar-la-historia
+enunciado:
+  es: En una entidad que guarda los entrenadores de cada equipo a lo largo del tiempo, ¿por qué `fin`
+    es `[0..1]`?
+  en: In an entity that stores each team's coaches over time, why is `end` `[0..1]`?
+opciones:
+- texto:
+    es: Porque hay equipos sin entrenador
+    en: Because there are teams without a coach
+  porque:
+    es: Esos no tienen ningún periodo.
+    en: Those have no period at all.
+- texto:
+    es: Porque el fin se calcula a partir del inicio
+    en: Because the end is calculated from the start
+  porque:
+    es: No se puede saber de antemano.
+    en: It cannot be known in advance.
+- texto:
+    es: Porque un entrenador puede volver
+    en: Because a coach can return
+  porque:
+    es: Sería otro periodo, con su propio fin.
+    en: That would be another period, with its own end.
+- texto:
+    es: Porque el entrenador de ahora aún no ha terminado
+    en: Because the current coach has not finished yet
+  correcta: true
+  porque:
+    es: Su periodo no tiene fin todavía.
+    en: Their period has no end yet.
+pistas:
+- es: ¿Qué periodo no tiene esa fecha?
+  en: Which period does not have that date?
+explicacion:
+  es: El periodo que sigue abierto es el que no tiene fin.
+  en: The period that is still open is the one without an end.

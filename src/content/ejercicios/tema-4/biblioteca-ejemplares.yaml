@@ -1,0 +1,55 @@
+tipo: diagrama
+dificultad: media
+conceptos:
+- composicion
+- clave-parcial
+- entidad-debil
+enunciado:
+  es: 'De cada libro se guarda el ISBN, que lo identifica, y el título. De un libro puede haber varios
+    ejemplares, o aún ninguno, numerados dentro de cada libro. Cada ejemplar está en una estantería, que
+    tiene un código y en la que caben muchos; algunas están vacías.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'For each book, the ISBN, which identifies it, and the title are stored. A book may have several
+    copies, or none yet, numbered within each book. Each copy is on a shelf, which has a code and holds
+    many; some are empty.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  ISBN: ISBN|ISBN
+  codigo: código|code
+  ejemplar: ejemplar|copy
+  estanteria: estantería|shelf
+  libro: libro|book
+  numero: número|number
+  titulo: título|title
+solucion:
+  entidades:
+    libro:
+    - ISBN*
+    - titulo
+    ejemplar:
+    - numero*
+    estanteria:
+    - codigo*
+  relaciones:
+  - libro 1 <>- 0..* ejemplar
+  - ejemplar 0..* - 1 estanteria
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'El ejemplar necesita al libro para identificarse. Con la estantería también está unido siempre,
+    pero ella no lo identifica: si lo cambian de sitio, sigue siendo el mismo ejemplar.'
+  en: 'The copy needs the book to be identified. It is always joined to a shelf too, but the shelf does
+    not identify it: if it is moved, it is still the same copy.'

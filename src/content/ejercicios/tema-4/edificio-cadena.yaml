@@ -1,0 +1,56 @@
+tipo: diagrama
+dificultad: alta
+conceptos:
+- entidad-debil
+- clave-parcial
+- composicion
+enunciado:
+  es: 'Una universidad tiene edificios, con un código. Cada edificio tiene una o más plantas, numeradas.
+    En cada planta hay despachos, que se nombran con una letra dentro de la planta; alguna planta no tiene
+    ninguno. De cada despacho se guardan los metros.
+
+
+    Decide qué es cada palabra y une las entidades. Lo que no se pide guardar, sobra. Si una entidad no
+    se identifica sola, marca como clave lo que la distingue dentro de su todo, y la relación con él como
+    composición.'
+  en: 'A university has buildings, with a code. Each building has one or more floors, which are numbered.
+    On each floor there are offices, named with a letter within the floor; some floors have none. The
+    square metres of each office are stored.
+
+
+    Decide what each word is and join the entities. Whatever nobody asks to store is left out. If an entity
+    does not identify itself, mark as key what tells it apart within its whole, and its relationship with
+    the whole as a composition.'
+palabras:
+  codigo: código|code
+  despacho: despacho|office
+  edificio: edificio|building
+  letra: letra|letter
+  metros: metros|metres
+  numero: número|number
+  planta: planta|floor
+  universidad: universidad|university
+solucion:
+  entidades:
+    edificio:
+    - codigo*
+    planta:
+    - numero*
+    despacho:
+    - letra*
+    - metros
+  relaciones:
+  - edificio 1 <>- 1..* planta
+  - planta 1 <>- 0..* despacho
+composicion: true
+pistas:
+- es: Con lo que se sabe de cada una, ¿se distingue de todas las demás, o solo de las de su grupo?
+  en: With what is known about each one, can it be told apart from all the others, or only from those
+    in its group?
+- es: 'El todo de una composición es uno solo para cada parte: ¿cuántas partes puede tener él?'
+  en: 'In a composition each part has exactly one whole: how many parts can the whole have?'
+explicacion:
+  es: 'Son dos composiciones seguidas. La clave de un despacho tiene tres partes: edificio, planta y letra.
+    No hace falta unir Despacho con Edificio: se llega por la planta.'
+  en: 'There are two compositions in a row. The key of an office has three parts: building, floor and
+    letter. There is no need to join Office to Building: you get there through the floor.'

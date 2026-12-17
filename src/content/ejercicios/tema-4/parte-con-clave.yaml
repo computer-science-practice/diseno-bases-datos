@@ -1,0 +1,59 @@
+tipo: test
+dificultad: alta
+conceptos:
+- composicion
+- entidad-debil
+enunciado:
+  es: ¿Es Foto una entidad débil en este diagrama?
+  en: Is Photo a weak entity in this diagram?
+figura:
+  diagrama:
+    entidades:
+      album:
+        nombre: Álbum|Album
+        atributos:
+        - título {id}|title {id}
+      foto:
+        nombre: Foto|Photo
+        atributos:
+        - número {id}|number {id}
+        - lugar|place
+    relaciones:
+    - de: album
+      a: foto
+      m:
+      - '1'
+      - 0..*
+      tipo: composicion
+opciones:
+- texto:
+    es: 'Sí: no puede existir sin su álbum'
+    en: 'Yes: it cannot exist without its album'
+  porque:
+    es: Débil habla de la clave, no de poder existir.
+    en: Weak is about the key, not about being able to exist.
+- texto:
+    es: 'Sí: es parte de una composición'
+    en: 'Yes: it is part of a composition'
+  porque:
+    es: Una parte puede tener su propia clave.
+    en: A part can have a key of its own.
+- texto:
+    es: 'No: el rombo tendría que estar junto a Foto'
+    en: 'No: the diamond should be next to Photo'
+  porque:
+    es: 'El rombo está bien: el todo es el álbum.'
+    en: 'The diamond is right: the whole is the album.'
+- texto:
+    es: 'No: muere con su álbum, pero se identifica sola'
+    en: 'No: it dies with its album, but it identifies itself'
+  correcta: true
+  porque:
+    es: Su número no se repite en ningún álbum.
+    en: Its number is not repeated in any album.
+pistas:
+- es: Mira cómo está marcada la clave.
+  en: Look at how the key is marked.
+explicacion:
+  es: Composición y entidad débil suelen ir juntas, pero son dos ideas distintas.
+  en: Composition and weak entity usually go together, but they are two different ideas.

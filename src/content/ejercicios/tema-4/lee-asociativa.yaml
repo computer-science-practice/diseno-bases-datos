@@ -1,0 +1,67 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-asociativa
+- atributo-de-una-relacion
+enunciado:
+  es: ¿Qué dice la caja Voto de este diagrama?
+  en: What does the Vote box in this diagram say?
+figura:
+  diagrama:
+    entidades:
+      vecina:
+        nombre: Vecina|Neighbour
+        en:
+        - 0
+        - 0
+      propuesta:
+        nombre: Propuesta|Proposal
+        en:
+        - 2
+        - 0
+      voto:
+        nombre: Voto|Vote
+        atributos:
+        - sentido|choice
+        en:
+        - 1
+        - 1
+    relaciones:
+    - de: vecina
+      a: propuesta
+      m:
+      - 0..*
+      - 0..*
+      asociativa: voto
+opciones:
+- texto:
+    es: Que cada vecina vota siempre lo mismo
+    en: That each neighbour always votes the same way
+  porque:
+    es: El sentido es de la pareja, no de la vecina.
+    en: The choice belongs to the pair, not to the neighbour.
+- texto:
+    es: Que cada propuesta tiene un solo voto
+    en: That each proposal has a single vote
+  porque:
+    es: Puede estar unida a muchas vecinas.
+    en: It can be joined to many neighbours.
+- texto:
+    es: Que una vecina puede votar dos veces la misma propuesta
+    en: That a neighbour can vote twice on the same proposal
+  porque:
+    es: La pareja no se repite.
+    en: The pair is not repeated.
+- texto:
+    es: Que cada vecina da, como mucho, un sentido a cada propuesta
+    en: That each neighbour gives at most one choice to each proposal
+  correcta: true
+  porque:
+    es: Cada pareja aparece una vez como mucho.
+    en: Each pair appears once at most.
+pistas:
+- es: La caja y la línea son la misma cosa.
+  en: The box and the line are the same thing.
+explicacion:
+  es: Cada enlace entre una vecina y una propuesta es un voto, con su sentido.
+  en: Each link between a neighbour and a proposal is a vote, with its choice.

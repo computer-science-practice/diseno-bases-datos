@@ -1,0 +1,36 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-debil
+- clave-parcial
+enunciado:
+  es: '¿Cómo es la entidad en negrita?
+
+
+    Cada **factura** es de un cliente y tiene un número que no se repite en la empresa.'
+  en: 'What is the entity in bold like?
+
+
+    Each **invoice** belongs to a customer and has a number that is not repeated in the company.'
+opciones:
+- texto:
+    es: 'Débil: necesita la clave de otra'
+    en: 'Weak: it needs the key of another'
+  porque:
+    es: Se identifica sola.
+    en: It identifies itself.
+- texto:
+    es: 'Fuerte: se identifica sola'
+    en: 'Strong: it identifies itself'
+  correcta: true
+  porque:
+    es: No existe sin cliente, pero su número basta para identificarla. Débil habla de la clave.
+    en: It does not exist without a customer, but its number is enough to identify it. Weak is about the
+      key.
+pistas:
+- es: ¿Puede haber dos con la misma clave en sitios distintos?
+  en: Can there be two with the same key in different places?
+explicacion:
+  es: No existe sin cliente, pero su número basta para identificarla. Débil habla de la clave.
+  en: It does not exist without a customer, but its number is enough to identify it. Weak is about the
+    key.
