@@ -1,0 +1,13 @@
+nombre: { es: "Dependencia funcional", en: "Functional dependency" }
+tipo: definicion
+definicion:
+  es: "X → Y: dos filas con los mismos valores en X tienen siempre los mismos valores en Y. Se lee \"X determina Y\"."
+  en: "X → Y: two rows with the same values in X always have the same values in Y. It is read \"X determines Y\"."
+ejemplo:
+  es: "curso → titulo, monitor."
+  en: "course → title, instructor."
+alias: { es: ["determinante"], en: ["determinant"] }
+relacionados: [dependencias-y-datos, dependencia-completa, clausura]
+errores:
+  - es: "Leerla al revés: de curso → titulo no se deduce titulo → curso."
+    en: "Reading it backwards: title → course is not deduced from course → title."

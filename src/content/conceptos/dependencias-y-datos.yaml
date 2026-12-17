@@ -1,0 +1,9 @@
+nombre: { es: "Las dependencias salen de los requisitos", en: "Dependencies come from the requirements" }
+tipo: regla
+definicion:
+  es: "Una dependencia habla de todas las filas posibles. Las filas que hay pueden demostrar que es falsa, pero nunca que es cierta."
+  en: "A dependency is about all the possible rows. The rows there are can prove that it is false, but never that it is true."
+relacionados: [dependencia-funcional]
+errores:
+  - es: "Darla por buena porque se cumple en la tabla de ejemplo."
+    en: "Taking it as valid because it holds in the sample table."

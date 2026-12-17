@@ -1,0 +1,13 @@
+nombre: { es: "Reglas de Armstrong", en: "Armstrong's rules" }
+tipo: regla
+definicion:
+  es: "Reflexividad, aumento y transitividad. Con ellas se deducen todas las dependencias que siguen de unas dadas, y ninguna falsa."
+  en: "Reflexivity, augmentation and transitivity. With them all the dependencies that follow from given ones are deduced, and none that is false."
+ejemplo:
+  es: "De curso → monitor y monitor → sede sale curso → sede."
+  en: "course → base follows from course → instructor and instructor → base."
+alias: { es: ["axiomas de Armstrong", "transitividad de dependencias"], en: ["Armstrong's axioms", "transitivity of dependencies"] }
+relacionados: [clausura, dependencia-trivial]
+errores:
+  - es: "Separar la izquierda: de A, B → C no sale A → C."
+    en: "Splitting the left-hand side: A → C does not follow from A, B → C."

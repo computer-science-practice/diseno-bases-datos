@@ -24,7 +24,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 ## Normalización
 
-9. Dependencias y claves
+9. [Dependencias y claves](tema-9/)
 10. Formas normales
 11. Descomponer sin perder nada
 

@@ -1,0 +1,7 @@
+nombre: { es: "Columna prima", en: "Prime column" }
+tipo: definicion
+definicion:
+  es: "La que forma parte de alguna clave candidata, sea o no la primaria."
+  en: "One that is part of some candidate key, whether or not it is the primary one."
+alias: { es: ["atributo primo"], en: ["prime attribute"] }
+relacionados: [buscar-todas-las-claves, clave-con-dependencias]

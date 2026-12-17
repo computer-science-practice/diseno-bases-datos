@@ -44,7 +44,7 @@ orden.
 
 ### Normalización
 
-9. Dependencias y claves
+9. [Dependencias y claves](temario/tema-9/) · [resumen](resumen/tema-9/)
 10. Formas normales
 11. Descomponer sin perder nada
 

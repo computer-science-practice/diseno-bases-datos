@@ -1,0 +1,9 @@
+nombre: { es: "Buscar todas las claves", en: "Finding all the keys" }
+tipo: metodo
+definicion:
+  es: "Se parte de las columnas que no están a la derecha de ninguna dependencia. Si su clausura no llega, se añaden columnas de una en una, saltando lo que contenga una clave ya encontrada."
+  en: "Start from the columns that are not on the right of any dependency. If their closure is not enough, add columns one at a time, skipping whatever contains a key already found."
+relacionados: [clave-con-dependencias, clausura, columna-prima]
+errores:
+  - es: "Parar en la primera."
+    en: "Stopping at the first one."

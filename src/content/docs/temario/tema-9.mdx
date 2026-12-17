@@ -1,0 +1,207 @@
+---
+title: 'Tema 9. Dependencias y claves'
+description: Qué problemas da una tabla mal repartida, qué es una dependencia funcional, cómo se deducen unas de otras y cómo se calculan la clausura y todas las claves.
+sidebar:
+  label: '9. Dependencias y claves'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La federación apuntaba las inscripciones a sus cursos en una hoja de cálculo. Alguien la ha convertido en una tabla, tal cual:
+
+> Inscripcion(<u>licencia</u>, nombre, <u>curso</u>, titulo, monitor, sede, fecha)
+
+| licencia | nombre | curso | titulo | monitor | sede | fecha |
+|---|---|---|---|---|---|---|
+| 31 | Nuria | C01 | Escalada | Iker | Jaca | 2 mar. |
+| 31 | Nuria | C02 | Nieve | Marta | Vielha | 9 mar. |
+| 45 | Pau | C01 | Escalada | Iker | Jaca | 4 mar. |
+| 52 | Leire | C01 | Escalada | Iker | Jaca | 4 mar. |
+| 52 | Leire | C03 | Orientación | Iker | Jaca | 10 mar. |
+
+La sede es el pueblo donde trabaja el monitor, y la fecha, el día en que se hizo la inscripción. Suponemos que no hay dos monitores con el mismo nombre.
+
+Tiene clave primaria y ningún `NULL`. Y aun así, está mal. Este tema explica cómo demostrarlo, y los dos siguientes, cómo arreglarlo.
+
+## Qué falla
+
+<Explica concepto="anomalias">
+
+La sede de Iker está escrita cuatro veces. La repetición ocupa espacio, pero eso es lo de menos. Lo grave son tres problemas, llamados **anomalías**:
+
+- **De modificación.** Iker se traslada a Biescas. Hay que cambiar cuatro filas. Si se olvida una, la tabla dice dos cosas distintas.
+- **De inserción.** Se prepara el curso C04, aún sin inscritos. No se puede guardar: la licencia es parte de la clave y no admite `NULL`.
+- **De borrado.** Nuria anula su inscripción en C02. Al borrar la fila desaparece también que el curso existe, y que Marta trabaja en Vielha.
+
+Las tres tienen la misma causa: la tabla habla de **varias cosas a la vez**. Montañeros, cursos, monitores e inscripciones.
+
+</Explica>
+
+Con un diagrama de clases no habría pasado: habrían salido cuatro tablas. Pero muchas bases de datos no vienen de un diagrama, sino de una hoja como esta. Y los diagramas también tienen errores.
+
+## Dependencias funcionales
+
+<Explica concepto="dependencia-funcional">
+
+Para decir con exactitud qué se repite hace falta una idea. Un conjunto de columnas Y **depende funcionalmente** de otro X, y se escribe **X → Y**, si dos filas con los mismos valores en X tienen siempre los mismos valores en Y.
+
+Dicho de otra forma: sabiendo X, Y ya está decidido. También se lee "X determina Y". En nuestra tabla:
+
+- licencia → nombre
+- curso → titulo, monitor
+- monitor → sede
+- licencia, curso → fecha
+
+Al revés no tiene por qué cumplirse. titulo → curso es falso: cada año puede haber un curso nuevo de escalada.
+
+Cuando hay varias columnas a la izquierda, cuentan **juntas**. Para saber la fecha hacen falta la licencia y el curso: ninguna de las dos basta sola.
+
+</Explica>
+
+<Explica concepto="dependencias-y-datos">
+
+**Las dependencias salen de los requisitos, no de los datos.** Son una regla sobre todas las filas que pueda llegar a haber, no sobre las que hay hoy.
+
+Mira la tabla: cada vez que la sede es Vielha, la monitora es Marta. Y cada vez que es Jaca, Iker. ¿Se cumple sede → monitor? En esas cinco filas, sí. Pero nadie ha dicho que en cada pueblo haya un solo monitor. Es casualidad.
+
+Los datos solo sirven para lo contrario: **descartar**. Dos filas con el mismo X y distinto Y demuestran que X → Y es falsa. Esta consulta busca monitores con más de una sede:
+
+```sql
+SELECT monitor
+FROM inscripcion
+GROUP BY monitor
+HAVING count(DISTINCT sede) > 1;
+```
+
+Si sale alguno, o la dependencia no existe o hay datos mal escritos. Si no sale ninguno, no se ha demostrado nada.
+
+</Explica>
+
+<Explica concepto="dependencia-trivial">
+
+Una dependencia es **trivial** si lo de la derecha ya está en lo de la izquierda: licencia, curso → curso. Se cumple siempre, en cualquier tabla, y no dice nada. Se dejan fuera de las listas.
+
+</Explica>
+
+<Explica concepto="dependencia-completa">
+
+Una dependencia X → Y es **completa** si no sobra nada a la izquierda: al quitar cualquier columna de X, deja de cumplirse.
+
+- licencia, curso → fecha es completa.
+- licencia, curso → nombre es cierta, pero no completa: con la licencia basta. Se dice que nombre depende **parcialmente** de licencia y curso.
+
+</Explica>
+
+## Deducir unas de otras
+
+De curso → monitor y monitor → sede se deduce curso → sede. Nadie la ha escrito, y se cumple igual.
+
+<Explica concepto="reglas-de-armstrong">
+
+Las **reglas de Armstrong** son tres, y con ellas se deduce todo lo que se puede deducir:
+
+| Regla | Dice que |
+|---|---|
+| Reflexividad | Si Y está contenido en X, entonces X → Y. Son las triviales |
+| Aumento | Si X → Y, entonces X, Z → Y, Z |
+| Transitividad | Si X → Y e Y → Z, entonces X → Z |
+
+Nunca llevan a algo falso, y no se dejan nada. De ellas salen otras que se usan a menudo:
+
+| Regla | Dice que |
+|---|---|
+| Unión | Si X → Y y X → Z, entonces X → Y, Z |
+| Descomposición | Si X → Y, Z, entonces X → Y y X → Z |
+| Pseudotransitividad | Si X → Y e Y, W → Z, entonces X, W → Z |
+
+La unión y la descomposición permiten juntar y separar la **derecha**. La izquierda no se separa nunca: de licencia, curso → fecha no sale licencia → fecha.
+
+</Explica>
+
+<Explica concepto="clausura">
+
+Aplicar las reglas a mano es lento. Hay un método mecánico para saber todo lo que determina un conjunto de columnas X. El resultado es su **clausura**, X⁺:
+
+1. Empieza con las columnas de X.
+2. Busca una dependencia con toda la izquierda dentro de lo que llevas. Añade su derecha.
+3. Repite hasta que no se añada nada.
+
+La clausura de curso:
+
+| Paso | Dependencia | Llevamos |
+|---|---|---|
+| 1 | | curso |
+| 2 | curso → titulo, monitor | curso, titulo, monitor |
+| 3 | monitor → sede | curso, titulo, monitor, sede |
+
+licencia, curso → fecha no se puede usar, porque falta la licencia. Queda curso⁺ = {curso, titulo, monitor, sede}.
+
+Con la clausura se contesta a cualquier pregunta sobre dependencias. **X → Y se deduce si Y está dentro de X⁺.** Así, curso → sede es cierta y curso → fecha no se deduce.
+
+</Explica>
+
+## Calcular las claves
+
+En el tema 2, la clave se elegía pensando en el significado. Con las dependencias se puede **calcular**, y encontrar las que se habían pasado por alto.
+
+<Explica concepto="clave-con-dependencias">
+
+- X es **superclave** si X⁺ contiene todas las columnas.
+- X es **clave candidata** si es superclave y, al quitar cualquiera de sus columnas, deja de serlo.
+
+Para Inscripcion, {licencia, curso}⁺:
+
+| Dependencia | Se añade |
+|---|---|
+| licencia → nombre | nombre |
+| curso → titulo, monitor | titulo, monitor |
+| monitor → sede | sede |
+| licencia, curso → fecha | fecha |
+
+Están todas, así que es superclave. Sola, licencia⁺ = {licencia, nombre}, y curso⁺ ya la hemos visto. Ninguna basta: {licencia, curso} es clave candidata.
+
+</Explica>
+
+<Explica concepto="buscar-todas-las-claves">
+
+¿Hay más? Probar todas las combinaciones es largo. Este orden ahorra mucho. Lo vemos con una tabla sin significado, como las de los exámenes:
+
+> R(A, B, C, D, E), con A → B; B, C → D; D → A
+
+1. **Las columnas que no están a la derecha de ninguna dependencia** van en todas las claves, porque nada las determina. Aquí, C y E.
+2. **Calcula su clausura.** Si ya salen todas, esa es la única clave. {C, E}⁺ = {C, E}. No llega.
+3. **Añade una columna** de las que faltan, y prueba:
+
+| Conjunto | Clausura | ¿Clave? |
+|---|---|---|
+| A, C, E | A → B; B, C → D. Están todas | Sí |
+| B, C, E | B, C → D; D → A. Están todas | Sí |
+| C, D, E | D → A; A → B. Están todas | Sí |
+
+4. **Si alguna no llega**, añádele otra columna y repite. No pruebes los conjuntos que contienen una clave ya encontrada: les sobraría algo.
+
+Hay tres claves candidatas. Y no puede haber más, porque cualquier otra tendría que llevar C, E y alguna de las otras tres.
+
+Para el paso 3 hay un atajo: las columnas que están a la derecha de alguna dependencia y nunca a la izquierda no están en ninguna clave. En Inscripcion son nombre, titulo, sede y fecha.
+
+</Explica>
+
+<Explica concepto="columna-prima">
+
+Una columna es **prima** si está en **alguna** clave candidata, no solo en la primaria. En Inscripcion, licencia y curso. En la tabla R, las cinco.
+
+Hará falta en el tema siguiente. Por eso importa encontrar todas las claves: si falta una, alguna columna parecerá no prima sin serlo.
+
+</Explica>
+
+Ahora se puede decir qué está mal en Inscripcion. Hay dependencias, como monitor → sede, cuya izquierda **no es clave**. Como el monitor no es clave, puede estar en muchas filas, y en todas repite su sede. Eso es lo que miden las formas normales.
+
+## Para practicar
+
+1. En una tabla Venta(tique, producto, precioUnidad, cantidad, tienda, ciudad), cada tique es de una tienda y lleva varios productos, con una cantidad de cada uno. El precio de un producto es igual en todas las tiendas. Escribe las dependencias.
+2. Calcula la clave o claves de Venta.
+3. Pon un ejemplo de cada anomalía en Venta.
+4. En R(A, B, C, D), con A, B → C; C → D; D → A, encuentra todas las claves candidatas.
+5. ¿Se deduce A → D de A → B, C y B, C → D? Hazlo con la clausura.
+6. En una tabla con 200 filas no hay dos con el mismo apellido y distinta ciudad. ¿Qué se puede decir de apellido → ciudad?

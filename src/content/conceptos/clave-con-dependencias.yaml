@@ -1,0 +1,6 @@
+nombre: { es: "Clave según las dependencias", en: "Key according to the dependencies" }
+tipo: regla
+definicion:
+  es: "X es superclave si X⁺ contiene todas las columnas. Es clave candidata si además no le sobra ninguna."
+  en: "X is a superkey if X⁺ contains all the columns. It is a candidate key if, in addition, none of them is superfluous."
+relacionados: [clausura, clave-candidata, buscar-todas-las-claves]

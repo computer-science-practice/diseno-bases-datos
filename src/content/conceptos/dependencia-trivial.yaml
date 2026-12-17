@@ -1,0 +1,9 @@
+nombre: { es: "Dependencia trivial", en: "Trivial dependency" }
+tipo: definicion
+definicion:
+  es: "La que tiene la derecha contenida en la izquierda. Se cumple siempre."
+  en: "One whose right-hand side is contained in its left-hand side. It always holds."
+ejemplo:
+  es: "licencia, curso → curso."
+  en: "licence, course → course."
+relacionados: [dependencia-funcional, reglas-de-armstrong]

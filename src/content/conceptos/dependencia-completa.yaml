@@ -1,0 +1,10 @@
+nombre: { es: "Dependencia completa", en: "Full dependency" }
+tipo: definicion
+definicion:
+  es: "X → Y es completa si al quitar cualquier columna de X deja de cumplirse. Si no, es parcial."
+  en: "X → Y is full if it no longer holds when any column of X is removed. Otherwise, it is partial."
+ejemplo:
+  es: "licencia, curso → nombre es parcial, porque basta la licencia."
+  en: "licence, course → name is partial, because the licence is enough."
+alias: { es: ["dependencia parcial"], en: ["partial dependency"] }
+relacionados: [dependencia-funcional, clave-con-dependencias]

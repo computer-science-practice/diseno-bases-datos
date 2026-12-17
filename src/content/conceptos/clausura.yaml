@@ -1,0 +1,7 @@
+nombre: { es: "Clausura de un conjunto de columnas", en: "Closure of a set of columns" }
+tipo: metodo
+definicion:
+  es: "X⁺ son todas las columnas que determina X. Se empieza con X y se añade la derecha de cada dependencia que tenga toda su izquierda dentro, hasta que no entre nada más."
+  en: "X⁺ is all the columns that X determines. Start with X and add the right-hand side of each dependency whose whole left-hand side is in, until nothing else goes in."
+alias: { es: ["clausura transitiva", "cierre"], en: ["attribute closure"] }
+relacionados: [dependencia-funcional, clave-con-dependencias, reglas-de-armstrong]

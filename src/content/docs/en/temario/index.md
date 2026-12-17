@@ -24,7 +24,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## Normalisation
 
-9. Dependencies and keys
+9. [Dependencies and keys](tema-9/)
 10. Normal forms
 11. Decomposing without losing anything
 

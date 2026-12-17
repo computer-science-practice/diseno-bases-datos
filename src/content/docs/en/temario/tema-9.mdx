@@ -1,0 +1,207 @@
+---
+title: 'Topic 9. Dependencies and keys'
+description: What problems a badly divided table causes, what a functional dependency is, how some are deduced from others and how to calculate the closure and all the keys.
+sidebar:
+  label: '9. Dependencies and keys'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The federation used to write down the enrolments in its courses in a spreadsheet. Somebody has turned it into a table, just as it was:
+
+> Enrolment(<u>licence</u>, name, <u>course</u>, title, instructor, base, date)
+
+| licence | name | course | title | instructor | base | date |
+|---|---|---|---|---|---|---|
+| 31 | Nuria | C01 | Climbing | Iker | Jaca | 2 Mar |
+| 31 | Nuria | C02 | Snow | Marta | Vielha | 9 Mar |
+| 45 | Pau | C01 | Climbing | Iker | Jaca | 4 Mar |
+| 52 | Leire | C01 | Climbing | Iker | Jaca | 4 Mar |
+| 52 | Leire | C03 | Navigation | Iker | Jaca | 10 Mar |
+
+The base is the town where the instructor works, and the date, the day on which the enrolment was made. We assume that no two instructors have the same name.
+
+It has a primary key and not a single `NULL`. And even so, it is wrong. This topic explains how to prove it, and the next two, how to fix it.
+
+## What goes wrong
+
+<Explica concepto="anomalias">
+
+Iker's base is written four times. The repetition takes up space, but that is the least of it. What is serious is three problems, called **anomalies**:
+
+- **Update anomaly.** Iker moves to Biescas. Four rows have to be changed. If one is forgotten, the table says two different things.
+- **Insertion anomaly.** Course C04 is being prepared, with nobody enrolled yet. It cannot be stored: the licence is part of the key and does not admit `NULL`.
+- **Deletion anomaly.** Nuria cancels her enrolment in C02. Deleting the row also removes the fact that the course exists, and that Marta works in Vielha.
+
+All three have the same cause: the table talks about **several things at once**. Hikers, courses, instructors and enrolments.
+
+</Explica>
+
+With a class diagram it would not have happened: four tables would have come out. But many databases do not come from a diagram, but from a spreadsheet like this one. And diagrams have mistakes too.
+
+## Functional dependencies
+
+<Explica concepto="dependencia-funcional">
+
+To say exactly what is repeated, one idea is needed. A set of columns Y **depends functionally** on another one X, written **X → Y**, if two rows with the same values in X always have the same values in Y.
+
+In other words: knowing X, Y is already decided. It is also read "X determines Y". In our table:
+
+- licence → name
+- course → title, instructor
+- instructor → base
+- licence, course → date
+
+The other way round need not hold. title → course is false: every year there may be a new climbing course.
+
+When there are several columns on the left, they count **together**. To know the date you need the licence and the course: neither of them is enough on its own.
+
+</Explica>
+
+<Explica concepto="dependencias-y-datos">
+
+**Dependencies come from the requirements, not from the data.** They are a rule about all the rows there may ever be, not about those there are today.
+
+Look at the table: every time the base is Vielha, the instructor is Marta. And every time it is Jaca, Iker. Does base → instructor hold? In those five rows, yes. But nobody has said that there is a single instructor in each town. It is a coincidence.
+
+Data are only good for the opposite: **ruling out**. Two rows with the same X and different Y prove that X → Y is false. This query looks for instructors with more than one base:
+
+```sql
+SELECT instructor
+FROM enrolment
+GROUP BY instructor
+HAVING count(DISTINCT base) > 1;
+```
+
+If any comes out, either the dependency does not exist or there are badly written data. If none comes out, nothing has been proved.
+
+</Explica>
+
+<Explica concepto="dependencia-trivial">
+
+A dependency is **trivial** if the right-hand side is already in the left-hand side: licence, course → course. It always holds, in any table, and says nothing. They are left out of the lists.
+
+</Explica>
+
+<Explica concepto="dependencia-completa">
+
+A dependency X → Y is **full** if nothing is superfluous on the left: when any column of X is removed, it no longer holds.
+
+- licence, course → date is full.
+- licence, course → name is true, but not full: the licence is enough. We say that name depends **partially** on licence and course.
+
+</Explica>
+
+## Deducing some from others
+
+From course → instructor and instructor → base we deduce course → base. Nobody has written it, and it holds all the same.
+
+<Explica concepto="reglas-de-armstrong">
+
+**Armstrong's rules** are three, and with them everything that can be deduced is deduced:
+
+| Rule | It says that |
+|---|---|
+| Reflexivity | If Y is contained in X, then X → Y. These are the trivial ones |
+| Augmentation | If X → Y, then X, Z → Y, Z |
+| Transitivity | If X → Y and Y → Z, then X → Z |
+
+They never lead to anything false, and they leave nothing out. From them come others that are often used:
+
+| Rule | It says that |
+|---|---|
+| Union | If X → Y and X → Z, then X → Y, Z |
+| Decomposition | If X → Y, Z, then X → Y and X → Z |
+| Pseudotransitivity | If X → Y and Y, W → Z, then X, W → Z |
+
+Union and decomposition let you join and split the **right-hand side**. The left-hand side is never split: licence → date does not follow from licence, course → date.
+
+</Explica>
+
+<Explica concepto="clausura">
+
+Applying the rules by hand is slow. There is a mechanical method to find out everything a set of columns X determines. The result is its **closure**, X⁺:
+
+1. Start with the columns of X.
+2. Look for a dependency whose whole left-hand side is within what you have. Add its right-hand side.
+3. Repeat until nothing is added.
+
+The closure of course:
+
+| Step | Dependency | We have |
+|---|---|---|
+| 1 | | course |
+| 2 | course → title, instructor | course, title, instructor |
+| 3 | instructor → base | course, title, instructor, base |
+
+licence, course → date cannot be used, because the licence is missing. We are left with course⁺ = {course, title, instructor, base}.
+
+The closure answers any question about dependencies. **X → Y is deduced if Y is within X⁺.** So course → base is true and course → date is not deduced.
+
+</Explica>
+
+## Calculating the keys
+
+In topic 2, the key was chosen by thinking about the meaning. With dependencies it can be **calculated**, and those that had been overlooked can be found.
+
+<Explica concepto="clave-con-dependencias">
+
+- X is a **superkey** if X⁺ contains all the columns.
+- X is a **candidate key** if it is a superkey and, when any of its columns is removed, it no longer is.
+
+For Enrolment, {licence, course}⁺:
+
+| Dependency | Added |
+|---|---|
+| licence → name | name |
+| course → title, instructor | title, instructor |
+| instructor → base | base |
+| licence, course → date | date |
+
+They are all there, so it is a superkey. On its own, licence⁺ = {licence, name}, and we have already seen course⁺. Neither is enough: {licence, course} is a candidate key.
+
+</Explica>
+
+<Explica concepto="buscar-todas-las-claves">
+
+Are there more? Trying all the combinations takes long. This order saves a lot. We see it with a table without meaning, like those in exams:
+
+> R(A, B, C, D, E), with A → B; B, C → D; D → A
+
+1. **The columns that are not on the right of any dependency** go in all the keys, because nothing determines them. Here, C and E.
+2. **Calculate their closure.** If all the columns already come out, that is the only key. {C, E}⁺ = {C, E}. Not enough.
+3. **Add one column** of those missing, and try:
+
+| Set | Closure | Key? |
+|---|---|---|
+| A, C, E | A → B; B, C → D. All there | Yes |
+| B, C, E | B, C → D; D → A. All there | Yes |
+| C, D, E | D → A; A → B. All there | Yes |
+
+4. **If any is not enough**, add another column to it and repeat. Do not try the sets that contain a key already found: something in them would be superfluous.
+
+There are three candidate keys. And there cannot be more, because any other would have to include C, E and one of the other three.
+
+There is a shortcut for step 3: the columns that are on the right of some dependency and never on the left are not in any key. In Enrolment they are name, title, base and date.
+
+</Explica>
+
+<Explica concepto="columna-prima">
+
+A column is **prime** if it is in **some** candidate key, not only in the primary one. In Enrolment, licence and course. In table R, all five.
+
+It will be needed in the next topic. That is why finding all the keys matters: if one is missing, some column will look non-prime when it is prime.
+
+</Explica>
+
+Now we can say what is wrong with Enrolment. There are dependencies, such as instructor → base, whose left-hand side **is not a key**. As the instructor is not a key, it can be in many rows, and in all of them it repeats its base. That is what normal forms measure.
+
+## To practise
+
+1. In a table Sale(receipt, product, unitPrice, quantity, shop, city), each receipt belongs to one shop and has several products, with a quantity of each. The price of a product is the same in all the shops. Write the dependencies.
+2. Calculate the key or keys of Sale.
+3. Give an example of each anomaly in Sale.
+4. In R(A, B, C, D), with A, B → C; C → D; D → A, find all the candidate keys.
+5. Is A → D deduced from A → B, C and B, C → D? Do it with the closure.
+6. In a table with 200 rows there are no two with the same surname and a different city. What can be said about surname → city?

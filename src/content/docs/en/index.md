@@ -44,7 +44,7 @@ order.
 
 ### Normalisation
 
-9. Dependencies and keys
+9. [Dependencies and keys](temario/tema-9/) · [summary](resumen/tema-9/)
 10. Normal forms
 11. Decomposing without losing anything
 

@@ -24,7 +24,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Normalización
 
-9. Dependencias y claves
+9. [Dependencias y claves](tema-9/)
 10. Formas normales
 11. Descomponer sin perder nada
 

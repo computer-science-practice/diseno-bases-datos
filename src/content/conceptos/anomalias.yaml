@@ -1,0 +1,9 @@
+nombre: { es: "Anomalías", en: "Anomalies" }
+tipo: definicion
+definicion:
+  es: "Problemas de una tabla que habla de varias cosas a la vez. De modificación: hay que cambiar lo mismo en muchas filas. De inserción: algo no se puede guardar sin otra cosa. De borrado: al quitar una fila se pierde otro dato."
+  en: "Problems of a table that talks about several things at once. Update: the same thing has to be changed in many rows. Insertion: something cannot be stored without something else. Deletion: removing a row loses another piece of data."
+ejemplo:
+  es: "No poder guardar un curso hasta que haya un inscrito."
+  en: "Not being able to store a course until somebody is enrolled."
+relacionados: [dependencia-funcional]
