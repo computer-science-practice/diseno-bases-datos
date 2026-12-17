@@ -1,0 +1,421 @@
+---
+// Respuesta de un ejercicio de construir un diagrama: qué es cada palabra del enunciado y cómo se unen las
+// entidades, con listas desplegables. El diagrama se dibuja solo. Corrige `src/constructor/diagrama.js`.
+import { comoRespuesta, dibujo, MULTIPLICIDADES } from '../../constructor/diagrama.js';
+import { drawDiagram } from '../../uml/dibujar.js';
+import { pick } from '../../uml/medir.js';
+import '../../styles/figuras.css';
+
+interface Props {
+	exercise: any;
+	lang: 'es' | 'en';
+	id: string;
+}
+
+const { exercise, lang, id } = Astro.props;
+const t = (key: string) => Astro.locals.t(`dbd.constructor.${key}` as any) as string;
+const { palabras, solucion, alternativas, dado, composicion } = exercise;
+const datos = { palabras, solucion, alternativas, dado, composicion };
+const conRelaciones = Boolean(solucion.relaciones);
+const texto = (p: string) => pick(palabras[p], lang);
+const motivos = ['sin-decidir', 'a-medias', 'es-entidad', 'no-es-entidad', 'falta', 'sobra', 'dueno', 'clave', 'falta-relacion', 'sobra-relacion', 'composicion', 'multiplicidad'];
+const mensajes = Object.fromEntries(motivos.map((m) => [m, t(`motivo.${m}`)]));
+const textos = { atributo: t('atributo-de'), relacion: t('relacion'), quitar: t('quitar') };
+// Con las entidades dadas, el dibujo ya empieza con ellas.
+const inicial = dado ? drawDiagram(dibujo(exercise, { ...comoRespuesta(exercise), relaciones: [] }), lang).svg : '';
+const entidades = Object.keys(solucion.entidades);
+---
+
+<dbd-constructor
+	class="dbd-cons not-content"
+	data-csp-answer
+	data-ejercicio={JSON.stringify(datos)}
+	data-mensajes={JSON.stringify(mensajes)}
+	data-textos={JSON.stringify(textos)}
+	data-lang={lang}
+>
+	{
+		!dado && (
+			<div class="dbd-cons-palabras">
+				<p class="dbd-cons-titulo">{t('palabras')}</p>
+				<ul>
+					{Object.keys(palabras).map((p) => (
+						<li data-palabra={p}>
+							<label class="dbd-cons-palabra" for={`${id}-${p}`}>{texto(p)}</label>
+							<select id={`${id}-${p}`} data-que>
+								<option value="">{t('elige')}</option>
+								<option value="entidad">{t('entidad')}</option>
+								<option value="nada">{t('nada')}</option>
+							</select>
+							<label class="dbd-cons-clave" hidden>
+								<input type="checkbox" aria-label={`${t('clave')}: ${texto(p)}`} />
+								<span>{t('clave')}</span>
+							</label>
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+	{
+		conRelaciones && (
+			<div class="dbd-cons-relaciones">
+				<p class="dbd-cons-titulo">{t('relaciones')}</p>
+				<div data-filas>
+					<fieldset>
+						<legend>{t('relacion').replace('{n}', '1')}</legend>
+						{['de', 'a'].map((lado, i) => (
+							<>
+								{i > 0 && (
+									<span class="dbd-cons-linea" aria-hidden="true">
+										—
+									</span>
+								)}
+								<span class="dbd-cons-extremo">
+									{[
+										<select data-campo={lado} aria-label={t(`entidad-${i + 1}`)}>
+											<option value="">{t('elige-entidad')}</option>
+											{dado && entidades.map((e) => <option value={e}>{texto(e)}</option>)}
+										</select>,
+										<select data-campo={`m${i}`} aria-label={t(`multiplicidad-${i + 1}`)}>
+											<option value="">{t('cuantos')}</option>
+											{MULTIPLICIDADES.map((m) => (
+												<option value={m}>{m}</option>
+											))}
+										</select>,
+									][i ? 'reverse' : 'slice']()}
+								</span>
+							</>
+						))}
+						{composicion && (
+							<label class="dbd-cons-todo">
+								<input type="checkbox" data-campo="composicion" />
+								<span>{t('composicion')}</span>
+							</label>
+						)}
+					</fieldset>
+				</div>
+				<button type="button" class="dbd-cons-boton" data-anadir>
+					{t('anadir')}
+				</button>
+			</div>
+		)
+	}
+	<div class="dbd-cons-dibujo" tabindex="0" role="group" aria-label={t('dibujo')} hidden={!dado} set:html={inicial} />
+	<p class="dbd-cons-resultado" aria-live="polite"></p>
+</dbd-constructor>
+
+<script>
+	import { comoRespuesta, corregir, dibujo } from '../../constructor/diagrama.js';
+	import { drawDiagram } from '../../uml/dibujar.js';
+	import { pick } from '../../uml/medir.js';
+
+	type Papel = { es: string; clave?: boolean };
+	type Relacion = { de: string; a: string; m: string[]; composicion?: boolean };
+
+	class Constructor extends HTMLElement {
+		ejercicio = JSON.parse(this.dataset.ejercicio ?? '{}');
+		mensajes: Record<string, string> = JSON.parse(this.dataset.mensajes ?? '{}');
+		textos: Record<string, string> = JSON.parse(this.dataset.textos ?? '{}');
+		lang = this.dataset.lang as 'es' | 'en';
+		resultado = this.querySelector('.dbd-cons-resultado') as HTMLElement;
+		lienzo = this.querySelector('.dbd-cons-dibujo') as HTMLElement;
+		lista = this.querySelector('[data-filas]');
+
+		connectedCallback() {
+			this.addEventListener('input', () => this.actualiza());
+			this.querySelector('[data-anadir]')?.addEventListener('click', () => {
+				this.anade().querySelector('select')?.focus();
+				this.cambia();
+			});
+		}
+
+		texto(palabra: string) {
+			return pick(this.ejercicio.palabras[palabra] ?? palabra, this.lang);
+		}
+
+		get palabras() {
+			return [...this.querySelectorAll<HTMLElement>('[data-palabra]')].map((li) => ({
+				id: li.dataset.palabra as string,
+				que: li.querySelector('select') as HTMLSelectElement,
+				clave: li.querySelector('input') as HTMLInputElement,
+			}));
+		}
+
+		get filas() {
+			return [...(this.lista?.children ?? [])] as HTMLElement[];
+		}
+
+		campo<T extends HTMLElement = HTMLSelectElement>(fila: Element, nombre: string) {
+			return fila.querySelector<T>(`[data-campo="${nombre}"]`);
+		}
+
+		get respuesta() {
+			const { dado } = this.ejercicio;
+			const palabras: Record<string, Papel> = dado
+				? comoRespuesta(this.ejercicio).palabras
+				: Object.fromEntries(this.palabras.map(({ id, que, clave }) => [id, { es: que.value, clave: clave.checked }]));
+			const relaciones: Relacion[] = this.filas.map((fila) => ({
+				de: this.campo(fila, 'de')?.value ?? '',
+				a: this.campo(fila, 'a')?.value ?? '',
+				m: [this.campo(fila, 'm0')?.value ?? '', this.campo(fila, 'm1')?.value ?? ''],
+				composicion: this.campo<HTMLInputElement>(fila, 'composicion')?.checked ?? false,
+			}));
+			return { palabras, relaciones };
+		}
+
+		/** Las listas solo ofrecen las entidades que hay marcadas en cada momento. */
+		opciones() {
+			if (this.ejercicio.dado) return;
+			const entidades = this.palabras.filter((p) => p.que.value === 'entidad').map((p) => p.id);
+			const pon = (lista: HTMLSelectElement, ids: string[], texto: (id: string) => string) => {
+				const antes = lista.value;
+				for (const vieja of lista.querySelectorAll('[data-entidad]')) vieja.remove();
+				for (const id of ids) {
+					const opcion = new Option(texto(id), id);
+					opcion.dataset.entidad = '';
+					lista.append(opcion);
+				}
+				lista.value = antes;
+				if (lista.selectedIndex < 0) lista.value = '';
+			};
+			for (const { id, que, clave } of this.palabras) {
+				pon(que, entidades.filter((e) => e !== id), (e) => this.textos.atributo.replace('{entidad}', this.texto(e)));
+				const atributo = Boolean(que.value) && que.value !== 'entidad' && que.value !== 'nada';
+				(clave.parentElement as HTMLElement).hidden = !atributo;
+				if (!atributo) clave.checked = false;
+			}
+			for (const fila of this.filas) for (const lado of ['de', 'a']) pon(this.campo(fila, lado) as HTMLSelectElement, entidades, (e) => this.texto(e));
+		}
+
+		actualiza() {
+			this.opciones();
+			this.dibuja();
+			this.resultado.textContent = '';
+		}
+
+		dibuja() {
+			const diagrama = dibujo(this.ejercicio, this.respuesta);
+			this.lienzo.hidden = !diagrama;
+			this.lienzo.innerHTML = diagrama ? drawDiagram(diagrama, this.lang).svg : '';
+		}
+
+		/** Una relación nueva, vacía, con su botón para quitarla. */
+		anade() {
+			const fila = this.filas[0].cloneNode(true) as HTMLElement;
+			for (const lista of fila.querySelectorAll('select')) lista.value = '';
+			for (const casilla of fila.querySelectorAll('input')) casilla.checked = false;
+			const quitar = document.createElement('button');
+			quitar.type = 'button';
+			quitar.className = 'dbd-cons-boton';
+			quitar.addEventListener('click', () => {
+				fila.previousElementSibling?.querySelector('select')?.focus();
+				fila.remove();
+				this.numera();
+				this.cambia();
+			});
+			fila.append(quitar);
+			this.lista?.append(fila);
+			this.numera();
+			return fila;
+		}
+
+		numera() {
+			this.filas.forEach((fila, i) => {
+				const nombre = this.textos.relacion.replace('{n}', String(i + 1));
+				(fila.querySelector('legend') as HTMLElement).textContent = nombre;
+				const quitar = fila.querySelector('button');
+				if (quitar) {
+					quitar.textContent = this.textos.quitar;
+					quitar.setAttribute('aria-label', `${this.textos.quitar}: ${nombre}`);
+				}
+			});
+		}
+
+		/** Añadir o quitar una relación también cambia la respuesta. */
+		cambia() {
+			this.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+
+		check() {
+			const correccion = corregir(this.ejercicio, this.respuesta);
+			if (!correccion) return null;
+			const [a = '', b = ''] = (correccion.detalle ?? []).map((x) => this.texto(x));
+			this.resultado.textContent = (this.mensajes[correccion.motivo ?? ''] ?? '').replace('{a}', a).replace('{b}', b);
+			return { correct: correccion.correcta, score: correccion.nota };
+		}
+
+		reveal() {
+			const bien = comoRespuesta(this.ejercicio);
+			// Dos vueltas: hasta que no están las entidades, las listas no ofrecen sus atributos.
+			for (const p of this.palabras) p.que.value = bien.palabras[p.id].es === 'entidad' ? 'entidad' : '';
+			this.opciones();
+			for (const p of this.palabras) {
+				p.que.value = bien.palabras[p.id].es;
+				p.clave.checked = Boolean(bien.palabras[p.id].clave);
+			}
+			for (const fila of this.filas.slice(1)) fila.remove();
+			bien.relaciones.forEach((r, i) => {
+				const fila = i ? this.anade() : this.filas[0];
+				for (const [campo, valor] of Object.entries({ de: r.de, a: r.a, m0: r.m[0], m1: r.m[1] })) (this.campo(fila, campo) as HTMLSelectElement).value = valor;
+				const todo = this.campo<HTMLInputElement>(fila, 'composicion');
+				if (todo) todo.checked = Boolean(r.composicion);
+			});
+			this.actualiza();
+		}
+	}
+
+	if (!customElements.get('dbd-constructor')) customElements.define('dbd-constructor', Constructor);
+</script>
+
+<style>
+	@layer starlight.components {
+		.dbd-cons,
+		.dbd-cons-relaciones,
+		.dbd-cons-relaciones [data-filas] {
+			display: grid;
+			gap: 0.75rem;
+			min-width: 0;
+		}
+
+		.dbd-cons {
+			margin-top: 1rem;
+			color: var(--sl-color-white);
+		}
+
+		.dbd-cons-titulo,
+		.dbd-cons-resultado {
+			margin: 0;
+		}
+
+		.dbd-cons-titulo {
+			font-weight: 600;
+		}
+
+		.dbd-cons-palabras ul {
+			margin: 0.375rem 0 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.dbd-cons-palabras li {
+			display: grid;
+			grid-template-columns: minmax(6rem, 1fr) minmax(0, 13rem) 5rem;
+			align-items: center;
+			gap: 0.25rem 0.625rem;
+			min-height: 2.75rem;
+			border-top: 1px solid var(--sl-color-gray-5);
+		}
+
+		.dbd-cons-palabra {
+			overflow-wrap: anywhere;
+		}
+
+		/* En el móvil, la lista va debajo de la palabra, para que se lea entera. */
+		@media (max-width: 30rem) {
+			.dbd-cons-palabras li {
+				grid-template-columns: minmax(0, 1fr) auto;
+				padding-block: 0.5rem;
+			}
+
+			.dbd-cons-palabras select {
+				grid-row: 2;
+				grid-column: 1 / -1;
+			}
+		}
+
+		.dbd-cons select {
+			width: 100%;
+			padding: 0.25rem 0.375rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			background: var(--sl-color-bg);
+			color: var(--sl-color-white);
+			font: inherit;
+		}
+
+		.dbd-cons select:focus-visible {
+			outline: 2px solid var(--sl-color-text-accent);
+			outline-offset: 1px;
+		}
+
+		.dbd-cons-clave:not([hidden]),
+		.dbd-cons-todo {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.375rem;
+			cursor: pointer;
+		}
+
+		.dbd-cons input {
+			margin: 0;
+			accent-color: var(--sl-color-text-accent);
+		}
+
+		.dbd-cons fieldset {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem 0.625rem;
+			min-width: 0;
+			margin: 0;
+			padding: 0.5rem 0.75rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+		}
+
+		.dbd-cons legend {
+			padding-inline: 0.25rem;
+			font-size: var(--sl-text-sm);
+			font-weight: 600;
+		}
+
+		.dbd-cons-extremo {
+			display: inline-flex;
+			gap: 0.375rem;
+		}
+
+		.dbd-cons-extremo select {
+			width: auto;
+			max-width: 11rem;
+		}
+
+		.dbd-cons-dibujo {
+			overflow-x: auto;
+			padding: 0.5rem;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.5rem;
+		}
+
+		.dbd-cons-dibujo :global(svg) {
+			display: block;
+			max-width: none;
+			margin-inline: auto;
+			font-family: var(--__sl-font, system-ui, sans-serif);
+		}
+
+		:global(.dbd-cons-boton) {
+			justify-self: start;
+			padding: 0.25rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.375rem;
+			background: none;
+			font: inherit;
+			font-size: var(--sl-text-sm);
+			color: var(--sl-color-white);
+			cursor: pointer;
+		}
+
+		:global(.dbd-cons-boton:hover) {
+			border-color: var(--sl-color-text-accent);
+		}
+
+		.dbd-cons-resultado {
+			color: var(--sl-color-red-high);
+		}
+
+		.dbd-cons-resultado:empty {
+			display: none;
+		}
+	}
+</style>

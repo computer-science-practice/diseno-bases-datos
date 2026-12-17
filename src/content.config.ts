@@ -10,6 +10,7 @@ import {
 	topicSchema,
 	topicsLoader,
 } from '@computer-science-practice/toolkit/exercises';
+import { diagrama } from './exercises/diagrama.js';
 import { normalizacion } from './exercises/normalizacion.js';
 
 // Los textos de un diagrama van en los dos idiomas, "español|inglés"; sin barra, valen para los dos.
@@ -55,8 +56,8 @@ export const collections = {
 	diagramas: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/diagramas' }), schema: diagramSchema }),
 	// Árboles de índices y de consultas: src/content/arboles/<tema>/<nombre>.yaml.
 	arboles: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/arboles' }), schema: treeSchema }),
-	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/. Además de los tipos comunes, los de normalización.
-	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([normalizacion]) }),
+	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/. Además de los tipos comunes, los de construir un diagrama y los de normalización.
+	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema([diagrama, normalizacion]) }),
 	// Configuración de cada tema (cuántos ejercicios de cada nivel se sortean): src/content/temas/.
 	temas: defineCollection({ loader: topicsLoader(), schema: topicSchema }),
 };
