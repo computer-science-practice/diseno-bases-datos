@@ -16,8 +16,8 @@ Web: https://computer-science-practice.github.io/diseno-bases-datos/
 | Resumen | Versión condensada de cada tema, para repasar. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los temas se publican uno a
-uno.
+Todo está en español y en inglés. El español es la versión de referencia. Los ejercicios y los
+exámenes están en preparación.
 
 ## Temario
 

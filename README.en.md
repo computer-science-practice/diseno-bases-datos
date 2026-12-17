@@ -16,8 +16,8 @@ Website: https://computer-science-practice.github.io/diseno-bases-datos/en/
 | Summary | A condensed version of each topic, for revision. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
-time.
+Everything is in Spanish and English. Spanish is the reference version. Exercises and
+exams are in preparation.
 
 ## Syllabus
 

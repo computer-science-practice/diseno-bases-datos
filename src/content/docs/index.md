@@ -23,7 +23,7 @@ guía docente de tu asignatura.
 - **Resumen**: cada tema en una página, para repasar.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-Los temas se publican uno a uno. Cada uno se apoya en los anteriores, así que lo mejor es seguir el
+El temario está completo; los ejercicios, en preparación. Cada tema se apoya en los anteriores, así que lo mejor es seguir el
 orden.
 
 ## Los temas

@@ -23,7 +23,7 @@ compare it with the syllabus of your own course.
 - **Summary**: each topic on one page, for revision.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-Topics are published one at a time. Each one builds on the previous ones, so it is best to follow the
+The syllabus is complete; the exercises are in preparation. Each topic builds on the previous ones, so it is best to follow the
 order.
 
 ## The topics
