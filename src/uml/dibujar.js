@@ -157,6 +157,7 @@ export function drawDiagram(diagram, lang) {
 			const up = a.y - 26;
 			const side = a.y + Math.min(40, a.h - 12);
 			line([[right - 34, a.y], [right - 34, up], [out, up], [out, side], [right, side]]);
+			maxX = Math.max(maxX, out);
 			label(e.ma, right - 40, a.y - 8, 'end');
 			label(e.mb, right + 7, side + 17);
 			label(e.ra, right - 26, up + 16);

@@ -23,3 +23,9 @@ test('entre dos cajas de la misma fila cabe el nombre de la relación', () => {
 	const long = { ...shop, relaciones: [{ ...shop.relaciones[0], nombre: 'ha comprado alguna vez en la tienda' }] };
 	assert.ok(drawDiagram(long, 'es').width > drawDiagram(shop, 'es').width + 100);
 });
+
+test('el lazo de una relación de una entidad consigo misma no se corta', () => {
+	const solo = { entidades: { empleado: { nombre: 'Empleado', en: [0, 0] } } };
+	const jefe = { ...solo, relaciones: [{ de: 'empleado', a: 'empleado', m: ['0..1', '0..*'] }] };
+	assert.ok(drawDiagram(jefe, 'es').width >= drawDiagram(solo, 'es').width + 46);
+});
