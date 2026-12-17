@@ -32,4 +32,4 @@ A condensed version of each topic, for revision.
 
 12. [Tables and indexes](tema-12/)
 13. [How a query is executed](tema-13/)
-14. Views and permissions
+14. [Views and permissions](tema-14/)

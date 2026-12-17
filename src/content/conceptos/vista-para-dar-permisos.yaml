@@ -1,0 +1,6 @@
+nombre: { es: "Vista para dar permisos", en: "View for giving permissions" }
+tipo: metodo
+definicion:
+  es: "Se da permiso sobre una vista que enseña solo algunas filas o columnas, y ninguno sobre la tabla. La vista lee la tabla con los permisos de su dueño."
+  en: "Permission is given on a view that shows only some rows or columns, and none on the table. The view reads the table with the permissions of its owner."
+relacionados: [vista, grant-y-revoke, minimo-privilegio]

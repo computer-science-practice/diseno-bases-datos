@@ -1,0 +1,257 @@
+---
+title: 'Tema 14. Vistas y permisos'
+description: Qué es una vista, cuáles se pueden modificar, las vistas materializadas y cómo decidir quién puede hacer qué con los roles y los permisos.
+sidebar:
+  label: '14. Vistas y permisos'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El esquema está hecho y va rápido. Queda decidir qué ve cada uno. Al guarda le interesan las reservas de su refugio; a la federación, los totales; y las opiniones se publican sin el nombre de quien las escribe.
+
+Partimos de dos tablas:
+
+```sql
+CREATE TABLE refugio (
+  codigo   char(4) PRIMARY KEY,
+  nombre   varchar(60) NOT NULL UNIQUE,
+  valle    varchar(60) NOT NULL,
+  altitud  integer NOT NULL CHECK (altitud > 0)
+);
+
+CREATE TABLE reserva (
+  numero    integer PRIMARY KEY,
+  refugio   char(4) NOT NULL REFERENCES refugio (codigo),
+  licencia  integer NOT NULL,
+  entrada   date NOT NULL,
+  personas  integer NOT NULL CHECK (personas > 0)
+);
+```
+
+## Vistas
+
+<Explica concepto="vista">
+
+Una **vista** es una consulta con nombre, que se usa como si fuera una tabla:
+
+```sql
+CREATE VIEW refugio_de_aran AS
+SELECT codigo, nombre, valle, altitud
+FROM refugio
+WHERE valle = 'Arán';
+
+SELECT nombre FROM refugio_de_aran WHERE altitud > 2000;
+```
+
+**No guarda datos.** Cada vez que se usa, el SGBD la cambia por su consulta. Por eso está siempre al día, y por eso tampoco hace que nada vaya más rápido.
+
+Las tablas de las que salen los datos se llaman **tablas base**.
+
+</Explica>
+
+<Explica concepto="para-que-sirve-una-vista">
+
+- **Simplificar.** Una consulta con cuatro tablas se escribe una vez.
+- **Ocultar.** Se enseñan solo unas filas o unas columnas.
+- **Proteger los programas de los cambios.** Si una tabla se parte en dos, una vista con el nombre de la antigua la reconstruye, y las consultas siguen funcionando. Es la independencia de los datos del tema 1.
+- **No guardar lo derivado.** Los atributos derivados del tema 2, como la edad, se calculan en una vista.
+
+</Explica>
+
+## Modificar a través de una vista
+
+<Explica concepto="vista-actualizable">
+
+¿Se puede hacer un `INSERT` o un `UPDATE` en una vista? Solo si el SGBD sabe **a qué fila de qué tabla** corresponde el cambio. En PostgreSQL, una vista se puede modificar directamente si:
+
+- Sale de **una sola** tabla, o de una vista que también se pueda modificar.
+- No tiene `GROUP BY`, `HAVING`, `DISTINCT`, `LIMIT` ni operaciones como `UNION`.
+- No calcula totales, como `count` o `sum`.
+
+Si alguna columna es un cálculo, esa no se puede cambiar, pero las demás sí.
+
+La de los refugios de Arán cumple todo. Esta, no:
+
+```sql
+CREATE VIEW ocupacion AS
+SELECT refugio, sum(personas) AS total
+FROM reserva
+GROUP BY refugio;
+```
+
+Es fácil ver por qué. Si alguien cambia el total de 12 a 15, ¿en qué reserva se ponen las tres personas de más? No hay respuesta.
+
+Para insertar hay otro límite: las columnas que la vista no enseña tienen que admitir `NULL` o tener un valor por defecto.
+
+En **Oracle** algunas vistas de dos tablas unidas también se pueden modificar. En los dos SGBD, para las que no se puede, hay disparadores `INSTEAD OF`, que dicen qué hacer en lugar del cambio.
+
+</Explica>
+
+<Explica concepto="with-check-option">
+
+Con la vista de Arán se puede hacer algo extraño: insertar un refugio de **otro valle**. Se guarda en la tabla, pero no aparece en la vista. También se puede cambiar el valle de uno, y que desaparezca.
+
+`WITH CHECK OPTION` lo impide. Todo lo que se inserte o se cambie por la vista tiene que seguir viéndose en ella:
+
+```sql
+CREATE OR REPLACE VIEW refugio_de_aran AS
+SELECT codigo, nombre, valle, altitud
+FROM refugio
+WHERE valle = 'Arán'
+WITH CHECK OPTION;
+```
+
+Ahora, insertar por la vista un refugio de otro valle da un error. Si el cambio se hace en la tabla directamente, no se mira.
+
+</Explica>
+
+<Explica concepto="vistas-sobre-vistas">
+
+Una vista puede usar otra. Si se borra la de abajo, la de arriba se queda sin sentido, y cada SGBD lo trata a su manera:
+
+- En **PostgreSQL** no deja borrarla, salvo con `DROP VIEW ... CASCADE`, que borra también las que dependen de ella.
+- En **Oracle** deja, y la vista que dependía queda **inválida**: sigue existiendo, pero da error al usarla hasta que se arregle.
+
+Con muchos pisos de vistas cuesta saber qué consulta se ejecuta de verdad. Dos niveles suelen bastar.
+
+</Explica>
+
+## Vistas materializadas
+
+<Explica concepto="vista-materializada">
+
+Una **vista materializada** sí guarda el resultado. Se calcula una vez y después se lee como una tabla:
+
+```sql
+CREATE MATERIALIZED VIEW ocupacion_mensual AS
+SELECT refugio, date_trunc('month', entrada) AS mes, sum(personas) AS total
+FROM reserva
+GROUP BY refugio, date_trunc('month', entrada);
+
+REFRESH MATERIALIZED VIEW ocupacion_mensual;
+```
+
+Sumar cien mil reservas cada vez que alguien abre una página es caro; leer unas pocas filas ya sumadas, no. A cambio, los datos son **los del último `REFRESH`**.
+
+No se puede modificar, pero sí ponerle índices. Es una forma de desnormalizar, como en el tema 11, con la ventaja de que el SGBD sabe rehacer la copia.
+
+| | Vista | Vista materializada |
+|---|---|---|
+| Guarda datos | No | Sí |
+| Está al día | Siempre | Hasta el último refresco |
+| Rapidez | La de su consulta | La de leer una tabla |
+| Conviene | Casi siempre | Cálculos caros que pueden ir con retraso |
+
+En PostgreSQL se refresca entera y cuando se pide. En **Oracle** se puede refrescar sola, por ejemplo en cada `COMMIT`, y en muchos casos solo con lo que ha cambiado.
+
+</Explica>
+
+## Permisos
+
+<Explica concepto="rol">
+
+Para el SGBD, quien se conecta es un **rol**: un nombre con unos permisos. Puede ser una persona, un programa o un grupo. Un rol puede **pertenecer** a otro, y entonces tiene también sus permisos:
+
+```sql
+CREATE ROLE guardas;
+CREATE ROLE elena LOGIN;
+GRANT guardas TO elena;
+```
+
+Así los permisos se dan al grupo. Cuando llega otro guarda, se le añade; cuando se va, se le quita. Nadie tiene que recordar diez tablas.
+
+Solo se pueden conectar los que tienen `LOGIN`. En **Oracle**, usuarios y roles son cosas distintas: `CREATE USER` para quien se conecta y `CREATE ROLE` para los grupos.
+
+</Explica>
+
+<Explica concepto="grant-y-revoke">
+
+Quien crea una tabla es su **dueño** y puede hacer con ella lo que quiera. Los demás, nada, hasta que se les da permiso con **`GRANT`**. Se quita con **`REVOKE`**:
+
+```sql
+GRANT SELECT, INSERT ON reserva TO guardas;
+GRANT UPDATE (personas) ON reserva TO guardas;
+REVOKE INSERT ON reserva FROM guardas;
+```
+
+| Permiso | Deja |
+|---|---|
+| `SELECT` | Leer |
+| `INSERT`, `UPDATE`, `DELETE` | Añadir, cambiar y borrar filas |
+| `REFERENCES` | Crear claves foráneas que apunten a la tabla |
+
+`UPDATE (personas)` limita el permiso a una columna. `PUBLIC` quiere decir todo el mundo.
+
+Quitar un permiso no sirve de nada si se tiene por otro camino. Si Elena tiene `SELECT` por ser de guardas y también por su cuenta, hay que quitar los dos.
+
+</Explica>
+
+<Explica concepto="with-grant-option">
+
+Con **`WITH GRANT OPTION`**, quien recibe el permiso puede darlo a otros. Se forma una cadena: la dueña se lo da a Elena, y Elena a Jon.
+
+```sql
+GRANT SELECT ON refugio TO elena WITH GRANT OPTION;
+REVOKE SELECT ON refugio FROM elena CASCADE;
+```
+
+¿Y si se le quita a Elena? Jon lo tenía por ella. En PostgreSQL, si hay alguien detrás, `REVOKE` da un error, salvo que se añada `CASCADE`, que se lo quita a toda la cadena. Jon lo conserva solo si alguien más se lo había dado.
+
+En Oracle, quitárselo a Elena se lo quita también a Jon, sin pedirlo.
+
+</Explica>
+
+<Explica concepto="vista-para-dar-permisos">
+
+Los permisos son por tablas y columnas. Para dar permiso sobre **algunas filas** se puede usar una vista: permiso sobre la vista, y ninguno sobre la tabla.
+
+```sql
+CREATE VIEW reserva_de_r001 AS
+SELECT numero, entrada, personas
+FROM reserva
+WHERE refugio = 'R001';
+
+GRANT SELECT ON reserva_de_r001 TO elena;
+```
+
+Elena ve las reservas de su refugio, sin la licencia de quien reserva, aunque no pueda leer la tabla. Funciona porque la vista lee la tabla con los permisos de **su dueño**, no con los de Elena.
+
+Es cómodo y también una puerta: antes de dar permiso sobre una vista, mira qué enseña. Una vista de totales puede delatar a alguien, si en un grupo hay una sola persona.
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+La regla de fondo es la del **mínimo privilegio**: cada uno, los permisos que necesita para su trabajo, y ni uno más.
+
+- El programa de la web no se conecta con el rol del dueño. Si tiene un fallo, no podrá borrar tablas.
+- Permisos a grupos, no a personas.
+- Nada a `PUBLIC` sin pensarlo.
+- Se revisan cuando alguien cambia de trabajo.
+
+Los permisos no son toda la seguridad. Hacen falta también copias de seguridad que se hayan probado, conexiones cifradas y contraseñas que nunca se guarden tal cual. Y guardar solo los datos personales que hagan falta: lo que no se tiene no se puede perder.
+
+</Explica>
+
+## El camino entero
+
+Con este tema acaba el temario. Del enunciado a la base de datos funcionando, el recorrido ha sido:
+
+| Etapa | Temas | Resultado |
+|---|---|---|
+| Conceptual | 2 a 6 | Un diagrama, y las reglas que no caben en él |
+| Lógica | 7 y 8 | Tablas con sus claves, y la lista de lo que se pierde |
+| Normalización | 9 a 11 | La comprobación de que nada se repite |
+| Física | 12 a 14 | Tipos, índices, vistas y permisos |
+
+Cada etapa descubre errores de la anterior. Volver atrás no es haberlo hecho mal: es para lo que sirve.
+
+## Para practicar
+
+1. Crea una vista con los refugios por encima de 2500 metros que no deje insertar uno más bajo.
+2. Di si se puede modificar una vista con: las reservas de 2026; el número de reservas de cada licencia; los valles distintos; el nombre y la altitud de cada refugio.
+3. En la última del ejercicio anterior, ¿se puede insertar? ¿Por qué?
+4. Una página enseña los diez refugios más reservados del año. ¿Vista o vista materializada? ¿De qué depende?
+5. Escribe los permisos para que los becarios puedan leer las reservas y cambiar solo la fecha de entrada.
+6. Ana da un permiso con `WITH GRANT OPTION` a Berta, y Berta a Carlos. ¿Qué pasa en PostgreSQL si Ana se lo quita a Berta? ¿Y en Oracle?

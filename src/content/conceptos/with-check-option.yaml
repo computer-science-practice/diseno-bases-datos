@@ -1,0 +1,9 @@
+nombre: { es: "WITH CHECK OPTION", en: "WITH CHECK OPTION" }
+tipo: regla
+definicion:
+  es: "Rechaza los cambios hechos por la vista que darían una fila que la vista no enseña."
+  en: "It rejects the changes made through the view that would give a row the view does not show."
+relacionados: [vista-actualizable, restriccion-check]
+errores:
+  - es: "Creer que vigila también los cambios hechos directamente en la tabla."
+    en: "Believing that it also watches over changes made directly on the table."

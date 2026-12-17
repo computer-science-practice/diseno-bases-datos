@@ -1,0 +1,7 @@
+nombre: { es: "Rol", en: "Role" }
+tipo: definicion
+definicion:
+  es: "Un nombre con permisos, para una persona, un programa o un grupo. Un rol puede pertenecer a otro y recibir sus permisos."
+  en: "A name with permissions, for a person, a program or a group. A role can belong to another and receive its permissions."
+alias: { es: ["usuario", "CREATE ROLE"], en: ["user", "CREATE ROLE"] }
+relacionados: [grant-y-revoke, minimo-privilegio]

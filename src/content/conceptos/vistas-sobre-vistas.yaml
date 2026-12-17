@@ -1,0 +1,7 @@
+nombre: { es: "Vistas que usan otras vistas", en: "Views that use other views" }
+tipo: regla
+definicion:
+  es: "Al borrar una vista que otra usa, PostgreSQL da un error, salvo con `CASCADE`, que borra las dos. Oracle la borra y deja la otra inválida."
+  en: "When deleting a view that another uses, PostgreSQL gives an error, except with `CASCADE`, which deletes both. Oracle deletes it and leaves the other one invalid."
+alias: { es: ["DROP VIEW", "CASCADE"], en: ["DROP VIEW", "CASCADE"] }
+relacionados: [vista]

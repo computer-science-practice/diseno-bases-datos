@@ -1,0 +1,257 @@
+---
+title: 'Topic 14. Views and permissions'
+description: What a view is, which ones can be modified, materialised views and how to decide who can do what with roles and permissions.
+sidebar:
+  label: '14. Views and permissions'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The schema is done and it runs fast. It remains to decide what each person sees. The warden is interested in the bookings of their hut; the federation, in the totals; and reviews are published without the name of whoever writes them.
+
+We start from two tables:
+
+```sql
+CREATE TABLE hut (
+  code      char(4) PRIMARY KEY,
+  name      varchar(60) NOT NULL UNIQUE,
+  valley    varchar(60) NOT NULL,
+  altitude  integer NOT NULL CHECK (altitude > 0)
+);
+
+CREATE TABLE booking (
+  number   integer PRIMARY KEY,
+  hut      char(4) NOT NULL REFERENCES hut (code),
+  licence  integer NOT NULL,
+  arrival  date NOT NULL,
+  people   integer NOT NULL CHECK (people > 0)
+);
+```
+
+## Views
+
+<Explica concepto="vista">
+
+A **view** is a query with a name, which is used as if it were a table:
+
+```sql
+CREATE VIEW aran_hut AS
+SELECT code, name, valley, altitude
+FROM hut
+WHERE valley = 'Arán';
+
+SELECT name FROM aran_hut WHERE altitude > 2000;
+```
+
+**It does not store data.** Each time it is used, the DBMS replaces it with its query. That is why it is always up to date, and also why it does not make anything faster.
+
+The tables the data come from are called **base tables**.
+
+</Explica>
+
+<Explica concepto="para-que-sirve-una-vista">
+
+- **Simplifying.** A query with four tables is written once.
+- **Hiding.** Only some rows or some columns are shown.
+- **Protecting programs from changes.** If a table is split into two, a view with the name of the old one rebuilds it, and the queries still work. It is the data independence of topic 1.
+- **Not storing what is derived.** The derived attributes of topic 2, such as age, are calculated in a view.
+
+</Explica>
+
+## Modifying through a view
+
+<Explica concepto="vista-actualizable">
+
+Can you do an `INSERT` or an `UPDATE` on a view? Only if the DBMS knows **which row of which table** the change corresponds to. In PostgreSQL, a view can be modified directly if:
+
+- It comes from **a single** table, or from a view that can also be modified.
+- It has no `GROUP BY`, `HAVING`, `DISTINCT`, `LIMIT` or operations such as `UNION`.
+- It does not calculate totals, such as `count` or `sum`.
+
+If some column is a calculation, that one cannot be changed, but the others can.
+
+The one with the huts of Arán meets everything. This one does not:
+
+```sql
+CREATE VIEW occupancy AS
+SELECT hut, sum(people) AS total
+FROM booking
+GROUP BY hut;
+```
+
+It is easy to see why. If somebody changes the total from 12 to 15, in which booking do the three extra people go? There is no answer.
+
+There is another limit for inserting: the columns the view does not show have to admit `NULL` or have a default value.
+
+In **Oracle** some views of two joined tables can also be modified. In both DBMSs, for those that cannot, there are `INSTEAD OF` triggers, which say what to do in place of the change.
+
+</Explica>
+
+<Explica concepto="with-check-option">
+
+With the Arán view you can do something strange: insert a hut of **another valley**. It is stored in the table, but does not appear in the view. You can also change the valley of one, and make it disappear.
+
+`WITH CHECK OPTION` prevents it. Everything inserted or changed through the view has to remain visible in it:
+
+```sql
+CREATE OR REPLACE VIEW aran_hut AS
+SELECT code, name, valley, altitude
+FROM hut
+WHERE valley = 'Arán'
+WITH CHECK OPTION;
+```
+
+Now, inserting a hut of another valley through the view gives an error. If the change is made directly on the table, it is not checked.
+
+</Explica>
+
+<Explica concepto="vistas-sobre-vistas">
+
+A view can use another. If the one below is deleted, the one above no longer makes sense, and each DBMS deals with it in its own way:
+
+- **PostgreSQL** does not let you delete it, except with `DROP VIEW ... CASCADE`, which also deletes those that depend on it.
+- **Oracle** does, and the view that depended on it becomes **invalid**: it still exists, but gives an error when used until it is fixed.
+
+With many storeys of views it is hard to know which query is really executed. Two levels are usually enough.
+
+</Explica>
+
+## Materialised views
+
+<Explica concepto="vista-materializada">
+
+A **materialised view** does store the result. It is calculated once and then read like a table:
+
+```sql
+CREATE MATERIALIZED VIEW monthly_occupancy AS
+SELECT hut, date_trunc('month', arrival) AS month, sum(people) AS total
+FROM booking
+GROUP BY hut, date_trunc('month', arrival);
+
+REFRESH MATERIALIZED VIEW monthly_occupancy;
+```
+
+Adding up a hundred thousand bookings each time somebody opens a page is expensive; reading a few rows already added up is not. In exchange, the data are **those of the last `REFRESH`**.
+
+It cannot be modified, but it can have indexes. It is a way of denormalising, as in topic 11, with the advantage that the DBMS knows how to rebuild the copy.
+
+| | View | Materialised view |
+|---|---|---|
+| Stores data | No | Yes |
+| Is up to date | Always | Until the last refresh |
+| Speed | That of its query | That of reading a table |
+| Worthwhile for | Almost always | Expensive calculations that can lag behind |
+
+In PostgreSQL it is refreshed whole and when requested. In **Oracle** it can refresh itself, for example at each `COMMIT`, and in many cases only with what has changed.
+
+</Explica>
+
+## Permissions
+
+<Explica concepto="rol">
+
+For the DBMS, whoever connects is a **role**: a name with some permissions. It can be a person, a program or a group. A role can **belong** to another, and then it has its permissions too:
+
+```sql
+CREATE ROLE wardens;
+CREATE ROLE elena LOGIN;
+GRANT wardens TO elena;
+```
+
+That way permissions are given to the group. When another warden arrives, they are added; when they leave, they are removed. Nobody has to remember ten tables.
+
+Only those with `LOGIN` can connect. In **Oracle**, users and roles are different things: `CREATE USER` for whoever connects and `CREATE ROLE` for groups.
+
+</Explica>
+
+<Explica concepto="grant-y-revoke">
+
+Whoever creates a table is its **owner** and can do whatever they want with it. The others, nothing, until they are given permission with **`GRANT`**. It is taken away with **`REVOKE`**:
+
+```sql
+GRANT SELECT, INSERT ON booking TO wardens;
+GRANT UPDATE (people) ON booking TO wardens;
+REVOKE INSERT ON booking FROM wardens;
+```
+
+| Permission | Allows |
+|---|---|
+| `SELECT` | Reading |
+| `INSERT`, `UPDATE`, `DELETE` | Adding, changing and deleting rows |
+| `REFERENCES` | Creating foreign keys that point to the table |
+
+`UPDATE (people)` limits the permission to one column. `PUBLIC` means everybody.
+
+Taking away a permission is useless if it is held by another route. If Elena has `SELECT` as one of the wardens and also directly, both have to be taken away.
+
+</Explica>
+
+<Explica concepto="with-grant-option">
+
+With **`WITH GRANT OPTION`**, whoever receives the permission can give it to others. A chain is formed: the owner gives it to Elena, and Elena to Jon.
+
+```sql
+GRANT SELECT ON hut TO elena WITH GRANT OPTION;
+REVOKE SELECT ON hut FROM elena CASCADE;
+```
+
+And if it is taken away from Elena? Jon had it through Elena. In PostgreSQL, if there is somebody behind, `REVOKE` gives an error, unless `CASCADE` is added, which takes it away from the whole chain. Jon keeps it only if somebody else had given it too.
+
+In Oracle, taking it away from Elena also takes it away from Jon, without asking for it.
+
+</Explica>
+
+<Explica concepto="vista-para-dar-permisos">
+
+Permissions are by tables and columns. To give permission on **some rows** a view can be used: permission on the view, and none on the table.
+
+```sql
+CREATE VIEW r001_booking AS
+SELECT number, arrival, people
+FROM booking
+WHERE hut = 'R001';
+
+GRANT SELECT ON r001_booking TO elena;
+```
+
+Elena sees the bookings of hut R001, without the licence of whoever books, and cannot read the table. It works because the view reads the table with the permissions of **its owner**, not with Elena's.
+
+It is convenient and also a door: before giving permission on a view, look at what it shows. A view of totals can give somebody away, if there is a single person in a group.
+
+</Explica>
+
+<Explica concepto="minimo-privilegio">
+
+The underlying rule is that of **least privilege**: each one, the permissions they need for their work, and not one more.
+
+- The website program does not connect with the owner's role. If it has a fault, it will not be able to delete tables.
+- Permissions to groups, not to people.
+- Nothing to `PUBLIC` without thinking about it.
+- They are reviewed when somebody changes jobs.
+
+Permissions are not the whole of security. Backups that have been tested, encrypted connections and passwords that are never stored as they are, are needed too. And storing only the personal data that are needed: what you do not have cannot be lost.
+
+</Explica>
+
+## The whole path
+
+The syllabus ends with this topic. From the statement to the working database, the route has been:
+
+| Stage | Topics | Result |
+|---|---|---|
+| Conceptual | 2 to 6 | A diagram, and the rules that do not fit in it |
+| Logical | 7 and 8 | Tables with their keys, and the list of what is lost |
+| Normalisation | 9 to 11 | The check that nothing is repeated |
+| Physical | 12 to 14 | Types, indexes, views and permissions |
+
+Each stage discovers mistakes of the previous one. Going back does not mean having done it badly: it is what it is for.
+
+## To practise
+
+1. Create a view with the huts above 2,500 metres that does not let you insert a lower one.
+2. Say whether a view can be modified with: the bookings of 2026; the number of bookings of each licence; the different valleys; the name and altitude of each hut.
+3. In the last one of the previous exercise, can you insert? Why?
+4. A page shows the ten most booked huts of the year. View or materialised view? What does it depend on?
+5. Write the permissions so that the interns can read the bookings and change only the date of arrival.
+6. Ana gives a permission with `WITH GRANT OPTION` to Berta, and Berta to Carlos. What happens in PostgreSQL if Ana takes it away from Berta? And in Oracle?

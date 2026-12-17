@@ -32,4 +32,4 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 12. [Tables and indexes](tema-12/)
 13. [How a query is executed](tema-13/)
-14. Views and permissions
+14. [Views and permissions](tema-14/)

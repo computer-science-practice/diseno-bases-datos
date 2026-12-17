@@ -1,0 +1,9 @@
+nombre: { es: "Mínimo privilegio", en: "Least privilege" }
+tipo: regla
+definicion:
+  es: "Cada rol tiene solo los permisos que necesita para su trabajo."
+  en: "Each role has only the permissions it needs for its work."
+ejemplo:
+  es: "El programa de la web no se conecta con el rol del dueño de las tablas."
+  en: "The website program does not connect with the role of the owner of the tables."
+relacionados: [rol, grant-y-revoke]

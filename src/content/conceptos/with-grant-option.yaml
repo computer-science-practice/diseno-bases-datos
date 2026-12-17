@@ -1,0 +1,6 @@
+nombre: { es: "WITH GRANT OPTION", en: "WITH GRANT OPTION" }
+tipo: regla
+definicion:
+  es: "Deja que quien recibe un permiso lo dé a otros. Al quitárselo hay que quitar también los que dio: en PostgreSQL, con `CASCADE`; en Oracle ocurre solo."
+  en: "It lets whoever receives a permission give it to others. When it is taken away, those they gave have to go too: in PostgreSQL, with `CASCADE`; in Oracle it happens by itself."
+relacionados: [grant-y-revoke, rol]

@@ -1,0 +1,13 @@
+nombre: { es: "GRANT y REVOKE", en: "GRANT and REVOKE" }
+tipo: regla
+definicion:
+  es: "`GRANT` da a un rol permiso para leer, añadir, cambiar o borrar en una tabla o en algunas columnas. `REVOKE` lo quita."
+  en: "`GRANT` gives a role permission to read, add, change or delete in a table or in some columns. `REVOKE` takes it away."
+ejemplo:
+  es: "`GRANT SELECT ON reserva TO guardas`."
+  en: "`GRANT SELECT ON booking TO wardens`."
+alias: { es: ["privilegio", "permiso"], en: ["privilege", "permission"] }
+relacionados: [rol, with-grant-option, minimo-privilegio]
+errores:
+  - es: "Quitar el permiso a alguien que también lo tiene por un grupo."
+    en: "Taking the permission away from somebody who also has it through a group."

@@ -52,4 +52,4 @@ orden.
 
 12. [Tablas e índices](temario/tema-12/) · [resumen](resumen/tema-12/)
 13. [Cómo se ejecuta una consulta](temario/tema-13/) · [resumen](resumen/tema-13/)
-14. Vistas y permisos
+14. [Vistas y permisos](temario/tema-14/) · [resumen](resumen/tema-14/)

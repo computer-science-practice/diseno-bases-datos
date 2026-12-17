@@ -1,0 +1,13 @@
+nombre: { es: "Vista materializada", en: "Materialised view" }
+tipo: definicion
+definicion:
+  es: "Una vista que guarda su resultado. Se lee tan rápido como una tabla, pero los datos son los del último refresco."
+  en: "A view that stores its result. It is read as fast as a table, but the data are those of the last refresh."
+ejemplo:
+  es: "Los totales de cada mes, que se refrescan por la noche."
+  en: "The totals of each month, which are refreshed at night."
+alias: { es: ["REFRESH"], en: ["REFRESH", "materialized view"] }
+relacionados: [vista, desnormalizar, indice]
+errores:
+  - es: "Olvidar refrescarla, o usarla para datos que tienen que estar al día."
+    en: "Forgetting to refresh it, or using it for data that have to be up to date."

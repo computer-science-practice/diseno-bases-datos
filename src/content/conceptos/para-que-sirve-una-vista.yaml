@@ -1,0 +1,6 @@
+nombre: { es: "Para qué sirve una vista", en: "What a view is for" }
+tipo: regla
+definicion:
+  es: "Para simplificar consultas, ocultar filas o columnas, que los programas no noten los cambios del esquema y calcular datos derivados."
+  en: "For simplifying queries, hiding rows or columns, keeping programs from noticing changes in the schema and calculating derived data."
+relacionados: [vista, independencia-de-los-datos, atributo-derivado, vista-para-dar-permisos]

@@ -1,0 +1,10 @@
+nombre: { es: "Vista", en: "View" }
+tipo: definicion
+definicion:
+  es: "Una consulta con nombre que se usa como una tabla. No guarda datos: al usarla se ejecuta su consulta."
+  en: "A query with a name that is used like a table. It does not store data: using it executes its query."
+alias: { es: ["CREATE VIEW", "tabla base"], en: ["CREATE VIEW", "base table"] }
+relacionados: [para-que-sirve-una-vista, vista-actualizable, vista-materializada]
+errores:
+  - es: "Esperar que haga más rápida la consulta."
+    en: "Expecting it to make the query faster."

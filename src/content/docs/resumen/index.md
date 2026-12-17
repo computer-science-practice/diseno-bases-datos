@@ -32,4 +32,4 @@ Versión condensada de cada tema, pensada para repasar.
 
 12. [Tablas e índices](tema-12/)
 13. [Cómo se ejecuta una consulta](tema-13/)
-14. Vistas y permisos
+14. [Vistas y permisos](tema-14/)
