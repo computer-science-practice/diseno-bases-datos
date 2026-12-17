@@ -1,0 +1,12 @@
+nombre: { es: "Clave candidata", en: "Candidate key" }
+tipo: definicion
+definicion:
+  es: "Un atributo, o varios juntos, que identifica cada ocurrencia sin que sobre ninguno: es única y es mínima."
+  en: "An attribute, or several together, that identifies each instance with none to spare: it is unique and minimal."
+ejemplo:
+  es: "El número de licencia de un montañero."
+  en: "A hiker's licence number."
+relacionados: [clave-primaria, clave-alternativa, clave-compuesta]
+errores:
+  - es: "Deducirla de los datos de ejemplo. Que no se repita hoy no significa que no pueda repetirse."
+    en: "Deducing it from sample data. Not repeating today does not mean it cannot repeat."

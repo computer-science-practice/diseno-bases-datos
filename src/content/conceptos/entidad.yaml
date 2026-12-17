@@ -1,0 +1,13 @@
+nombre: { es: "Entidad", en: "Entity" }
+tipo: definicion
+definicion:
+  es: "Una clase de cosas de las que hay que guardar datos, como Refugio o Reserva. Cada cosa concreta es una ocurrencia."
+  en: "A class of things whose data must be stored, such as Hut or Booking. Each particular thing is an instance."
+ejemplo:
+  es: "Refugio es la entidad; Collado Negro, una de sus ocurrencias."
+  en: "Hut is the entity; Collado Negro, one of its instances."
+alias: { es: ["tipo de entidad", "clase", "ocurrencia", "instancia"], en: ["entity type", "class", "occurrence", "instance"] }
+relacionados: [atributo, entidad-o-atributo, clave-candidata]
+errores:
+  - es: "Dibujar una entidad para la empresa dueña de la base de datos, si solo hay una y no se piden sus datos."
+    en: "Drawing an entity for the company that owns the database, if there is only one and its data are not required."

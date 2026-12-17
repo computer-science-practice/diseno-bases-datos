@@ -1,0 +1,5 @@
+entidades:
+  montanero:
+    nombre: "Montañero|Hiker"
+    en: [0, 0]
+    atributos: ["licencia {id}|licence {id}", "pais {alt}|country {alt}", "documento {alt}|document {alt}", "nombre|name", "fechaNacimiento|birthDate", "/edad|/age"]

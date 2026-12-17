@@ -1,0 +1,6 @@
+nombre: { es: "Leer un enunciado", en: "Reading a description" }
+tipo: metodo
+definicion:
+  es: "Se subrayan los nombres y se decide qué es cada uno: una entidad, un atributo de otra cosa, una repetición o algo ajeno a los datos."
+  en: "The nouns are underlined and it is decided what each one is: an entity, an attribute of something else, a repetition or something unrelated to the data."
+relacionados: [entidad, atributo, entidad-o-atributo, requisitos]

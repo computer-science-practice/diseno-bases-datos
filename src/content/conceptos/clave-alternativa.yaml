@@ -1,0 +1,7 @@
+nombre: { es: "Clave alternativa", en: "Alternative key" }
+tipo: definicion
+definicion:
+  es: "Una clave candidata que no se ha elegido como primaria. Tampoco puede repetirse."
+  en: "A candidate key not chosen as the primary one. It cannot repeat either."
+alias: { es: ["{alt}", "UNIQUE"], en: ["{alt}", "UNIQUE"] }
+relacionados: [clave-candidata, clave-primaria, clave-inventada]

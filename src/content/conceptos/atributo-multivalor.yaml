@@ -1,0 +1,9 @@
+nombre: { es: "Atributo multivalor", en: "Multivalued attribute" }
+tipo: definicion
+definicion:
+  es: "El que puede tener varios valores a la vez en una misma ocurrencia. Se marca con `[0..*]` o `[1..*]`."
+  en: "One that can have several values at once in the same instance. It is marked with `[0..*]` or `[1..*]`."
+ejemplo:
+  es: "Los teléfonos de un refugio."
+  en: "The phone numbers of a hut."
+relacionados: [atributo, atributo-opcional, tabla-relacional]

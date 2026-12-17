@@ -11,7 +11,7 @@ A condensed version of each topic, for revision.
 ## From the problem to the diagram
 
 1. [How a database is designed](tema-1/)
-2. Entities, attributes and keys
+2. [Entities, attributes and keys](tema-2/)
 3. Relationships
 4. Associative and weak entities
 5. Hierarchies and constraints

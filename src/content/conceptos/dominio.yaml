@@ -1,0 +1,10 @@
+nombre: { es: "Dominio de un atributo", en: "Domain of an attribute" }
+tipo: definicion
+definicion:
+  es: "Los valores que admite un atributo: un tipo, como texto, entero o fecha, o una lista cerrada, que se llama enumeración."
+  en: "The values an attribute admits: a type, such as text, integer or date, or a closed list, which is called an enumeration."
+ejemplo:
+  es: "El tipo de un refugio: libre o guardado."
+  en: "The kind of a hut: unstaffed or staffed."
+alias: { es: ["enumeración", "tipo de dato"], en: ["enumeration", "data type"] }
+relacionados: [atributo, entidad-o-atributo]

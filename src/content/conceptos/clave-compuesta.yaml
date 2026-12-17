@@ -1,0 +1,9 @@
+nombre: { es: "Clave compuesta", en: "Composite key" }
+tipo: definicion
+definicion:
+  es: "La que está formada por varios atributos. Lo que no se repite es la combinación, no cada uno por separado."
+  en: "One made up of several attributes. What does not repeat is the combination, not each one separately."
+ejemplo:
+  es: "El país y el número de documento de una persona."
+  en: "The country and document number of a person."
+relacionados: [clave-candidata, clave-primaria]

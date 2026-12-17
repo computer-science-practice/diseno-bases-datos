@@ -1,0 +1,9 @@
+nombre: { es: "Atributo", en: "Attribute" }
+tipo: definicion
+definicion:
+  es: "Un dato que se guarda de cada ocurrencia de una entidad o de una relación."
+  en: "A piece of data stored about each instance of an entity or a relationship."
+ejemplo:
+  es: "La altitud de cada refugio."
+  en: "The altitude of each hut."
+relacionados: [entidad, dominio, atributo-opcional, atributo-derivado]

@@ -1,0 +1,2 @@
+entidades:
+  refugio: { nombre: "Refugio|Hut", en: [0, 0], atributos: ["nombre|name", "altitud|altitude", "valle|valley"] }

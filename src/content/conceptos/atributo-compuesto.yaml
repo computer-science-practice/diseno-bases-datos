@@ -1,0 +1,10 @@
+nombre: { es: "Atributo compuesto", en: "Composite attribute" }
+tipo: definicion
+definicion:
+  es: "El que tiene partes con sentido propio, como una dirección. Se divide cuando esas partes se van a usar por separado."
+  en: "One with parts that mean something on their own, such as an address. It is divided when those parts are going to be used separately."
+alias: { es: ["atributo simple", "atributo atómico"], en: ["simple attribute", "atomic attribute"] }
+relacionados: [atributo, atributo-multivalor]
+errores:
+  - es: "Confundirlo con el multivalor. Una dirección tiene partes distintas; dos teléfonos son dos valores de lo mismo."
+    en: "Confusing it with a multivalued one. An address has different parts; two phone numbers are two values of the same thing."

@@ -1,0 +1,232 @@
+---
+title: 'Topic 2. Entities, attributes and keys'
+description: From a written description to the first boxes of the diagram. What an entity is, what an attribute is, which kinds there are and how each thing is identified.
+sidebar:
+  label: '2. Entities, attributes and keys'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+A mountaineering federation manages a network of mountain huts and wants a database. This is what it says:
+
+> For each hut we keep its name, its altitude and the valley it is in. For each hiker, the licence number, the name and the date of birth.
+
+In this topic you will learn to get the first boxes of the diagram out of that. The case will keep growing until topic 6.
+
+## The things: entities
+
+<Explica concepto="entidad">
+
+An **entity** is a class of things whose data must be stored: huts, hikers, bookings. They may be things you can touch or not. A booking cannot be touched, but it has a date and a price.
+
+The class must not be confused with each particular thing:
+
+| The entity | Its **instances** |
+|---|---|
+| Hut | Collado Negro, Las Hayas, Pico Partido… |
+| Hiker | Nuria Vidal, Hugo Sáez… |
+
+The entity goes in the diagram. The instances will be the rows of the database. That is why the name is written in the singular: each instance is **one** hut.
+
+In UML it is drawn as a **class**: a box with the name at the top.
+
+</Explica>
+
+## What is known about them: attributes
+
+<Explica concepto="atributo">
+
+An **attribute** is a piece of data stored about each instance. It goes inside the box, one on each line:
+
+<Diagrama nombre="tema-2/refugio" />
+
+Each hut has its own value: Collado Negro, 2140 metres, Arán valley.
+
+</Explica>
+
+<Explica concepto="nombres-en-el-diagrama">
+
+Names are half of the diagram. These conventions are followed here:
+
+- Entities, in the singular and with a capital letter: `Hut`, `HutKind`.
+- Attributes, in lower case and, if there are several words, joined together with a capital from the second one on: `birthDate`.
+- Without repeating the entity's name: in `Hut`, `name` is enough, not `hutName`.
+- Without accents in attributes, because many will end up being columns.
+
+There are other conventions just as good. What matters is choosing one and following it.
+
+</Explica>
+
+<Explica concepto="dominio">
+
+After an attribute you can write its **domain**: which values it admits. Normally it is a simple type, such as `text`, `integer`, `decimal`, `date` or `boolean`.
+
+If the possible values are few and known, a list is made and given a name. It is an **enumeration**:
+
+<Diagrama nombre="tema-2/refugio-tipos" />
+
+In the hut, `kind` can only be `unstaffed` or `staffed`. The `HutKind` box is not an entity: there are no other data to store about "unstaffed".
+
+Careful: these types are not the SQL ones. They say what kind of data it is, not how many characters it takes up. That is decided much later.
+
+</Explica>
+
+New marks appear in that diagram. Let us go through them.
+
+## Kinds of attributes
+
+<Explica concepto="atributo-opcional">
+
+How many values it can have is written in square brackets:
+
+| Mark | Means | Example |
+|---|---|---|
+| Nothing, or `[1]` | Exactly one | `altitude` |
+| `[0..1]` | One or none: **optional** | `website [0..1]` |
+| `[1..*]` | One or more | `phone [1..*]` |
+| `[0..*]` | Any number, also none | `language [0..*]` |
+
+The first number is the minimum and the second, the maximum. The asterisk means "no limit".
+
+An optional attribute has no value in some instances: there are huts without a website. Do not write `[0..1]` just in case. Ask: can there be a hut whose altitude is not known?
+
+</Explica>
+
+<Explica concepto="atributo-multivalor">
+
+If the maximum is more than one, the attribute is **multivalued**. A hut can have several phone numbers, and all of them are "its phone".
+
+In a relational table each cell holds a single value, so these attributes will end up somewhere else. That is a matter for topic 7. In the diagram you just write them down.
+
+</Explica>
+
+<Explica concepto="atributo-compuesto">
+
+An address has a street, a number, a postcode and a town. It is a **composite** attribute, because it has parts that mean something on their own. One that is not divided, such as the altitude, is **simple** or atomic.
+
+Is it always divided? It depends on what is going to be done. If the address is only printed on an envelope, a text is enough. If hikers have to be counted by town, the town must go separately.
+
+In the diagram, the simplest thing is to write the parts directly: `street`, `number`, `postcode`, `town`.
+
+</Explica>
+
+<Explica concepto="atributo-derivado">
+
+The age comes from the date of birth. It is a **derived** attribute: it is calculated from other data. It is marked with a slash in front, `/age`.
+
+It is better not to store it, because it goes out of date: the age changes every year without anybody touching anything. Then why draw it? Because somebody has asked for it, and the slash makes it clear that it has to be calculated. If you include it, say how: "full years since `birthDate`".
+
+</Explica>
+
+## Telling one from another: keys
+
+<Explica concepto="clave-candidata">
+
+A **candidate key** is an attribute, or several together, that meets two conditions:
+
+- **It is unique.** No two instances have the same value, nor will they.
+- **It is minimal.** No attribute is superfluous: if one is removed, it stops identifying.
+
+In Hiker, `licence` is a candidate key. `licence` and `name` together are also unique, but the name is superfluous, so they are not one.
+
+Uniqueness is a **rule**, not something seen in the data. That today no two huts are at the same altitude is a coincidence. Only someone who knows the problem can tell you.
+
+</Explica>
+
+<Explica concepto="clave-compuesta">
+
+Sometimes several attributes are needed. The federation admits hikers from other countries, and writes down the country and the number of their identity document. The number alone is not enough: two countries may have issued the same one. Together, `country` and `document` do identify. It is a **composite** key.
+
+Careful when reading it. It does not say that each of the two is unique, but that **the pair** does not repeat.
+
+</Explica>
+
+<Explica concepto="clave-alternativa">
+
+An entity can have several candidate keys. One is chosen, which will be the [[clave-primaria|primary key]], and the others remain as **alternative keys**. They still cannot repeat.
+
+UML has a mark for what identifies, `{id}`, and none for the alternatives. We use these two here:
+
+- `{id}` on the chosen key. If it is composite, on each of its attributes.
+- `{alt}` on the alternative. If there were two different ones, `{alt1}` and `{alt2}`.
+
+<Diagrama nombre="tema-2/montanero" />
+
+There is one chosen key, `licence`, and one alternative made up of two attributes. In other books you will see `PK`, `P` or the name underlined. They mean the same.
+
+</Explica>
+
+<Explica concepto="clave-inventada">
+
+And how is it chosen? A good primary key:
+
+- **does not change** over time: an email address does;
+- **is always known**: not everybody has a passport;
+- **is short**, because it is going to be repeated in other tables;
+- **says nothing sensitive**, because it will be seen in many places.
+
+If none will do, an **invented key** is added: a number without meaning, like the `id` of the workshop in topic 1. It is also called a surrogate or artificial key.
+
+Inventing it does not spare you from looking for the others. With just an `id`, the same person can be entered twice, with numbers 8 and 93. What prevents it is the alternative key.
+
+</Explica>
+
+## Entity or attribute?
+
+<Explica concepto="entidad-o-atributo">
+
+The hut's valley is an attribute. Is that right? It depends on the requirements. Both of these diagrams are correct, each for its own case:
+
+<Diagrama nombre="tema-2/valle-atributo" />
+
+<Diagrama nombre="tema-2/valle-entidad" />
+
+An entity of its own is better when **any** of these conditions holds:
+
+- **It has its own data.** The valley's rescue phone number must be stored.
+- **It exists on its own.** Valleys where there are no huts yet must be written down.
+- **It is related to other things.** Routes are in a valley too.
+
+If none holds, it is an attribute. With the valley as an attribute and a rescue phone next to it, that phone would be repeated in each hut: it is the [[redundancia|redundancy]] of topic 1.
+
+The line between the two boxes is a relationship. That is the next topic.
+
+</Explica>
+
+## From the description to the diagram
+
+<Explica concepto="leer-un-enunciado">
+
+To begin with, underline the **nouns** in the text and ask yourself what each one is:
+
+1. Do data about it have to be stored? **Entity.**
+2. Is it a piece of data about something else? **Attribute**, and say of what.
+3. Is it another word for something already there? Out. "Accommodation" and "hut" may be the same thing.
+4. Is it whoever uses the system, or the system itself? Out.
+
+</Explica>
+
+With the federation it looks like this:
+
+| Word | What it is | Why |
+|---|---|---|
+| federation | Nothing | It owns the database. There is only one |
+| hut | Entity | It has a name, an altitude and a valley |
+| name, altitude | Attributes of Hut | They are its data |
+| valley | Attribute of Hut | For now nothing else is known about it |
+| hiker | Entity | It has a licence, a name and a date |
+| licence | Attribute of Hiker, and key | Each one belongs to one person |
+
+The most common mistake is the first: drawing a box for the company that commissions the work. If there is only going to be one, and nobody has asked to store its data, it adds nothing.
+
+The second is forgetting what the text does **not** say. Nobody has said here how a hut is identified. Can two have the same name? You have to ask or, if you cannot, write down what you have assumed. In these diagrams we have assumed that each hut has a code and that names do not repeat either.
+
+## To practise
+
+1. From a description: "For each book the library keeps its ISBN, its title, its authors and its number of pages". Say what is an entity, what is an attribute and what is nothing. Is any of them multivalued?
+2. A cinema screen is identified by the name of the cinema and its number. What kind of key is it? Can there be two screens with number 3?
+3. Write the candidate keys of a car for which the number plate, the chassis number, the make and the colour are stored. Which one would you choose, and why?
+4. In a shop, each product has a category. Write a requirement that forces Category to be an entity.
+5. Point out the derived attributes: price before tax, tax rate, final price, registration date, days since registration.

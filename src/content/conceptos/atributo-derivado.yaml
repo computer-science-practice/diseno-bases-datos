@@ -1,0 +1,9 @@
+nombre: { es: "Atributo derivado", en: "Derived attribute" }
+tipo: definicion
+definicion:
+  es: "El que se calcula a partir de otros datos. Se marca con una barra delante del nombre."
+  en: "One calculated from other data. It is marked with a slash before the name."
+ejemplo:
+  es: "`/edad` sale de `fechaNacimiento`."
+  en: "`/age` comes from `birthDate`."
+relacionados: [atributo, redundancia]

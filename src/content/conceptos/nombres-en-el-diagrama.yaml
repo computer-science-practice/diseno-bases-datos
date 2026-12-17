@@ -1,0 +1,9 @@
+nombre: { es: "Nombres en el diagrama", en: "Names in the diagram" }
+tipo: regla
+definicion:
+  es: "Entidades en singular y con mayúscula; atributos en minúscula, sin repetir el nombre de la entidad. Elegida una costumbre, se sigue en todo el diagrama."
+  en: "Entities in the singular and with a capital letter; attributes in lower case, without repeating the entity's name. Once a convention is chosen, it is followed throughout the diagram."
+ejemplo:
+  es: "`Refugio`, con `nombre` y `fechaApertura`."
+  en: "`Hut`, with `name` and `openingDate`."
+relacionados: [entidad, atributo]

@@ -1,0 +1,12 @@
+nombre: { es: "Atributo opcional", en: "Optional attribute" }
+tipo: definicion
+definicion:
+  es: "El que puede no tener valor en algunas ocurrencias. Se marca con `[0..1]`."
+  en: "One that may have no value in some instances. It is marked with `[0..1]`."
+ejemplo:
+  es: "`web [0..1]`: hay refugios sin web."
+  en: "`website [0..1]`: there are huts without a website."
+relacionados: [atributo, atributo-multivalor, valor-nulo]
+errores:
+  - es: "Marcar casi todo como opcional por si acaso. Hay que preguntar qué datos se conocen siempre."
+    en: "Marking almost everything as optional just in case. You have to ask which data are always known."

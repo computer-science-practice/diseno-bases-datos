@@ -1,0 +1,232 @@
+---
+title: 'Tema 2. Entidades, atributos y claves'
+description: De un enunciado a las primeras cajas del diagrama. Qué es una entidad, qué es un atributo, de qué clases los hay y cómo se identifica cada cosa.
+sidebar:
+  label: '2. Entidades, atributos y claves'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+Una federación de montaña gestiona una red de refugios y quiere una base de datos. Esto es lo que cuenta:
+
+> De cada refugio se guarda el nombre, la altitud y el valle en el que está. De cada montañero, el número de licencia, el nombre y la fecha de nacimiento.
+
+En este tema aprenderás a sacar de ahí las primeras cajas del diagrama. El caso irá creciendo hasta el tema 6.
+
+## Las cosas: entidades
+
+<Explica concepto="entidad">
+
+Una **entidad** es una clase de cosas de las que hay que guardar datos: refugios, montañeros, reservas. Pueden tocarse o no. Una reserva no se toca, pero tiene fecha y precio.
+
+No hay que confundir la clase con cada cosa concreta:
+
+| La entidad | Sus **ocurrencias** |
+|---|---|
+| Refugio | Collado Negro, Las Hayas, Pico Partido… |
+| Montañero | Nuria Vidal, Hugo Sáez… |
+
+En el diagrama va la entidad. Las ocurrencias serán las filas de la base de datos. Por eso el nombre se escribe en singular: cada ocurrencia es **un** refugio.
+
+En UML se dibuja como una **clase**: una caja con el nombre arriba.
+
+</Explica>
+
+## Lo que se sabe de ellas: atributos
+
+<Explica concepto="atributo">
+
+Un **atributo** es un dato que se guarda de cada ocurrencia. Va dentro de la caja, uno en cada línea:
+
+<Diagrama nombre="tema-2/refugio" />
+
+Cada refugio tiene su propio valor: Collado Negro, 2140 metros, valle de Arán.
+
+</Explica>
+
+<Explica concepto="nombres-en-el-diagrama">
+
+Los nombres son la mitad del diagrama. Aquí se siguen estas costumbres:
+
+- Entidades, en singular y con mayúscula: `Refugio`, `TipoDeRefugio`.
+- Atributos, en minúscula y, si hay varias palabras, juntas y con mayúscula a partir de la segunda: `fechaNacimiento`.
+- Sin repetir el nombre de la entidad: en `Refugio` basta con `nombre`, no `nombreRefugio`.
+- Sin tildes ni eñes en los atributos, porque muchos acabarán siendo columnas.
+
+Hay otras costumbres igual de buenas. Lo que importa es elegir una y seguirla.
+
+</Explica>
+
+<Explica concepto="dominio">
+
+Detrás de un atributo se puede escribir su **dominio**: qué valores admite. Lo normal es un tipo sencillo, como `texto`, `entero`, `decimal`, `fecha` o `booleano`.
+
+Si los valores posibles son unos pocos y se conocen, se hace una lista y se le da un nombre. Es una **enumeración**:
+
+<Diagrama nombre="tema-2/refugio-tipos" />
+
+En el refugio, `tipo` solo puede valer `libre` o `guardado`. La caja `TipoDeRefugio` no es una entidad: de "libre" no hay ningún otro dato que guardar.
+
+Ojo: estos tipos no son los de SQL. Dicen qué clase de dato es, no cuántos caracteres ocupa. Eso se decide mucho más tarde.
+
+</Explica>
+
+En ese diagrama aparecen marcas nuevas. Vamos con ellas.
+
+## Clases de atributos
+
+<Explica concepto="atributo-opcional">
+
+Cuántos valores puede tener se escribe entre corchetes:
+
+| Marca | Significa | Ejemplo |
+|---|---|---|
+| Nada, o `[1]` | Exactamente uno | `altitud` |
+| `[0..1]` | Uno o ninguno: **opcional** | `web [0..1]` |
+| `[1..*]` | Uno o más | `telefono [1..*]` |
+| `[0..*]` | Los que sean, también ninguno | `idioma [0..*]` |
+
+El primer número es el mínimo y el segundo, el máximo. El asterisco es "sin límite".
+
+Un atributo opcional no tiene valor en algunas ocurrencias: hay refugios sin web. No pongas `[0..1]` por si acaso. Pregunta: ¿puede haber un refugio del que no se sepa la altitud?
+
+</Explica>
+
+<Explica concepto="atributo-multivalor">
+
+Si el máximo es más de uno, el atributo es **multivalor**. Un refugio puede tener varios teléfonos, y todos son "su teléfono".
+
+En una tabla relacional cada casilla tiene un solo valor, así que estos atributos acabarán en otro sitio. Eso es asunto del tema 7. En el diagrama se ponen y ya está.
+
+</Explica>
+
+<Explica concepto="atributo-compuesto">
+
+Una dirección tiene calle, número, código postal y población. Es un atributo **compuesto**, porque tiene partes con sentido propio. Uno que no se divide, como la altitud, es **simple** o atómico.
+
+¿Se divide siempre? Depende de lo que se vaya a hacer. Si la dirección solo se imprime en un sobre, con un texto basta. Si hay que contar montañeros por población, la población tiene que ir aparte.
+
+En el diagrama, lo más sencillo es poner directamente las partes: `calle`, `numero`, `codigoPostal`, `poblacion`.
+
+</Explica>
+
+<Explica concepto="atributo-derivado">
+
+La edad sale de la fecha de nacimiento. Es un atributo **derivado**: se calcula a partir de otros datos. Se marca con una barra delante, `/edad`.
+
+Conviene no guardarlo, porque se queda viejo: la edad cambia cada año sin que nadie toque nada. Entonces, ¿por qué dibujarlo? Porque alguien lo ha pedido, y la barra deja claro que hay que calcularlo. Si lo pones, di cómo: "años cumplidos desde `fechaNacimiento`".
+
+</Explica>
+
+## Distinguir una de otra: claves
+
+<Explica concepto="clave-candidata">
+
+Una **clave candidata** es un atributo, o varios juntos, que cumple dos cosas:
+
+- **Es única.** No hay dos ocurrencias con el mismo valor, ni las habrá.
+- **Es mínima.** No sobra ningún atributo: si se quita uno, deja de identificar.
+
+En Montañero, `licencia` es una clave candidata. `licencia` y `nombre` juntos también son únicos, pero sobra el nombre, así que no lo es.
+
+La unicidad es una **regla**, no algo que se vea en los datos. Que hoy no haya dos refugios a la misma altitud es una casualidad. Solo puede decírtelo quien conoce el problema.
+
+</Explica>
+
+<Explica concepto="clave-compuesta">
+
+A veces hacen falta varios atributos. La federación admite montañeros de otros países, y apunta el país y el número de su documento. El número solo no basta: dos países pueden haber dado el mismo. Juntos, `pais` y `documento`, sí identifican. Es una clave **compuesta**.
+
+Cuidado al leerla. No dice que cada uno de los dos sea único, sino que **la pareja** no se repite.
+
+</Explica>
+
+<Explica concepto="clave-alternativa">
+
+Una entidad puede tener varias claves candidatas. Se elige una, que será la [[clave-primaria|clave primaria]], y las demás quedan como **claves alternativas**. Siguen sin poder repetirse.
+
+UML tiene una marca para lo que identifica, `{id}`, y ninguna para las alternativas. Aquí usamos estas dos:
+
+- `{id}` en la clave elegida. Si es compuesta, en cada uno de sus atributos.
+- `{alt}` en la alternativa. Si hubiera dos distintas, `{alt1}` y `{alt2}`.
+
+<Diagrama nombre="tema-2/montanero" />
+
+Hay una clave elegida, `licencia`, y una alternativa formada por dos atributos. En otros libros verás `PK`, `P` o el nombre subrayado. Dicen lo mismo.
+
+</Explica>
+
+<Explica concepto="clave-inventada">
+
+¿Y cómo se elige? Una buena clave primaria:
+
+- **no cambia** con el tiempo: un correo electrónico cambia;
+- **se conoce siempre**: un pasaporte no lo tiene todo el mundo;
+- **es corta**, porque se va a repetir en otras tablas;
+- **no dice nada delicado**, porque se verá en muchos sitios.
+
+Si ninguna sirve, se añade una **clave inventada**: un número sin significado, como el `id` del taller del tema 1. También se llama subrogada o artificial.
+
+Inventarla no te libra de buscar las otras. Con un `id` cualquiera se puede apuntar dos veces a la misma persona, con los números 8 y 93. Lo que lo evita es la clave alternativa.
+
+</Explica>
+
+## ¿Entidad o atributo?
+
+<Explica concepto="entidad-o-atributo">
+
+El valle del refugio está como atributo. ¿Está bien? Depende de los requisitos. Estos dos diagramas son correctos, cada uno para su caso:
+
+<Diagrama nombre="tema-2/valle-atributo" />
+
+<Diagrama nombre="tema-2/valle-entidad" />
+
+Es mejor una entidad propia cuando se cumple **alguna** de estas condiciones:
+
+- **Tiene sus propios datos.** Del valle hay que guardar el teléfono de rescate.
+- **Existe por su cuenta.** Hay que tener apuntados valles en los que aún no hay refugios.
+- **Se relaciona con otras cosas.** También las rutas están en un valle.
+
+Si no se cumple ninguna, es un atributo. Con el valle como atributo y un teléfono de rescate al lado, ese teléfono se repetiría en cada refugio: es la [[redundancia|redundancia]] del tema 1.
+
+La línea entre las dos cajas es una relación. Es el tema siguiente.
+
+</Explica>
+
+## Del enunciado al diagrama
+
+<Explica concepto="leer-un-enunciado">
+
+Para empezar, subraya los **nombres** del texto y pregúntate qué es cada uno:
+
+1. ¿Hay que guardar datos de eso? **Entidad.**
+2. ¿Es un dato de otra cosa? **Atributo**, y di de cuál.
+3. ¿Es otra palabra para algo que ya está? Fuera. "Alojamiento" y "refugio" pueden ser lo mismo.
+4. ¿Es quien usa el sistema, o el propio sistema? Fuera.
+
+</Explica>
+
+Con la federación queda así:
+
+| Palabra | Qué es | Por qué |
+|---|---|---|
+| federación | Nada | Es la dueña de la base de datos. Solo hay una |
+| refugio | Entidad | Tiene nombre, altitud y valle |
+| nombre, altitud | Atributos de Refugio | Son datos suyos |
+| valle | Atributo de Refugio | De momento no se sabe nada más de él |
+| montañero | Entidad | Tiene licencia, nombre y fecha |
+| licencia | Atributo de Montañero, y clave | Cada una es de una persona |
+
+El error más común es el primero: dibujar una caja para la empresa que encarga el trabajo. Si solo va a haber una, y nadie ha pedido guardar sus datos, no aporta nada.
+
+El segundo es olvidar lo que el texto **no** dice. Aquí nadie ha dicho cómo se identifica un refugio. ¿Puede haber dos que se llamen igual? Hay que preguntarlo o, si no se puede, escribir lo que se ha supuesto. En estos diagramas hemos supuesto que cada refugio tiene un código y que el nombre tampoco se repite.
+
+## Para practicar
+
+1. De un enunciado: "La biblioteca guarda de cada libro el ISBN, el título, los autores y el número de páginas". Di qué es entidad, qué es atributo y qué no es nada. ¿Alguno es multivalor?
+2. Una sala de cine se identifica por el nombre del cine y su número. ¿Qué clase de clave es? ¿Puede haber dos salas con el número 3?
+3. Escribe las claves candidatas de un coche del que se guarda la matrícula, el número de bastidor, la marca y el color. ¿Cuál elegirías y por qué?
+4. En una tienda, cada producto tiene una categoría. Escribe un requisito que obligue a que Categoría sea una entidad.
+5. Señala los atributos derivados: precio sin impuestos, tipo de impuesto, precio final, fecha de alta, días desde el alta.

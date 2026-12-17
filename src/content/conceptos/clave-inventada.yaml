@@ -1,0 +1,10 @@
+nombre: { es: "Clave inventada", en: "Invented key" }
+tipo: definicion
+definicion:
+  es: "Un identificador sin significado, casi siempre un número, que se añade cuando ninguna clave natural es cómoda."
+  en: "An identifier without meaning, almost always a number, added when no natural key is convenient."
+alias: { es: ["clave subrogada", "clave artificial", "clave sintética"], en: ["surrogate key", "artificial key", "synthetic key"] }
+relacionados: [clave-primaria, clave-alternativa]
+errores:
+  - es: "Añadirla y olvidarse de las claves naturales. Entonces se puede guardar dos veces lo mismo."
+    en: "Adding it and forgetting the natural keys. Then the same thing can be stored twice."

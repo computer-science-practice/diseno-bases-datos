@@ -1,0 +1,9 @@
+nombre: { es: "¿Entidad o atributo?", en: "Entity or attribute?" }
+tipo: metodo
+definicion:
+  es: "Algo merece ser una entidad si tiene datos propios, existe por su cuenta o se relaciona con otras cosas. Si no, es un atributo."
+  en: "Something deserves to be an entity if it has its own data, exists on its own or is related to other things. Otherwise, it is an attribute."
+ejemplo:
+  es: "El valle de un refugio es una entidad si hay que guardar su teléfono de rescate."
+  en: "A hut's valley is an entity if its rescue phone number must be stored."
+relacionados: [entidad, atributo, redundancia]

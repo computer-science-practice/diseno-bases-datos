@@ -1,0 +1,9 @@
+entidades:
+  refugio:
+    nombre: "Refugio|Hut"
+    en: [0, 0]
+    atributos: ["codigo: texto {id}|code: text {id}", "nombre: texto {alt}|name: text {alt}", "altitud: entero|altitude: integer", "web: texto [0..1]|website: text [0..1]", "telefono: texto [1..*]|phone: text [1..*]", "tipo: TipoDeRefugio|kind: HutKind", "/puedeAbrirEnInvierno: booleano|/canOpenInWinter: boolean"]
+  tipo:
+    nombre: "TipoDeRefugio|HutKind"
+    en: [1, 0]
+    atributos: ["libre|unstaffed", "guardado|staffed"]
