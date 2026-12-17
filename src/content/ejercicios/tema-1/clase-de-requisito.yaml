@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos
+enunciado:
+  es: '"La cantidad de un producto en el almacén nunca es negativa". ¿Qué clase de requisito es?'
+  en: '"The quantity of a product in the warehouse is never negative". What kind of requirement is it?'
+opciones:
+- texto:
+    es: Un dato
+    en: A piece of data
+  porque:
+    es: El dato es la cantidad; la frase la limita.
+    en: The data is the quantity; the sentence limits it.
+- texto:
+    es: Una operación
+    en: An operation
+  porque:
+    es: No dice nada que haya que hacer.
+    en: It says nothing that has to be done.
+- texto:
+    es: Una regla
+    en: A rule
+  correcta: true
+  porque:
+    es: Dice qué valores no se pueden dar.
+    en: It says which values cannot occur.
+- texto:
+    es: Uno de rendimiento
+    en: A performance one
+  porque:
+    es: No habla de velocidad.
+    en: It is not about speed.
+pistas:
+- es: ¿Dice qué guardar, qué hacer o qué no puede pasar?
+  en: Does it say what to store, what to do or what cannot happen?
+explicacion:
+  es: Las reglas limitan lo que se puede guardar.
+  en: Rules limit what can be stored.

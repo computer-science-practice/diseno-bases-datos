@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- etapas-del-diseno
+- diseno-logico
+- diseno-fisico
+enunciado:
+  es: Una empresa decide pasar de PostgreSQL a Oracle, que también es relacional. ¿Qué etapas hay que
+    repasar?
+  en: A company decides to move from PostgreSQL to Oracle, which is also relational. Which stages have
+    to be gone over again?
+opciones:
+- texto:
+    es: Todas, porque cambia el programa
+    en: All of them, because the program changes
+  porque:
+    es: Los requisitos y el diagrama no dependen de él.
+    en: The requirements and the diagram do not depend on it.
+- texto:
+    es: También el diseño lógico, porque las tablas cambian
+    en: Logical design too, because the tables change
+  porque:
+    es: El esquema vale para cualquier SGBD relacional.
+    en: The schema is valid for any relational DBMS.
+- texto:
+    es: Ninguna, porque los dos hablan SQL
+    en: None, because both speak SQL
+  porque:
+    es: Los tipos, los índices y otros detalles no son iguales.
+    en: Types, indexes and other details are not the same.
+- texto:
+    es: El diseño físico y la puesta en marcha
+    en: Physical design and commissioning
+  correcta: true
+  porque:
+    es: Son las que dependen del SGBD concreto.
+    en: They are the ones that depend on the specific DBMS.
+pistas:
+- es: ¿Qué hay que haber elegido antes de empezar cada etapa?
+  en: What must have been chosen before starting each stage?
+explicacion:
+  es: El diseño lógico solo depende del tipo de base de datos, y sigue siendo relacional.
+  en: Logical design only depends on the type of database, and it is still relational.

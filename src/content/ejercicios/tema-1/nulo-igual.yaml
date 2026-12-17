@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-nulo
+enunciado:
+  es: ¿Cómo se buscan los socios sin teléfono?
+  en: How do you look for members without a phone number?
+opciones:
+- texto:
+    es: '`WHERE NOT telefono`'
+    en: '`WHERE NOT phone`'
+  porque:
+    es: Un teléfono no es verdadero ni falso.
+    en: A phone number is neither true nor false.
+- texto:
+    es: '`WHERE telefono IS NULL`'
+    en: '`WHERE phone IS NULL`'
+  correcta: true
+  porque:
+    es: Es la forma de preguntar si falta.
+    en: It is the way to ask whether it is missing.
+- texto:
+    es: '`WHERE telefono = NULL`'
+    en: '`WHERE phone = NULL`'
+  porque:
+    es: 'Nada es igual a NULL: no sale nadie.'
+    en: 'Nothing is equal to NULL: nobody comes out.'
+- texto:
+    es: '`WHERE telefono = 0`'
+    en: '`WHERE phone = 0`'
+  porque:
+    es: NULL no es un cero.
+    en: NULL is not a zero.
+pistas:
+- es: ¿Se puede comparar algo que no está?
+  en: Can you compare something that is not there?
+explicacion:
+  es: '`NULL` no es igual a nada, ni siquiera a otro `NULL`.'
+  en: '`NULL` is not equal to anything, not even to another `NULL`.'

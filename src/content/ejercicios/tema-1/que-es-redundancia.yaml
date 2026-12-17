@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- redundancia
+enunciado:
+  es: ¿Qué es lo peor de guardar el teléfono de un cliente en cada uno de sus pedidos?
+  en: What is the worst thing about storing a customer's phone number in each of their orders?
+opciones:
+- texto:
+    es: Que, al cambiarlo, se quede algún pedido con el antiguo
+    en: That, when it changes, some order is left with the old one
+  correcta: true
+  porque:
+    es: Los datos se contradicen.
+    en: The data contradicts itself.
+- texto:
+    es: Que ocupa mucho más espacio en el disco del ordenador
+    en: That it takes up much more space on the computer's disk
+  porque:
+    es: El espacio casi nunca es el problema.
+    en: Space is hardly ever the problem.
+- texto:
+    es: Que el teléfono no se puede leer desde otra tabla
+    en: That the phone number cannot be read from another table
+  porque:
+    es: Se puede leer.
+    en: It can be read.
+pistas:
+- es: ¿Qué hay que hacer cuando el cliente cambia de número?
+  en: What has to be done when the customer changes number?
+explicacion:
+  es: La redundancia permite que haya dos versiones del mismo dato, y que no se sepa cuál vale.
+  en: Redundancy lets there be two versions of the same piece of data, with no way to tell which one is
+    right.

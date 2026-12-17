@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-foranea
+enunciado:
+  es: Hay que crear Sala, Clase (apunta a Sala) y Reserva (apunta a Clase y a Socio), y Socio. ¿Qué orden
+    funciona con las claves foráneas dentro de cada `CREATE TABLE`?
+  en: You have to create Room, Class (points to Room) and Booking (points to Class and to Member), and
+    Member. Which order works with the foreign keys inside each `CREATE TABLE`?
+opciones:
+- texto:
+    es: Sala, Clase, Reserva, Socio
+    en: Room, Class, Booking, Member
+  porque:
+    es: Reserva necesita que exista Socio.
+    en: Booking needs Member to exist.
+- texto:
+    es: Socio, Sala, Clase, Reserva
+    en: Member, Room, Class, Booking
+  correcta: true
+  porque:
+    es: Cada tabla señala a otras que ya existen.
+    en: Each table points to others that already exist.
+- texto:
+    es: 'Cualquiera: el SGBD las ordena solo'
+    en: 'Any: the DBMS sorts them itself'
+  porque:
+    es: Se ejecutan en el orden en que se escriben.
+    en: They run in the order they are written.
+- texto:
+    es: Reserva, Clase, Sala, Socio
+    en: Booking, Class, Room, Member
+  porque:
+    es: Reserva señala a tablas que aún no existen.
+    en: Booking points to tables that do not exist yet.
+pistas:
+- es: Una tabla no puede apuntar a otra que no existe todavía.
+  en: A table cannot point to another that does not exist yet.
+explicacion:
+  es: Primero las que no apuntan a nadie, y Reserva después de Clase y de Socio.
+  en: First those that point to nobody, and Booking after Class and Member.

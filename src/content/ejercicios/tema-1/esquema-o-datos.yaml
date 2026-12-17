@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- esquema-de-una-base-de-datos
+enunciado:
+  es: ¿Cuál de estos cambios es del esquema, y no de los datos?
+  en: Which of these changes is to the schema, not to the data?
+opciones:
+- texto:
+    es: Dar de baja a los socios que no han pagado
+    en: Removing the members who have not paid
+  porque:
+    es: Quita filas.
+    en: It removes rows.
+- texto:
+    es: Añadir un socio que aún no tiene correo
+    en: Adding a member who has no email yet
+  porque:
+    es: Añade una fila.
+    en: It adds a row.
+- texto:
+    es: Corregir el correo mal escrito de un socio
+    en: Correcting a member's misspelt email
+  porque:
+    es: Cambia un valor.
+    en: It changes a value.
+- texto:
+    es: Añadir a la tabla de socios una columna para el correo
+    en: Adding an email column to the members table
+  correcta: true
+  porque:
+    es: Cambia la estructura.
+    en: It changes the structure.
+pistas:
+- es: ¿Qué cambio afecta a todas las filas, también a las que aún no existen?
+  en: Which change affects all the rows, including those that do not exist yet?
+explicacion:
+  es: El esquema es qué tablas hay y con qué columnas, claves y reglas.
+  en: The schema is which tables there are, with which columns, keys and rules.

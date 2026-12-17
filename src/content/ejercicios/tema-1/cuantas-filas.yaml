@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- redundancia
+enunciado:
+  es: Una academia apunta cada clase en una fila con la fecha, el alumno, su teléfono y el profesor. Un
+    alumno ha ido a 18 clases y cambia de teléfono. ¿Cuántas filas hay que cambiar, y cuántas si el teléfono
+    estuviera en una tabla de alumnos?
+  en: A school records each lesson in a row with the date, the student, their phone and the teacher. A
+    student has been to 18 lessons and changes phone. How many rows have to be changed, and how many if
+    the phone were in a students table?
+opciones:
+- texto:
+    es: 18 filas, y con la tabla de alumnos, también 18
+    en: 18 rows, and with the students table, 18 too
+  porque:
+    es: Las clases solo señalarían al alumno.
+    en: The lessons would only point to the student.
+- texto:
+    es: Una fila en los dos casos
+    en: One row in both cases
+  porque:
+    es: En la hoja está repetido en cada clase.
+    en: In the sheet it is repeated in each lesson.
+- texto:
+    es: 18 filas, y con la tabla de alumnos, una
+    en: 18 rows, and with the students table, one
+  correcta: true
+  porque:
+    es: Cada dato estaría una sola vez.
+    en: Each piece of data would be there only once.
+- texto:
+    es: 18 filas, y con la tabla de alumnos, 19
+    en: 18 rows, and with the students table, 19
+  porque:
+    es: En las clases ya no estaría el teléfono.
+    en: The phone would no longer be in the lessons.
+pistas:
+- es: ¿Cuántas veces está escrito el teléfono en cada caso?
+  en: How many times is the phone written in each case?
+explicacion:
+  es: Guardar cada dato una vez hace que cambiarlo sea un solo cambio.
+  en: Storing each piece of data once makes changing it a single change.

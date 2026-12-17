@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- independencia-de-los-datos
+enunciado:
+  es: Se crea un índice y una consulta pasa de 4 segundos a 10 milisegundos. ¿Qué hay que cambiar en los
+    programas que la usan?
+  en: An index is created and a query goes from 4 seconds to 10 milliseconds. What has to be changed in
+    the programs that use it?
+opciones:
+- texto:
+    es: 'Todo: el esquema ya no es el mismo'
+    en: 'Everything: the schema is no longer the same'
+  porque:
+    es: Las tablas siguen igual.
+    en: The tables are unchanged.
+- texto:
+    es: 'Nada: la consulta es la misma'
+    en: 'Nothing: the query is the same'
+  correcta: true
+  porque:
+    es: Es la independencia física.
+    en: That is physical independence.
+- texto:
+    es: El orden de las columnas en el resultado
+    en: The order of the columns in the result
+  porque:
+    es: El resultado no cambia.
+    en: The result does not change.
+- texto:
+    es: El nombre de la tabla en cada consulta
+    en: The table's name in each query
+  porque:
+    es: La tabla se llama igual.
+    en: The table has the same name.
+pistas:
+- es: ¿Ha cambiado lo que se pide o cómo se busca?
+  en: Has what is asked for changed, or how it is looked up?
+explicacion:
+  es: Cambiar cómo se guardan los datos no obliga a tocar las consultas.
+  en: Changing how data is stored does not force you to touch the queries.

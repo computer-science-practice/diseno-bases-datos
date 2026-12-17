@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- requisitos
+enunciado:
+  es: 'La dueña de un camping dice: "Cada parcela la ocupa una familia". ¿Qué es lo más útil que se puede
+    hacer?'
+  en: 'The owner of a campsite says: "Each pitch is taken by one family". What is the most useful thing
+    to do?'
+opciones:
+- texto:
+    es: Elegir ya el SGBD en el que se va a guardar
+    en: Choose right away the DBMS it will be stored in
+  porque:
+    es: Es muy pronto para eso.
+    en: It is far too early for that.
+- texto:
+    es: Añadir una columna de más, por si acaso
+    en: Add an extra column, just in case
+  porque:
+    es: Aún no hay tablas.
+    en: There are no tables yet.
+- texto:
+    es: Preguntar si hay que saber quién la ocupó antes
+    en: Ask whether it must be known who had it before
+  correcta: true
+  porque:
+    es: Cambia por completo lo que hay que guardar.
+    en: It changes completely what has to be stored.
+- texto:
+    es: Dibujarlo tal cual, porque ella es la que sabe
+    en: Draw it as is, because she is the one who knows
+  porque:
+    es: Está contando lo de ahora, y quizá necesite más.
+    en: She is describing the present, and may need more.
+pistas:
+- es: La frase habla de un momento. ¿Y la semana pasada?
+  en: The sentence is about one moment. What about last week?
+explicacion:
+  es: Lo que cuenta la gente casi nunca está completo. Se pregunta, y lo que se suponga, se escribe.
+  en: What people say is hardly ever complete. You ask, and whatever you assume, you write down.

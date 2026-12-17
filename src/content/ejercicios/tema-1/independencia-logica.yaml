@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- independencia-de-los-datos
+enunciado:
+  es: ¿Cuál de estos cambios puede estropear un programa que ya funcionaba?
+  en: Which of these changes can break a program that was already working?
+opciones:
+- texto:
+    es: Crear una tabla nueva que el programa no usa
+    en: Creating a new table the program does not use
+  porque:
+    es: Sigue funcionando.
+    en: It still works.
+- texto:
+    es: Borrar una columna que el programa lee
+    en: Deleting a column the program reads
+  correcta: true
+  porque:
+    es: La independencia lógica solo se consigue en parte.
+    en: Logical independence is only partly achieved.
+- texto:
+    es: Mover los datos a un disco más rápido
+    en: Moving the data to a faster disk
+  porque:
+    es: Eso es independencia física.
+    en: That is physical independence.
+- texto:
+    es: Crear un índice en una de sus tablas
+    en: Creating an index on one of its tables
+  porque:
+    es: Solo cambia lo que se tarda.
+    en: It only changes how long it takes.
+pistas:
+- es: ¿En cuál echa en falta algo el programa?
+  en: In which one does the program miss something?
+explicacion:
+  es: Ampliar el esquema no molesta a quien no usa lo nuevo. Quitar algo, sí.
+  en: Extending the schema does not bother those who do not use the new part. Removing something does.

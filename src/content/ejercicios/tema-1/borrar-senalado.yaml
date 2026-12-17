@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-foranea
+enunciado:
+  es: Hay dos clases en la sala 4, y alguien intenta borrar la fila de la sala 4. Si no se ha dicho nada
+    especial al crear las tablas, ¿qué hace el SGBD?
+  en: There are two classes in room 4, and someone tries to delete the row for room 4. If nothing special
+    was said when creating the tables, what does the DBMS do?
+opciones:
+- texto:
+    es: Borra la sala y pone las clases en otra
+    en: It deletes the room and puts the classes in another one
+  porque:
+    es: El SGBD no elige por su cuenta.
+    en: The DBMS does not choose on its own.
+- texto:
+    es: Borra la sala y deja las clases como estaban
+    en: It deletes the room and leaves the classes as they were
+  porque:
+    es: Quedarían señalando a algo que no existe.
+    en: They would be left pointing to something that does not exist.
+- texto:
+    es: Rechaza el borrado
+    en: It rejects the deletion
+  correcta: true
+  porque:
+    es: Las clases señalarían una sala que no existe.
+    en: The classes would point to a room that does not exist.
+- texto:
+    es: Borra la sala y cambia el número de las demás
+    en: It deletes the room and renumbers the others
+  porque:
+    es: Las claves no se reordenan.
+    en: Keys are not renumbered.
+pistas:
+- es: ¿Qué les pasaría a las dos clases?
+  en: What would happen to the two classes?
+explicacion:
+  es: Una clave foránea señala siempre una fila que existe, y el SGBD lo vigila también al borrar.
+  en: A foreign key always points to a row that exists, and the DBMS checks it when deleting too.

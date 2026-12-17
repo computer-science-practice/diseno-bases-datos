@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valor-nulo
+enunciado:
+  es: Una tabla de 10 socios tiene 3 sin teléfono. ¿Cuántos salen con `WHERE telefono = NULL OR telefono
+    IS NULL`?
+  en: A table of 10 members has 3 without a phone. How many come out with `WHERE phone = NULL OR phone
+    IS NULL`?
+opciones:
+- texto:
+    es: Seis
+    en: Six
+  porque:
+    es: Cada fila sale una vez como mucho.
+    en: Each row comes out once at most.
+- texto:
+    es: Los diez
+    en: All ten
+  porque:
+    es: Los que tienen teléfono no cumplen ninguna de las dos.
+    en: Those with a phone meet neither.
+- texto:
+    es: Tres
+    en: Three
+  correcta: true
+  porque:
+    es: La primera parte no añade a nadie; la segunda, a los tres.
+    en: The first part adds nobody; the second, the three.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: '`IS NULL` sí los encuentra.'
+    en: '`IS NULL` does find them.'
+pistas:
+- es: Mira cada mitad de la condición por separado.
+  en: Look at each half of the condition separately.
+explicacion:
+  es: '`= NULL` no es verdadero para nadie. Basta con que se cumpla la otra mitad.'
+  en: '`= NULL` is not true for anybody. It is enough for the other half to hold.'

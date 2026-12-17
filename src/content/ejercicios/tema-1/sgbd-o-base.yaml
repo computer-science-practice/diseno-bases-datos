@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-gestor-de-bases-de-datos
+- base-de-datos
+enunciado:
+  es: PostgreSQL es…
+  en: PostgreSQL is…
+opciones:
+- texto:
+    es: una base de datos, como la de una biblioteca
+    en: a database, like a library's
+  porque:
+    es: La base de datos son los datos organizados, no el programa.
+    en: The database is the organised data, not the program.
+- texto:
+    es: un SGBD, con el que se crean bases de datos
+    en: a DBMS, with which databases are created
+  correcta: true
+  porque:
+    es: Es el programa que las gestiona.
+    en: It is the program that manages them.
+- texto:
+    es: una tabla con muchas filas
+    en: a table with many rows
+  porque:
+    es: Las tablas están dentro de una base de datos.
+    en: Tables are inside a database.
+- texto:
+    es: un lenguaje, como SQL
+    en: a language, like SQL
+  porque:
+    es: SQL es el lenguaje con el que se le habla.
+    en: SQL is the language used to talk to it.
+pistas:
+- es: ¿Es un programa o son los datos?
+  en: Is it a program or is it the data?
+explicacion:
+  es: Con un mismo SGBD se pueden tener muchas bases de datos.
+  en: With one DBMS you can have many databases.

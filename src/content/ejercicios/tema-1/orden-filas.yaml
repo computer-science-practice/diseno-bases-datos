@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-relacional
+enunciado:
+  es: Se insertan Ana, Luis y Eva, en ese orden. Una consulta sin `ORDER BY`, ¿las devuelve en ese orden?
+  en: Ana, Luis and Eva are inserted, in that order. Does a query without `ORDER BY` return them in that
+    order?
+opciones:
+- texto:
+    es: Sí, siempre salen en el orden en el que entraron
+    en: Yes, they always come out in the order they went in
+  porque:
+    es: Suele parecerlo, pero nadie lo asegura.
+    en: It often looks that way, but nothing guarantees it.
+- texto:
+    es: No, salen siempre por orden alfabético
+    en: No, they always come out in alphabetical order
+  porque:
+    es: Solo si se pide.
+    en: Only if you ask for it.
+- texto:
+    es: 'Puede que sí o que no: no hay que contar con ello'
+    en: 'It may or may not: do not rely on it'
+  correcta: true
+  porque:
+    es: Una tabla no tiene orden.
+    en: A table has no order.
+- texto:
+    es: Sí, si la tabla tiene clave primaria
+    en: Yes, if the table has a primary key
+  porque:
+    es: La clave identifica, no ordena.
+    en: The key identifies; it does not sort.
+pistas:
+- es: ¿Qué se sabe del orden de las filas de una tabla?
+  en: What is known about the order of a table's rows?
+explicacion:
+  es: Si se quiere un orden, se pide con `ORDER BY`.
+  en: If you want an order, you ask for it with `ORDER BY`.

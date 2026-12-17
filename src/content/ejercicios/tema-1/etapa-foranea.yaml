@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- etapas-del-diseno
+enunciado:
+  es: '¿En qué etapa del diseño se decide esto?
+
+
+    Decidir que la tabla de préstamos lleva una clave foránea a la de socios.'
+  en: 'At which design stage is this decided?
+
+
+    Deciding that the loans table has a foreign key to the members table.'
+opciones:
+- texto:
+    es: Diseño físico
+    en: Physical design
+  porque:
+    es: Ahí se decide cómo se guarda en un SGBD concreto.
+    en: That is where you decide how it is stored in a specific DBMS.
+- texto:
+    es: Requisitos
+    en: Requirements
+  porque:
+    es: Ahí se averigua qué hace falta, hablando con quien la va a usar.
+    en: That is where you find out what is needed, by talking to whoever will use it.
+- texto:
+    es: Diseño lógico
+    en: Logical design
+  correcta: true
+  porque:
+    es: Habla de tablas y claves foráneas, pero no de un SGBD concreto.
+    en: It is about tables and foreign keys, but not about a specific DBMS.
+- texto:
+    es: Diseño conceptual
+    en: Conceptual design
+  porque:
+    es: Ahí se dibujan las cosas y cómo se relacionan, sin tablas.
+    en: That is where things and how they relate are drawn, without tables.
+pistas:
+- es: ¿Habla de lo que necesita la gente, de cosas, de tablas o de velocidad?
+  en: Is it about what people need, about things, about tables or about speed?
+explicacion:
+  es: Habla de tablas y claves foráneas, pero no de un SGBD concreto.
+  en: It is about tables and foreign keys, but not about a specific DBMS.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redundancia
+- clave-foranea
+- esquema-de-una-base-de-datos
+enunciado:
+  es: 'Una hoja de un taller de cerámica tiene: fecha, alumno, teléfono del alumno, taller, precio del
+    taller. ¿Qué esquema guarda cada dato una sola vez?'
+  en: 'A pottery studio''s sheet has: date, student, student''s phone, workshop, price of the workshop.
+    Which schema stores each piece of data only once?'
+opciones:
+- texto:
+    es: Alumno(id, nombre, telefono, taller, precio) y Asistencia(id, fecha, alumno_id)
+    en: Student(id, name, phone, workshop, price) and Attendance(id, date, student_id)
+  porque:
+    es: El precio se repite con cada alumno, y solo cabe un taller por alumno.
+    en: The price is repeated with each student, and there is only room for one workshop per student.
+- texto:
+    es: Asistencia(id, fecha, alumno, telefono, taller, precio)
+    en: Attendance(id, date, student, phone, workshop, price)
+  porque:
+    es: Es la misma hoja con un número delante.
+    en: It is the same sheet with a number in front.
+- texto:
+    es: Alumno(id, nombre), Taller(id, nombre) y Asistencia(id, fecha, telefono, precio, alumno_id, taller_id)
+    en: Student(id, name), Workshop(id, name) and Attendance(id, date, phone, price, student_id, workshop_id)
+  porque:
+    es: El teléfono y el precio se repiten en cada asistencia.
+    en: The phone and the price are repeated in each attendance.
+- texto:
+    es: Alumno(id, nombre, telefono), Taller(id, nombre, precio) y Asistencia(id, fecha, alumno_id, taller_id)
+    en: Student(id, name, phone), Workshop(id, name, price) and Attendance(id, date, student_id, workshop_id)
+  correcta: true
+  porque:
+    es: Cada tabla habla de una cosa.
+    en: Each table talks about one thing.
+pistas:
+- es: ¿De qué tres cosas habla cada fila de la hoja?
+  en: What three things does each row of the sheet talk about?
+explicacion:
+  es: El teléfono es del alumno; el precio, del taller; la fecha, de la asistencia.
+  en: The phone belongs to the student; the price, to the workshop; the date, to the attendance.

@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-foranea
+enunciado:
+  es: ¿Verdadero o falso? Una clave foránea no se puede repetir en su tabla.
+  en: True or false? A foreign key cannot be repeated within its table.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Puede un cliente tener dos bicis?
+  en: Can a customer have two bikes?
+explicacion:
+  es: 'Puede repetirse: dos bicis del mismo cliente llevan el mismo valor. La que no se repite es la primaria.'
+  en: 'It can be repeated: two bikes of the same customer carry the same value. The one that is not repeated
+    is the primary key.'

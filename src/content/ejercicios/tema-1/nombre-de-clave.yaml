@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-primaria
+enunciado:
+  es: En una tabla de pacientes, ¿por qué no es buena clave primaria el nombre completo?
+  en: In a table of patients, why is the full name not a good primary key?
+opciones:
+- texto:
+    es: Porque una clave tiene que ser un número
+    en: Because a key has to be a number
+  porque:
+    es: Un texto también sirve.
+    en: Text works too.
+- texto:
+    es: Porque dos pacientes pueden llamarse igual
+    en: Because two patients may have the same name
+  correcta: true
+  porque:
+    es: Una clave primaria no se puede repetir.
+    en: A primary key cannot be repeated.
+- texto:
+    es: Porque tiene varias palabras
+    en: Because it has several words
+  porque:
+    es: Eso no importa.
+    en: That does not matter.
+- texto:
+    es: Porque una clave no se puede mostrar
+    en: Because a key cannot be shown
+  porque:
+    es: Sí se puede.
+    en: It can.
+pistas:
+- es: ¿Qué dos cosas cumple siempre una clave primaria?
+  en: What two things does a primary key always meet?
+explicacion:
+  es: No puede haber dos filas con el mismo valor, y con los nombres pasa.
+  en: There cannot be two rows with the same value, and with names it happens.

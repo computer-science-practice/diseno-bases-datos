@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diseno-conceptual
+enunciado:
+  es: ¿Qué **no** aparece en el diseño conceptual?
+  en: What does **not** appear in the conceptual design?
+opciones:
+- texto:
+    es: Las cosas de las que se guardan datos
+    en: The things about which data is stored
+  porque:
+    es: Son lo principal del diagrama.
+    en: They are the main part of the diagram.
+- texto:
+    es: Cómo se relacionan unas cosas con otras
+    en: How some things relate to others
+  porque:
+    es: Sí se dibuja.
+    en: It is drawn.
+- texto:
+    es: Los datos que interesan de cada cosa
+    en: The data that matters about each thing
+  porque:
+    es: Sí se dibujan.
+    en: They are drawn.
+- texto:
+    es: Las claves foráneas
+    en: Foreign keys
+  correcta: true
+  porque:
+    es: Llegan con las tablas, en el diseño lógico.
+    en: They come with the tables, in the logical design.
+pistas:
+- es: El diagrama lo tiene que entender alguien que no sabe de tablas.
+  en: The diagram has to be understood by someone who knows nothing about tables.
+explicacion:
+  es: En el diseño conceptual todavía no hay tablas.
+  en: In the conceptual design there are no tables yet.

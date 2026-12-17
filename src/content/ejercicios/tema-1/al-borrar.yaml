@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- redundancia
+enunciado:
+  es: 'Una floristería lo apunta todo en una hoja: fecha, ramo, precio del ramo y cliente. Borran la única
+    venta del ramo "Otoño". ¿Qué se ha perdido sin querer?'
+  en: 'A florist writes everything in one sheet: date, bouquet, price of the bouquet and customer. They
+    delete the only sale of the "Autumn" bouquet. What has been lost by accident?'
+opciones:
+- texto:
+    es: La fecha de las demás ventas
+    en: The date of the other sales
+  porque:
+    es: Cada venta tiene la suya.
+    en: Each sale has its own.
+- texto:
+    es: Los precios de los demás ramos
+    en: The prices of the other bouquets
+  porque:
+    es: Están en sus ventas.
+    en: They are in their sales.
+- texto:
+    es: Lo que cuesta ese ramo
+    en: What that bouquet costs
+  correcta: true
+  porque:
+    es: El precio solo estaba en esa venta.
+    en: The price was only in that sale.
+- texto:
+    es: 'Nada: la venta se quería borrar'
+    en: 'Nothing: they wanted to delete the sale'
+  porque:
+    es: Querían borrar la venta, no el precio.
+    en: They wanted to delete the sale, not the price.
+pistas:
+- es: ¿De cuántas cosas distintas hablaba esa fila?
+  en: How many different things did that row talk about?
+explicacion:
+  es: Como la fila mezcla la venta y el ramo, al borrar una se va lo que se sabía del otro.
+  en: As the row mixes the sale and the bouquet, deleting one takes away what was known about the other.

@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- valor-nulo
+enunciado:
+  es: En Oracle se guarda un texto vacío en la columna `notas`. ¿Qué devuelve después `notas IS NULL`
+    en esa fila?
+  en: In Oracle an empty text is stored in the `notes` column. What does `notes IS NULL` return afterwards
+    for that row?
+opciones:
+- texto:
+    es: Da un error al guardarlo
+    en: It gives an error when storing it
+  porque:
+    es: Lo acepta.
+    en: It accepts it.
+- texto:
+    es: Falso, igual que en PostgreSQL
+    en: False, just as in PostgreSQL
+  porque:
+    es: En PostgreSQL sí sería falso.
+    en: In PostgreSQL it would indeed be false.
+- texto:
+    es: 'Verdadero: lo ha guardado como `NULL`'
+    en: 'True: it has stored it as `NULL`'
+  correcta: true
+  porque:
+    es: Es una diferencia de Oracle.
+    en: It is an Oracle peculiarity.
+pistas:
+- es: Oracle y PostgreSQL no tratan igual los textos sin ningún carácter.
+  en: Oracle and PostgreSQL do not treat texts without any characters the same way.
+explicacion:
+  es: Oracle no distingue un texto vacío de que no haya dato. PostgreSQL, sí.
+  en: Oracle does not tell an empty text from no data. PostgreSQL does.

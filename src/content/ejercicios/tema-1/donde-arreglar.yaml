@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- volver-a-una-etapa-anterior
+- etapas-del-diseno
+enunciado:
+  es: Con las tablas ya creadas, se descubre que un libro puede tener varios autores y solo cabe uno.
+    ¿Qué hay que cambiar?
+  en: With the tables already created, it turns out that a book can have several authors and there is
+    only room for one. What has to be changed?
+opciones:
+- texto:
+    es: Solo el diagrama, que es de donde salen las tablas
+    en: Only the diagram, which is where the tables come from
+  porque:
+    es: Las tablas seguirían mal, y los requisitos también.
+    en: The tables would still be wrong, and so would the requirements.
+- texto:
+    es: 'Nada: se añade una columna autor2 en la tabla'
+    en: 'Nothing: an author2 column is added to the table'
+  porque:
+    es: El tercer autor volvería a no caber.
+    en: The third author would not fit again.
+- texto:
+    es: Solo las tablas, que es donde se ha visto
+    en: Only the tables, which is where it was noticed
+  porque:
+    es: El diagrama dejaría de contar la verdad.
+    en: The diagram would no longer tell the truth.
+- texto:
+    es: Los requisitos, el diagrama y las tablas
+    en: The requirements, the diagram and the tables
+  correcta: true
+  porque:
+    es: El error nació en los requisitos, y se baja desde allí.
+    en: The error began in the requirements, and you work down from there.
+pistas:
+- es: ¿En qué etapa se entendió mal?
+  en: At which stage was it misunderstood?
+explicacion:
+  es: Se arregla donde nació y se vuelve a bajar por las etapas.
+  en: It is fixed where it began, and you go down through the stages again.

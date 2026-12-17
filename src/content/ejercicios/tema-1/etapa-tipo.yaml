@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- etapas-del-diseno
+enunciado:
+  es: '¿En qué etapa del diseño se decide esto?
+
+
+    Elegir si el precio se guarda en PostgreSQL como numeric(8, 2).'
+  en: 'At which design stage is this decided?
+
+
+    Choosing whether the price is stored in PostgreSQL as numeric(8, 2).'
+opciones:
+- texto:
+    es: Requisitos
+    en: Requirements
+  porque:
+    es: Ahí se averigua qué hace falta, hablando con quien la va a usar.
+    en: That is where you find out what is needed, by talking to whoever will use it.
+- texto:
+    es: Diseño físico
+    en: Physical design
+  correcta: true
+  porque:
+    es: El tipo exacto depende del SGBD.
+    en: The exact type depends on the DBMS.
+- texto:
+    es: Diseño lógico
+    en: Logical design
+  porque:
+    es: Ahí salen las tablas, sin pensar en un SGBD concreto.
+    en: That is where the tables come out, without a specific DBMS in mind.
+- texto:
+    es: Diseño conceptual
+    en: Conceptual design
+  porque:
+    es: Ahí se dibujan las cosas y cómo se relacionan, sin tablas.
+    en: That is where things and how they relate are drawn, without tables.
+pistas:
+- es: ¿Habla de lo que necesita la gente, de cosas, de tablas o de velocidad?
+  en: Is it about what people need, about things, about tables or about speed?
+explicacion:
+  es: El tipo exacto depende del SGBD.
+  en: The exact type depends on the DBMS.

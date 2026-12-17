@@ -1,0 +1,91 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-primaria
+- clave-foranea
+enunciado:
+  es: 'Un gimnasio tiene estas tablas, Sala y Clase. En Clase, `sala_id` es una clave foránea que apunta
+    a Sala.
+
+
+    | id | nombre |
+
+    |---|---|
+
+    | 1 | Norte |
+
+    | 2 | Sur |
+
+    | 4 | Patio |
+
+
+    | id | actividad | sala_id |
+
+    |---|---|---|
+
+    | 10 | Yoga | 1 |
+
+    | 11 | Boxeo | 4 |
+
+    | 12 | Yoga | 2 |
+
+
+    ¿Acepta el SGBD esta fila nueva en Clase? (NULL, Danza, 2)'
+  en: 'A gym has these tables, Room and Class. In Class, `room_id` is a foreign key that points to Room.
+
+
+    | id | name |
+
+    |---|---|
+
+    | 1 | North |
+
+    | 2 | South |
+
+    | 4 | Yard |
+
+
+    | id | activity | room_id |
+
+    |---|---|---|
+
+    | 10 | Yoga | 1 |
+
+    | 11 | Boxing | 4 |
+
+    | 12 | Yoga | 2 |
+
+
+    Does the DBMS accept this new row in Class? (NULL, Dance, 2)'
+opciones:
+- texto:
+    es: No, por la clave primaria
+    en: No, because of the primary key
+  correcta: true
+  porque:
+    es: 'La clave primaria no puede ser NULL: nunca está vacía.'
+    en: 'The primary key cannot be NULL: it is never empty.'
+- texto:
+    es: No, porque hay un valor repetido que no es una clave
+    en: No, because a value that is not a key is repeated
+  porque:
+    es: Repetir un valor que no es clave está permitido.
+    en: Repeating a value that is not a key is allowed.
+- texto:
+    es: Sí, la acepta
+    en: Yes, it accepts it
+  porque:
+    es: Cumple todas las reglas.
+    en: It meets all the rules.
+- texto:
+    es: No, por la clave foránea
+    en: No, because of the foreign key
+  porque:
+    es: La sala existe, así que no es eso.
+    en: The room exists, so it is not that.
+pistas:
+- es: 'Mira cada regla por separado: ¿qué no se puede repetir?, ¿qué tiene que existir ya?'
+  en: 'Look at each rule separately: what cannot be repeated? what must already exist?'
+explicacion:
+  es: 'La clave primaria no puede ser NULL: nunca está vacía.'
+  en: 'The primary key cannot be NULL: it is never empty.'

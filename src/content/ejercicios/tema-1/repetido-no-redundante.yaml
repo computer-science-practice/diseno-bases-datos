@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- redundancia
+- clave-foranea
+enunciado:
+  es: En la tabla de préstamos, el número del socio 27 aparece en 40 filas. ¿Es redundancia de la mala?
+  en: In the loans table, the number of member 27 appears in 40 rows. Is it the bad kind of redundancy?
+opciones:
+- texto:
+    es: 'No: solo señala al socio, no dice nada de él'
+    en: 'No: it only points to the member and says nothing about them'
+  correcta: true
+  porque:
+    es: Si el socio cambia de nombre o de teléfono, ese número sigue valiendo.
+    en: If the member changes name or phone, that number is still right.
+- texto:
+    es: 'Sí: tendría que haber una tabla por cada socio'
+    en: 'Yes: there should be one table per member'
+  porque:
+    es: Serían cientos de tablas iguales.
+    en: That would be hundreds of identical tables.
+- texto:
+    es: 'No: porque es un número y no un texto'
+    en: 'No: because it is a number and not text'
+  porque:
+    es: No importa el tipo, sino lo que dice.
+    en: The type does not matter, but what it says.
+- texto:
+    es: 'Sí: cualquier valor repetido es redundancia'
+    en: 'Yes: any repeated value is redundancy'
+  porque:
+    es: Lo malo es repetir datos que pueden cambiar.
+    en: The bad thing is repeating data that can change.
+pistas:
+- es: ¿Qué cambio en la vida del socio obligaría a tocar esas 40 filas?
+  en: What change in the member's life would force you to touch those 40 rows?
+explicacion:
+  es: Es una clave foránea. Se repite, pero no hay nada que pueda quedar contradictorio.
+  en: It is a foreign key. It is repeated, but there is nothing that could become contradictory.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- etapas-del-diseno
+enunciado:
+  es: '¿En qué etapa del diseño se decide esto?
+
+
+    Crear un índice para que buscar por fecha vaya más rápido.'
+  en: 'At which design stage is this decided?
+
+
+    Creating an index so that searching by date is faster.'
+opciones:
+- texto:
+    es: Diseño lógico
+    en: Logical design
+  porque:
+    es: Ahí salen las tablas, sin pensar en un SGBD concreto.
+    en: That is where the tables come out, without a specific DBMS in mind.
+- texto:
+    es: Diseño conceptual
+    en: Conceptual design
+  porque:
+    es: Ahí se dibujan las cosas y cómo se relacionan, sin tablas.
+    en: That is where things and how they relate are drawn, without tables.
+- texto:
+    es: Diseño físico
+    en: Physical design
+  correcta: true
+  porque:
+    es: Solo cambia lo que se tarda, en un SGBD concreto.
+    en: It only changes how long it takes, in a specific DBMS.
+- texto:
+    es: Requisitos
+    en: Requirements
+  porque:
+    es: Ahí se averigua qué hace falta, hablando con quien la va a usar.
+    en: That is where you find out what is needed, by talking to whoever will use it.
+pistas:
+- es: ¿Habla de lo que necesita la gente, de cosas, de tablas o de velocidad?
+  en: Is it about what people need, about things, about tables or about speed?
+explicacion:
+  es: Solo cambia lo que se tarda, en un SGBD concreto.
+  en: It only changes how long it takes, in a specific DBMS.
