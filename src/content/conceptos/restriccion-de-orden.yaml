@@ -1,0 +1,12 @@
+nombre: { es: "Relación ordenada", en: "Ordered relationship" }
+tipo: regla
+definicion:
+  es: "El orden de las ocurrencias unidas es un dato que hay que guardar. Se marca con `{ordenada}`."
+  en: "The order of the joined instances is a piece of data to be stored. It is marked with `{ordered}`."
+ejemplo:
+  es: "Las rutas de una travesía."
+  en: "The routes of a trek."
+relacionados: [relacion, agregacion]
+errores:
+  - es: "Confundirlo con ordenar al consultar, que siempre se puede pedir."
+    en: "Confusing it with sorting when querying, which can always be asked for."

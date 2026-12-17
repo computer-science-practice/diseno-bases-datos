@@ -1,0 +1,195 @@
+---
+title: 'Topic 5. Hierarchies and constraints'
+description: What to do with things that are partly alike, and how to write the rules that boxes and lines do not tell.
+sidebar:
+  label: '5. Hierarchies and constraints'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+Hikers, guides and wardens have a name, an identity card and a phone. Each one also has something of their own: the hiker, a licence; the guide, a qualification; the warden, a contract. With three separate boxes the common data are repeated. With a single one there are gaps everywhere.
+
+This topic solves that, and also how to write rules such as "whoever chairs a club has to be a member".
+
+## What is common above, what is specific below
+
+<Explica concepto="jerarquia">
+
+A **hierarchy** has a **general** entity, with what they all share, and several **specific** ones, with what belongs to each. It is drawn with a hollow triangle pointing at the general one:
+
+<Diagrama nombre="tema-5/personas" />
+
+It is read from the bottom up with "is a": a guide **is a** person. If the sentence sounds wrong, it is not a hierarchy. A room *is* not *a* hut, it is part of it.
+
+You can get there in two ways. Bringing together several that are alike is called **generalisation**. Splitting one that has different cases, **specialisation**. The drawing is the same.
+
+</Explica>
+
+<Explica concepto="herencia">
+
+Each specific entity **inherits** everything from the general one: its attributes, its key and its relationships. A guide has an identity card, a name and phones, even though their box only shows the qualification.
+
+That is why specific entities do not have their own `{id}`. If one of them also has an identifier, such as the licence, it is an alternative key.
+
+The opposite does not happen. Just any person does not have a qualification.
+
+</Explica>
+
+## Two questions in each hierarchy
+
+<Explica concepto="disjunta-o-solapada">
+
+**Can the same instance be in two specific entities?**
+
+- **No**: it is **disjoint**. A hut is unstaffed or staffed, but not both.
+- **Yes**: it is **overlapping**. There are guides who also have a hiker's licence.
+
+</Explica>
+
+<Explica concepto="completa-o-incompleta">
+
+**Is every instance in one of them?**
+
+- **Yes**: it is **complete**, or total. The federation only stores people who are hikers, guides or wardens.
+- **No**: it is **incomplete**, or partial. There are routes that are not of any special kind.
+
+Both answers are written in braces next to the triangle. If it is complete, the name of the general one is in italics: it is **abstract**, and there are no instances that are only that.
+
+</Explica>
+
+The two questions are independent, so there are four combinations:
+
+| | Complete | Incomplete |
+|---|---|---|
+| **Disjoint** | Exactly one | One or none |
+| **Overlapping** | One or more | Any number, also none |
+
+With a single specific entity it makes no sense to ask whether they overlap:
+
+<Diagrama nombre="tema-5/ruta-invernal" />
+
+If nothing is written, whoever reads the diagram does not know what you meant. UML has default values, but they have changed from one version to another. Always write it.
+
+## When it is worth it
+
+<Explica concepto="cuando-hacer-una-jerarquia">
+
+Make a hierarchy if the specific entities have something **of their own**:
+
+- attributes that the others do not have; or
+- relationships that the others do not have.
+
+In topic 2, the hut had an attribute `kind`, which was unstaffed or staffed. Now each has its own data, and besides only staffed ones have a warden:
+
+<Diagrama nombre="tema-5/refugios" />
+
+Look at what has happened to that relationship. Before it was "a hut has `0..1` wardens", and it had to be explained separately that unstaffed ones have none. Now it is `1`: **every** staffed hut has one. The diagram says more, and more precisely.
+
+If the only thing that changes is a word, such as the colour of a bike, an attribute is enough. Creating `RedBike` and `GreenBike` adds nothing.
+
+</Explica>
+
+<Explica concepto="jerarquia-multiple">
+
+There are two more cases, less common:
+
+- **Two classifications at once.** People are divided by what they do, and also by their age, into adults and minors. They are two different triangles on the same general entity. Each person has a place in each classification.
+- **Multiple inheritance.** A specific entity with two general ones: a guide-warden, who is a guide and is a warden. It inherits from both. It is only needed if that case has data of its own. Otherwise, that is what the overlapping hierarchy is for.
+
+</Explica>
+
+## Rules that are drawn
+
+Multiplicities are already rules. UML has others, written in braces.
+
+<Explica concepto="restriccion-xor">
+
+**Either one or the other.** A booking is made by a hiker or by a club. `{xor}` joins the two relationships and says that each booking has **exactly one** of the two:
+
+<Diagrama nombre="tema-5/xor" />
+
+Without that mark, the two `1`s would say that each booking belongs to a hiker **and** to a club.
+
+</Explica>
+
+<Explica concepto="restriccion-de-subconjunto">
+
+**For this, first that.** Whoever chairs a club has to belong to that club. `{subset}` says that each link of one relationship must also be in the other:
+
+<Diagrama nombre="tema-5/subconjunto" />
+
+The arrow goes from the small one to the big one: chairs are among the members.
+
+</Explica>
+
+<Explica concepto="restriccion-de-orden">
+
+**In order.** The routes of a trek are done one after another. `{ordered}` warns that the order matters and has to be stored:
+
+<Diagrama nombre="tema-5/ordenada" />
+
+It does not mean that they come out sorted by name when queried, which can always be asked for. It is a piece of data that would be lost: which one goes first.
+
+</Explica>
+
+<Explica concepto="atributo-de-solo-lectura">
+
+**No changes.** `{readOnly}` marks what cannot be modified once written, such as the date of birth or the price charged for a booking. It can also be used at the end of a relationship: the hut where somebody spent their first night is not going to change any more.
+
+An exception will be made to correct a typing error. The mark is about what happens in the world, not about typos.
+
+</Explica>
+
+You can also limit **how many instances** a whole entity has. A number is written in the corner of the box. It is rare, and almost always a 1: the box with the data of the federation itself, if storing them has been requested.
+
+## Rules that are written
+
+<Explica concepto="restriccion-escrita">
+
+Many rules have no mark. They are written in words, in a **note** joined to what they affect or in a list below the diagram:
+
+<Diagrama nombre="tema-5/nota" />
+
+Write them so that they can only be read one way. "Dates have to be correct" says nothing. "`end` is after `start`" does.
+
+The ones most often forgotten:
+
+- possible values: "the score goes from 1 to 5";
+- comparisons between attributes: "`end` is after `start`";
+- rules between several instances: "two bookings cannot use the same bed on the same night";
+- paths that have to match: "the room of a booking belongs to the hut of that booking";
+- in reflexive ones: "nobody is their own sponsor".
+
+They are all in the requirements. If they are not written down now, nobody will miss them until they fail.
+
+</Explica>
+
+## A complete diagram
+
+This is a part of the federation with almost everything seen in this block:
+
+<Diagrama nombre="tema-5/completo" />
+
+And what has to be added in writing:
+
+1. `end` is after `start`.
+2. Two postings of the same warden do not overlap. Nor do two postings at the same hut.
+3. `nights` is greater than 0.
+
+Before accepting a diagram, go over it like this:
+
+1. Each sentence of the requirements is in the diagram or in the list.
+2. Every entity has a key, its own, partial or inherited.
+3. Every relationship has both multiplicities, read aloud.
+4. Each hierarchy says whether it is disjoint and whether it is complete.
+5. There are no keys of other entities inside the boxes.
+
+## To practise
+
+1. Say which kind of hierarchy each one is: the animals of a zoo, into mammals and birds, with others besides; the employees of a company, into permanent and temporary; the users of a website, into buyers and sellers, knowing that all of them are something and that they can be both.
+2. Hierarchy or attribute? Petrol and electric cars, if the battery capacity of the electric ones is stored. And if nothing else is stored?
+3. A parcel is sent to a home or to a shop. Draw it in two ways: with `{xor}` and with a hierarchy.
+4. Which constraint is missing? A team has players and one of them is the captain.
+5. Write three rules, which cannot be drawn, for a database of exams with classroom, start time and end time.

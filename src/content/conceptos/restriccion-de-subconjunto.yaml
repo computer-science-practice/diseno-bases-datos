@@ -1,0 +1,10 @@
+nombre: { es: "Restricción de subconjunto", en: "Subset constraint" }
+tipo: regla
+definicion:
+  es: "Cada enlace de una relación tiene que estar también en otra relación entre las mismas entidades."
+  en: "Each link of a relationship must also be in another relationship between the same entities."
+ejemplo:
+  es: "Quien preside un club es de ese club."
+  en: "Whoever chairs a club belongs to that club."
+alias: { es: ["subset"], en: ["subset"] }
+relacionados: [restriccion-xor, papel-en-una-relacion]

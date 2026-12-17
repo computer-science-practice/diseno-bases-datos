@@ -1,0 +1,9 @@
+nombre: { es: "Solo lectura", en: "Read only" }
+tipo: regla
+definicion:
+  es: "Lo que no puede cambiar una vez escrito. Se marca con `{soloLectura}`, en un atributo o en el extremo de una relación."
+  en: "What cannot change once written. It is marked with `{readOnly}`, on an attribute or at the end of a relationship."
+ejemplo:
+  es: "La fecha de nacimiento."
+  en: "The date of birth."
+relacionados: [atributo, restriccion-escrita]

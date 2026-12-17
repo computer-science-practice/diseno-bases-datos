@@ -14,7 +14,7 @@ Versión condensada de cada tema, pensada para repasar.
 2. [Entidades, atributos y claves](tema-2/)
 3. [Relaciones](tema-3/)
 4. [Entidades asociativas y débiles](tema-4/)
-5. Jerarquías y restricciones
+5. [Jerarquías y restricciones](tema-5/)
 
 ## Del diagrama a las tablas
 

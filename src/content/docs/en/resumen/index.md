@@ -14,7 +14,7 @@ A condensed version of each topic, for revision.
 2. [Entities, attributes and keys](tema-2/)
 3. [Relationships](tema-3/)
 4. [Associative and weak entities](tema-4/)
-5. Hierarchies and constraints
+5. [Hierarchies and constraints](tema-5/)
 
 ## From the diagram to the tables
 

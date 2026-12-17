@@ -1,0 +1,5 @@
+entidades:
+  travesia: { nombre: "Travesía|Trek", en: [0, 0], atributos: ["nombre {id}|name {id}"] }
+  ruta: { nombre: "Ruta|Route", en: [1, 0], atributos: ["codigo {id}|code {id}"] }
+relaciones:
+  - { de: travesia, a: ruta, m: ["0..*", "2..*"], nombre: "agrupa ▸|groups ▸", roles: ["", "{ordenada}|{ordered}"], tipo: agregacion }

@@ -1,0 +1,7 @@
+entidades:
+  persona: { nombre: "Persona|Person", en: [1, 0], abstracta: true, atributos: ["dni {id}|idCard {id}", "nombre|name", "telefono [1..*]|phone [1..*]"] }
+  montanero: { nombre: "Montañero|Hiker", en: [0, 1], atributos: ["licencia {alt}|licence {alt}", "nivel|level"] }
+  guia: { nombre: "Guía|Guide", en: [1, 1], atributos: ["titulacion|qualification", "idioma [1..*]|language [1..*]"] }
+  guarda: { nombre: "Guarda|Warden", en: [2, 1], atributos: ["fechaContrato|contractDate"] }
+jerarquias:
+  - { general: persona, especificas: [montanero, guia, guarda], restriccion: "{solapada, completa}|{overlapping, complete}" }

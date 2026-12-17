@@ -1,0 +1,9 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}"] }
+  club: { nombre: "Club|Club", en: [0, 1], atributos: ["nombre {id}|name {id}"] }
+  reserva: { nombre: "Reserva|Booking", en: [1, 0], atributos: ["numero {id}|number {id}", "entrada: fecha|arrival: date"] }
+relaciones:
+  - { de: montanero, a: reserva, m: ["1", "0..*"], nombre: "hace ▸|makes ▸" }
+  - { de: club, a: reserva, m: ["1", "0..*"], nombre: "hace ▸|makes ▸" }
+vinculos:
+  - { entre: [0, 1], texto: "{xor}" }

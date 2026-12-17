@@ -260,8 +260,9 @@ export function drawDiagram(diagram, lang) {
 			if (!found) throw new Error(`Diagrama: no existe la relación ${i}.`);
 			return found;
 		}).map((/** @type {any} */ e, /** @type {number} */ i, /** @type {any[]} */ both) => {
-			// En dos paralelas, a la derecha de los nombres.
-			const beside = e.spread === 72 && e.mid[1] !== both[1 - i].mid[1];
+			// Entre dos líneas horizontales, a la derecha de los nombres.
+			const flat = (/** @type {any} */ o) => o.segment[0][1] === o.segment[1][1];
+			const beside = flat(e) && flat(both[1 - i]) && e.mid[1] !== both[1 - i].mid[1];
 			return beside ? [e.mid[0] + Math.max(...both.map((o) => textWidth(o.name, { size: 13 }))) / 2 + 12, e.mid[1]] : e.mid;
 		});
 		line([p, q], `stroke-dasharray="6 5"${v.flecha ? ' marker-end="url(#uml-flecha)"' : ''}`);

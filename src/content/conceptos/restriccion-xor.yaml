@@ -1,0 +1,10 @@
+nombre: { es: "Restricción de exclusión", en: "Exclusive constraint" }
+tipo: regla
+definicion:
+  es: "Cada ocurrencia participa en exactamente una de las relaciones unidas por `{xor}`."
+  en: "Each instance takes part in exactly one of the relationships joined by `{xor}`."
+ejemplo:
+  es: "Una reserva es de un montañero o de un club."
+  en: "A booking belongs to a hiker or to a club."
+alias: { es: ["xor", "o exclusiva"], en: ["xor", "exclusive or"] }
+relacionados: [relacion, restriccion-de-subconjunto, disjunta-o-solapada]

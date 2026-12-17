@@ -1,0 +1,13 @@
+nombre: { es: "Jerarquía de entidades", en: "Entity hierarchy" }
+tipo: definicion
+definicion:
+  es: "Una entidad general con lo que comparten varias y otras específicas con lo propio de cada una. Se lee \"es un\" y se dibuja con un triángulo hueco."
+  en: "A general entity with what several share and other specific ones with what belongs to each. It reads \"is a\" and is drawn with a hollow triangle."
+ejemplo:
+  es: "Guía y Guarda son casos de Persona."
+  en: "Guide and Warden are cases of Person."
+alias: { es: ["generalización", "especialización", "superclase", "subclase"], en: ["generalisation", "specialisation", "superclass", "subclass"] }
+relacionados: [herencia, disjunta-o-solapada, completa-o-incompleta, cuando-hacer-una-jerarquia]
+errores:
+  - es: "Usarla para un todo y sus partes. Una habitación no es un refugio."
+    en: "Using it for a whole and its parts. A room is not a hut."

@@ -1,0 +1,9 @@
+entidades:
+  refugio: { nombre: "Refugio|Hut", en: [1, 0], abstracta: true, atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}", "altitud|altitude"] }
+  libre: { nombre: "RefugioLibre|UnstaffedHut", en: [0, 1], atributos: ["tieneEstufa|hasStove"] }
+  guardado: { nombre: "RefugioGuardado|StaffedHut", en: [2, 1], atributos: ["precioNoche|pricePerNight", "web [0..1]|website [0..1]"] }
+  guarda: { nombre: "Guarda|Warden", en: [2, 2], atributos: ["fechaContrato|contractDate"] }
+relaciones:
+  - { de: guarda, a: guardado, m: ["1", "1"], nombre: "lleva|runs" }
+jerarquias:
+  - { general: refugio, especificas: [libre, guardado], restriccion: "{disjunta, completa}|{disjoint, complete}" }

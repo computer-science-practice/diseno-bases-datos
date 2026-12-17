@@ -1,0 +1,8 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}", "nombre|name"] }
+  club: { nombre: "Club|Club", en: [1, 0], atributos: ["nombre {id}|name {id}"] }
+relaciones:
+  - { de: montanero, a: club, m: ["0..*", "0..1"], nombre: "es de ▸|belongs to ▸" }
+  - { de: montanero, a: club, m: ["1", "0..1"], nombre: "preside ▸|chairs ▸" }
+vinculos:
+  - { entre: [1, 0], texto: "{subconjunto}|{subset}", flecha: true }

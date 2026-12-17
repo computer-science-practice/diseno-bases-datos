@@ -1,0 +1,16 @@
+entidades:
+  persona: { nombre: "Persona|Person", en: [1, 0], abstracta: true, atributos: ["dni {id}|idCard {id}", "nombre|name", "fechaNacimiento {soloLectura}|birthDate {readOnly}"] }
+  montanero: { nombre: "Montañero|Hiker", en: [0, 1], atributos: ["licencia {alt}|licence {alt}"] }
+  guarda: { nombre: "Guarda|Warden", en: [2, 1], atributos: ["fechaContrato|contractDate"] }
+  reserva: { nombre: "Reserva|Booking", en: [0, 2], atributos: ["numero {id}|number {id}", "entrada|arrival", "noches|nights"] }
+  refugio: { nombre: "Refugio|Hut", en: [1, 2], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}", "altitud|altitude"] }
+  destino: { nombre: "Destino|Posting", en: [2, 2], atributos: ["inicio {parcial}|start {partial}", "fin [0..1]|end [0..1]"] }
+  habitacion: { nombre: "Habitación|Room", en: [1, 3], atributos: ["numero {parcial}|number {partial}", "camas|beds"] }
+relaciones:
+  - { de: montanero, a: reserva, m: ["1", "0..*"], nombre: "hace|makes" }
+  - { de: reserva, a: refugio, m: ["0..*", "1"], nombre: "en ▸|at ▸" }
+  - { de: guarda, a: destino, m: ["1", "0..*"], tipo: composicion }
+  - { de: destino, a: refugio, m: ["0..*", "1"], nombre: "◂ en|◂ at" }
+  - { de: refugio, a: habitacion, m: ["1", "0..*"], tipo: composicion }
+jerarquias:
+  - { general: persona, especificas: [montanero, guarda], restriccion: "{solapada, completa}|{overlapping, complete}" }

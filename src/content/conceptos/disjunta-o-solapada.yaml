@@ -1,0 +1,9 @@
+nombre: { es: "Jerarquía disjunta o solapada", en: "Disjoint or overlapping hierarchy" }
+tipo: definicion
+definicion:
+  es: "Es disjunta si ninguna ocurrencia puede estar en dos específicas a la vez, y solapada si sí puede."
+  en: "It is disjoint if no instance can be in two specific entities at once, and overlapping if it can."
+ejemplo:
+  es: "Un refugio es libre o guardado: disjunta."
+  en: "A hut is unstaffed or staffed: disjoint."
+relacionados: [jerarquia, completa-o-incompleta]

@@ -1,0 +1,195 @@
+---
+title: 'Tema 5. Jerarquías y restricciones'
+description: Qué hacer con las cosas que se parecen en parte, y cómo escribir las reglas que las cajas y las líneas no cuentan.
+sidebar:
+  label: '5. Jerarquías y restricciones'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+Montañeros, guías y guardas tienen nombre, DNI y teléfono. Cada uno tiene además algo propio: el montañero, una licencia; el guía, una titulación; el guarda, un contrato. Con tres cajas sueltas se repiten los datos comunes. Con una sola quedan huecos por todas partes.
+
+En este tema se resuelve eso, y también cómo escribir reglas como "quien preside un club tiene que ser socio".
+
+## Lo común arriba, lo propio abajo
+
+<Explica concepto="jerarquia">
+
+Una **jerarquía** tiene una entidad **general**, con lo que comparten todas, y varias **específicas**, con lo propio de cada una. Se dibuja con un triángulo hueco que apunta a la general:
+
+<Diagrama nombre="tema-5/personas" />
+
+Se lee de abajo arriba con "es un": un guía **es una** persona. Si la frase suena mal, no es una jerarquía. Una habitación no *es un* refugio, es parte de él.
+
+Se puede llegar por dos caminos. Si se juntan varias que se parecen, se llama **generalización**. Si se parte una que tiene casos distintos, **especialización**. El dibujo es el mismo.
+
+</Explica>
+
+<Explica concepto="herencia">
+
+Cada específica **hereda** todo lo de la general: sus atributos, su clave y sus relaciones. Un guía tiene DNI, nombre y teléfonos, aunque en su caja solo se lea la titulación.
+
+Por eso las específicas no llevan su propio `{id}`. Si alguna tiene además un identificador, como la licencia, es una clave alternativa.
+
+Lo contrario no pasa. Una persona cualquiera no tiene titulación.
+
+</Explica>
+
+## Dos preguntas en cada jerarquía
+
+<Explica concepto="disjunta-o-solapada">
+
+**¿Una misma ocurrencia puede estar en dos específicas?**
+
+- **No**: es **disjunta**. Un refugio es libre o guardado, pero no las dos cosas.
+- **Sí**: es **solapada**. Hay guías que también tienen licencia de montañero.
+
+</Explica>
+
+<Explica concepto="completa-o-incompleta">
+
+**¿Toda ocurrencia está en alguna?**
+
+- **Sí**: es **completa**, o total. La federación solo guarda personas que sean montañeros, guías o guardas.
+- **No**: es **incompleta**, o parcial. Hay rutas que no son de ninguna clase especial.
+
+Las dos respuestas se escriben entre llaves junto al triángulo. Si es completa, el nombre de la general va en cursiva: es **abstracta**, y no hay ocurrencias que sean solo eso.
+
+</Explica>
+
+Las dos preguntas son independientes, así que hay cuatro combinaciones:
+
+| | Completa | Incompleta |
+|---|---|---|
+| **Disjunta** | Exactamente una | Una o ninguna |
+| **Solapada** | Una o más | Las que sean, también ninguna |
+
+Con una sola específica no tiene sentido preguntar si se solapan:
+
+<Diagrama nombre="tema-5/ruta-invernal" />
+
+Si no se escribe nada, quien lea el diagrama no sabe qué querías decir. UML tiene unos valores por defecto, pero han cambiado de una versión a otra. Escríbelo siempre.
+
+## Cuándo merece la pena
+
+<Explica concepto="cuando-hacer-una-jerarquia">
+
+Haz una jerarquía si las específicas tienen algo **propio**:
+
+- atributos que las otras no tienen; o
+- relaciones que las otras no tienen.
+
+En el tema 2, el refugio tenía un atributo `tipo`, que era libre o guardado. Ahora cada uno tiene sus datos, y además solo los guardados tienen guarda:
+
+<Diagrama nombre="tema-5/refugios" />
+
+Mira qué ha pasado con esa relación. Antes era "un refugio tiene `0..1` guardas", y había que explicar aparte que los libres no tienen. Ahora es `1`: **todo** refugio guardado tiene uno. El diagrama dice más, y con más precisión.
+
+Si lo único que cambia es una palabra, como el color de una bici, basta con un atributo. Crear `BiciRoja` y `BiciVerde` no aporta nada.
+
+</Explica>
+
+<Explica concepto="jerarquia-multiple">
+
+Hay dos casos más, menos habituales:
+
+- **Dos clasificaciones a la vez.** Las personas se dividen por lo que hacen, y también por su edad, en adultas y menores. Son dos triángulos distintos en la misma general. Cada persona tiene un sitio en cada clasificación.
+- **Herencia múltiple.** Una específica con dos generales: un guía guarda, que es guía y es guarda. Hereda de las dos. Solo hace falta si ese caso tiene datos propios. Si no, para eso está la jerarquía solapada.
+
+</Explica>
+
+## Reglas que se dibujan
+
+Las multiplicidades ya son reglas. UML tiene otras, que se escriben entre llaves.
+
+<Explica concepto="restriccion-xor">
+
+**O una, o la otra.** Una reserva la hace un montañero o un club. `{xor}` une las dos relaciones y dice que cada reserva tiene **exactamente una** de las dos:
+
+<Diagrama nombre="tema-5/xor" />
+
+Sin esa marca, los dos `1` dirían que cada reserva es de un montañero **y** de un club.
+
+</Explica>
+
+<Explica concepto="restriccion-de-subconjunto">
+
+**Para esto, antes aquello.** Quien preside un club tiene que ser de ese club. `{subconjunto}` dice que cada enlace de una relación tiene que estar también en la otra:
+
+<Diagrama nombre="tema-5/subconjunto" />
+
+La flecha va de la pequeña a la grande: los presidentes están dentro de los socios.
+
+</Explica>
+
+<Explica concepto="restriccion-de-orden">
+
+**En orden.** Las rutas de una travesía se hacen una detrás de otra. `{ordenada}` avisa de que el orden importa y hay que guardarlo:
+
+<Diagrama nombre="tema-5/ordenada" />
+
+No es que salgan ordenadas por nombre al consultarlas, que eso se puede pedir siempre. Es un dato que se perdería: cuál va primero.
+
+</Explica>
+
+<Explica concepto="atributo-de-solo-lectura">
+
+**Sin cambios.** `{soloLectura}` marca lo que no se puede modificar una vez escrito, como la fecha de nacimiento o el precio que se cobró por una reserva. También sirve en el extremo de una relación: el refugio donde alguien hizo su primera noche ya no va a cambiar.
+
+Para corregir un error al teclear se hará una excepción. La marca habla de lo que pasa en el mundo, no de las erratas.
+
+</Explica>
+
+También se puede limitar **cuántas ocurrencias** tiene una entidad entera. Se escribe un número en la esquina de la caja. Es raro, y casi siempre es un 1: la caja con los datos de la propia federación, si han pedido guardarlos.
+
+## Reglas que se escriben
+
+<Explica concepto="restriccion-escrita">
+
+Muchas reglas no tienen marca. Se escriben con palabras, en una **nota** unida a lo que afectan o en una lista debajo del diagrama:
+
+<Diagrama nombre="tema-5/nota" />
+
+Escríbelas para que no quepan dos lecturas. "Las fechas tienen que ser correctas" no dice nada. "`fin` es posterior a `inicio`" sí.
+
+Las que más se olvidan:
+
+- valores posibles: "la puntuación va de 1 a 5";
+- comparaciones entre atributos: "`fin` es posterior a `inicio`";
+- reglas entre varias ocurrencias: "dos reservas no pueden usar la misma cama la misma noche";
+- caminos que tienen que coincidir: "la habitación de una reserva es del refugio de esa reserva";
+- en las reflexivas: "nadie es su propio padrino".
+
+Todas están en los requisitos. Si no se apuntan ahora, nadie las echará en falta hasta que fallen.
+
+</Explica>
+
+## Un diagrama completo
+
+Esta es una parte de la federación con casi todo lo visto en el bloque:
+
+<Diagrama nombre="tema-5/completo" />
+
+Y lo que hay que añadir por escrito:
+
+1. `fin` es posterior a `inicio`.
+2. Dos destinos de un mismo guarda no se solapan. Tampoco dos destinos en un mismo refugio.
+3. `noches` es mayor que 0.
+
+Antes de dar un diagrama por bueno, repásalo así:
+
+1. Cada frase de los requisitos está en el diagrama o en la lista.
+2. Todas las entidades tienen clave, propia, parcial o heredada.
+3. Todas las relaciones tienen las dos multiplicidades, leídas en voz alta.
+4. Cada jerarquía dice si es disjunta y si es completa.
+5. No hay claves de otras entidades dentro de las cajas.
+
+## Para practicar
+
+1. Di qué clase de jerarquía es cada una: los animales de un zoo, en mamíferos y aves, con otros más; los empleados de una empresa, en fijos y temporales; los usuarios de una web, en compradores y vendedores, sabiendo que todos son algo y que se puede ser las dos cosas.
+2. ¿Jerarquía o atributo? Coches de gasolina y eléctricos, si de los eléctricos se guarda la capacidad de la batería. ¿Y si no se guarda nada más?
+3. Un paquete se envía a un domicilio o a una tienda. Dibújalo de dos formas: con `{xor}` y con una jerarquía.
+4. ¿Qué restricción falta? Un equipo tiene jugadores y uno de ellos es el capitán.
+5. Escribe tres reglas, que no se puedan dibujar, para una base de datos de exámenes con aula, hora de inicio y hora de fin.

@@ -1,0 +1,10 @@
+nombre: { es: "Varias jerarquías a la vez", en: "Several hierarchies at once" }
+tipo: definicion
+definicion:
+  es: "Una entidad se puede clasificar de varias formas independientes, y una específica puede heredar de dos generales."
+  en: "An entity can be classified in several independent ways, and a specific one can inherit from two general ones."
+ejemplo:
+  es: "Las personas, por lo que hacen y por su edad."
+  en: "People, by what they do and by their age."
+alias: { es: ["herencia múltiple", "clasificación múltiple"], en: ["multiple inheritance", "multiple classification"] }
+relacionados: [jerarquia, herencia]

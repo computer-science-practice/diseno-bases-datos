@@ -34,7 +34,7 @@ order.
 2. [Entities, attributes and keys](temario/tema-2/) · [summary](resumen/tema-2/)
 3. [Relationships](temario/tema-3/) · [summary](resumen/tema-3/)
 4. [Associative and weak entities](temario/tema-4/) · [summary](resumen/tema-4/)
-5. Hierarchies and constraints
+5. [Hierarchies and constraints](temario/tema-5/) · [summary](resumen/tema-5/)
 
 ### From the diagram to the tables
 

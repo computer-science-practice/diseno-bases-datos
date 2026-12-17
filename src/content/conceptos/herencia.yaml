@@ -1,0 +1,12 @@
+nombre: { es: "Herencia", en: "Inheritance" }
+tipo: definicion
+definicion:
+  es: "Cada entidad específica tiene los atributos, la clave y las relaciones de la general, aunque no se escriban en su caja."
+  en: "Each specific entity has the attributes, the key and the relationships of the general one, even though they are not written in its box."
+ejemplo:
+  es: "Un guía tiene DNI porque es una persona."
+  en: "A guide has an identity card because they are a person."
+relacionados: [jerarquia, clave-alternativa]
+errores:
+  - es: "Dar a la específica su propia clave primaria."
+    en: "Giving the specific one its own primary key."

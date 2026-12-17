@@ -1,0 +1,7 @@
+entidades:
+  guarda: { nombre: "Guarda|Warden", en: [0, 0], atributos: ["dni {id}|idCard {id}"] }
+  destino: { nombre: "Destino|Posting", en: [1, 0], atributos: ["inicio: fecha {parcial}|start: date {partial}", "fin: fecha [0..1]|end: date [0..1]"] }
+relaciones:
+  - { de: guarda, a: destino, m: ["1", "0..*"], tipo: composicion }
+notas:
+  - { texto: "fin es posterior a inicio, y dos\ndestinos de un guarda no se solapan|end is after start, and two postings\nof a warden do not overlap", en: [1, 1], a: destino }

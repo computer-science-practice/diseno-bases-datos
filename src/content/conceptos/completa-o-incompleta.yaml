@@ -1,0 +1,10 @@
+nombre: { es: "Jerarquía completa o incompleta", en: "Complete or incomplete hierarchy" }
+tipo: definicion
+definicion:
+  es: "Es completa si toda ocurrencia de la general está en alguna específica, e incompleta si puede no estar en ninguna."
+  en: "It is complete if every instance of the general one is in some specific one, and incomplete if it may be in none."
+ejemplo:
+  es: "No todas las rutas son invernales: incompleta."
+  en: "Not all routes are winter routes: incomplete."
+alias: { es: ["total", "parcial", "abstracta"], en: ["total", "partial", "abstract"] }
+relacionados: [jerarquia, disjunta-o-solapada]

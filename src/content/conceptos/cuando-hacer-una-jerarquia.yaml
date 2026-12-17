@@ -1,0 +1,9 @@
+nombre: { es: "Cuándo hacer una jerarquía", en: "When to make a hierarchy" }
+tipo: metodo
+definicion:
+  es: "Cuando alguna de las específicas tiene atributos o relaciones que las otras no tienen. Si solo cambia una etiqueta, basta un atributo."
+  en: "When one of the specific entities has attributes or relationships that the others do not. If only a label changes, an attribute is enough."
+ejemplo:
+  es: "Solo los refugios guardados tienen guarda."
+  en: "Only staffed huts have a warden."
+relacionados: [jerarquia, dominio]

@@ -1,0 +1,10 @@
+nombre: { es: "Restricción escrita", en: "Written constraint" }
+tipo: regla
+definicion:
+  es: "La regla que no tiene marca en el diagrama. Se escribe con palabras, en una nota o en una lista, de forma que solo se pueda entender de una manera."
+  en: "A rule that has no mark in the diagram. It is written in words, in a note or in a list, so that it can only be understood one way."
+ejemplo:
+  es: "\"`fin` es posterior a `inicio`.\""
+  en: "\"`end` is after `start`.\""
+alias: { es: ["restricción textual", "restricción de integridad"], en: ["textual constraint", "integrity constraint"] }
+relacionados: [requisitos, restriccion-xor, restriccion-de-subconjunto]

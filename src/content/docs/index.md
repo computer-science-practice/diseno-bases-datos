@@ -34,7 +34,7 @@ orden.
 2. [Entidades, atributos y claves](temario/tema-2/) · [resumen](resumen/tema-2/)
 3. [Relaciones](temario/tema-3/) · [resumen](resumen/tema-3/)
 4. [Entidades asociativas y débiles](temario/tema-4/) · [resumen](resumen/tema-4/)
-5. Jerarquías y restricciones
+5. [Jerarquías y restricciones](temario/tema-5/) · [resumen](resumen/tema-5/)
 
 ### Del diagrama a las tablas
 

@@ -1,0 +1,5 @@
+entidades:
+  ruta: { nombre: "Ruta|Route", en: [0, 0], atributos: ["codigo {id}|code {id}", "distancia|distance"] }
+  invernal: { nombre: "RutaInvernal|WinterRoute", en: [0, 1], atributos: ["riesgoDeAludes|avalancheRisk", "material [1..*]|equipment [1..*]"] }
+jerarquias:
+  - { general: ruta, especificas: [invernal], restriccion: "{incompleta}|{incomplete}" }
