@@ -34,15 +34,15 @@ previous ones, so it is best to follow the order.
 
 ### From the problem to the diagram
 
-1. [How a database is designed](temario/tema-1/) · [summary](resumen/tema-1/)
-2. [Entities, attributes and keys](temario/tema-2/) · [summary](resumen/tema-2/)
+1. [How a database is designed](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
+2. [Entities, attributes and keys](temario/tema-2/) · [summary](resumen/tema-2/) · [exercises](ejercicios/tema-2/) · [exam](ejercicios/tema-2/examen/)
 3. [Relationships](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
-4. [Associative and weak entities](temario/tema-4/) · [summary](resumen/tema-4/)
-5. [Hierarchies and constraints](temario/tema-5/) · [summary](resumen/tema-5/)
+4. [Associative and weak entities](temario/tema-4/) · [summary](resumen/tema-4/) · [exercises](ejercicios/tema-4/) · [exam](ejercicios/tema-4/examen/)
+5. [Hierarchies and constraints](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 
 ### From the diagram to the tables
 
-6. [Reviewing the diagram](temario/tema-6/) · [summary](resumen/tema-6/)
+6. [Reviewing the diagram](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. [Turning it into tables](temario/tema-7/) · [summary](resumen/tema-7/)
 8. [Hierarchies and constraints in tables](temario/tema-8/) · [summary](resumen/tema-8/)
 

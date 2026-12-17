@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- probar-un-diagrama
+enunciado:
+  es: ¿Qué ejemplo prueba mejor un diagrama?
+  en: Which example tests a diagram best?
+opciones:
+- texto:
+    es: Uno con miles de casos, todos completos
+    en: One with thousands of cases, all complete
+  porque:
+    es: La cantidad no ayuda si todos son iguales.
+    en: Quantity does not help if they are all alike.
+- texto:
+    es: Uno con un caso que no tiene nada y otro que se repite
+    en: One with a case that has nothing and another that is repeated
+  correcta: true
+  porque:
+    es: Los fallos salen en los casos incómodos.
+    en: Faults show up in the awkward cases.
+- texto:
+    es: Uno con una sola ocurrencia de cada entidad
+    en: One with a single occurrence of each entity
+  porque:
+    es: Con una sola nunca hay dudas.
+    en: With only one there is never any doubt.
+- texto:
+    es: Uno en el que cada entidad esté unida a todas
+    en: One in which every entity is joined to all the others
+  porque:
+    es: No hay ninguno al que le falte algo.
+    en: Nobody is missing anything.
+pistas:
+- es: ¿Con qué datos se verían una respuesta doble o un dato perdido?
+  en: With what data would a double answer or a lost fact be seen?
+explicacion:
+  es: Bastan tres o cuatro ocurrencias, si entre ellas hay casos raros.
+  en: Three or four occurrences are enough, if there are odd cases among them.

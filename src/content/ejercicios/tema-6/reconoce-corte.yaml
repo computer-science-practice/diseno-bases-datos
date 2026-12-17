@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- trampa-del-corte
+enunciado:
+  es: Se pasa de A a C a través de B. ¿Qué avisa de una trampa del corte?
+  en: You go from A to C through B. What warns of a chasm trap?
+opciones:
+- texto:
+    es: Un máximo de varios en las dos relaciones
+    en: A maximum of many in both relationships
+  porque:
+    es: Eso abre el camino, no lo corta.
+    en: That opens the path; it does not cut it.
+- texto:
+    es: Un mínimo 0 en alguna de las dos relaciones
+    en: A minimum of 0 in one of the two relationships
+  correcta: true
+  porque:
+    es: El camino puede estar cortado para alguien.
+    en: The path may be cut for someone.
+- texto:
+    es: Un 1 exacto en las dos relaciones
+    en: An exact 1 in both relationships
+  porque:
+    es: Entonces siempre se llega.
+    en: Then you always arrive.
+- texto:
+    es: Que A y C no tengan ninguna clave
+    en: A and C having no key
+  porque:
+    es: Es otro problema.
+    en: That is a different problem.
+pistas:
+- es: ¿Qué multiplicidad deja que falte un enlace?
+  en: Which multiplicity lets a link be missing?
+explicacion:
+  es: Quien no tiene ese enlace se queda sin llegar al otro lado.
+  en: Whoever lacks that link never reaches the other side.

@@ -34,15 +34,15 @@ anteriores, así que lo mejor es seguir el orden.
 
 ### Del problema al diagrama
 
-1. [Cómo se diseña una base de datos](temario/tema-1/) · [resumen](resumen/tema-1/)
-2. [Entidades, atributos y claves](temario/tema-2/) · [resumen](resumen/tema-2/)
+1. [Cómo se diseña una base de datos](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
+2. [Entidades, atributos y claves](temario/tema-2/) · [resumen](resumen/tema-2/) · [ejercicios](ejercicios/tema-2/) · [examen](ejercicios/tema-2/examen/)
 3. [Relaciones](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
-4. [Entidades asociativas y débiles](temario/tema-4/) · [resumen](resumen/tema-4/)
-5. [Jerarquías y restricciones](temario/tema-5/) · [resumen](resumen/tema-5/)
+4. [Entidades asociativas y débiles](temario/tema-4/) · [resumen](resumen/tema-4/) · [ejercicios](ejercicios/tema-4/) · [examen](ejercicios/tema-4/examen/)
+5. [Jerarquías y restricciones](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 
 ### Del diagrama a las tablas
 
-6. [Revisar el diagrama](temario/tema-6/) · [resumen](resumen/tema-6/)
+6. [Revisar el diagrama](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. [Pasar a tablas](temario/tema-7/) · [resumen](resumen/tema-7/)
 8. [Jerarquías y restricciones en tablas](temario/tema-8/) · [resumen](resumen/tema-8/)
 

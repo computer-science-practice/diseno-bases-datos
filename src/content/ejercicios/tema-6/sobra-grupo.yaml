@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- relacion-derivada
+enunciado:
+  es: '¿Se puede quitar la relación en negrita sin perder nada?
+
+
+    Cada concierto es en una sala, y en cada sala tocan muchos grupos. **Concierto lo da Grupo.**'
+  en: 'Can the relationship in bold be removed without losing anything?
+
+
+    Each concert is in a venue, and many bands play in each venue. **Concert is given by Band.**'
+opciones:
+- texto:
+    es: No, porque dice otra cosa
+    en: No, because it says something else
+  porque:
+    es: Los dos caminos dicen lo mismo.
+    en: Both paths say the same thing.
+- texto:
+    es: No, porque el otro camino puede faltar
+    en: No, because the other path may be missing
+  porque:
+    es: El otro camino llega siempre.
+    en: The other path always arrives.
+- texto:
+    es: Sí, se deduce siempre de las demás
+    en: Yes, it can always be deduced from the others
+  porque:
+    es: 'El otro camino falla: no llega siempre, llega a varios o dice otra cosa.'
+    en: 'The other path fails: it does not always arrive, it arrives at several or it says something else.'
+- texto:
+    es: No, porque el otro camino llega a varios
+    en: No, because the other path reaches several
+  correcta: true
+  porque:
+    es: De la sala salen muchos grupos, y no se sabría cuál dio el concierto.
+    en: Many bands branch out from the venue, and you would not know which one gave the concert.
+pistas:
+- es: 'Al otro camino se le piden tres cosas: que llegue siempre, que llegue a uno solo y que signifique
+    lo mismo.'
+  en: 'Three things are required of the other path: that it always arrives, that it reaches only one and
+    that it means the same.'
+explicacion:
+  es: De la sala salen muchos grupos, y no se sabría cuál dio el concierto.
+  en: Many bands branch out from the venue, and you would not know which one gave the concert.

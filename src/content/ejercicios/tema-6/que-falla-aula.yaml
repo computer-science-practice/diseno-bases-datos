@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que saber en qué edificio está cada mesa. Todas están en un aula.'
+  en: 'What is wrong with this design?
+
+
+    We need to know which building each desk is in. They are all in a classroom.'
+figura:
+  diagrama:
+    entidades:
+      edificio:
+        nombre: Edificio|Building
+        atributos:
+        - código {id}|code {id}
+      aula:
+        nombre: Aula|Classroom
+        atributos:
+        - código {id}|code {id}
+      mesa:
+        nombre: Mesa|Desk
+        atributos:
+        - código {id}|code {id}
+    relaciones:
+    - de: edificio
+      a: aula
+      m:
+      - '1'
+      - 0..*
+    - de: aula
+      a: mesa
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  porque:
+    es: Ningún enlace del camino puede faltar.
+    en: No link on the path can be missing.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  correcta: true
+  porque:
+    es: De la mesa se llega siempre a una sola aula, y de ella a un solo edificio.
+    en: From the desk you always get to a single classroom, and from there to a single building.
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  porque:
+    es: El camino no se abre por el medio.
+    en: The path does not open up in the middle.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: De la mesa se llega siempre a una sola aula, y de ella a un solo edificio.
+  en: From the desk you always get to a single classroom, and from there to a single building.

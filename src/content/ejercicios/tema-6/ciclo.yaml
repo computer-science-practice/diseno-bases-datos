@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion-derivada
+enunciado:
+  es: ¿Verdadero o falso? Si tres relaciones forman un ciclo, siempre sobra una.
+  en: True or false? If three relationships form a cycle, one is always unnecessary.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Pueden decir las tres cosas distintas?
+  en: Can all three say different things?
+explicacion:
+  es: Es solo una señal. Puede sobrar una, o pueden ser hechos distintos.
+  en: It is only a sign. One may be unnecessary, or they may be different facts.

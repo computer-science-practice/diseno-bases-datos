@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- relacion-que-falta
+enunciado:
+  es: Al arreglar una trampa, una repartidora queda unida a su ciudad y a su zona, y cada zona es de una
+    ciudad. ¿Qué hay que añadir?
+  en: After fixing a trap, a courier is joined to her city and to her area, and each area belongs to a
+    city. What has to be added?
+opciones:
+- texto:
+    es: Una clave compuesta en la repartidora
+    en: A composite key in the courier
+  porque:
+    es: No tiene que ver con cómo se identifica.
+    en: It has nothing to do with how she is identified.
+- texto:
+    es: La regla de que las dos ciudades coincidan
+    en: The rule that the two cities match
+  correcta: true
+  porque:
+    es: Hay dos caminos a Ciudad, y tienen que coincidir.
+    en: There are two paths to City, and they have to match.
+- texto:
+    es: Un `{xor}` entre la zona y la ciudad
+    en: An `{xor}` between the area and the city
+  porque:
+    es: Tiene que tener ciudad siempre, también con zona.
+    en: She must always have a city, even with an area.
+- texto:
+    es: 'Nada: el diagrama ya lo dice'
+    en: 'Nothing: the diagram already says so'
+  porque:
+    es: Nada impide una zona de otra ciudad.
+    en: Nothing prevents an area in another city.
+pistas:
+- es: ¿Qué caso absurdo deja dibujar ahora?
+  en: What absurd case can now be drawn?
+explicacion:
+  es: Cuando hay dos caminos con significados distintos que deben coincidir, se escribe la regla.
+  en: When there are two paths with different meanings that must match, the rule is written.

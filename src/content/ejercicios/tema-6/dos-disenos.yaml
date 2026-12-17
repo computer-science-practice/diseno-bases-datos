@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-derivada
+- probar-un-diagrama
+enunciado:
+  es: Dos personas presentan diagramas distintos para los mismos requisitos. ¿Qué **no** sirve para decidir
+    cuál es mejor?
+  en: Two people present different diagrams for the same requirements. What is **not** useful for deciding
+    which is better?
+opciones:
+- texto:
+    es: Cuál se parece más al que harías tú
+    en: Which is more like the one you would draw
+  correcta: true
+  porque:
+    es: Puede haber varios buenos.
+    en: There can be several good ones.
+- texto:
+    es: Si rechazan los mismos datos imposibles
+    en: Whether they reject the same impossible data
+  porque:
+    es: Uno más estricto y correcto es mejor.
+    en: A stricter, correct one is better.
+- texto:
+    es: Si guardan cada cosa una sola vez
+    en: Whether they store each thing only once
+  porque:
+    es: Repetir un dato trae errores.
+    en: Repeating data brings errors.
+- texto:
+    es: Si contestan a las mismas preguntas
+    en: Whether they answer the same questions
+  porque:
+    es: Es lo primero que hay que mirar.
+    en: It is the first thing to look at.
+pistas:
+- es: Dos diagramas muy diferentes pueden ser correctos.
+  en: Two very different diagrams can be correct.
+explicacion:
+  es: Si empatan en las tres cosas, gana el más sencillo.
+  en: If they tie on all three, the simpler one wins.

@@ -1,0 +1,75 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que listar, por un lado, los trenes de cada compañía y, por otro, sus oficinas. Nadie pregunta
+    qué oficina lleva cada tren.'
+  en: 'What is wrong with this design?
+
+
+    We need to list, on the one hand, each company''s trains and, on the other, its offices. Nobody asks
+    which office manages each train.'
+figura:
+  diagrama:
+    entidades:
+      tren:
+        nombre: Tren|Train
+        atributos:
+        - número {id}|number {id}
+      compania:
+        nombre: Compañía|Company
+        atributos:
+        - nombre {id}|name {id}
+      oficina:
+        nombre: Oficina|Office
+        atributos:
+        - código {id}|code {id}
+    relaciones:
+    - de: compania
+      a: tren
+      m:
+      - '1'
+      - 0..*
+    - de: compania
+      a: oficina
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  porque:
+    es: Ningún enlace del camino puede faltar.
+    en: No link on the path can be missing.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  porque:
+    es: El camino no se abre por el medio.
+    en: The path does not open up in the middle.
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  correcta: true
+  porque:
+    es: Tiene forma de abanico, pero nadie necesita saber qué extremo va con cuál.
+    en: It has the shape of a fan, but nobody needs to know which end goes with which.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: Tiene forma de abanico, pero nadie necesita saber qué extremo va con cuál.
+  en: It has the shape of a fan, but nobody needs to know which end goes with which.

@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que saber de qué club es cada palista, también de quienes no tienen kayak.'
+  en: 'What is wrong with this design?
+
+
+    We need to know which club each paddler belongs to, including those without a kayak.'
+figura:
+  diagrama:
+    entidades:
+      club:
+        nombre: Club|Club
+        atributos:
+        - nombre {id}|name {id}
+      kayak:
+        nombre: Kayak|Kayak
+        atributos:
+        - número {id}|number {id}
+      palista:
+        nombre: Palista|Paddler
+        atributos:
+        - ficha {id}|licence {id}
+    relaciones:
+    - de: club
+      a: kayak
+      m:
+      - '1'
+      - 0..*
+    - de: kayak
+      a: palista
+      m:
+      - 0..1
+      - 0..1
+opciones:
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  porque:
+    es: Hay una pregunta que no se puede contestar, o un dato repetido.
+    en: There is a question that cannot be answered, or repeated data.
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  correcta: true
+  porque:
+    es: Quien no tiene kayak se queda sin club.
+    en: Someone without a kayak is left without a club.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  porque:
+    es: El camino no se abre por el medio.
+    en: The path does not open up in the middle.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: Quien no tiene kayak se queda sin club.
+  en: Someone without a kayak is left without a club.

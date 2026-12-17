@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ternaria-que-sobra
+- ternaria-partida
+enunciado:
+  es: En una ternaria de dentista, paciente y tratamiento hay un `1` junto a Tratamiento. ¿En qué caso
+    está bien la ternaria?
+  en: In a ternary relationship of dentist, patient and treatment there is a `1` next to Treatment. In
+    which case is the ternary relationship right?
+opciones:
+- texto:
+    es: Cada dentista hace siempre el mismo tratamiento, sea quien sea el paciente
+    en: Each dentist always gives the same treatment, whoever the patient is
+  porque:
+    es: Depende solo de la dentista.
+    en: It depends only on the dentist.
+- texto:
+    es: Cada paciente lleva un solo tratamiento, sea quien sea la dentista que lo atiende ese día
+    en: Each patient has a single treatment, whichever dentist sees them that day
+  porque:
+    es: Depende solo del paciente.
+    en: It depends only on the patient.
+- texto:
+    es: El tratamiento es siempre el mismo en toda la clínica
+    en: The treatment is always the same throughout the clinic
+  porque:
+    es: No depende de nadie.
+    en: It depends on nobody.
+- texto:
+    es: Cada dentista le hace a cada paciente un solo tratamiento, que puede ser distinto con otra dentista
+    en: Each dentist gives each patient a single treatment, which may be different with another dentist
+  correcta: true
+  porque:
+    es: Depende de las dos a la vez.
+    en: It depends on both at once.
+pistas:
+- es: ¿De quién depende el tratamiento en cada caso?
+  en: Who does the treatment depend on in each case?
+explicacion:
+  es: Un `1` en una ternaria está bien si depende de las otras dos, y no de una sola.
+  en: A `1` in a ternary relationship is right if it depends on the other two, and not on just one.

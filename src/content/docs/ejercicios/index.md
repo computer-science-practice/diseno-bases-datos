@@ -14,7 +14,15 @@ Los temas que faltan están en preparación.
 
 ## Del problema al diagrama
 
+1. [Cómo se diseña una base de datos](tema-1/) · [examen](tema-1/examen/)
+2. [Entidades, atributos y claves](tema-2/) · [examen](tema-2/examen/)
 3. [Relaciones](tema-3/) · [examen](tema-3/examen/)
+4. [Entidades asociativas y débiles](tema-4/) · [examen](tema-4/examen/)
+5. [Jerarquías y restricciones](tema-5/) · [examen](tema-5/examen/)
+
+## Del diagrama a las tablas
+
+6. [Revisar el diagrama](tema-6/) · [examen](tema-6/examen/)
 
 ## Normalización
 

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-derivada
+- trampa-del-corte
+enunciado:
+  es: 'Para que se vea mejor, alguien quita "Paciente es de Hospital", porque se deduce: cada paciente
+    tiene una cama y cada cama es de un hospital. ¿En qué caso es un error?'
+  en: 'To make it easier to see, someone removes "Patient belongs to Hospital", because it can be deduced:
+    each patient has a bed and each bed belongs to a hospital. In which case is it a mistake?'
+opciones:
+- texto:
+    es: Si dos pacientes usan la misma cama en días distintos
+    en: If two patients use the same bed on different days
+  porque:
+    es: Los dos llegan a un hospital.
+    en: Both reach a hospital.
+- texto:
+    es: Si un hospital tiene camas vacías
+    en: If a hospital has empty beds
+  porque:
+    es: No afecta a ningún paciente.
+    en: It does not affect any patient.
+- texto:
+    es: Si hay pacientes que solo van a consulta
+    en: If some patients only come for a consultation
+  correcta: true
+  porque:
+    es: No tienen cama, y se quedan sin hospital.
+    en: They have no bed, and are left without a hospital.
+- texto:
+    es: Si cada cama tiene un número dentro del hospital
+    en: If each bed has a number within the hospital
+  porque:
+    es: Es cómo se identifica la cama.
+    en: That is how the bed is identified.
+pistas:
+- es: Para quitarla, el otro camino tiene que llegar siempre. ¿Para quién no llega?
+  en: To remove it, the other path must always arrive. For whom does it not?
+explicacion:
+  es: Quitar una relación que no sobraba crea una trampa del corte.
+  en: Removing a relationship that was not redundant creates a chasm trap.

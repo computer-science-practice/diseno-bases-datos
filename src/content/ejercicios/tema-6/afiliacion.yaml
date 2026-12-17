@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ternaria-partida
+enunciado:
+  es: 'Estos enlaces salen de partir en parejas una ternaria de actriz, personaje y noche: Eva hizo de
+    Ofelia; Lía hizo de Ofelia; Ofelia salió el viernes; Ofelia salió el sábado. ¿Quién hizo de Ofelia
+    el viernes?'
+  en: 'These links come from splitting a ternary relationship of actress, character and night into pairs:
+    Eva played Ophelia; Lía played Ophelia; Ophelia appeared on Friday; Ophelia appeared on Saturday.
+    Who played Ophelia on Friday?'
+opciones:
+- texto:
+    es: Las dos, porque las dos están unidas a Ofelia
+    en: Both, because both are joined to Ophelia
+  porque:
+    es: El personaje lo hace una cada noche.
+    en: One plays the character each night.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  correcta: true
+  porque:
+    es: Se llega a las dos, y solo una es cierta.
+    en: You reach both, and only one is true.
+- texto:
+    es: Lía, porque Eva hizo el sábado
+    en: Lía, because Eva did Saturday
+  porque:
+    es: Ningún enlace lo dice.
+    en: No link says so.
+- texto:
+    es: Eva, porque está antes
+    en: Eva, because she comes first
+  porque:
+    es: El orden de los enlaces no dice nada.
+    en: The order of the links says nothing.
+pistas:
+- es: Intenta llegar del viernes a una actriz. ¿Por cuántos caminos puedes?
+  en: Try to get from Friday to an actress. How many paths can you take?
+explicacion:
+  es: Al separar las tres cosas por parejas se pierde quién iba con qué. Hace falta la ternaria.
+  en: Splitting the three things into pairs loses who went with what. The ternary relationship is needed.

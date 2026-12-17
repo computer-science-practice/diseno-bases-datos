@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- ternaria-que-sobra
+enunciado:
+  es: Una mesa está siempre en la misma zona. ¿Qué le pasa a este diagrama?
+  en: A table is always in the same area. What is wrong with this diagram?
+figura:
+  diagrama:
+    entidades:
+      camarera:
+        nombre: Camarera|Waitress
+        en:
+        - 0
+        - 0
+        atributos:
+        - DNI {id}|ID card {id}
+      mesa:
+        nombre: Mesa|Table
+        en:
+        - 2
+        - 0
+        atributos:
+        - número {id}|number {id}
+      zona:
+        nombre: Zona|Area
+        en:
+        - 1
+        - 1
+        atributos:
+        - nombre {id}|name {id}
+    relaciones:
+    - entre:
+      - entidad: camarera
+        m: 0..*
+      - entidad: mesa
+        m: 0..*
+      - entidad: zona
+        m: '1'
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: 'La zona depende solo de la mesa: va en una relación entre esas dos'
+    en: 'The area depends only on the table: it goes in a relationship between those two'
+  correcta: true
+  porque:
+    es: Con la ternaria, la zona se repite con cada camarera.
+    en: With the ternary one, the area is repeated for each waitress.
+- texto:
+    es: Falta una relación entre Camarera y Zona
+    en: A relationship between Waitress and Area is missing
+  porque:
+    es: Se sabe por las mesas que atiende.
+    en: It is known from the tables she serves.
+- texto:
+    es: 'Nada: hacen falta las tres para saber la zona'
+    en: 'Nothing: all three are needed to know the area'
+  porque:
+    es: Basta con la mesa.
+    en: The table is enough.
+- texto:
+    es: El 1 tendría que ser `0..*`, porque hay muchas zonas
+    en: The 1 should be `0..*`, because there are many areas
+  porque:
+    es: Para una camarera y una mesa hay una sola.
+    en: For one waitress and one table there is only one.
+pistas:
+- es: Cambia de camarera sin cambiar de mesa. ¿Cambia la zona?
+  en: Change the waitress without changing the table. Does the area change?
+explicacion:
+  es: 'Un `1` en una ternaria avisa: puede depender de las otras dos, o solo de una.'
+  en: 'A `1` in a ternary relationship is a warning: it may depend on the other two, or on only one.'

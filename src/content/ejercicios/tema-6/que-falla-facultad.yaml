@@ -1,0 +1,77 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que saber en qué departamento trabaja cada profesora.'
+  en: 'What is wrong with this design?
+
+
+    We need to know which department each teacher works in.'
+figura:
+  diagrama:
+    entidades:
+      departamento:
+        nombre: Departamento|Department
+        atributos:
+        - nombre {id}|name {id}
+      facultad:
+        nombre: Facultad|Faculty
+        atributos:
+        - nombre {id}|name {id}
+      profesora:
+        nombre: Profesora|Teacher
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: facultad
+      a: departamento
+      m:
+      - '1'
+      - 1..*
+    - de: facultad
+      a: profesora
+      m:
+      - '1'
+      - 1..*
+opciones:
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  porque:
+    es: Hay una pregunta que no se puede contestar, o un dato repetido.
+    en: There is a question that cannot be answered, or repeated data.
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  correcta: true
+  porque:
+    es: 'De la profesora se llega a la facultad, y de allí salen varios departamentos: no se sabe cuál
+      es el suyo.'
+    en: 'From the teacher you get to the faculty, and several departments branch out from there: you cannot
+      tell which one is hers.'
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  porque:
+    es: Ningún enlace del camino puede faltar.
+    en: No link on the path can be missing.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: 'De la profesora se llega a la facultad, y de allí salen varios departamentos: no se sabe cuál es
+    el suyo.'
+  en: 'From the teacher you get to the faculty, and several departments branch out from there: you cannot
+    tell which one is hers.'

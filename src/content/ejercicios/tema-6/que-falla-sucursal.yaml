@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que saber a qué sucursal pertenece cada cliente, también si aún no tiene gestor.'
+  en: 'What is wrong with this design?
+
+
+    We need to know which branch each customer belongs to, even if they do not have an adviser yet.'
+figura:
+  diagrama:
+    entidades:
+      sucursal:
+        nombre: Sucursal|Branch
+        atributos:
+        - número {id}|number {id}
+      gestor:
+        nombre: Gestor|Adviser
+        atributos:
+        - DNI {id}|ID card {id}
+      cliente:
+        nombre: Cliente|Customer
+        atributos:
+        - código {id}|code {id}
+    relaciones:
+    - de: sucursal
+      a: gestor
+      m:
+      - '1'
+      - 0..*
+    - de: gestor
+      a: cliente
+      m:
+      - 0..1
+      - 0..*
+opciones:
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  porque:
+    es: El camino no se abre por el medio.
+    en: The path does not open up in the middle.
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  porque:
+    es: Hay una pregunta que no se puede contestar, o un dato repetido.
+    en: There is a question that cannot be answered, or repeated data.
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  correcta: true
+  porque:
+    es: Un cliente sin gestor no llega a ninguna sucursal.
+    en: A customer without an adviser does not reach any branch.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: Un cliente sin gestor no llega a ninguna sucursal.
+  en: A customer without an adviser does not reach any branch.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ternaria-partida
+- probar-un-diagrama
+enunciado:
+  es: Se han guardado por parejas 2 guías que llevan la ruta Faro, y 3 días en los que se hizo. Si se
+    vuelven a juntar, ¿cuántas salidas de la ruta Faro aparecen, y cuántas se puede asegurar que existieron
+    como mínimo?
+  en: Stored as pairs, there are 2 guides who lead the Lighthouse route, and 3 days on which it was done.
+    If they are joined again, how many outings on the Lighthouse route appear, and how many can you be
+    sure existed at least?
+opciones:
+- texto:
+    es: Aparecen 5, y al menos hubo 2
+    en: 5 appear, and there were at least 2
+  porque:
+    es: Se combinan todos con todos.
+    en: Everyone is combined with everything.
+- texto:
+    es: Aparecen 3, y hubo 3
+    en: 3 appear, and there were 3
+  porque:
+    es: Cada día saldría con los dos guías.
+    en: Each day would appear with both guides.
+- texto:
+    es: Aparecen 6, y hubo 6
+    en: 6 appear, and there were 6
+  porque:
+    es: Puede que muchas no existieran.
+    en: Many may never have happened.
+- texto:
+    es: Aparecen 6, y al menos hubo 3
+    en: 6 appear, and there were at least 3
+  correcta: true
+  porque:
+    es: Cada guía con cada día son 6. Como hubo 3 días, hubo 3 salidas o más.
+    en: Each guide with each day makes 6. As there were 3 days, there were 3 outings or more.
+pistas:
+- es: Primero, junta cada guía con cada día. Después piensa cuántas salidas hacen falta para cubrir los
+    tres días.
+  en: First, join each guide to each day. Then think how many outings are needed to cover the three days.
+explicacion:
+  es: Las que sobran son salidas inventadas. No se puede saber cuáles son.
+  en: The extra ones are made-up outings. You cannot tell which they are.

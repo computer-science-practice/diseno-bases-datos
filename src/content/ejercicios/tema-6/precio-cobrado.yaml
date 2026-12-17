@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dato-fuera-de-su-sitio
+enunciado:
+  es: Una frutería guarda el precio en Producto y la cantidad en Venta. En marzo sube las naranjas. ¿Qué
+    pasa al volver a imprimir un recibo de enero?
+  en: A greengrocer stores the price in Product and the quantity in Sale. In March the price of oranges
+    goes up. What happens when a January receipt is printed again?
+opciones:
+- texto:
+    es: Que sale con el precio de enero
+    en: It comes out with the January price
+  porque:
+    es: Ese dato ya no está en ningún sitio.
+    en: That data is no longer anywhere.
+- texto:
+    es: Que sale sin ningún precio
+    en: It comes out without any price
+  porque:
+    es: 'Hay uno: el de ahora.'
+    en: 'There is one: the present one.'
+- texto:
+    es: Que el SGBD no deja imprimirlo
+    en: The DBMS does not allow it to be printed
+  porque:
+    es: No sabe que está mal.
+    en: It does not know it is wrong.
+- texto:
+    es: Que sale con el precio de marzo
+    en: It comes out with the March price
+  correcta: true
+  porque:
+    es: Solo se guarda el actual.
+    en: Only the current one is stored.
+pistas:
+- es: ¿Cuántos precios caben para cada producto?
+  en: How many prices fit for each product?
+explicacion:
+  es: El precio que se cobró es de la venta. El de Producto es el de hoy.
+  en: The price charged belongs to the sale. The one in Product is today's.

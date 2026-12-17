@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- trampa-del-corte
+- relacion-derivada
+enunciado:
+  es: '¿Qué le pasa a este diseño?
+
+
+    Hay que saber qué marineros van en cada barco.'
+  en: 'What is wrong with this design?
+
+
+    We need to know which sailors are on each ship.'
+figura:
+  diagrama:
+    entidades:
+      barco:
+        nombre: Barco|Ship
+        atributos:
+        - matrícula {id}|registration {id}
+      naviera:
+        nombre: Naviera|Shipping company
+        atributos:
+        - nombre {id}|name {id}
+      marinero:
+        nombre: Marinero|Sailor
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: naviera
+      a: barco
+      m:
+      - '1'
+      - 1..*
+    - de: naviera
+      a: marinero
+      m:
+      - '1'
+      - 1..*
+opciones:
+- texto:
+    es: 'Nada: contesta a lo que se pide'
+    en: 'Nothing: it answers what is asked'
+  porque:
+    es: Hay una pregunta que no se puede contestar, o un dato repetido.
+    en: There is a question that cannot be answered, or repeated data.
+- texto:
+    es: Es una trampa del corte
+    en: It is a chasm trap
+  porque:
+    es: Ningún enlace del camino puede faltar.
+    en: No link on the path can be missing.
+- texto:
+    es: Es una trampa del abanico
+    en: It is a fan trap
+  correcta: true
+  porque:
+    es: Desde el marinero se llega a la naviera, que tiene muchos barcos.
+    en: From the sailor you get to the shipping company, which has many ships.
+- texto:
+    es: Le sobra una relación
+    en: It has one relationship too many
+  porque:
+    es: Ninguna se puede deducir de las demás.
+    en: None can be deduced from the others.
+pistas:
+- es: Inventa dos o tres ocurrencias de cada entidad e intenta contestar siguiendo las líneas.
+  en: Invent two or three occurrences of each entity and try to answer by following the lines.
+explicacion:
+  es: Desde el marinero se llega a la naviera, que tiene muchos barcos.
+  en: From the sailor you get to the shipping company, which has many ships.

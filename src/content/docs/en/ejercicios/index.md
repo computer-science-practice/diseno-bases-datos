@@ -14,7 +14,15 @@ The missing topics are in preparation.
 
 ## From the problem to the diagram
 
+1. [How a database is designed](tema-1/) · [exam](tema-1/examen/)
+2. [Entities, attributes and keys](tema-2/) · [exam](tema-2/examen/)
 3. [Relationships](tema-3/) · [exam](tema-3/examen/)
+4. [Associative and weak entities](tema-4/) · [exam](tema-4/examen/)
+5. [Hierarchies and constraints](tema-5/) · [exam](tema-5/examen/)
+
+## From the diagram to the tables
+
+6. [Reviewing the diagram](tema-6/) · [exam](tema-6/examen/)
 
 ## Normalisation
 

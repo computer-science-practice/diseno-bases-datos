@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-corte
+- relacion-que-falta
+enunciado:
+  es: Cada repartidora se contrata en una ciudad, y después se le puede dar una zona de esa ciudad. Se
+    dibuja Ciudad – Zona – Repartidora, y una repartidora puede no tener zona. ¿Qué se pierde?
+  en: Each courier is hired in a city, and may later be given an area of that city. City – Area – Courier
+    is drawn, and a courier may have no area. What is lost?
+opciones:
+- texto:
+    es: La zona de las que ya tienen ciudad
+    en: The area of those who already have a city
+  porque:
+    es: Si la tienen, está unida a ellas.
+    en: If they have one, it is joined to them.
+- texto:
+    es: La ciudad de las que aún no tienen zona
+    en: The city of those who have no area yet
+  correcta: true
+  porque:
+    es: El camino pasa por una zona que no hay.
+    en: The path goes through an area that does not exist.
+- texto:
+    es: Las zonas que no tienen repartidora
+    en: The areas that have no courier
+  porque:
+    es: Siguen unidas a su ciudad.
+    en: They are still joined to their city.
+- texto:
+    es: Qué repartidoras hay en cada zona
+    en: Which couriers there are in each area
+  porque:
+    es: Esa relación está.
+    en: That relationship is there.
+pistas:
+- es: Piensa en una contratada ayer.
+  en: Think of one hired yesterday.
+explicacion:
+  es: '"Se contrata en" y "reparte en" son dos hechos. Hay que dibujar los dos.'
+  en: '"Is hired in" and "delivers in" are two facts. Both have to be drawn.'

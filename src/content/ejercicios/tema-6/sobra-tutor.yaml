@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- relacion-derivada
+enunciado:
+  es: '¿Se puede quitar la relación en negrita sin perder nada?
+
+
+    Un alumno puede tener una tutora, y cada tutora es de un centro. Todos los alumnos son de un centro.
+    **Alumno es de Centro.**'
+  en: 'Can the relationship in bold be removed without losing anything?
+
+
+    A student may have a tutor, and each tutor belongs to a school. All students belong to a school. **Student
+    belongs to School.**'
+opciones:
+- texto:
+    es: No, porque el otro camino puede faltar
+    en: No, because the other path may be missing
+  correcta: true
+  porque:
+    es: Los alumnos sin tutora se quedarían sin centro.
+    en: Students without a tutor would be left without a school.
+- texto:
+    es: Sí, se deduce siempre de las demás
+    en: Yes, it can always be deduced from the others
+  porque:
+    es: 'El otro camino falla: no llega siempre, llega a varios o dice otra cosa.'
+    en: 'The other path fails: it does not always arrive, it arrives at several or it says something else.'
+- texto:
+    es: No, porque el otro camino llega a varios
+    en: No, because the other path reaches several
+  porque:
+    es: El otro camino no se abre.
+    en: The other path does not open up.
+- texto:
+    es: No, porque dice otra cosa
+    en: No, because it says something else
+  porque:
+    es: Los dos caminos dicen lo mismo.
+    en: Both paths say the same thing.
+pistas:
+- es: 'Al otro camino se le piden tres cosas: que llegue siempre, que llegue a uno solo y que signifique
+    lo mismo.'
+  en: 'Three things are required of the other path: that it always arrives, that it reaches only one and
+    that it means the same.'
+explicacion:
+  es: Los alumnos sin tutora se quedarían sin centro.
+  en: Students without a tutor would be left without a school.

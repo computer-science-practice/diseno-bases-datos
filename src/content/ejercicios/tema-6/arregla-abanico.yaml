@@ -1,0 +1,66 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- relacion-que-falta
+enunciado:
+  es: Hay que saber a qué talleres va cada alumna. ¿Cómo se arregla este diagrama?
+  en: We need to know which workshops each student goes to. How is this diagram fixed?
+figura:
+  diagrama:
+    entidades:
+      taller:
+        nombre: Taller|Workshop
+        atributos:
+        - código {id}|code {id}
+      escuela:
+        nombre: Escuela|School
+        atributos:
+        - nombre {id}|name {id}
+      alumna:
+        nombre: Alumna|Student
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: escuela
+      a: taller
+      m:
+      - '1'
+      - 0..*
+    - de: escuela
+      a: alumna
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: Añadiendo una relación entre Alumna y Taller
+    en: By adding a relationship between Student and Workshop
+  correcta: true
+  porque:
+    es: Ese hecho no estaba dibujado.
+    en: That fact was not drawn.
+- texto:
+    es: Cambiando los `1` de Escuela por `0..1`
+    en: By changing School's `1`s to `0..1`
+  porque:
+    es: El camino se seguiría abriendo.
+    en: The path would still open up.
+- texto:
+    es: Añadiendo a Alumna el nombre de su escuela
+    en: By adding the name of her school to Student
+  porque:
+    es: Ya se sabe. Lo que falta es el taller.
+    en: That is already known. What is missing is the workshop.
+- texto:
+    es: Quitando la relación entre Escuela y Taller
+    en: By removing the relationship between School and Workshop
+  porque:
+    es: Se perdería de quién es cada taller.
+    en: You would lose whose each workshop is.
+pistas:
+- es: ¿Qué frase del requisito no está en ninguna línea?
+  en: Which sentence of the requirement is not in any line?
+explicacion:
+  es: Había dos hechos y se había dibujado solo uno.
+  en: There were two facts and only one had been drawn.

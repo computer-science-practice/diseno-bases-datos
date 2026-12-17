@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- trampa-del-abanico
+enunciado:
+  es: ¿Cómo se reconoce de un vistazo una posible trampa del abanico?
+  en: How can you spot a possible fan trap at a glance?
+opciones:
+- texto:
+    es: Tres entidades que forman un ciclo de relaciones
+    en: Three entities forming a cycle of relationships
+  porque:
+    es: Eso avisa de que puede sobrar alguna.
+    en: That warns that one may be unnecessary.
+- texto:
+    es: Una entidad con más relaciones que atributos
+    en: An entity with more relationships than attributes
+  porque:
+    es: No quiere decir nada.
+    en: That means nothing.
+- texto:
+    es: Una entidad con un 1 a cada lado y varios en los extremos
+    en: An entity with a 1 on each side and many at the ends
+  correcta: true
+  porque:
+    es: Al salir del centro, el camino se abre.
+    en: When leaving the centre, the path opens up.
+- texto:
+    es: Una relación con un mínimo 0 en mitad del camino
+    en: A relationship with a minimum of 0 halfway along the path
+  porque:
+    es: Esa es la del corte.
+    en: That is the chasm trap.
+pistas:
+- es: Piensa en las varillas de un abanico.
+  en: Think of the ribs of a fan.
+explicacion:
+  es: La forma solo avisa. Es un error si hace falta saber qué extremo va con cuál.
+  en: The shape is only a warning. It is an error if you need to know which end goes with which.

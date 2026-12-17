@@ -1,0 +1,68 @@
+tipo: test
+dificultad: media
+conceptos:
+- trampa-del-abanico
+- probar-un-diagrama
+enunciado:
+  es: La escuela Norte tiene los talleres T1, T2 y T3, y las alumnas Ana y Bea. Según este diagrama, ¿a
+    cuántos talleres se llega desde Ana?
+  en: The North school has the workshops T1, T2 and T3, and the students Ana and Bea. According to this
+    diagram, how many workshops can be reached from Ana?
+figura:
+  diagrama:
+    entidades:
+      taller:
+        nombre: Taller|Workshop
+        atributos:
+        - código {id}|code {id}
+      escuela:
+        nombre: Escuela|School
+        atributos:
+        - nombre {id}|name {id}
+      alumna:
+        nombre: Alumna|Student
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: escuela
+      a: taller
+      m:
+      - '1'
+      - 0..*
+    - de: escuela
+      a: alumna
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: A seis
+    en: Six
+  porque:
+    es: Seis son las parejas posibles de alumna y taller.
+    en: Six is the number of possible pairs of student and workshop.
+- texto:
+    es: A uno
+    en: One
+  porque:
+    es: No hay nada que diga cuál.
+    en: Nothing says which one.
+- texto:
+    es: A ninguno
+    en: None
+  porque:
+    es: Se llega, pasando por la escuela.
+    en: You can get there, through the school.
+- texto:
+    es: A los tres
+    en: All three
+  correcta: true
+  porque:
+    es: Ana lleva a Norte, y de Norte salen los tres.
+    en: Ana leads to North, and all three branch out from North.
+pistas:
+- es: Sigue las líneas, paso a paso.
+  en: Follow the lines, step by step.
+explicacion:
+  es: Se llega a tres y no se sabe cuáles son los suyos. Por eso es una trampa.
+  en: You reach three and cannot tell which are hers. That is why it is a trap.

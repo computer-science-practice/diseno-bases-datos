@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dato-fuera-de-su-sitio
+enunciado:
+  es: '¿En qué entidad va este dato?
+
+
+    Si está subrayado, con Libro y Ejemplar.'
+  en: 'Which entity does this piece of data go in?
+
+
+    Whether it is underlined, with Book and Copy.'
+opciones:
+- texto:
+    es: En la de la cosa en general
+    en: In the one for the thing in general
+  porque:
+    es: No es siempre el mismo para la misma cosa.
+    en: It is not always the same for the same thing.
+- texto:
+    es: En la de cada vez o cada unidad
+    en: In the one for each time or each unit
+  correcta: true
+  porque:
+    es: Un ejemplar puede estar subrayado y otro no.
+    en: One copy may be underlined and another not.
+pistas:
+- es: 'Dilo en una frase entera: "el … de la obra Otelo es…". ¿Hay que contestar "depende"?'
+  en: 'Say it in a whole sentence: "the … of the play Othello is…". Do you have to answer "it depends"?'
+explicacion:
+  es: Un ejemplar puede estar subrayado y otro no.
+  en: One copy may be underlined and another not.

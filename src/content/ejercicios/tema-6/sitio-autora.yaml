@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dato-fuera-de-su-sitio
+enunciado:
+  es: '¿En qué entidad va este dato?
+
+
+    La autora, con Obra de teatro y Función.'
+  en: 'Which entity does this piece of data go in?
+
+
+    The author, with Play and Performance.'
+opciones:
+- texto:
+    es: En la de cada vez o cada unidad
+    en: In the one for each time or each unit
+  porque:
+    es: Es el mismo todas las veces, y se repetiría.
+    en: It is the same every time, and it would be repeated.
+- texto:
+    es: En la de la cosa en general
+    en: In the one for the thing in general
+  correcta: true
+  porque:
+    es: Es la misma en todas las funciones.
+    en: She is the same in all the performances.
+pistas:
+- es: 'Dilo en una frase entera: "el … de la obra Otelo es…". ¿Hay que contestar "depende"?'
+  en: 'Say it in a whole sentence: "the … of the play Othello is…". Do you have to answer "it depends"?'
+explicacion:
+  es: Es la misma en todas las funciones.
+  en: She is the same in all the performances.
