@@ -31,5 +31,5 @@ A full explanation of each topic in the subject. Topics are published one at a t
 ## The database at work
 
 12. [Tables and indexes](tema-12/)
-13. How a query is executed
+13. [How a query is executed](tema-13/)
 14. Views and permissions

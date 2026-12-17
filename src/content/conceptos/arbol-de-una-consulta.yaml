@@ -1,0 +1,6 @@
+nombre: { es: "Árbol de una consulta", en: "Query tree" }
+tipo: definicion
+definicion:
+  es: "Las operaciones de una consulta dibujadas como un árbol. Las tablas están en las hojas, y cada operación usa lo que sale de sus hijos."
+  en: "The operations of a query drawn as a tree. The tables are in the leaves, and each operation uses what comes out of its children."
+relacionados: [algebra-relacional, optimizacion-heuristica]

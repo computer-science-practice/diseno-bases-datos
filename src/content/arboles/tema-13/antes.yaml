@@ -1,0 +1,10 @@
+# La consulta tal como se escribe: todas las parejas, y filtrar al final.
+raiz:
+  texto: "π nombre, entrada|π name, arrival"
+  hijos:
+    - texto: "σ refugio = codigo Y valle = 'Arán'|σ hut = code AND valley = 'Arán'"
+      hijos:
+        - texto: "×"
+          hijos:
+            - texto: "Refugio|Hut"
+            - texto: "Reserva|Booking"

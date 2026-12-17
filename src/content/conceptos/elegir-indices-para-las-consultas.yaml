@@ -1,0 +1,9 @@
+nombre: { es: "Elegir los índices según las consultas", en: "Choosing indexes from the queries" }
+tipo: metodo
+definicion:
+  es: "Partir de las consultas más frecuentes, ver qué columnas filtran o unen y dejan pocas filas, juntar las que se puedan en un índice, y medir."
+  en: "Starting from the most frequent queries, see which columns filter or join and leave few rows, put together those you can in one index, and measure."
+relacionados: [cuando-poner-un-indice, indice-compuesto, plan-de-ejecucion]
+errores:
+  - es: "Medir con unas pocas filas de prueba."
+    en: "Measuring with a few test rows."

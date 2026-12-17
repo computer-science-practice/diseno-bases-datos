@@ -1,0 +1,9 @@
+nombre: { es: "Condición que no usa el índice", en: "Condition that does not use the index" }
+tipo: regla
+definicion:
+  es: "Si la columna está dentro de un cálculo o de una función, o el texto buscado empieza por un comodín, el índice normal no sirve. Tampoco se usa si salen muchas filas."
+  en: "If the column is inside a calculation or a function, or the text searched for starts with a wildcard, the normal index is no use. It is not used either if many rows come out."
+ejemplo:
+  es: "`licencia + 1 = 432` no lo usa; `licencia = 431`, sí."
+  en: "`licence + 1 = 432` does not use it; `licence = 431` does."
+relacionados: [indice, cuando-poner-un-indice, plan-de-ejecucion]

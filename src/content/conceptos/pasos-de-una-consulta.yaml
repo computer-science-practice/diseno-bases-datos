@@ -1,0 +1,7 @@
+nombre: { es: "Pasos de una consulta", en: "Steps of a query" }
+tipo: metodo
+definicion:
+  es: "Analizarla, traducirla a operaciones sobre tablas, optimizarla para elegir un plan y ejecutarlo."
+  en: "Parse it, translate it into operations on tables, optimise it to choose a plan and execute it."
+alias: { es: ["optimizador", "procesamiento de consultas"], en: ["optimiser", "query processing"] }
+relacionados: [plan-de-ejecucion, algebra-relacional, optimizacion-por-costes]

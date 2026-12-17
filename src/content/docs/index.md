@@ -51,5 +51,5 @@ orden.
 ### La base de datos en marcha
 
 12. [Tablas e índices](temario/tema-12/) · [resumen](resumen/tema-12/)
-13. Cómo se ejecuta una consulta
+13. [Cómo se ejecuta una consulta](temario/tema-13/) · [resumen](resumen/tema-13/)
 14. Vistas y permisos

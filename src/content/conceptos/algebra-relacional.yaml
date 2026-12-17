@@ -1,0 +1,10 @@
+nombre: { es: "Álgebra relacional", en: "Relational algebra" }
+tipo: definicion
+definicion:
+  es: "Operaciones que toman una o dos tablas y dan otra: selección (σ) de filas, proyección (π) de columnas, producto (×), reunión (⋈), unión, intersección y diferencia."
+  en: "Operations that take one or two tables and give another: selection (σ) of rows, projection (π) of columns, product (×), join (⋈), union, intersection and difference."
+alias: { es: ["selección", "proyección", "reunión", "join"], en: ["selection", "projection", "join"] }
+relacionados: [arbol-de-una-consulta, tabla-relacional]
+errores:
+  - es: "Pensar que la selección es el `SELECT`. Es el `WHERE`."
+    en: "Thinking that selection is the `SELECT`. It is the `WHERE`."

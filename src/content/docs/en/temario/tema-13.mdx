@@ -1,0 +1,262 @@
+---
+title: 'Topic 13. How a query is executed'
+description: What the DBMS does with a query, relational algebra, how it chooses the cheapest plan, the ways of joining two tables and how to read an EXPLAIN.
+sidebar:
+  label: '13. How a query is executed'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../../components/Arbol.astro';
+
+In SQL you say **what** you want, not **how** to get it. The how is decided by the DBMS, and between two ways of answering the same thing there may be a difference of a thousand times. Understanding how it chooses is what lets you help it.
+
+Throughout the topic we will use two sample tables, of these sizes:
+
+| Table | Rows | Pages |
+|---|---|---|
+| Hut(<u>code</u>, name, valley) | 200 | 2 |
+| Booking(<u>number</u>, hut, arrival, licence, nights) | 100,000 | 637 |
+
+## The path of a query
+
+<Explica concepto="pasos-de-una-consulta">
+
+1. **Parse.** It checks that it is well written, that the tables and columns exist and that there is permission.
+2. **Translate** into operations on tables. Views, from the next topic, are replaced here by what they mean.
+3. **Optimise.** It looks for ways of doing it, calculates how much each one costs and keeps the cheapest. It is the **plan**.
+4. **Execute** the plan.
+
+</Explica>
+
+## Relational algebra
+
+<Explica concepto="algebra-relacional">
+
+To be able to compare ways of doing the same thing, the query is written with **relational algebra**: operations that take one or two tables and give another.
+
+| Operation | Symbol | Does | In SQL |
+|---|---|---|---|
+| Selection | σ | Keeps the **rows** that meet a condition | `WHERE` |
+| Projection | π | Keeps some **columns** | `SELECT` |
+| Product | × | All the pairs of rows of two tables | `CROSS JOIN` |
+| Join | ⋈ | The pairs that meet a condition | `JOIN ... ON` |
+| Union, intersection and difference | ∪, ∩, − | The rows of either, of both, or of one and not the other | `UNION`, `INTERSECT`, `EXCEPT` |
+
+Mind the names: selection is the `WHERE`, not the `SELECT`.
+
+A join is the same as a product followed by a selection. In the algebra tables are sets, without repeated rows; SQL does leave them, except with `DISTINCT`.
+
+</Explica>
+
+<Explica concepto="arbol-de-una-consulta">
+
+This query asks for the bookings of the huts of one valley:
+
+```sql
+SELECT h.name, b.arrival
+FROM hut h, booking b
+WHERE b.hut = h.code AND h.valley = 'Arán';
+```
+
+In algebra it is drawn as a **tree**. The tables are at the bottom, and each operation receives what comes out of its children. The result is at the top:
+
+<Arbol nombre="tema-13/antes" />
+
+That is how it was written, and done like that it would be a disaster. The product of 200 huts and 100,000 bookings has **20,000,000** rows, and almost all are thrown away in the next step.
+
+</Explica>
+
+## Improving the tree
+
+<Explica concepto="optimizacion-heuristica">
+
+There are changes that give the same result and almost always pay off, without even looking at the data. It is **heuristic optimisation**, or optimisation by rules:
+
+1. **Push the selections down** as far as possible. The fewer rows go up, the better. If there are several conditions joined with `AND`, each one goes down its own side.
+2. **Replace product and selection with a join.**
+3. **Push the projections down**: remove early the columns that will not be needed further up. Be careful not to remove the one used for joining.
+4. If there are several joins, **start with those that leave fewest rows**.
+
+<Arbol nombre="tema-13/despues" />
+
+In Arán there are 5 huts. Now 5 rows are joined with the bookings, and 2,500 come out. There are never twenty million of anything.
+
+</Explica>
+
+The optimiser does this by itself. Writing the query with `JOIN` or with commas and `WHERE` makes no difference to it. For whoever reads it, `JOIN` is clearer.
+
+## Calculating the cost
+
+Rules are not enough. Is the index used or is the table scanned? It depends on how many rows come out, and that is in the data.
+
+<Explica concepto="optimizacion-por-costes">
+
+**Cost-based optimisation** estimates, for each possible plan, how many pages it will read and how many rows will go through each operation. It chooses the cheapest.
+
+It is a calculation made **before** executing. It does not try the plans: it compares them on paper. And with many tables there is no time to compare them all, because the number of possible orders grows enormously. It settles for a good one, although not always the best.
+
+</Explica>
+
+<Explica concepto="estadisticas">
+
+To estimate how many rows will come out, the DBMS keeps **statistics** of each table: how many rows and pages it has and, for each column, how many different values, the most frequent ones and how the others are distributed.
+
+The fraction of the rows that meets a condition is its **selectivity**. If there are 100,000 bookings by 20,000 different licences, searching for one licence will give about 100,000 / 20,000 = **5 rows**.
+
+They are updated by themselves every so often, or by hand:
+
+```sql
+ANALYZE booking;
+```
+
+If they are old, the estimate fails and the plan may be terrible. After loading a lot of data, `ANALYZE`. In Oracle it is done with the `DBMS_STATS` package.
+
+</Explica>
+
+## Three ways of joining
+
+Joining two tables is the most expensive part of almost all queries. There are three ways of doing it.
+
+<Explica concepto="bucle-anidado">
+
+**Nested loop**. For each row of one table, look for its matches in the other.
+
+- **Without an index** the second one has to be scanned whole each time. With 200 huts it is 2 + 200 · 637 = **127,402** pages.
+- **With an index** on the column used for joining, each search is cheap. It is the best if the first table has **few rows**: the 5 huts of Arán are 5 searches.
+
+It is the only one that works for any condition, not just `=`.
+
+</Explica>
+
+<Explica concepto="reunion-por-hash">
+
+**Hash join**. It is done in two parts:
+
+1. It reads the **small** table and stores it in memory divided into buckets, according to the column used for joining. It is the idea of the hash index, but made for this query.
+2. It reads the **large** one once and looks for each row in its bucket.
+
+It is 2 + 637 = **639** pages, and without any index. It is the usual one when almost all the rows are needed. It only works for `=`. If the small table does not fit in memory, both have to be split into pieces, and it costs more.
+
+</Explica>
+
+<Explica concepto="reunion-por-mezcla">
+
+**Merge join**. With both tables **sorted** by the column being joined, we advance through both at once, like someone putting together two alphabetical lists. They are read only once.
+
+It would also be 639 pages, but only if they are already in order, for example because of an index. If not, the cost of sorting them has to be added. It is good when both are large, and it leaves the result sorted.
+
+</Explica>
+
+| | Best if | Condition |
+|---|---|---|
+| Nested loop | One has few rows and the other, an index | Any |
+| Hash | Many rows are needed and the small one fits in memory | Only `=` |
+| Merge | Both are already sorted | Normally `=` |
+
+## Seeing the plan
+
+<Explica concepto="plan-de-ejecucion">
+
+`EXPLAIN` in front of a query shows the plan, without executing it:
+
+```sql
+EXPLAIN SELECT * FROM booking WHERE licence = 431;
+```
+
+```text
+Seq Scan on booking  (cost=0.00..1887.00 rows=5 width=21)
+  Filter: (licence = 431)
+```
+
+- `Seq Scan` is a full scan. There is no index on licence.
+- `cost` is two numbers: what it costs to have the first row and what it costs to have them all. They are not seconds. The unit is reading one page right after another.
+- `rows` is how many rows it **believes** will come out: the 5 we calculated.
+
+Now, with an index:
+
+```sql
+CREATE INDEX booking_licence ON booking (licence);
+EXPLAIN SELECT * FROM booking WHERE licence = 431;
+```
+
+```text
+Bitmap Heap Scan on booking  (cost=4.33..23.06 rows=5 width=21)
+  Recheck Cond: (licence = 431)
+  ->  Bitmap Index Scan on booking_licence  (cost=0.00..4.33 rows=5 width=0)
+        Index Cond: (licence = 431)
+```
+
+From 1887 to 23. It is read **from the inside out**: first it looks in the index for which pages are needed, and then it goes for them. If the arrow said `Index Scan`, it would go row by row, without gathering the pages first.
+
+`EXPLAIN ANALYZE` also **executes** it, and puts the real time and rows alongside. If the estimate and the reality are not alike, suspect the statistics. Careful: with a `DELETE`, it really deletes.
+
+</Explica>
+
+These are the plans for joining the two tables, with an index on `booking (hut)`. For all the huts, by hash:
+
+```text
+Hash Join  (cost=6.50..1911.56 rows=100000 width=15)
+  Hash Cond: (b.hut = h.code)
+  ->  Seq Scan on booking b  (cost=0.00..1637.00 rows=100000 width=9)
+  ->  Hash  (cost=4.00..4.00 rows=200 width=16)
+        ->  Seq Scan on hut h  (cost=0.00..4.00 rows=200 width=16)
+```
+
+And only for those of Arán, with a nested loop that uses the index 5 times:
+
+```text
+Nested Loop  (cost=12.29..1821.54 rows=2500 width=15)
+  ->  Seq Scan on hut h  (cost=0.00..4.50 rows=5 width=16)
+        Filter: ((valley)::text = 'Arán'::text)
+  ->  Bitmap Heap Scan on booking b  (cost=12.29..358.41 rows=500 width=9)
+        Recheck Cond: (h.code = hut)
+        ->  Bitmap Index Scan on booking_hut  (cost=0.00..12.17 rows=500 width=0)
+              Index Cond: (hut = h.code)
+```
+
+The same query, with another condition, changes method. The numbers are from a particular version of PostgreSQL, with these data; in yours they may be different.
+
+In Oracle you write `EXPLAIN PLAN FOR` and the query, and the plan is read afterwards with `DBMS_XPLAN.DISPLAY`.
+
+## Helping the optimiser
+
+<Explica concepto="condicion-que-no-usa-el-indice">
+
+There is an index and it is not used. It is almost always because of one of these things:
+
+| Condition | Why | Better |
+|---|---|---|
+| `licence + 1 = 432` | The index has licences, not licences plus one | `licence = 431` |
+| `extract(year FROM arrival) = 2026` | The same: the column is inside a function | `arrival >= '2026-01-01' AND arrival < '2027-01-01'` |
+| `name LIKE '%12'` | The index is sorted by the beginning | Nothing easy |
+| `nights < 4` | Too many rows come out. It is **right** not to use it | Leave it like that |
+
+The rule: the column, **alone** on one side.
+
+If searching by a calculation is really needed, both PostgreSQL and Oracle let you create an index on the expression.
+
+</Explica>
+
+<Explica concepto="elegir-indices-para-las-consultas">
+
+To decide the indexes of a database:
+
+1. Make a list of the most **frequent** queries and of those that have to be **fastest**. Also of the insertions and changes.
+2. In each one, look at the columns of the `WHERE` and of the `JOIN`s. Do few rows come out? They are candidates.
+3. Put candidates together: an index on (hut, arrival) is also useful for searching by hut.
+4. Remove those that already exist because they are keys.
+5. Create one, and **measure** with `EXPLAIN ANALYZE` and with data of a realistic size. If it improves nothing, delete it.
+
+With 20 test rows, the DBMS will scan the table whatever index you add. It is not a fault: it is the cheapest.
+
+</Explica>
+
+## To practise
+
+1. Draw the tree of a query that asks for the names of the huts with bookings of more than 3 nights. Apply the rules.
+2. Two tables have 50 and 4,000 pages, and the first one, 3,000 rows. Calculate the pages read by a nested loop without an index and by a hash join, if it fits in memory.
+3. A table has 60,000 rows, and a column, 300 different values evenly distributed. How many rows will an equality condition estimate?
+4. Rewrite `price * 1.21 > 50` so that it can use an index on `price`.
+5. `EXPLAIN ANALYZE` says that it expected 10 rows and 80,000 have come out. What would you do first?
+6. Why can a hash join not be used with the condition `a.start < b.finish`?

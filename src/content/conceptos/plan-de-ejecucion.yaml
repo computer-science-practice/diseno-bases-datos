@@ -1,0 +1,10 @@
+nombre: { es: "Plan de ejecución", en: "Execution plan" }
+tipo: definicion
+definicion:
+  es: "Las operaciones concretas que hará el SGBD para contestar. `EXPLAIN` lo enseña; `EXPLAIN ANALYZE`, además, ejecuta la consulta y da los tiempos."
+  en: "The actual operations the DBMS will do to answer. `EXPLAIN` shows it; `EXPLAIN ANALYZE` also executes the query and gives the times."
+alias: { es: ["EXPLAIN"], en: ["EXPLAIN"] }
+relacionados: [optimizacion-por-costes, estadisticas, recorrido-completo]
+errores:
+  - es: "Tomar el coste por segundos."
+    en: "Taking the cost for seconds."

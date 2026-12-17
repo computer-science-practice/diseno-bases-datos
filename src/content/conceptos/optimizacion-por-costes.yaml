@@ -1,0 +1,7 @@
+nombre: { es: "Optimización por costes", en: "Cost-based optimisation" }
+tipo: metodo
+definicion:
+  es: "Estimar cuántas páginas y filas mueve cada plan posible, con las estadísticas, y elegir el más barato."
+  en: "Estimating how many pages and rows each possible plan moves, with the statistics, and choosing the cheapest."
+alias: { es: ["optimización física"], en: ["physical optimisation"] }
+relacionados: [estadisticas, plan-de-ejecucion, pagina]

@@ -1,0 +1,10 @@
+nombre: { es: "Optimización heurística", en: "Heuristic optimisation" }
+tipo: metodo
+definicion:
+  es: "Cambiar el árbol con reglas que casi siempre convienen: bajar las selecciones y las proyecciones, cambiar productos por reuniones y empezar por lo que deja menos filas."
+  en: "Changing the tree with rules that are almost always worthwhile: pushing selections and projections down, replacing products with joins and starting with what leaves fewest rows."
+alias: { es: ["optimización sintáctica", "optimización por reglas"], en: ["rule-based optimisation"] }
+relacionados: [arbol-de-una-consulta, optimizacion-por-costes]
+errores:
+  - es: "Quitar con una proyección la columna que luego se usa para unir."
+    en: "Removing with a projection the column that is later used for joining."

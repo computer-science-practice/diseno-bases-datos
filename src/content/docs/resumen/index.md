@@ -31,5 +31,5 @@ Versión condensada de cada tema, pensada para repasar.
 ## La base de datos en marcha
 
 12. [Tablas e índices](tema-12/)
-13. Cómo se ejecuta una consulta
+13. [Cómo se ejecuta una consulta](tema-13/)
 14. Vistas y permisos

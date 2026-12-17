@@ -1,0 +1,262 @@
+---
+title: 'Tema 13. Cómo se ejecuta una consulta'
+description: Qué hace el SGBD con una consulta, el álgebra relacional, cómo elige el plan más barato, las formas de unir dos tablas y cómo leer un EXPLAIN.
+sidebar:
+  label: '13. Cómo se ejecuta una consulta'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../components/Arbol.astro';
+
+En SQL se dice **qué** se quiere, no **cómo** conseguirlo. El cómo lo decide el SGBD, y entre dos maneras de contestar a lo mismo puede haber mil veces de diferencia. Entender cómo elige es lo que permite ayudarle.
+
+En todo el tema usaremos dos tablas de ejemplo, con estos tamaños:
+
+| Tabla | Filas | Páginas |
+|---|---|---|
+| Refugio(<u>codigo</u>, nombre, valle) | 200 | 2 |
+| Reserva(<u>numero</u>, refugio, entrada, licencia, noches) | 100 000 | 637 |
+
+## El camino de una consulta
+
+<Explica concepto="pasos-de-una-consulta">
+
+1. **Analizar.** Comprueba que está bien escrita, que las tablas y columnas existen y que se tiene permiso.
+2. **Traducir** a operaciones sobre tablas. Las vistas, del tema siguiente, se cambian aquí por lo que significan.
+3. **Optimizar.** Busca maneras de hacerlo, calcula cuánto cuesta cada una y se queda con la más barata. Es el **plan**.
+4. **Ejecutar** el plan.
+
+</Explica>
+
+## Álgebra relacional
+
+<Explica concepto="algebra-relacional">
+
+Para poder comparar maneras de hacer lo mismo, la consulta se escribe con el **álgebra relacional**: operaciones que toman una o dos tablas y dan otra.
+
+| Operación | Símbolo | Hace | En SQL |
+|---|---|---|---|
+| Selección | σ | Se queda con las **filas** que cumplen una condición | `WHERE` |
+| Proyección | π | Se queda con unas **columnas** | `SELECT` |
+| Producto | × | Todas las parejas de filas de dos tablas | `CROSS JOIN` |
+| Reunión | ⋈ | Las parejas que cumplen una condición | `JOIN ... ON` |
+| Unión, intersección y diferencia | ∪, ∩, − | Las filas de una o de otra, de las dos, o de una y no de la otra | `UNION`, `INTERSECT`, `EXCEPT` |
+
+Ojo con los nombres: la selección es el `WHERE`, no el `SELECT`.
+
+Una reunión es lo mismo que un producto seguido de una selección. En el álgebra las tablas son conjuntos, sin filas repetidas; SQL sí las deja, salvo con `DISTINCT`.
+
+</Explica>
+
+<Explica concepto="arbol-de-una-consulta">
+
+Esta consulta pide las reservas de los refugios de un valle:
+
+```sql
+SELECT f.nombre, r.entrada
+FROM refugio f, reserva r
+WHERE r.refugio = f.codigo AND f.valle = 'Arán';
+```
+
+En álgebra se dibuja como un **árbol**. Las tablas están abajo, y cada operación recibe lo que sale de sus hijos. El resultado está arriba:
+
+<Arbol nombre="tema-13/antes" />
+
+Así se ha escrito, y así sería un desastre. El producto de 200 refugios por 100 000 reservas tiene **20 000 000** de filas, y casi todas se tiran en el paso siguiente.
+
+</Explica>
+
+## Mejorar el árbol
+
+<Explica concepto="optimizacion-heuristica">
+
+Hay cambios que dan el mismo resultado y casi siempre salen a cuenta, sin mirar siquiera los datos. Es la **optimización heurística**, o por reglas:
+
+1. **Baja las selecciones** todo lo que se pueda. Cuantas menos filas suban, mejor. Si hay varias condiciones unidas con `AND`, cada una baja por su lado.
+2. **Cambia producto y selección por una reunión.**
+3. **Baja las proyecciones**: quita pronto las columnas que no harán falta más arriba. Cuidado con no quitar la que se usa para unir.
+4. Si hay varias reuniones, **empieza por las que dejan menos filas**.
+
+<Arbol nombre="tema-13/despues" />
+
+En Arán hay 5 refugios. Ahora se unen 5 filas con las reservas, y salen 2500. Nunca hay veinte millones de nada.
+
+</Explica>
+
+El optimizador hace esto solo. Escribir la consulta con `JOIN` o con comas y `WHERE` le da igual. Para quien la lee, `JOIN` es más claro.
+
+## Calcular el coste
+
+Las reglas no bastan. ¿Se usa el índice o se recorre la tabla? Depende de cuántas filas salgan, y eso está en los datos.
+
+<Explica concepto="optimizacion-por-costes">
+
+La **optimización por costes** estima, para cada plan posible, cuántas páginas leerá y cuántas filas pasarán por cada operación. Elige el más barato.
+
+Es un cálculo hecho **antes** de ejecutar. No prueba los planes: los compara sobre el papel. Y con muchas tablas no da tiempo a compararlos todos, porque el número de órdenes posibles crece muchísimo. Se queda con uno bueno, aunque no siempre el mejor.
+
+</Explica>
+
+<Explica concepto="estadisticas">
+
+Para estimar cuántas filas saldrán, el SGBD guarda **estadísticas** de cada tabla: cuántas filas y páginas tiene y, de cada columna, cuántos valores distintos, los más frecuentes y cómo se reparten los demás.
+
+La parte de las filas que cumple una condición es su **selectividad**. Si hay 100 000 reservas de 20 000 licencias distintas, buscar una licencia dará unas 100 000 / 20 000 = **5 filas**.
+
+Se actualizan solas cada cierto tiempo, o a mano:
+
+```sql
+ANALYZE reserva;
+```
+
+Si están viejas, la estimación falla y el plan puede ser malísimo. Después de cargar muchos datos, `ANALYZE`. En Oracle se hace con el paquete `DBMS_STATS`.
+
+</Explica>
+
+## Tres maneras de unir
+
+Unir dos tablas es lo más caro de casi todas las consultas. Hay tres formas de hacerlo.
+
+<Explica concepto="bucle-anidado">
+
+**Bucle anidado**. Por cada fila de una tabla, busca sus parejas en la otra.
+
+- **Sin índice** hay que recorrer la segunda entera cada vez. Con 200 refugios son 2 + 200 · 637 = **127 402** páginas.
+- **Con un índice** en la columna por la que se une, cada búsqueda es barata. Es lo mejor si la primera tabla tiene **pocas filas**: los 5 refugios de Arán son 5 búsquedas.
+
+Es la única que sirve para cualquier condición, no solo `=`.
+
+</Explica>
+
+<Explica concepto="reunion-por-hash">
+
+**Reunión por hash**. Se hace en dos partes:
+
+1. Lee la tabla **pequeña** y la guarda en memoria repartida en cubos, según la columna por la que se une. Es la idea del índice hash, pero hecha para esta consulta.
+2. Lee la **grande** una vez y busca cada fila en su cubo.
+
+Son 2 + 637 = **639** páginas, y sin ningún índice. Es la habitual cuando hacen falta casi todas las filas. Solo sirve para `=`. Si la tabla pequeña no cabe en la memoria, hay que partir las dos en trozos, y cuesta más.
+
+</Explica>
+
+<Explica concepto="reunion-por-mezcla">
+
+**Reunión por mezcla**. Con las dos tablas **ordenadas** por la columna que se une, se avanza por las dos a la vez, como quien junta dos listas alfabéticas. Se leen una sola vez.
+
+También serían 639 páginas, pero solo si ya están en orden, por ejemplo por un índice. Si no, hay que sumar lo que cueste ordenarlas. Es buena cuando las dos son grandes, y deja el resultado ordenado.
+
+</Explica>
+
+| | Mejor si | Condición |
+|---|---|---|
+| Bucle anidado | Una tiene pocas filas y la otra, un índice | Cualquiera |
+| Hash | Hacen falta muchas filas y la pequeña cabe en memoria | Solo `=` |
+| Mezcla | Las dos ya están ordenadas | Normalmente `=` |
+
+## Ver el plan
+
+<Explica concepto="plan-de-ejecucion">
+
+`EXPLAIN` delante de una consulta enseña el plan, sin ejecutarla:
+
+```sql
+EXPLAIN SELECT * FROM reserva WHERE licencia = 431;
+```
+
+```text
+Seq Scan on reserva  (cost=0.00..1887.00 rows=5 width=21)
+  Filter: (licencia = 431)
+```
+
+- `Seq Scan` es un recorrido completo. No hay índice por licencia.
+- `cost` son dos números: lo que cuesta tener la primera fila y lo que cuesta tenerlas todas. No son segundos. La unidad es leer una página seguida de otra.
+- `rows` es cuántas filas **cree** que saldrán: las 5 que hemos calculado.
+
+Ahora, con un índice:
+
+```sql
+CREATE INDEX reserva_licencia ON reserva (licencia);
+EXPLAIN SELECT * FROM reserva WHERE licencia = 431;
+```
+
+```text
+Bitmap Heap Scan on reserva  (cost=4.33..23.06 rows=5 width=21)
+  Recheck Cond: (licencia = 431)
+  ->  Bitmap Index Scan on reserva_licencia  (cost=0.00..4.33 rows=5 width=0)
+        Index Cond: (licencia = 431)
+```
+
+De 1887 a 23. Se lee **de dentro hacia fuera**: primero busca en el índice qué páginas hacen falta, y después va a por ellas. Si la flecha dijera `Index Scan`, iría fila a fila, sin juntar antes las páginas.
+
+`EXPLAIN ANALYZE` además la **ejecuta**, y pone al lado el tiempo y las filas reales. Si lo estimado y lo real no se parecen, sospecha de las estadísticas. Ojo: con un `DELETE`, borra de verdad.
+
+</Explica>
+
+Estos son los planes de unir las dos tablas, con un índice en `reserva (refugio)`. Para todos los refugios, por hash:
+
+```text
+Hash Join  (cost=6.50..1911.56 rows=100000 width=15)
+  Hash Cond: (r.refugio = f.codigo)
+  ->  Seq Scan on reserva r  (cost=0.00..1637.00 rows=100000 width=9)
+  ->  Hash  (cost=4.00..4.00 rows=200 width=16)
+        ->  Seq Scan on refugio f  (cost=0.00..4.00 rows=200 width=16)
+```
+
+Y solo para los de Arán, con un bucle anidado que usa el índice 5 veces:
+
+```text
+Nested Loop  (cost=12.29..1821.54 rows=2500 width=15)
+  ->  Seq Scan on refugio f  (cost=0.00..4.50 rows=5 width=16)
+        Filter: ((valle)::text = 'Arán'::text)
+  ->  Bitmap Heap Scan on reserva r  (cost=12.29..358.41 rows=500 width=9)
+        Recheck Cond: (f.codigo = refugio)
+        ->  Bitmap Index Scan on reserva_refugio  (cost=0.00..12.17 rows=500 width=0)
+              Index Cond: (refugio = f.codigo)
+```
+
+La misma consulta, con otra condición, cambia de método. Los números son de una versión concreta de PostgreSQL, con estos datos; en la tuya pueden ser otros.
+
+En Oracle se escribe `EXPLAIN PLAN FOR` y la consulta, y el plan se lee después con `DBMS_XPLAN.DISPLAY`.
+
+## Ayudar al optimizador
+
+<Explica concepto="condicion-que-no-usa-el-indice">
+
+Hay índice y no se usa. Casi siempre es por una de estas cosas:
+
+| Condición | Por qué | Mejor |
+|---|---|---|
+| `licencia + 1 = 432` | El índice tiene licencias, no licencias más uno | `licencia = 431` |
+| `extract(year FROM entrada) = 2026` | Lo mismo: la columna está dentro de una función | `entrada >= '2026-01-01' AND entrada < '2027-01-01'` |
+| `nombre LIKE '%12'` | El índice está ordenado por el principio | Nada fácil |
+| `noches < 4` | Salen demasiadas filas. **Hace bien** en no usarlo | Dejarlo así |
+
+La regla: la columna, **sola** a un lado.
+
+Si de verdad hace falta buscar por un cálculo, tanto PostgreSQL como Oracle dejan crear un índice sobre la expresión.
+
+</Explica>
+
+<Explica concepto="elegir-indices-para-las-consultas">
+
+Para decidir los índices de una base de datos:
+
+1. Haz la lista de las consultas más **frecuentes** y de las que tienen que ser más **rápidas**. También de las inserciones y cambios.
+2. En cada una, mira las columnas del `WHERE` y de los `JOIN`. ¿Salen pocas filas? Son candidatas.
+3. Junta candidatas: un índice por (refugio, entrada) sirve también para buscar por refugio.
+4. Quita los que ya existen por ser clave.
+5. Crea uno, **mide** con `EXPLAIN ANALYZE` y con datos de un tamaño real. Si no mejora nada, bórralo.
+
+Con 20 filas de prueba, el SGBD recorrerá la tabla pongas el índice que pongas. No es un fallo: es lo más barato.
+
+</Explica>
+
+## Para practicar
+
+1. Dibuja el árbol de una consulta que pide los nombres de los refugios con reservas de más de 3 noches. Aplica las reglas.
+2. Dos tablas tienen 50 y 4000 páginas, y la primera, 3000 filas. Calcula las páginas que lee un bucle anidado sin índice y una reunión por hash, si cabe en memoria.
+3. Una tabla tiene 60 000 filas, y una columna, 300 valores distintos repartidos por igual. ¿Cuántas filas estimará una condición de igualdad?
+4. Reescribe `precio * 1.21 > 50` para que pueda usar un índice en `precio`.
+5. `EXPLAIN ANALYZE` dice que esperaba 10 filas y han salido 80 000. ¿Qué harías primero?
+6. ¿Por qué no se puede usar la reunión por hash con la condición `a.inicio < b.fin`?

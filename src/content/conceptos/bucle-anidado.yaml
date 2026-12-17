@@ -1,0 +1,7 @@
+nombre: { es: "Bucle anidado", en: "Nested loop" }
+tipo: metodo
+definicion:
+  es: "Por cada fila de una tabla se buscan sus parejas en la otra. Es bueno si la primera tiene pocas filas y la segunda, un índice."
+  en: "For each row of one table, its matches in the other are looked for. It is good if the first one has few rows and the second, an index."
+alias: { es: ["nested loop"], en: ["nested loop join"] }
+relacionados: [reunion-por-hash, reunion-por-mezcla, indice]

@@ -1,0 +1,7 @@
+nombre: { es: "Reunión por mezcla", en: "Merge join" }
+tipo: metodo
+definicion:
+  es: "Con las dos tablas ordenadas por la columna que se une, se avanza por las dos a la vez. Si no están ordenadas, hay que ordenarlas antes."
+  en: "With both tables sorted by the column being joined, we advance through both at once. If they are not sorted, they have to be sorted first."
+alias: { es: ["merge join", "sort-merge"], en: ["sort-merge join"] }
+relacionados: [bucle-anidado, reunion-por-hash, arbol-b-mas]

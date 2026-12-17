@@ -51,5 +51,5 @@ order.
 ### The database at work
 
 12. [Tables and indexes](temario/tema-12/) · [summary](resumen/tema-12/)
-13. How a query is executed
+13. [How a query is executed](temario/tema-13/) · [summary](resumen/tema-13/)
 14. Views and permissions

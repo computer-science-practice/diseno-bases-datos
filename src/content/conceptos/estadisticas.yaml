@@ -1,0 +1,13 @@
+nombre: { es: "Estadísticas de una tabla", en: "Table statistics" }
+tipo: definicion
+definicion:
+  es: "Lo que el SGBD guarda para estimar: número de filas y páginas, valores distintos y cómo se reparten. La selectividad es la parte de las filas que cumple una condición."
+  en: "What the DBMS keeps in order to estimate: number of rows and pages, different values and how they are distributed. Selectivity is the fraction of the rows that meets a condition."
+ejemplo:
+  es: "100 000 filas con 20 000 valores distintos dan unas 5 filas por valor."
+  en: "100,000 rows with 20,000 different values give about 5 rows per value."
+alias: { es: ["selectividad", "ANALYZE"], en: ["selectivity", "ANALYZE"] }
+relacionados: [optimizacion-por-costes, plan-de-ejecucion]
+errores:
+  - es: "No actualizarlas después de cargar muchos datos."
+    en: "Not updating them after loading a lot of data."

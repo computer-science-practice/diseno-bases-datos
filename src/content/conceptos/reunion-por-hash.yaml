@@ -1,0 +1,7 @@
+nombre: { es: "Reunión por hash", en: "Hash join" }
+tipo: metodo
+definicion:
+  es: "La tabla pequeña se reparte en cubos en la memoria, y la grande se lee una vez buscando cada fila en su cubo. Solo sirve para igualdades."
+  en: "The small table is divided into buckets in memory, and the large one is read once looking for each row in its bucket. It only works for equalities."
+alias: { es: ["hash join"], en: ["hash match"] }
+relacionados: [bucle-anidado, reunion-por-mezcla, indice-hash]

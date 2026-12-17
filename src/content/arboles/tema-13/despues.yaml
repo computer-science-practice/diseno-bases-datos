@@ -1,0 +1,14 @@
+# La misma, con la selección abajo y una reunión en vez del producto.
+raiz:
+  texto: "π nombre, entrada|π name, arrival"
+  hijos:
+    - texto: "⋈ refugio = codigo|⋈ hut = code"
+      hijos:
+        - texto: "π codigo, nombre|π code, name"
+          hijos:
+            - texto: "σ valle = 'Arán'|σ valley = 'Arán'"
+              hijos:
+                - texto: "Refugio|Hut"
+        - texto: "π refugio, entrada|π hut, arrival"
+          hijos:
+            - texto: "Reserva|Booking"
