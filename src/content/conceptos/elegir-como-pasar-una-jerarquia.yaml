@@ -1,0 +1,6 @@
+nombre: { es: "Elegir cómo pasar una jerarquía", en: "Choosing how to turn a hierarchy into tables" }
+tipo: metodo
+definicion:
+  es: "En caso de duda, una tabla para cada entidad. Una sola tabla si las específicas tienen poco propio. Una por específica si es disjunta y completa y nada apunta a la general."
+  en: "If in doubt, one table for each entity. A single table if the specific ones have little of their own. One per specific entity if it is disjoint and complete and nothing points to the general one."
+relacionados: [jerarquia-en-una-tabla, jerarquia-tabla-por-especifica, jerarquia-tabla-para-cada-una]

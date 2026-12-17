@@ -1,0 +1,9 @@
+nombre: { es: "Exclusión en tablas", en: "Exclusive relationships in tables" }
+tipo: metodo
+definicion:
+  es: "Dos claves foráneas que admiten `NULL` y un `CHECK` que exige que exactamente una tenga valor."
+  en: "Two foreign keys that admit `NULL` and a `CHECK` that requires exactly one of them to have a value."
+ejemplo:
+  es: "`CHECK ((montanero IS NULL) <> (club IS NULL))`."
+  en: "`CHECK ((hiker IS NULL) <> (club IS NULL))`."
+relacionados: [restriccion-xor, restriccion-check, valor-nulo]

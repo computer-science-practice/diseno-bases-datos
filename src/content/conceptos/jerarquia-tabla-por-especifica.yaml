@@ -1,0 +1,9 @@
+nombre: { es: "Una tabla por cada específica", en: "One table per specific entity" }
+tipo: metodo
+definicion:
+  es: "No hay tabla para la general: cada específica repite las columnas comunes. Solo vale si la jerarquía es completa y nada apunta a la general."
+  en: "There is no table for the general one: each specific one repeats the common columns. It only works if the hierarchy is complete and nothing points to the general one."
+relacionados: [jerarquia, elegir-como-pasar-una-jerarquia, completa-o-incompleta]
+errores:
+  - es: "Elegirla cuando otra tabla tiene que apuntar a cualquiera de las específicas."
+    en: "Choosing it when another table has to point to any of the specific ones."

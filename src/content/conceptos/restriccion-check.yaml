@@ -1,0 +1,12 @@
+nombre: { es: "CHECK", en: "CHECK" }
+tipo: regla
+definicion:
+  es: "Una condición que se comprueba en cada fila al insertarla o cambiarla. Rechaza la fila si es falsa. Solo ve esa fila."
+  en: "A condition checked on each row when it is inserted or changed. It rejects the row if it is false. It only sees that row."
+ejemplo:
+  es: "`CHECK (altitud > 0)`."
+  en: "`CHECK (altitude > 0)`."
+relacionados: [valor-nulo, dominio, xor-en-tablas]
+errores:
+  - es: "Contar con que rechaza los `NULL`. La condición no es falsa, así que los deja pasar."
+    en: "Expecting it to reject `NULL`s. The condition is not false, so it lets them through."

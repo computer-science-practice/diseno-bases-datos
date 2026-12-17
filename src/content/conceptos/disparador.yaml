@@ -1,0 +1,10 @@
+nombre: { es: "Disparador", en: "Trigger" }
+tipo: definicion
+definicion:
+  es: "Un trozo de programa que el SGBD ejecuta solo al insertar, cambiar o borrar filas de una tabla. Puede mirar otras filas y rechazar la operación."
+  en: "A piece of program that the DBMS runs by itself when rows of a table are inserted, changed or deleted. It can look at other rows and reject the operation."
+alias: { es: ["trigger", "aserción de SQL"], en: ["trigger", "SQL assertion"] }
+relacionados: [requisitos-que-se-pierden, restriccion-check]
+errores:
+  - es: "Usarlo para lo que se puede declarar en la tabla."
+    en: "Using it for what can be declared in the table."

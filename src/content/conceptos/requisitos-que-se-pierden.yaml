@@ -1,0 +1,12 @@
+nombre: { es: "Requisitos que se pierden", en: "Requirements that are lost" }
+tipo: regla
+definicion:
+  es: "Las reglas del diagrama que las tablas no garantizan, casi siempre porque hay que mirar otras filas. Se entregan en una lista con el esquema."
+  en: "The rules of the diagram that the tables do not guarantee, almost always because other rows have to be looked at. They are handed over in a list with the schema."
+ejemplo:
+  es: "Que cada valle tenga al menos un refugio."
+  en: "That each valley has at least one hut."
+relacionados: [restriccion-check, disparador, participacion-obligatoria]
+errores:
+  - es: "Incluir los que sí se conservan, como un mínimo de 1 que es un `NOT NULL`."
+    en: "Including those that are preserved, such as a minimum of 1 that is a `NOT NULL`."

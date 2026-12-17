@@ -1,0 +1,6 @@
+nombre: { es: "Jerarquía disjunta en tablas", en: "Disjoint hierarchy in tables" }
+tipo: metodo
+definicion:
+  es: "El tipo se guarda en la general y en cada específica, con un `CHECK` que lo fija. Una clave foránea de clave y tipo impide estar en dos."
+  en: "The kind is stored in the general one and in each specific one, with a `CHECK` that fixes it. A foreign key of key and kind prevents being in two."
+relacionados: [disjunta-o-solapada, jerarquia-tabla-para-cada-una, clave-foranea-compuesta, restriccion-check]

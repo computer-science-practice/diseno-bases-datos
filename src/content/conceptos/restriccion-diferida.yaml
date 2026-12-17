@@ -1,0 +1,7 @@
+nombre: { es: "Restricción diferida", en: "Deferred constraint" }
+tipo: regla
+definicion:
+  es: "Una restricción que se comprueba al final de la transacción en vez de en cada instrucción. Se declara con `DEFERRABLE INITIALLY DEFERRED`."
+  en: "A constraint checked at the end of the transaction instead of at each statement. It is declared with `DEFERRABLE INITIALLY DEFERRED`."
+alias: { es: ["transacción", "DEFERRABLE"], en: ["transaction", "DEFERRABLE"] }
+relacionados: [claves-foraneas-en-circulo, clave-foranea]

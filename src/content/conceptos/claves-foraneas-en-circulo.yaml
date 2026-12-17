@@ -1,0 +1,10 @@
+nombre: { es: "Claves foráneas en círculo", en: "Circular foreign keys" }
+tipo: definicion
+definicion:
+  es: "Dos tablas, o más, que se apuntan unas a otras. Una de las claves foráneas se añade después, con `ALTER TABLE`."
+  en: "Two or more tables that point to each other. One of the foreign keys is added later, with `ALTER TABLE`."
+ejemplo:
+  es: "Un montañero es de un club, y el club tiene un presidente que es montañero."
+  en: "A hiker belongs to a club, and the club has a chair who is a hiker."
+alias: { es: ["referencias circulares", "referencias cíclicas"], en: ["circular references", "cyclic references"] }
+relacionados: [clave-foranea, restriccion-diferida]

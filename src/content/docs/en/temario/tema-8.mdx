@@ -1,0 +1,297 @@
+---
+title: 'Topic 8. Hierarchies and constraints in tables'
+description: The three ways of turning a hierarchy into tables and how to choose, which rules the DBMS enforces, what to do with circular foreign keys and which requirements are lost.
+sidebar:
+  label: '8. Hierarchies and constraints in tables'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Tables have no triangles. There is no statement that says "a guide is a person". There is no mark for `{xor}` either.
+
+Even so, almost everything can be achieved by combining what there is. And whatever cannot be achieved has to be **said**, so that somebody takes care of it.
+
+## One hierarchy, three ways
+
+We start from the huts of topic 5, without the warden:
+
+- `Hut`: code, name and altitude. `{disjoint, complete}`.
+- `UnstaffedHut`: whether it has a stove.
+- `StaffedHut`: price per night and, if there is one, website.
+
+<Explica concepto="jerarquia-en-una-tabla">
+
+**One table for everything.** All the columns together, and one more that says which kind each row is:
+
+> Hut(<u>code</u>, name, altitude, kind, hasStove, pricePerNight, website)\
+> &nbsp;&nbsp;&nbsp;alternative: name\
+> &nbsp;&nbsp;&nbsp;hasStove, pricePerNight and website admit NULL
+
+It is the easiest to query: everything is in one place. In exchange, each row has gaps in the columns that do not belong to its kind. With many specific entities, or with many data of their own, the table is almost all `NULL`.
+
+If the hierarchy were overlapping, instead of `kind` a yes-or-no column would be needed for each specific entity.
+
+</Explica>
+
+<Explica concepto="jerarquia-tabla-por-especifica">
+
+**One table for each specific entity**, and none for the general one. Each one repeats the common columns:
+
+> UnstaffedHut(<u>code</u>, name, altitude, hasStove)
+>
+> StaffedHut(<u>code</u>, name, altitude, pricePerNight, website)\
+> &nbsp;&nbsp;&nbsp;website admits NULL
+
+There are no gaps, but it has three serious limits:
+
+- **It does not work if it is incomplete.** Whatever is not in any specific entity has no table.
+- **If it is overlapping, data are repeated.** Someone who is both a guide and a warden has their name in two places.
+- **Nothing can point to the general one.** Booking points to any hut, and there is no table with all of them.
+
+Besides, nothing prevents two different huts from being R001, one in each table. Each primary key only watches over its own.
+
+</Explica>
+
+<Explica concepto="jerarquia-tabla-para-cada-una">
+
+**One table for each entity.** The general one with what is common, and each specific one with its own. The key of the specific one is at the same time a **foreign key** to the general one:
+
+> Hut(<u>code</u>, name, altitude)\
+> &nbsp;&nbsp;&nbsp;alternative: name
+>
+> UnstaffedHut(<u>code</u>, hasStove)\
+> &nbsp;&nbsp;&nbsp;code points to Hut
+>
+> StaffedHut(<u>code</u>, pricePerNight, website)\
+> &nbsp;&nbsp;&nbsp;code points to Hut\
+> &nbsp;&nbsp;&nbsp;website admits NULL
+
+It is the most similar to the diagram, and the only one that works for the four kinds of hierarchy. There are no gaps or repetitions, and each relationship points to the right table: Booking, to Hut; Warden, to StaffedHut.
+
+The price is that the data of a staffed hut are in two tables, and they have to be joined every time.
+
+</Explica>
+
+<Explica concepto="elegir-como-pasar-una-jerarquia">
+
+| | One table | One per specific entity | One for each entity |
+|---|---|---|---|
+| Gaps (`NULL`) | Many | No | No |
+| Repeated data | No | If it is overlapping | No |
+| Incomplete | Works | **Does not work** | Works |
+| Pointing to the general one | Yes | **Not possible** | Yes |
+| Querying a whole instance | Direct | Direct | Joining two tables |
+| Querying all of them at once | Direct | Putting the tables together | Direct, for what is common |
+
+If in doubt, **one table for each entity**: it always works. A single table is better if the specific entities have very little of their own. One per specific entity, only if it is disjoint and complete, nothing points to the general one and they are hardly ever queried together.
+
+</Explica>
+
+## Rules the DBMS enforces
+
+A rule declared in the table always holds, whoever writes. You already know `PRIMARY KEY`, `UNIQUE`, `NOT NULL` and `REFERENCES`. The most general one is missing.
+
+<Explica concepto="restriccion-check">
+
+**`CHECK`** tests a condition on each row that is inserted or changed. If it is false, it is rejected:
+
+```sql
+CREATE TABLE hut (
+  code             char(4) PRIMARY KEY,
+  name             varchar(60) NOT NULL UNIQUE,
+  altitude         integer NOT NULL CHECK (altitude > 0),
+  kind             varchar(10) NOT NULL CHECK (kind IN ('unstaffed', 'staffed')),
+  has_stove        boolean,
+  price_per_night  numeric(6, 2),
+  CHECK (
+    (kind = 'unstaffed' AND has_stove IS NOT NULL AND price_per_night IS NULL) OR
+    (kind = 'staffed' AND has_stove IS NULL AND price_per_night IS NOT NULL)
+  )
+);
+```
+
+`IN` is used for enumerations. The last `CHECK` is what the hierarchy in one table was missing: each kind has its data, and only its own.
+
+It has two limits to remember:
+
+- **It only sees its row.** It cannot look at other rows or other tables.
+- **With `NULL` it lets things through.** If `altitude` were `NULL`, `altitude > 0` is neither true nor false, and `CHECK` only rejects what is false. That is why `NOT NULL` is needed too.
+
+</Explica>
+
+<Explica concepto="disjunta-en-tablas">
+
+With one table for each entity, nothing prevents the same code from being in UnstaffedHut and in StaffedHut. The **disjoint** rule has been lost. It is recovered by taking the kind to all the tables:
+
+```sql
+CREATE TABLE hut (
+  code      char(4) PRIMARY KEY,
+  name      varchar(60) NOT NULL UNIQUE,
+  altitude  integer NOT NULL,
+  kind      varchar(10) NOT NULL CHECK (kind IN ('unstaffed', 'staffed')),
+  UNIQUE (code, kind)
+);
+
+CREATE TABLE unstaffed_hut (
+  code       char(4) PRIMARY KEY,
+  kind       varchar(10) NOT NULL CHECK (kind = 'unstaffed'),
+  has_stove  boolean NOT NULL,
+  FOREIGN KEY (code, kind) REFERENCES hut (code, kind)
+);
+
+CREATE TABLE staffed_hut (
+  code             char(4) PRIMARY KEY,
+  kind             varchar(10) NOT NULL CHECK (kind = 'staffed'),
+  price_per_night  numeric(6, 2) NOT NULL,
+  FOREIGN KEY (code, kind) REFERENCES hut (code, kind)
+);
+```
+
+Each hut has a single kind, and only the unstaffed ones can enter UnstaffedHut.
+
+`UNIQUE (code, kind)` looks unnecessary, because `code` is already unique. It is there because a foreign key can only point to columns declared unique **together**.
+
+It still remains for it to be **complete**: an unstaffed hut can be stored without its row in UnstaffedHut.
+
+</Explica>
+
+<Explica concepto="xor-en-tablas">
+
+For `{xor}`, two foreign keys that admit `NULL` and a `CHECK` that requires exactly one:
+
+```sql
+CREATE TABLE booking (
+  number  integer PRIMARY KEY,
+  hiker   integer REFERENCES hiker (licence),
+  club    varchar(60) REFERENCES club (name),
+  CHECK ((hiker IS NULL) <> (club IS NULL))
+);
+```
+
+Read it like this: one being empty has to be different from the other being empty. With both empty, or both filled in, it is rejected.
+
+</Explica>
+
+And the other two marks of topic 5:
+
+- **`{ordered}`**: one more column. TrekStage(<u>trek</u>, <u>position</u>, route) stores which route goes in each place.
+- **`{subset}`**: a composite foreign key. It is in the next section.
+
+## Circular foreign keys
+
+<Explica concepto="claves-foraneas-en-circulo">
+
+Each hiker can belong to a club, and each club has a chair, who is one of its hikers. Hiker points to Club and Club points to Hiker. There is a **circle**, and it causes two problems.
+
+**When creating the tables.** Which one goes first? Each needs the other to exist. The first is created without its foreign key, which is added later with `ALTER TABLE`:
+
+```sql
+CREATE TABLE hiker (
+  licence  integer PRIMARY KEY,
+  name     varchar(60) NOT NULL,
+  club     varchar(60),
+  UNIQUE (club, licence)
+);
+
+CREATE TABLE club (
+  name   varchar(60) PRIMARY KEY,
+  chair  integer NOT NULL,
+  FOREIGN KEY (name, chair)
+    REFERENCES hiker (club, licence)
+    DEFERRABLE INITIALLY DEFERRED
+);
+
+ALTER TABLE hiker
+  ADD FOREIGN KEY (club) REFERENCES club (name)
+  DEFERRABLE INITIALLY DEFERRED;
+```
+
+Club's foreign key has two columns, and there is the `{subset}`: the chair has to be a hiker **of that same club**.
+
+</Explica>
+
+<Explica concepto="restriccion-diferida">
+
+**When entering the first data.** The club needs its chair, and the chair already belongs to a club that is not there yet. Neither can go in first.
+
+`DEFERRABLE INITIALLY DEFERRED` solves it: the rule is not checked at each statement, but **at the end of the transaction**. A transaction is a group of statements that are all accepted or none, between `BEGIN` and `COMMIT`:
+
+```sql
+BEGIN;
+INSERT INTO hiker VALUES (31, 'Nuria Vidal', 'Cumbres');
+INSERT INTO club VALUES ('Cumbres', 31);
+COMMIT;
+```
+
+In the middle there is a moment when the data are wrong, and nobody else sees it. At the `COMMIT` everything is there, and it is accepted. If the club were missing, the whole transaction would be cancelled.
+
+Another way out is for one of the two to admit `NULL`. The club is created without a chair, who is added later. It is simpler, but then it may be left without one.
+
+</Explica>
+
+In **Oracle** `BEGIN` is not written: the transaction starts by itself with the first statement.
+
+## When no rule says it
+
+<Explica concepto="requisitos-que-se-pierden">
+
+There are rules of the diagram that the tables cannot guarantee with what we have seen so far:
+
+| In the diagram | Why it is lost |
+|---|---|
+| A valley has `1..*` huts | You have to look in another table to see whether there is one |
+| A team has between 2 and 6 people | Rows have to be counted |
+| Complete hierarchy, with one table for each entity | You have to look in the specific tables |
+| Disjoint hierarchy, without carrying the kind | You have to look in the other specific one |
+| Two postings of a warden do not overlap | You have to compare with other rows |
+| It cannot be changed, `{readOnly}` | No rule compares with the previous value |
+
+They all have something in common: looking at the row being stored is not enough.
+
+Part of the design work is making **this list** and handing it over with the schema. It is also asked for in exams. To find them, go through the diagram and, at each number and each mark, ask yourself which line of the SQL prevents it. If there is none, write it down.
+
+</Explica>
+
+Mind the minimum that **is** preserved. "Each hut is in a valley" is a `NOT NULL` on the foreign key. The one that is lost is that of the other side, the many side.
+
+<Explica concepto="disparador">
+
+And who enforces them? There are several options:
+
+**A trigger**: a piece of program that the DBMS runs by itself each time rows of a table are inserted, changed or deleted. It can look at other rows, and reject the operation. This one prevents the date of birth from being changed:
+
+```sql
+CREATE FUNCTION protect_birth() RETURNS trigger AS $$
+BEGIN
+  IF NEW.birth_date <> OLD.birth_date THEN
+    RAISE EXCEPTION 'The date of birth cannot be changed';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER fixed_birth
+  BEFORE UPDATE ON person
+  FOR EACH ROW EXECUTE FUNCTION protect_birth();
+```
+
+`OLD` is the row as it was and `NEW`, as it is going to be. In **Oracle** the idea is the same and the syntax changes quite a lot: everything goes inside the `CREATE TRIGGER` itself.
+
+**The program** that uses the database. It is easier to write, but if there are two programs, both have to remember.
+
+**A review** every so often, with a query that looks for the wrong cases. It is useful for what is not urgent, such as valleys without huts.
+
+The SQL standard has rules for this, assertions (`CREATE ASSERTION`), which can look at the whole database. PostgreSQL does not have them, and very few DBMSs have ever included them.
+
+</Explica>
+
+Do not turn everything into triggers. They run without being noticed, and with many of them it is hard to know why a statement fails. First, whatever can be declared. Then, a trigger for what is important.
+
+## To practise
+
+1. A company's vehicles are cars, with a number of seats, or vans, with a maximum load. Write the three ways of turning them into tables.
+2. In the previous hierarchy, trips point to any vehicle. Which way is ruled out?
+3. Write a `CHECK` so that, in a booking, either both dates are present, arrival and departure, and in order, or neither is.
+4. What does `CHECK (mark BETWEEN 0 AND 10)` accept if the mark is `NULL`? How is it prevented?
+5. An order has one or more lines, a customer and at most one voucher. Which requirements are preserved in the tables and which one is lost?

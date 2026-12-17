@@ -1,0 +1,9 @@
+nombre: { es: "Jerarquía en una sola tabla", en: "Hierarchy in a single table" }
+tipo: metodo
+definicion:
+  es: "Todas las columnas, comunes y propias, van en una tabla, con otra que dice el tipo de cada fila. Es fácil de consultar, pero deja muchos `NULL`."
+  en: "All the columns, common and specific, go in one table, with another that says the kind of each row. It is easy to query, but leaves many `NULL`s."
+ejemplo:
+  es: "Refugio(codigo, nombre, tipo, tieneEstufa, precioNoche)."
+  en: "Hut(code, name, kind, hasStove, pricePerNight)."
+relacionados: [jerarquia, elegir-como-pasar-una-jerarquia, restriccion-check]

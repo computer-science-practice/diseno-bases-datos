@@ -1,0 +1,297 @@
+---
+title: 'Tema 8. Jerarquías y restricciones en tablas'
+description: Las tres formas de pasar una jerarquía a tablas y cómo elegir, qué reglas vigila el SGBD, qué hacer con las claves foráneas en círculo y qué requisitos se pierden.
+sidebar:
+  label: '8. Jerarquías y restricciones en tablas'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Las tablas no tienen triángulos. No existe ninguna orden que diga "un guía es una persona". Tampoco hay una marca para `{xor}`.
+
+Aun así, casi todo se puede conseguir combinando lo que sí hay. Y lo que no se consiga hay que **decirlo**, para que alguien se ocupe.
+
+## Una jerarquía, tres formas
+
+Partimos de los refugios del tema 5, sin el guarda:
+
+- `Refugio`: código, nombre y altitud. `{disjunta, completa}`.
+- `RefugioLibre`: si tiene estufa.
+- `RefugioGuardado`: precio por noche y, si la hay, web.
+
+<Explica concepto="jerarquia-en-una-tabla">
+
+**Una tabla para todo.** Todas las columnas juntas, y una más que dice de qué tipo es cada fila:
+
+> Refugio(<u>codigo</u>, nombre, altitud, tipo, tieneEstufa, precioNoche, web)\
+> &nbsp;&nbsp;&nbsp;alternativa: nombre\
+> &nbsp;&nbsp;&nbsp;tieneEstufa, precioNoche y web admiten NULL
+
+Es lo más fácil de consultar: está todo en un sitio. A cambio, cada fila tiene huecos en las columnas que no son de su tipo. Con muchas específicas, o con muchos datos propios, la tabla es casi todo `NULL`.
+
+Si la jerarquía fuera solapada, en vez de `tipo` haría falta una columna de sí o no por cada específica.
+
+</Explica>
+
+<Explica concepto="jerarquia-tabla-por-especifica">
+
+**Una tabla por cada específica**, y ninguna para la general. Cada una repite las columnas comunes:
+
+> RefugioLibre(<u>codigo</u>, nombre, altitud, tieneEstufa)
+>
+> RefugioGuardado(<u>codigo</u>, nombre, altitud, precioNoche, web)\
+> &nbsp;&nbsp;&nbsp;web admite NULL
+
+No hay huecos, pero tiene tres límites serios:
+
+- **No sirve si es incompleta.** Lo que no es de ninguna específica no tiene tabla.
+- **Si es solapada, se repiten datos.** Quien es guía y guarda tiene su nombre en dos sitios.
+- **Nada puede apuntar a la general.** Reserva apunta a un refugio cualquiera, y no hay ninguna tabla con todos.
+
+Además, nada impide que haya dos refugios distintos con el código R001, uno en cada tabla. Cada clave primaria solo vigila la suya.
+
+</Explica>
+
+<Explica concepto="jerarquia-tabla-para-cada-una">
+
+**Una tabla para cada entidad.** La general con lo común, y cada específica con lo suyo. La clave de la específica es a la vez **clave foránea** a la general:
+
+> Refugio(<u>codigo</u>, nombre, altitud)\
+> &nbsp;&nbsp;&nbsp;alternativa: nombre
+>
+> RefugioLibre(<u>codigo</u>, tieneEstufa)\
+> &nbsp;&nbsp;&nbsp;codigo apunta a Refugio
+>
+> RefugioGuardado(<u>codigo</u>, precioNoche, web)\
+> &nbsp;&nbsp;&nbsp;codigo apunta a Refugio\
+> &nbsp;&nbsp;&nbsp;web admite NULL
+
+Es la más parecida al diagrama, y la única que vale para las cuatro clases de jerarquía. No hay huecos ni repeticiones, y cada relación apunta a la tabla que le toca: Reserva, a Refugio; Guarda, a RefugioGuardado.
+
+El precio es que los datos de un refugio guardado están en dos tablas, y hay que unirlas cada vez.
+
+</Explica>
+
+<Explica concepto="elegir-como-pasar-una-jerarquia">
+
+| | Una tabla | Una por específica | Una para cada una |
+|---|---|---|---|
+| Huecos (`NULL`) | Muchos | No | No |
+| Datos repetidos | No | Si es solapada | No |
+| Incompleta | Sí vale | **No vale** | Sí vale |
+| Apuntar a la general | Sí | **No se puede** | Sí |
+| Consultar una ocurrencia entera | Directo | Directo | Uniendo dos tablas |
+| Consultar todas a la vez | Directo | Juntando las tablas | Directo, para lo común |
+
+En caso de duda, **una tabla para cada una**: siempre funciona. Una sola tabla es mejor si las específicas tienen muy poco propio. Una por específica, solo si es disjunta y completa, nada apunta a la general y casi nunca se consultan juntas.
+
+</Explica>
+
+## Reglas que vigila el SGBD
+
+Una regla declarada en la tabla se cumple siempre, escriba quien escriba. Ya conoces `PRIMARY KEY`, `UNIQUE`, `NOT NULL` y `REFERENCES`. Falta la más general.
+
+<Explica concepto="restriccion-check">
+
+**`CHECK`** comprueba una condición en cada fila que se inserta o se cambia. Si es falsa, se rechaza:
+
+```sql
+CREATE TABLE refugio (
+  codigo        char(4) PRIMARY KEY,
+  nombre        varchar(60) NOT NULL UNIQUE,
+  altitud       integer NOT NULL CHECK (altitud > 0),
+  tipo          varchar(10) NOT NULL CHECK (tipo IN ('libre', 'guardado')),
+  tiene_estufa  boolean,
+  precio_noche  numeric(6, 2),
+  CHECK (
+    (tipo = 'libre' AND tiene_estufa IS NOT NULL AND precio_noche IS NULL) OR
+    (tipo = 'guardado' AND tiene_estufa IS NULL AND precio_noche IS NOT NULL)
+  )
+);
+```
+
+`IN` sirve para las enumeraciones. El último `CHECK` es lo que le faltaba a la jerarquía en una tabla: que cada tipo tenga sus datos, y solo los suyos.
+
+Tiene dos límites que hay que recordar:
+
+- **Solo ve su fila.** No puede mirar otras filas ni otras tablas.
+- **Con `NULL` deja pasar.** Si `altitud` fuera `NULL`, `altitud > 0` no es ni verdadero ni falso, y `CHECK` solo rechaza lo falso. Por eso hace falta además `NOT NULL`.
+
+</Explica>
+
+<Explica concepto="disjunta-en-tablas">
+
+Con una tabla para cada entidad, nada impide que un mismo código esté en RefugioLibre y en RefugioGuardado. La regla de **disjunta** se ha perdido. Se recupera llevando el tipo a todas las tablas:
+
+```sql
+CREATE TABLE refugio (
+  codigo   char(4) PRIMARY KEY,
+  nombre   varchar(60) NOT NULL UNIQUE,
+  altitud  integer NOT NULL,
+  tipo     varchar(10) NOT NULL CHECK (tipo IN ('libre', 'guardado')),
+  UNIQUE (codigo, tipo)
+);
+
+CREATE TABLE refugio_libre (
+  codigo        char(4) PRIMARY KEY,
+  tipo          varchar(10) NOT NULL CHECK (tipo = 'libre'),
+  tiene_estufa  boolean NOT NULL,
+  FOREIGN KEY (codigo, tipo) REFERENCES refugio (codigo, tipo)
+);
+
+CREATE TABLE refugio_guardado (
+  codigo        char(4) PRIMARY KEY,
+  tipo          varchar(10) NOT NULL CHECK (tipo = 'guardado'),
+  precio_noche  numeric(6, 2) NOT NULL,
+  FOREIGN KEY (codigo, tipo) REFERENCES refugio (codigo, tipo)
+);
+```
+
+Cada refugio tiene un solo tipo, y en RefugioLibre solo pueden entrar los que son libres.
+
+`UNIQUE (codigo, tipo)` parece de más, porque `codigo` ya es única. Está porque una clave foránea solo puede apuntar a columnas declaradas únicas **juntas**.
+
+Sigue faltando que sea **completa**: se puede guardar un refugio libre sin su fila en RefugioLibre.
+
+</Explica>
+
+<Explica concepto="xor-en-tablas">
+
+Para `{xor}`, dos claves foráneas que admiten `NULL` y un `CHECK` que exige exactamente una:
+
+```sql
+CREATE TABLE reserva (
+  numero     integer PRIMARY KEY,
+  montanero  integer REFERENCES montanero (licencia),
+  club       varchar(60) REFERENCES club (nombre),
+  CHECK ((montanero IS NULL) <> (club IS NULL))
+);
+```
+
+Léelo así: que una esté vacía tiene que ser distinto de que lo esté la otra. Con las dos vacías, o las dos llenas, se rechaza.
+
+</Explica>
+
+Y las otras dos marcas del tema 5:
+
+- **`{ordenada}`**: una columna más. ParadaDeTravesia(<u>travesia</u>, <u>posicion</u>, ruta) guarda qué ruta va en cada puesto.
+- **`{subconjunto}`**: una clave foránea compuesta. Está en el apartado siguiente.
+
+## Claves foráneas en círculo
+
+<Explica concepto="claves-foraneas-en-circulo">
+
+Cada montañero puede ser de un club, y cada club tiene un presidente, que es uno de sus montañeros. Montanero apunta a Club y Club apunta a Montanero. Hay un **círculo**, y da dos problemas.
+
+**Al crear las tablas.** ¿Cuál va primero? Cada una necesita que exista la otra. Se crea la primera sin su clave foránea y se añade después con `ALTER TABLE`:
+
+```sql
+CREATE TABLE montanero (
+  licencia  integer PRIMARY KEY,
+  nombre    varchar(60) NOT NULL,
+  club      varchar(60),
+  UNIQUE (club, licencia)
+);
+
+CREATE TABLE club (
+  nombre      varchar(60) PRIMARY KEY,
+  presidente  integer NOT NULL,
+  FOREIGN KEY (nombre, presidente)
+    REFERENCES montanero (club, licencia)
+    DEFERRABLE INITIALLY DEFERRED
+);
+
+ALTER TABLE montanero
+  ADD FOREIGN KEY (club) REFERENCES club (nombre)
+  DEFERRABLE INITIALLY DEFERRED;
+```
+
+La clave foránea de Club tiene dos columnas, y ahí está el `{subconjunto}`: el presidente tiene que ser un montañero **de ese mismo club**.
+
+</Explica>
+
+<Explica concepto="restriccion-diferida">
+
+**Al meter los primeros datos.** El club necesita a su presidente, y el presidente ya es de un club que aún no está. Ninguno puede entrar el primero.
+
+Lo resuelve `DEFERRABLE INITIALLY DEFERRED`: la regla no se comprueba en cada instrucción, sino **al final de la transacción**. Una transacción es un grupo de instrucciones que se aceptan todas o ninguna, entre `BEGIN` y `COMMIT`:
+
+```sql
+BEGIN;
+INSERT INTO montanero VALUES (31, 'Nuria Vidal', 'Cumbres');
+INSERT INTO club VALUES ('Cumbres', 31);
+COMMIT;
+```
+
+En medio hay un momento en el que los datos están mal, y nadie más lo ve. En el `COMMIT` ya está todo, y se acepta. Si faltara el club, se anularía la transacción entera.
+
+Otra salida es que una de las dos admita `NULL`. Se crea el club sin presidente y se le pone después. Es más sencillo, pero entonces puede quedarse sin él.
+
+</Explica>
+
+En **Oracle** no se escribe `BEGIN`: la transacción empieza sola con la primera instrucción.
+
+## Cuando no hay regla que lo diga
+
+<Explica concepto="requisitos-que-se-pierden">
+
+Hay reglas del diagrama que las tablas no pueden garantizar con lo visto hasta aquí:
+
+| En el diagrama | Por qué se pierde |
+|---|---|
+| Un valle tiene `1..*` refugios | Hay que mirar en otra tabla si existe alguno |
+| Un equipo tiene entre 2 y 6 personas | Hay que contar filas |
+| Jerarquía completa, con una tabla para cada una | Hay que mirar en las tablas específicas |
+| Jerarquía disjunta, sin llevar el tipo | Hay que mirar en la otra específica |
+| Dos destinos de un guarda no se solapan | Hay que comparar con otras filas |
+| No se puede cambiar, `{soloLectura}` | Ninguna regla compara con el valor anterior |
+
+Todas tienen algo en común: no basta con mirar la fila que se está guardando.
+
+Parte del trabajo de diseño es hacer **esta lista** y entregarla con el esquema. En un examen también se pide. Para encontrarlas, recorre el diagrama y, en cada número y cada marca, pregúntate qué línea del SQL lo impide. Si no hay ninguna, apúntalo.
+
+</Explica>
+
+Ojo con el mínimo que **sí** se conserva. "Cada refugio está en un valle" es un `NOT NULL` en la clave foránea. El que se pierde es el del otro lado, el de varios.
+
+<Explica concepto="disparador">
+
+¿Y quién las vigila? Hay varias opciones:
+
+**Un disparador**, en inglés *trigger*: un trozo de programa que el SGBD ejecuta solo cada vez que se insertan, cambian o borran filas de una tabla. Puede mirar otras filas, y rechazar la operación. Este impide cambiar la fecha de nacimiento:
+
+```sql
+CREATE FUNCTION proteger_nacimiento() RETURNS trigger AS $$
+BEGIN
+  IF NEW.fecha_nacimiento <> OLD.fecha_nacimiento THEN
+    RAISE EXCEPTION 'La fecha de nacimiento no se puede cambiar';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER nacimiento_fijo
+  BEFORE UPDATE ON persona
+  FOR EACH ROW EXECUTE FUNCTION proteger_nacimiento();
+```
+
+`OLD` es la fila como estaba y `NEW`, como va a quedar. En **Oracle** la idea es la misma y la sintaxis cambia bastante: todo va dentro del propio `CREATE TRIGGER`.
+
+**El programa** que usa la base de datos. Es más fácil de escribir, pero si hay dos programas, los dos tienen que acordarse.
+
+**Una revisión** cada cierto tiempo, con una consulta que busca los casos mal. Sirve para lo que no corre prisa, como los valles sin refugios.
+
+El estándar SQL tiene unas reglas para esto, las aserciones (`CREATE ASSERTION`), que pueden mirar toda la base de datos. PostgreSQL no las tiene, y muy pocos SGBD las han llegado a incluir.
+
+</Explica>
+
+No conviertas todo en disparadores. Se ejecutan sin que se note, y con muchos cuesta saber por qué falla una instrucción. Primero, lo que se pueda declarar. Después, un disparador para lo importante.
+
+## Para practicar
+
+1. Los vehículos de una empresa son coches, con número de plazas, o furgonetas, con carga máxima. Escribe las tres formas de pasarlo a tablas.
+2. En la jerarquía anterior, los viajes apuntan a un vehículo cualquiera. ¿Qué forma queda descartada?
+3. Escribe un `CHECK` para que, en una reserva, o estén las dos fechas, de entrada y de salida, y en orden, o no esté ninguna.
+4. ¿Qué acepta `CHECK (nota BETWEEN 0 AND 10)` si la nota es `NULL`? ¿Cómo se impide?
+5. Un pedido tiene una o más líneas, un cliente y como mucho un cupón. ¿Qué requisitos se conservan en las tablas y cuál se pierde?

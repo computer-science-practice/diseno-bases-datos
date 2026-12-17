@@ -20,7 +20,7 @@ A condensed version of each topic, for revision.
 
 6. [Reviewing the diagram](tema-6/)
 7. [Turning it into tables](tema-7/)
-8. Hierarchies and constraints in tables
+8. [Hierarchies and constraints in tables](tema-8/)
 
 ## Normalisation
 

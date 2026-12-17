@@ -40,7 +40,7 @@ order.
 
 6. [Reviewing the diagram](temario/tema-6/) · [summary](resumen/tema-6/)
 7. [Turning it into tables](temario/tema-7/) · [summary](resumen/tema-7/)
-8. Hierarchies and constraints in tables
+8. [Hierarchies and constraints in tables](temario/tema-8/) · [summary](resumen/tema-8/)
 
 ### Normalisation
 

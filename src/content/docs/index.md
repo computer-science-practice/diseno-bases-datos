@@ -40,7 +40,7 @@ orden.
 
 6. [Revisar el diagrama](temario/tema-6/) · [resumen](resumen/tema-6/)
 7. [Pasar a tablas](temario/tema-7/) · [resumen](resumen/tema-7/)
-8. Jerarquías y restricciones en tablas
+8. [Jerarquías y restricciones en tablas](temario/tema-8/) · [resumen](resumen/tema-8/)
 
 ### Normalización
 

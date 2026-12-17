@@ -20,7 +20,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 6. [Revisar el diagrama](tema-6/)
 7. [Pasar a tablas](tema-7/)
-8. Jerarquías y restricciones en tablas
+8. [Jerarquías y restricciones en tablas](tema-8/)
 
 ## Normalización
 

@@ -1,0 +1,9 @@
+nombre: { es: "Una tabla para cada entidad", en: "One table for each entity" }
+tipo: metodo
+definicion:
+  es: "La general tiene las columnas comunes, y cada específica, las suyas. La clave de la específica es también clave foránea a la general. Vale para cualquier jerarquía."
+  en: "The general one has the common columns, and each specific one its own. The key of the specific one is also a foreign key to the general one. It works for any hierarchy."
+ejemplo:
+  es: "RefugioLibre(codigo, tieneEstufa), donde codigo apunta a Refugio."
+  en: "UnstaffedHut(code, hasStove), where code points to Hut."
+relacionados: [jerarquia, herencia, elegir-como-pasar-una-jerarquia, disjunta-en-tablas]
