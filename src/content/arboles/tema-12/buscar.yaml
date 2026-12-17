@@ -1,0 +1,10 @@
+# Árbol B+ con un máximo de 3 claves por nodo. Marcado: el camino al buscar 24.
+hojasEnlazadas: true
+raiz:
+  casillas: [12, 21, 30]
+  marcado: true
+  hijos:
+    - casillas: [3, 7]
+    - casillas: [12, 15, 18]
+    - { casillas: [21, 24, 27], marcado: true }
+    - casillas: [30, 33, 35]

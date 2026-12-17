@@ -1,0 +1,9 @@
+nombre: { es: "Cuándo poner un índice", en: "When to add an index" }
+tipo: regla
+definicion:
+  es: "Donde se busca, se une o se ordena a menudo y salen pocas filas. No en tablas pequeñas ni donde ya hay uno. Cada índice hace más lentas las escrituras."
+  en: "Where you often search, join or sort and few rows come out. Not on small tables or where there is already one. Each index makes writing slower."
+relacionados: [indice, recorrido-completo, indice-compuesto]
+errores:
+  - es: "Poner uno en cada columna, por si acaso."
+    en: "Adding one on each column, just in case."

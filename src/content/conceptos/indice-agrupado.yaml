@@ -1,0 +1,7 @@
+nombre: { es: "Índice agrupado", en: "Clustered index" }
+tipo: definicion
+definicion:
+  es: "El que tiene el mismo orden que las filas de la tabla. Va muy bien para intervalos. Solo puede haber uno por tabla."
+  en: "One with the same order as the rows of the table. It is very good for ranges. There can only be one per table."
+alias: { es: ["clúster", "CLUSTER", "tabla organizada por índice"], en: ["CLUSTER", "index-organised table"] }
+relacionados: [indice, arbol-b-mas, pagina]

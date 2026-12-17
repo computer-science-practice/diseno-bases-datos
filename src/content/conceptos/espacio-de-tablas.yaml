@@ -1,0 +1,7 @@
+nombre: { es: "Espacio de tablas", en: "Tablespace" }
+tipo: definicion
+definicion:
+  es: "Un nombre para un lugar del disco donde se guardan tablas e índices. Permite repartirlos entre discos."
+  en: "A name for a place on the disk where tables and indexes are stored. It lets you spread them over several disks."
+alias: { es: ["tablespace", "extensión", "segmento"], en: ["extent", "segment"] }
+relacionados: [pagina, diseno-fisico]

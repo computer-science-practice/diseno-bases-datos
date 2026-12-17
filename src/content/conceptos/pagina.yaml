@@ -1,0 +1,10 @@
+nombre: { es: "Página", en: "Page" }
+tipo: definicion
+definicion:
+  es: "El trozo de tamaño fijo que el SGBD lee y escribe de una vez, normalmente de 8 KB. El coste de las operaciones se mide en páginas."
+  en: "The chunk of fixed size that the DBMS reads and writes at once, normally 8 KB. The cost of operations is measured in pages."
+ejemplo:
+  es: "1 000 000 de filas, a 100 por página, son 10 000 páginas."
+  en: "1,000,000 rows, at 100 per page, are 10,000 pages."
+alias: { es: ["bloque"], en: ["block"] }
+relacionados: [memoria-intermedia, recorrido-completo, espacio-de-tablas]

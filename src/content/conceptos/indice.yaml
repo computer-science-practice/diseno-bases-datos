@@ -1,0 +1,13 @@
+nombre: { es: "Índice", en: "Index" }
+tipo: definicion
+definicion:
+  es: "Una estructura aparte que dice dónde están las filas con un valor dado. Cambia lo que tarda una consulta, no su resultado."
+  en: "A separate structure that says where the rows with a given value are. It changes how long a query takes, not its result."
+ejemplo:
+  es: "`CREATE INDEX reserva_refugio ON reserva (refugio)`."
+  en: "`CREATE INDEX booking_hut ON booking (hut)`."
+alias: { es: ["CREATE INDEX"], en: ["CREATE INDEX"] }
+relacionados: [arbol-b-mas, indice-compuesto, cuando-poner-un-indice]
+errores:
+  - es: "Creer que las claves foráneas lo crean solas. Solo lo hacen la primaria y las alternativas."
+    en: "Believing that foreign keys create it by themselves. Only the primary and alternative keys do."

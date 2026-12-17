@@ -1,0 +1,10 @@
+nombre: { es: "Clave inventada en SQL", en: "Invented key in SQL" }
+tipo: metodo
+definicion:
+  es: "Una columna `GENERATED ALWAYS AS IDENTITY` recibe sola el siguiente número en cada inserción. Puede tener huecos."
+  en: "A `GENERATED ALWAYS AS IDENTITY` column gets the next number by itself at each insertion. It may have gaps."
+alias: { es: ["identity", "secuencia"], en: ["identity", "sequence"] }
+relacionados: [clave-inventada, clave-alternativa]
+errores:
+  - es: "Dejar sin declarar la clave con significado, y guardar lo mismo dos veces."
+    en: "Leaving the key with meaning undeclared, and storing the same thing twice."

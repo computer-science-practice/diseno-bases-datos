@@ -1,0 +1,14 @@
+# El árbol anterior después de insertar 36: se ha partido la última hoja y después la raíz.
+hojasEnlazadas: true
+raiz:
+  casillas: [30]
+  hijos:
+    - casillas: [12, 21]
+      hijos:
+        - casillas: [3, 7]
+        - casillas: [12, 15, 18]
+        - casillas: [21, 24, 27]
+    - casillas: [35]
+      hijos:
+        - casillas: [30, 33]
+        - casillas: [35, 36]

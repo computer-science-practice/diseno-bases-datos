@@ -1,0 +1,10 @@
+nombre: { es: "Índice hash", en: "Hash index" }
+tipo: definicion
+definicion:
+  es: "Una función convierte el valor en un número de cubo, donde está apuntada la fila. Solo sirve para buscar con `=`."
+  en: "A function turns the value into a bucket number, where the row is noted. It is only useful for searching with `=`."
+alias: { es: ["tabla hash", "cubo"], en: ["hash table", "bucket"] }
+relacionados: [arbol-b-mas, indice]
+errores:
+  - es: "Usarlo para intervalos o para ordenar."
+    en: "Using it for ranges or for sorting."

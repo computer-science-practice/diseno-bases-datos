@@ -50,6 +50,6 @@ order.
 
 ### The database at work
 
-12. Tables and indexes
+12. [Tables and indexes](temario/tema-12/) · [summary](resumen/tema-12/)
 13. How a query is executed
 14. Views and permissions

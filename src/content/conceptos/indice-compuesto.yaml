@@ -1,0 +1,10 @@
+nombre: { es: "Índice compuesto", en: "Composite index" }
+tipo: definicion
+definicion:
+  es: "Un índice de varias columnas, ordenado por la primera, luego por la segunda, y así. Ayuda si la condición empieza por sus primeras columnas."
+  en: "An index on several columns, sorted by the first, then by the second, and so on. It helps if the condition starts with its first columns."
+ejemplo:
+  es: "(refugio, entrada) ayuda a buscar por refugio, no solo por entrada."
+  en: "(hut, arrival) helps to search by hut, not by arrival alone."
+alias: { es: ["índice multicolumna"], en: ["multicolumn index"] }
+relacionados: [indice, arbol-b-mas, cuando-poner-un-indice]

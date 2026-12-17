@@ -1,0 +1,282 @@
+---
+title: 'Tema 12. Tablas e índices'
+description: Cómo se guardan las tablas en el disco, qué es una página, cómo funcionan los árboles B+ y los demás índices, cuándo poner uno y qué tipos de datos elegir.
+sidebar:
+  label: '12. Tablas e índices'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../components/Arbol.astro';
+
+Hasta aquí no ha importado dónde se guardan los datos. En el **diseño físico** sí: las mismas tablas pueden contestar en un milisegundo o en un minuto. Casi todo depende de una cosa, cuánto hay que leer del disco.
+
+Una advertencia. El diseño lógico es casi igual en todos los SGBD; el físico, no. Aquí se explica lo que es común, con PostgreSQL, y se avisa cuando Oracle es distinto.
+
+## Páginas
+
+<Explica concepto="pagina">
+
+El SGBD no lee filas sueltas. Lee y escribe **páginas**, trozos de tamaño fijo: en PostgreSQL y en Oracle, normalmente de 8 KB. En una página caben muchas filas, seguidas, con una cabecera que dice dónde empieza cada una. Oracle las llama bloques.
+
+Para leer una fila de 80 bytes hay que traer la página entera. Por eso el coste de una operación se mide en **páginas leídas**, no en filas.
+
+Supongamos la tabla Reserva con 1 000 000 de filas, y que caben 100 por página. Ocupa 10 000 páginas.
+
+</Explica>
+
+<Explica concepto="memoria-intermedia">
+
+Leer del disco es mucho más lento que leer de la memoria. El SGBD reserva una parte de la memoria, la **memoria intermedia** (en inglés, *buffer*), para las páginas que ha usado hace poco. Si la página que busca está allí, no va al disco.
+
+Por eso la misma consulta, repetida, suele ir más rápida la segunda vez. Ojo al medir.
+
+</Explica>
+
+<Explica concepto="espacio-de-tablas">
+
+Las páginas de una tabla están en uno o varios ficheros. Un **espacio de tablas** es un nombre para un lugar del disco. Al crear una tabla se puede decir en cuál va:
+
+```sql
+CREATE TABLE valle (
+  nombre  varchar(60) PRIMARY KEY
+) TABLESPACE pg_default;
+```
+
+Sirve para repartir: lo que más se usa, en el disco rápido; lo viejo, en el barato. Si no se dice nada, va al que haya por defecto, que es lo habitual.
+
+En **Oracle** tienen más peso. Un espacio de tablas está formado por ficheros; una tabla es un **segmento** dentro de él, y crece por **extensiones**, grupos de páginas seguidas.
+
+</Explica>
+
+## Buscar sin índice y con índice
+
+<Explica concepto="recorrido-completo">
+
+Las filas de una tabla no están en ningún orden útil. Para encontrar la reserva 48 213 hay que mirar todas las páginas: un **recorrido completo**. En nuestro ejemplo, 10 000 páginas para una fila.
+
+No siempre es malo. Si se necesita la mitad de las filas, hay que leer casi todas las páginas de todos modos.
+
+</Explica>
+
+<Explica concepto="indice">
+
+Un **índice** es una estructura aparte que, dado un valor de una o varias columnas, dice en qué página están las filas que lo tienen. Es como el índice de un libro: está ordenado, ocupa poco y lleva números de página.
+
+```sql
+CREATE INDEX reserva_refugio ON reserva (refugio);
+```
+
+No cambia el resultado de ninguna consulta, solo lo que tarda. Nadie tiene que nombrarlo: el SGBD decide cuándo usarlo.
+
+**`PRIMARY KEY` y `UNIQUE` crean su índice solas**, porque sin él tendrían que recorrer la tabla en cada inserción para ver si el valor se repite. Las claves foráneas **no** lo crean, ni en PostgreSQL ni en Oracle.
+
+</Explica>
+
+## El árbol B+
+
+<Explica concepto="arbol-b-mas">
+
+Es el índice que se crea si no se dice otra cosa. Es un árbol en el que cada nodo es una página, llena de claves ordenadas. Este es de licencias, con un máximo de 3 claves por nodo para que quepa en la pantalla:
+
+<Arbol nombre="tema-12/buscar" />
+
+- Las **hojas** tienen todas las claves, en orden, y junto a cada una, dónde está su fila. Cada hoja sabe cuál es la siguiente.
+- Los **nodos de arriba** solo sirven para guiar. Entre cada dos claves hay un camino.
+- Todas las hojas están a la **misma profundidad**.
+
+Para **buscar 24** se empieza por la raíz. 24 está entre 21 y 30, así que se baja por el tercer camino, y en la hoja está. La regla: menor que la clave, por su izquierda; igual o mayor, por su derecha.
+
+Para buscar un **intervalo**, de 15 a 24, se baja hasta el 15 y se sigue por las hojas hasta pasar del 24: 15, 18, 21, 24. Por eso sirve para `=`, `<`, `>`, `BETWEEN` y también para `ORDER BY`.
+
+</Explica>
+
+<Explica concepto="altura-del-arbol">
+
+En un índice real no caben 3 claves por página, sino cientos. Supongamos 300:
+
+| Niveles | Claves que caben |
+|---|---|
+| 1 | 300 |
+| 2 | 300 · 300 = 90 000 |
+| 3 | 300 · 300 · 300 = 27 000 000 |
+
+Con **tres niveles** se llega a 27 millones de filas. Encontrar una reserva entre un millón cuesta 3 páginas del índice y 1 de la tabla: 4, en vez de 10 000. Y las páginas de arriba casi siempre están ya en la memoria intermedia.
+
+</Explica>
+
+<Explica concepto="insertar-en-un-arbol-b-mas">
+
+Para insertar se busca la hoja que toca. Si cabe, se añade y ya está. Si está llena, se **parte**. Vamos a insertar 36 en el árbol de antes:
+
+1. Le toca la hoja [30, 33, 35], que está llena. Se parte en [30, 33] y [35, 36], y el 35 se **copia** arriba, para guiar.
+2. La raíz se queda con 12, 21, 30 y 35. Son cuatro, y no caben. Se parte también: [12, 21] y [35], y el 30 **sube** a una raíz nueva.
+
+<Arbol nombre="tema-12/partir" />
+
+El árbol crece **por arriba**. Así todas las hojas siguen a la misma profundidad, y nunca se desequilibra. Partir hojas es poco frecuente, y partir la raíz, rarísimo.
+
+</Explica>
+
+## Otros índices
+
+<Explica concepto="indice-hash">
+
+Un índice **hash** pasa el valor por una función que da un número de cubo, y guarda allí dónde está la fila. Para buscar se repite la cuenta y se va directo al cubo, sin bajar por ningún árbol.
+
+```sql
+CREATE INDEX reserva_localizador ON reserva USING hash (localizador);
+```
+
+Solo sirve para buscar con `=`. Valores parecidos caen en cubos distintos, así que no hay orden: ni intervalos ni `ORDER BY`. Como un árbol B+ ya es muy rápido, se usa poco.
+
+Oracle no tiene índices así. Ofrece **agrupaciones hash**, en las que la propia tabla se coloca por cubos.
+
+</Explica>
+
+<Explica concepto="indice-de-mapa-de-bits">
+
+Para columnas con **pocos valores distintos**. Por cada valor se guarda una fila de bits, uno por cada fila de la tabla: 1 si la fila lo tiene.
+
+| Reserva | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| estado = pagada | 1 | 0 | 1 | 1 | 0 | 1 |
+| pension = completa | 0 | 0 | 1 | 0 | 1 | 1 |
+| Las dos (Y, bit a bit) | 0 | 0 | 1 | 0 | 0 | 1 |
+
+Combinar condiciones es muy rápido: son operaciones con bits. Aquí cumplen las dos las reservas 3 y 6. A cambio, modificar es lento, y bloquea a otros. Se usan en bases de datos para analizar, que se cargan de vez en cuando.
+
+Existen en **Oracle**. PostgreSQL no los guarda, pero al ejecutar una consulta puede construir un mapa de bits en memoria a partir de otros índices, y combinar varios.
+
+</Explica>
+
+<Explica concepto="indice-agrupado">
+
+En un **índice agrupado**, las filas de la tabla están en el mismo orden que el índice. Con un intervalo se nota mucho: las reservas de una semana están en unas pocas páginas seguidas, y no repartidas por toda la tabla.
+
+Una tabla solo puede estar en un orden, así que solo puede haber **uno**.
+
+En PostgreSQL, `CLUSTER` ordena la tabla una vez, pero las filas nuevas no mantienen el orden. En Oracle, lo más parecido son las tablas organizadas por índice, que se guardan dentro del árbol de su clave primaria.
+
+</Explica>
+
+<Explica concepto="indice-compuesto">
+
+Un índice puede ser de varias columnas, y **el orden importa**:
+
+```sql
+CREATE INDEX reserva_refugio_entrada ON reserva (refugio, entrada);
+```
+
+Está ordenado por refugio y, dentro de cada refugio, por fecha de entrada. Como una guía de teléfonos, por apellido y después por nombre.
+
+| Condición | ¿Ayuda? |
+|---|---|
+| refugio = 'R001' | Sí |
+| refugio = 'R001' AND entrada > '2026-07-01' | Sí, y mucho |
+| entrada > '2026-07-01' | Poco o nada: las fechas están repartidas por todos los refugios |
+
+Primero van las columnas que se comparan con `=`, y al final la del intervalo.
+
+Algunos SGBD saben saltar de un valor a otro de la primera columna. PostgreSQL lo hace desde la versión 18, y compensa si esa columna tiene pocos valores distintos.
+
+</Explica>
+
+## Cuándo poner un índice
+
+<Explica concepto="cuando-poner-un-indice">
+
+Un índice no es gratis. Ocupa disco, y **cada inserción tiene que actualizar todos los de la tabla**. Con diez índices, guardar una fila es escribir en once sitios.
+
+Pon uno en:
+
+- Las columnas por las que se busca a menudo, si cada valor selecciona **pocas filas**.
+- Las claves foráneas, si se unen las tablas por ellas o se borran filas de la tabla a la que apuntan.
+- Las columnas por las que se ordena, si solo se piden las primeras.
+
+No lo pongas en:
+
+- Tablas pequeñas. Si caben en unas pocas páginas, recorrerlas es más rápido.
+- Columnas con pocos valores, si están repartidos. Con la mitad de las reservas pagadas, un índice por `pagada` llevaría a 500 000 filas una por una. Es más barato leer las 10 000 páginas seguidas.
+- Columnas que nadie usa en un `WHERE`, un `JOIN` o un `ORDER BY`.
+- Las que ya tienen: las claves, y la primera columna de un índice compuesto.
+
+</Explica>
+
+<Explica concepto="particion">
+
+Cuando una tabla es enorme se puede **partir** en trozos que, para quien la usa, siguen siendo una sola:
+
+```sql
+CREATE TABLE entrada_antigua (
+  numero   integer,
+  refugio  char(4) NOT NULL,
+  dia      date NOT NULL,
+  PRIMARY KEY (numero, dia)
+) PARTITION BY RANGE (dia);
+
+CREATE TABLE entrada_2025 PARTITION OF entrada_antigua
+  FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+
+CREATE TABLE entrada_2026 PARTITION OF entrada_antigua
+  FOR VALUES FROM ('2026-01-01') TO ('2027-01-01');
+```
+
+Una consulta de 2026 solo lee su partición, y quitar un año entero es borrar un trozo, no millones de filas. El límite de arriba no se incluye.
+
+También se puede partir por lista de valores (`LIST`) o por hash (`HASH`). En PostgreSQL, la clave primaria tiene que incluir la columna por la que se parte. En Oracle no hace falta, y las particiones se escriben dentro del propio `CREATE TABLE`.
+
+</Explica>
+
+## Elegir los tipos
+
+<Explica concepto="elegir-los-tipos">
+
+El dominio del tema 2 se convierte en un tipo de SQL. Un buen tipo ya rechaza muchos errores, ocupa menos y, por tanto, caben más filas por página:
+
+| Para | En PostgreSQL | En Oracle |
+|---|---|---|
+| Enteros | `integer`, o `bigint` si puede pasar de 2 147 483 647 | `number(10)` |
+| Dinero | `numeric(10, 2)` | `number(10, 2)` |
+| Texto de longitud variable | `varchar(60)` o `text` | `varchar2(60)` |
+| Códigos de longitud fija | `char(4)` | `char(4)` |
+| Fechas | `date` | `date`, que guarda también la hora |
+| Fecha y hora | `timestamptz` | `timestamp with time zone` |
+| Sí o no | `boolean` | `boolean`, desde la versión 23ai |
+
+Tres reglas:
+
+- **El dinero, nunca en `real` o `double precision`.** Guardan valores aproximados, y 0,1 + 0,2 no da exactamente 0,3.
+- **Los códigos que pueden empezar por cero o llevar letras son texto**, aunque parezcan números. Un código postal, 08001, perdería el cero.
+- **Las fechas, en `date`**, no en texto. Así se pueden ordenar y restar, y no existe el 31 de febrero.
+
+</Explica>
+
+<Explica concepto="clave-inventada-en-sql">
+
+La clave inventada del tema 2 la puede generar el SGBD:
+
+```sql
+CREATE TABLE resena (
+  id       integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  refugio  char(4) NOT NULL,
+  texto    varchar(500) NOT NULL
+);
+```
+
+Al insertar no se da el `id`: se pone solo el siguiente número. Puede haber **huecos**, por ejemplo si se anula una inserción, y no pasa nada. No sirve para numerar facturas, que no pueden tenerlos.
+
+Funciona igual en Oracle. Y recuerda: si hay una clave con significado, declárala también, con `UNIQUE`. El número no impide guardar lo mismo dos veces.
+
+Una clave corta tiene además una ventaja física: aparece en su índice, en las claves foráneas que la apuntan y en los índices de estas.
+
+</Explica>
+
+## Para practicar
+
+1. Una tabla tiene 600 000 filas y caben 60 por página. ¿Cuántas páginas lee un recorrido completo? ¿Y buscar una fila con un índice de 3 niveles?
+2. En el primer árbol del tema, ¿qué nodos se leen para buscar 18? ¿Y para las licencias de 7 a 21?
+3. Inserta 20 en el primer árbol. ¿Qué hoja se parte? ¿Cabe la clave nueva en la raíz?
+4. Hay un índice por (curso, fecha). Di si ayuda a buscar: un curso; una fecha; un curso y una fecha; los cursos desde el C05.
+5. ¿Pondrías un índice en una columna que dice si un montañero es menor de edad? ¿De qué depende?
+6. Elige el tipo: un DNI, un precio, una altitud, una opinión, el momento en que se hizo una reserva.

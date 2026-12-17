@@ -1,0 +1,7 @@
+nombre: { es: "Memoria intermedia", en: "Buffer" }
+tipo: definicion
+definicion:
+  es: "La parte de la memoria donde el SGBD guarda las páginas usadas hace poco, para no volver a leerlas del disco."
+  en: "The part of the memory where the DBMS keeps the pages used recently, so as not to read them from disk again."
+alias: { es: ["buffer", "caché de páginas"], en: ["buffer pool", "page cache"] }
+relacionados: [pagina]

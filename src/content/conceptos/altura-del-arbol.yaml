@@ -1,0 +1,9 @@
+nombre: { es: "Altura de un árbol B+", en: "Height of a B+ tree" }
+tipo: regla
+definicion:
+  es: "Si en cada página caben n claves, con k niveles se llega a unas n multiplicado por sí mismo k veces. Por eso bastan 3 o 4 niveles."
+  en: "If n keys fit in each page, with k levels you reach about n multiplied by itself k times. That is why 3 or 4 levels are enough."
+ejemplo:
+  es: "Con 300 claves por página, 3 niveles llegan a 27 000 000."
+  en: "With 300 keys per page, 3 levels reach 27,000,000."
+relacionados: [arbol-b-mas, pagina]

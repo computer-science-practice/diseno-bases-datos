@@ -1,0 +1,282 @@
+---
+title: 'Topic 12. Tables and indexes'
+description: How tables are stored on disk, what a page is, how B+ trees and the other indexes work, when to add one and which data types to choose.
+sidebar:
+  label: '12. Tables and indexes'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Arbol from '../../../../components/Arbol.astro';
+
+So far it has not mattered where the data are stored. In **physical design** it does: the same tables can answer in a millisecond or in a minute. Almost everything depends on one thing, how much has to be read from disk.
+
+A warning. Logical design is almost the same in all DBMSs; physical design is not. Here we explain what is common, with PostgreSQL, and give notice when Oracle is different.
+
+## Pages
+
+<Explica concepto="pagina">
+
+The DBMS does not read single rows. It reads and writes **pages**, chunks of a fixed size: in PostgreSQL and in Oracle, normally 8 KB. Many rows fit in a page, one after another, with a header that says where each one starts. Oracle calls them blocks.
+
+To read a row of 80 bytes, the whole page has to be fetched. That is why the cost of an operation is measured in **pages read**, not in rows.
+
+Let us suppose the table Booking has 1,000,000 rows, and that 100 fit per page. It takes up 10,000 pages.
+
+</Explica>
+
+<Explica concepto="memoria-intermedia">
+
+Reading from disk is much slower than reading from memory. The DBMS sets aside part of the memory, the **buffer**, for the pages it has used recently. If the page it is looking for is there, it does not go to disk.
+
+That is why the same query, repeated, usually goes faster the second time. Careful when measuring.
+
+</Explica>
+
+<Explica concepto="espacio-de-tablas">
+
+The pages of a table are in one or several files. A **tablespace** is a name for a place on the disk. When creating a table you can say which one it goes in:
+
+```sql
+CREATE TABLE valley (
+  name  varchar(60) PRIMARY KEY
+) TABLESPACE pg_default;
+```
+
+It is used for spreading things out: what is used most, on the fast disk; what is old, on the cheap one. If nothing is said, it goes to the default one, which is the usual thing.
+
+In **Oracle** they carry more weight. A tablespace is made up of files; a table is a **segment** inside it, and it grows by **extents**, groups of consecutive pages.
+
+</Explica>
+
+## Searching without an index and with one
+
+<Explica concepto="recorrido-completo">
+
+The rows of a table are not in any useful order. To find booking 48,213 all the pages have to be looked at: a **full scan**. In our example, 10,000 pages for one row.
+
+It is not always bad. If half of the rows are needed, almost all the pages have to be read anyway.
+
+</Explica>
+
+<Explica concepto="indice">
+
+An **index** is a separate structure that, given a value of one or several columns, says which page the rows that have it are in. It is like the index of a book: it is sorted, takes up little space and has page numbers.
+
+```sql
+CREATE INDEX booking_hut ON booking (hut);
+```
+
+It does not change the result of any query, only how long it takes. Nobody has to name it: the DBMS decides when to use it.
+
+**`PRIMARY KEY` and `UNIQUE` create their index by themselves**, because without it they would have to scan the table at each insertion to see whether the value is repeated. Foreign keys do **not** create one, neither in PostgreSQL nor in Oracle.
+
+</Explica>
+
+## The B+ tree
+
+<Explica concepto="arbol-b-mas">
+
+It is the index that is created if nothing else is said. It is a tree in which each node is a page, full of sorted keys. This one is of licences, with a maximum of 3 keys per node so that it fits on the screen:
+
+<Arbol nombre="tema-12/buscar" />
+
+- The **leaves** have all the keys, in order, and next to each one, where its row is. Each leaf knows which is the next.
+- The **nodes above** are only there to guide. Between every two keys there is a path.
+- All the leaves are at the **same depth**.
+
+To **search for 24** we start at the root. 24 is between 21 and 30, so we go down the third path, and there it is in the leaf. The rule: less than the key, to its left; equal or greater, to its right.
+
+To search for a **range**, from 15 to 24, we go down to 15 and follow the leaves until we pass 24: 15, 18, 21, 24. That is why it is useful for `=`, `<`, `>`, `BETWEEN` and also for `ORDER BY`.
+
+</Explica>
+
+<Explica concepto="altura-del-arbol">
+
+In a real index it is not 3 keys that fit in a page, but hundreds. Let us suppose 300:
+
+| Levels | Keys that fit |
+|---|---|
+| 1 | 300 |
+| 2 | 300 · 300 = 90,000 |
+| 3 | 300 · 300 · 300 = 27,000,000 |
+
+With **three levels** we reach 27 million rows. Finding one booking in a million costs 3 pages of the index and 1 of the table: 4, instead of 10,000. And the pages at the top are almost always already in the buffer.
+
+</Explica>
+
+<Explica concepto="insertar-en-un-arbol-b-mas">
+
+To insert, we look for the right leaf. If it fits, it is added and that is all. If it is full, it is **split**. Let us insert 36 in the previous tree:
+
+1. It belongs in the leaf [30, 33, 35], which is full. It is split into [30, 33] and [35, 36], and 35 is **copied** above, to guide.
+2. The root is left with 12, 21, 30 and 35. That is four, and they do not fit. It is split too: [12, 21] and [35], and 30 **moves up** to a new root.
+
+<Arbol nombre="tema-12/partir" />
+
+The tree grows **from the top**. That way all the leaves stay at the same depth, and it never becomes unbalanced. Splitting leaves is infrequent, and splitting the root, extremely rare.
+
+</Explica>
+
+## Other indexes
+
+<Explica concepto="indice-hash">
+
+A **hash** index passes the value through a function that gives a bucket number, and stores there where the row is. To search, the calculation is repeated and we go straight to the bucket, without going down any tree.
+
+```sql
+CREATE INDEX booking_reference ON booking USING hash (reference);
+```
+
+It is only useful for searching with `=`. Similar values fall in different buckets, so there is no order: neither ranges nor `ORDER BY`. As a B+ tree is already very fast, it is little used.
+
+Oracle has no indexes like this. It offers **hash clusters**, in which the table itself is placed by buckets.
+
+</Explica>
+
+<Explica concepto="indice-de-mapa-de-bits">
+
+For columns with **few different values**. For each value a row of bits is stored, one for each row of the table: 1 if the row has it.
+
+| Booking | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| status = paid | 1 | 0 | 1 | 1 | 0 | 1 |
+| board = full | 0 | 0 | 1 | 0 | 1 | 1 |
+| Both (AND, bit by bit) | 0 | 0 | 1 | 0 | 0 | 1 |
+
+Combining conditions is very fast: they are operations on bits. Here bookings 3 and 6 meet both. In exchange, modifying is slow, and blocks others. They are used in databases for analysis, which are loaded every so often.
+
+They exist in **Oracle**. PostgreSQL does not store them, but when running a query it can build a bitmap in memory from other indexes, and combine several.
+
+</Explica>
+
+<Explica concepto="indice-agrupado">
+
+In a **clustered index**, the rows of the table are in the same order as the index. With a range it makes a big difference: the bookings of one week are in a few consecutive pages, and not spread all over the table.
+
+A table can only be in one order, so there can only be **one**.
+
+In PostgreSQL, `CLUSTER` sorts the table once, but new rows do not keep the order. In Oracle, the closest thing is index-organised tables, which are stored inside the tree of their primary key.
+
+</Explica>
+
+<Explica concepto="indice-compuesto">
+
+An index can be on several columns, and **the order matters**:
+
+```sql
+CREATE INDEX booking_hut_arrival ON booking (hut, arrival);
+```
+
+It is sorted by hut and, within each hut, by date of arrival. Like a telephone directory, by surname and then by name.
+
+| Condition | Does it help? |
+|---|---|
+| hut = 'R001' | Yes |
+| hut = 'R001' AND arrival > '2026-07-01' | Yes, a lot |
+| arrival > '2026-07-01' | Little or not at all: the dates are spread over all the huts |
+
+First come the columns compared with `=`, and last the one with the range.
+
+Some DBMSs can skip from one value to another of the first column. PostgreSQL has done so since version 18, and it is worthwhile if that column has few different values.
+
+</Explica>
+
+## When to add an index
+
+<Explica concepto="cuando-poner-un-indice">
+
+An index is not free. It takes up disk space, and **each insertion has to update all those of the table**. With ten indexes, storing a row means writing in eleven places.
+
+Add one on:
+
+- The columns often searched by, if each value selects **few rows**.
+- Foreign keys, if the tables are joined on them or rows are deleted from the table they point to.
+- The columns sorted by, if only the first ones are requested.
+
+Do not add one on:
+
+- Small tables. If they fit in a few pages, scanning them is faster.
+- Columns with few values, if they are spread out. With half of the bookings paid, an index on `paid` would lead to 500,000 rows one by one. It is cheaper to read the 10,000 pages one after another.
+- Columns nobody uses in a `WHERE`, a `JOIN` or an `ORDER BY`.
+- Those that already have one: the keys, and the first column of a composite index.
+
+</Explica>
+
+<Explica concepto="particion">
+
+When a table is huge it can be **partitioned** into pieces that, for whoever uses it, are still a single one:
+
+```sql
+CREATE TABLE old_entry (
+  number  integer,
+  hut     char(4) NOT NULL,
+  day     date NOT NULL,
+  PRIMARY KEY (number, day)
+) PARTITION BY RANGE (day);
+
+CREATE TABLE entry_2025 PARTITION OF old_entry
+  FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+
+CREATE TABLE entry_2026 PARTITION OF old_entry
+  FOR VALUES FROM ('2026-01-01') TO ('2027-01-01');
+```
+
+A query about 2026 only reads its partition, and removing a whole year is deleting a piece, not millions of rows. The upper limit is not included.
+
+It can also be partitioned by a list of values (`LIST`) or by hash (`HASH`). In PostgreSQL, the primary key has to include the column used for partitioning. In Oracle it does not, and the partitions are written inside the `CREATE TABLE` itself.
+
+</Explica>
+
+## Choosing the types
+
+<Explica concepto="elegir-los-tipos">
+
+The domain of topic 2 becomes an SQL type. A good type already rejects many mistakes, takes up less and, therefore, more rows fit per page:
+
+| For | In PostgreSQL | In Oracle |
+|---|---|---|
+| Integers | `integer`, or `bigint` if it may go over 2,147,483,647 | `number(10)` |
+| Money | `numeric(10, 2)` | `number(10, 2)` |
+| Text of variable length | `varchar(60)` or `text` | `varchar2(60)` |
+| Codes of fixed length | `char(4)` | `char(4)` |
+| Dates | `date` | `date`, which also stores the time |
+| Date and time | `timestamptz` | `timestamp with time zone` |
+| Yes or no | `boolean` | `boolean`, since version 23ai |
+
+Three rules:
+
+- **Money, never in `real` or `double precision`.** They store approximate values, and 0.1 + 0.2 is not exactly 0.3.
+- **Codes that may start with zero or have letters are text**, even if they look like numbers. A postcode, 08001, would lose the zero.
+- **Dates, in `date`**, not in text. That way they can be sorted and subtracted, and 31 February does not exist.
+
+</Explica>
+
+<Explica concepto="clave-inventada-en-sql">
+
+The invented key of topic 2 can be generated by the DBMS:
+
+```sql
+CREATE TABLE review (
+  id    integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  hut   char(4) NOT NULL,
+  text  varchar(500) NOT NULL
+);
+```
+
+When inserting, the `id` is not given: the next number is put in by itself. There may be **gaps**, for example if an insertion is cancelled, and it does not matter. It is no good for numbering invoices, which cannot have them.
+
+It works the same in Oracle. And remember: if there is a key with meaning, declare it too, with `UNIQUE`. The number does not prevent storing the same thing twice.
+
+A short key also has a physical advantage: it appears in its index, in the foreign keys that point to it and in the indexes of those.
+
+</Explica>
+
+## To practise
+
+1. A table has 600,000 rows and 60 fit per page. How many pages does a full scan read? And searching for one row with an index of 3 levels?
+2. In the first tree of the topic, which nodes are read to search for 18? And for the licences from 7 to 21?
+3. Insert 20 in the first tree. Which leaf is split? Does the new key fit in the root?
+4. There is an index on (course, date). Say whether it helps to search for: a course; a date; a course and a date; the courses from C05 onwards.
+5. Would you add an index on a column that says whether a hiker is under age? What does it depend on?
+6. Choose the type: a DNI (Spanish identity number), a price, an altitude, an opinion, the moment at which a booking was made.

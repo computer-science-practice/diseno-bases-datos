@@ -1,0 +1,9 @@
+nombre: { es: "Elegir los tipos de datos", en: "Choosing data types" }
+tipo: regla
+definicion:
+  es: "El tipo más ajustado al dominio: `numeric` para el dinero, `date` para las fechas, texto para los códigos. Nunca dinero en tipos aproximados."
+  en: "The type that best fits the domain: `numeric` for money, `date` for dates, text for codes. Never money in approximate types."
+relacionados: [dominio, restriccion-check]
+errores:
+  - es: "Guardar un código postal como número, y perder el cero de delante."
+    en: "Storing a postcode as a number, and losing the leading zero."

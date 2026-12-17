@@ -1,0 +1,7 @@
+nombre: { es: "Recorrido completo", en: "Full scan" }
+tipo: definicion
+definicion:
+  es: "Leer todas las páginas de una tabla para encontrar lo que se busca. Es lo más barato si se necesitan muchas filas."
+  en: "Reading all the pages of a table to find what is being looked for. It is the cheapest if many rows are needed."
+alias: { es: ["recorrido secuencial"], en: ["sequential scan"] }
+relacionados: [pagina, indice, cuando-poner-un-indice]

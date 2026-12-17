@@ -1,0 +1,7 @@
+nombre: { es: "Árbol B+", en: "B+ tree" }
+tipo: definicion
+definicion:
+  es: "Un índice en forma de árbol, con una página por nodo. Las hojas tienen todas las claves en orden y están enlazadas; los nodos de arriba solo guían. Todas las hojas están a la misma profundidad."
+  en: "An index in the shape of a tree, with one page per node. The leaves have all the keys in order and are linked; the nodes above only guide. All the leaves are at the same depth."
+alias: { es: ["árbol B", "B-tree"], en: ["B-tree"] }
+relacionados: [altura-del-arbol, insertar-en-un-arbol-b-mas, indice]

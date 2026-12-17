@@ -1,0 +1,7 @@
+nombre: { es: "Índice de mapa de bits", en: "Bitmap index" }
+tipo: definicion
+definicion:
+  es: "Por cada valor distinto, una fila de bits que dice qué filas lo tienen. Combina muy rápido varias condiciones, pero modificarlo es lento. Existe en Oracle, no en PostgreSQL."
+  en: "For each different value, a row of bits that says which rows have it. It combines several conditions very fast, but modifying it is slow. It exists in Oracle, not in PostgreSQL."
+alias: { es: ["bitmap"], en: ["bitmap"] }
+relacionados: [indice, cuando-poner-un-indice]

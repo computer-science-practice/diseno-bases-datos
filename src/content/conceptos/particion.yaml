@@ -1,0 +1,10 @@
+nombre: { es: "Partición", en: "Partition" }
+tipo: definicion
+definicion:
+  es: "Un trozo de una tabla que se guarda aparte, según el valor de una columna. Para quien consulta, la tabla sigue siendo una."
+  en: "A piece of a table stored separately, according to the value of a column. For whoever queries it, the table is still one."
+ejemplo:
+  es: "Las reservas, partidas por años."
+  en: "The bookings, partitioned by years."
+alias: { es: ["tabla particionada"], en: ["partitioned table"] }
+relacionados: [pagina, recorrido-completo]

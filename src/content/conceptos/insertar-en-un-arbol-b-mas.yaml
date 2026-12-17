@@ -1,0 +1,9 @@
+nombre: { es: "Insertar en un árbol B+", en: "Inserting in a B+ tree" }
+tipo: metodo
+definicion:
+  es: "Se añade la clave a su hoja. Si no cabe, la hoja se parte en dos y la primera clave de la segunda se copia al nodo de arriba. Si este tampoco tiene sitio, se parte también."
+  en: "The key is added to its leaf. If it does not fit, the leaf is split into two and the first key of the second one is copied to the node above. If that one has no room either, it is split too."
+relacionados: [arbol-b-mas]
+errores:
+  - es: "Al partir un nodo que no es hoja, copiar la clave del medio en vez de subirla."
+    en: "When splitting a node that is not a leaf, copying the middle key instead of moving it up."

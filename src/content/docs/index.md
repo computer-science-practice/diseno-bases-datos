@@ -50,6 +50,6 @@ orden.
 
 ### La base de datos en marcha
 
-12. Tablas e índices
+12. [Tablas e índices](temario/tema-12/) · [resumen](resumen/tema-12/)
 13. Cómo se ejecuta una consulta
 14. Vistas y permisos

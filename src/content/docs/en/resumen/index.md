@@ -30,6 +30,6 @@ A condensed version of each topic, for revision.
 
 ## The database at work
 
-12. Tables and indexes
+12. [Tables and indexes](tema-12/)
 13. How a query is executed
 14. Views and permissions
