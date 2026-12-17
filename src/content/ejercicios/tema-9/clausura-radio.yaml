@@ -1,0 +1,33 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {programa}? Marca su clausura entera.
+  en: Which columns does {programme} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Programa|Programme
+  columnas:
+  - programa|programme
+  - emisora|station
+  - ciudad|city
+  - duracion|length
+  dependencias:
+  - programa -> emisora, duracion
+  - emisora -> ciudad
+de:
+- programa
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con programa. Con programa → emisora, duracion se añade emisora, duracion. Con emisora
+    → ciudad se añade ciudad. Están todas las columnas.
+  en: We start with programme. With programme → station, length we add station, length. With station →
+    city we add city. All the columns are there.

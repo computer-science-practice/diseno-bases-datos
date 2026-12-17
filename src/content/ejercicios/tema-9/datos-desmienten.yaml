@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencias-y-datos
+enunciado:
+  es: ¿Verdadero o falso? En una tabla hay una fila con modelo K2 y precio 40, y otra con modelo K2 y
+    precio 45. Entonces, modelo → precio no se cumple.
+  en: True or false? In a table there is a row with model K2 and price 40, and another with model K2 and
+    price 45. Therefore, model → price does not hold.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+pistas:
+- es: Compara las dos filas con la definición.
+  en: Compare the two rows with the definition.
+explicacion:
+  es: Dos filas con el mismo modelo y distinto precio bastan para desmentirla. O no es una regla, o uno
+    de los datos está mal.
+  en: Two rows with the same model and a different price are enough to disprove it. Either it is not a
+    rule, or one of the values is wrong.

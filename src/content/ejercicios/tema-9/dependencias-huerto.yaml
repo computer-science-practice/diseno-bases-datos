@@ -1,0 +1,41 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'En un huerto, en cada parcela se siembra un solo cultivo por temporada. Cada cultivo es de una
+    familia de plantas y necesita un tipo de riego.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'In a vegetable garden, a single crop is sown in each plot per season. Each crop belongs to a plant
+    family and needs one type of watering.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Siembra|Sowing
+  columnas:
+  - parcela|plot
+  - temporada|season
+  - cultivo|crop
+  - familia|family
+  - riego|watering
+  dependencias:
+  - parcela, temporada -> cultivo
+  - cultivo -> familia, riego
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: parcela, temporada → cultivo; cultivo → familia, riego. También vale separar las derechas
+    o escribir otra lista que diga lo mismo.'
+  en: 'These follow: plot, season → crop; crop → family, watering. Splitting the right-hand sides, or
+    writing another list that says the same, is valid too.'

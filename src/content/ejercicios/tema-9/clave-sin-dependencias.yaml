@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-con-dependencias
+enunciado:
+  es: Una tabla tiene tres columnas y ninguna dependencia, salvo las triviales. ¿Cuál es su clave?
+  en: A table has three columns and no dependencies, except the trivial ones. What is its key?
+opciones:
+- texto:
+    es: La tabla no tiene clave
+    en: The table has no key
+  porque:
+    es: En una tabla relacional no hay filas repetidas, así que todas juntas siempre valen.
+    en: In a relational table there are no repeated rows, so all of them together always work.
+- texto:
+    es: Cualquiera de las tres columnas
+    en: Any of the three columns
+  porque:
+    es: Ninguna determina las otras.
+    en: None determines the others.
+- texto:
+    es: Las tres columnas juntas
+    en: The three columns together
+  correcta: true
+  porque:
+    es: Nada se deduce de nada, así que hacen falta todas.
+    en: Nothing is deduced from anything, so all of them are needed.
+- texto:
+    es: Dos columnas cualesquiera
+    en: Any two columns
+  porque:
+    es: Dos no determinan la tercera.
+    en: Two do not determine the third.
+pistas:
+- es: Calcula la clausura de una columna.
+  en: Calculate the closure of one column.
+explicacion:
+  es: Sin dependencias, la clausura de un conjunto es él mismo. Solo llega a todas el conjunto con todas.
+  en: Without dependencies, the closure of a set is the set itself. Only the set with all the columns
+    reaches all of them.

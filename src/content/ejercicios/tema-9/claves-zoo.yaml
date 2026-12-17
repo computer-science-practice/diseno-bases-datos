@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Animal|Animal
+  columnas:
+  - chip
+  - nombre|name
+  - especie|species
+  - recinto|enclosure
+  - cuidador|keeper
+  dependencias:
+  - chip -> nombre, especie, recinto
+  - recinto -> cuidador
+  - nombre, recinto -> chip
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: 'Empieza por las columnas sueltas: calcula la clausura de cada una.'
+  en: 'Start with single columns: calculate the closure of each one.'
+explicacion:
+  es: 'Todas las columnas están a la derecha de alguna dependencia, así que ninguna va en todas las claves
+    a la fuerza. Con {chip} se llega a todas: chip → nombre, especie, recinto; recinto → cuidador. Con
+    {nombre, recinto} se llega a todas: recinto → cuidador; nombre, recinto → chip; chip → nombre, especie,
+    recinto. Ningún otro conjunto llega sin contener alguna de estas.'
+  en: 'All the columns are on the right of some dependency, so none has to go in all the keys. With {chip}
+    we reach all of them: chip → name, species, enclosure; enclosure → keeper. With {name, enclosure}
+    we reach all of them: enclosure → keeper; name, enclosure → chip; chip → name, species, enclosure.
+    No other set does so without containing one of these.'

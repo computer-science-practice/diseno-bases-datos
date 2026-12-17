@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-de-armstrong
+enunciado:
+  es: De A → B se deduce A, C → B, C. ¿Por qué regla?
+  en: From A → B we deduce A, C → B, C. By which rule?
+opciones:
+- texto:
+    es: Transitividad
+    en: Transitivity
+  porque:
+    es: No se encadenan dos dependencias.
+    en: Two dependencies are not chained.
+- texto:
+    es: Reflexividad
+    en: Reflexivity
+  porque:
+    es: 'No es trivial: B no está a la izquierda.'
+    en: 'It is not trivial: B is not on the left.'
+- texto:
+    es: Unión
+    en: Union
+  porque:
+    es: La unión junta dos derechas con la misma izquierda.
+    en: Union joins two right-hand sides with the same left-hand side.
+- texto:
+    es: Aumento
+    en: Augmentation
+  correcta: true
+  porque:
+    es: Se añade C a los dos lados.
+    en: C is added to both sides.
+pistas:
+- es: Compara los dos lados antes y después.
+  en: Compare both sides before and after.
+explicacion:
+  es: El aumento permite añadir las mismas columnas a los dos lados.
+  en: Augmentation lets you add the same columns to both sides.

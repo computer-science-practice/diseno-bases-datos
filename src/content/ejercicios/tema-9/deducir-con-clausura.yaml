@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- clausura
+enunciado:
+  es: ¿Cómo se sabe si X → Y se deduce de una lista de dependencias?
+  en: How do you know whether X → Y is deduced from a list of dependencies?
+opciones:
+- texto:
+    es: Se mira si X es una clave candidata
+    en: See whether X is a candidate key
+  porque:
+    es: Puede determinar Y sin ser clave.
+    en: It may determine Y without being a key.
+- texto:
+    es: Se busca X → Y escrita en la lista
+    en: Look for X → Y written in the list
+  porque:
+    es: Puede no estar escrita y deducirse.
+    en: It may not be written and still be deduced.
+- texto:
+    es: Se calcula Y⁺ y se mira si X está dentro
+    en: Calculate Y⁺ and see whether X is in it
+  porque:
+    es: Eso contesta si Y → X.
+    en: That tells you whether Y → X.
+- texto:
+    es: Se calcula X⁺ y se mira si Y está dentro
+    en: Calculate X⁺ and see whether Y is in it
+  correcta: true
+  porque:
+    es: X⁺ es todo lo que determina X.
+    en: X⁺ is everything X determines.
+pistas:
+- es: ¿Qué contiene la clausura de X?
+  en: What does the closure of X contain?
+explicacion:
+  es: La clausura contiene todo lo que X determina, escrito o deducido. Basta con mirar si Y está.
+  en: The closure contains everything X determines, written or deduced. You only have to see whether Y
+    is there.

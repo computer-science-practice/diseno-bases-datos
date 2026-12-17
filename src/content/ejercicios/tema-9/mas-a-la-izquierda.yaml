@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-armstrong
+- dependencia-completa
+enunciado:
+  es: ¿Verdadero o falso? Si se cumple A → C, también se cumple A, B → C, sea B la columna que sea.
+  en: True or false? If A → C holds, then A, B → C holds too, whatever column B is.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+pistas:
+- es: Si con A ya se sabe C, ¿estorba saber además B?
+  en: If C is already known from A, does it get in the way to know B too?
+explicacion:
+  es: 'Añadir columnas a la izquierda nunca estropea una dependencia. Pero deja de ser completa: B sobra.'
+  en: 'Adding columns to the left never spoils a dependency. But it is no longer full: B is superfluous.'

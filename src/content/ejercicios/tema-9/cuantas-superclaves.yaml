@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-con-dependencias
+enunciado:
+  es: En R(A, B, C) con A → B, C, ¿cuántas superclaves hay?
+  en: In R(A, B, C) with A → B, C, how many superkeys are there?
+opciones:
+- texto:
+    es: 'Cuatro: todos los conjuntos que contienen A'
+    en: 'Four: all the sets that contain A'
+  correcta: true
+  porque:
+    es: '{A}, {A, B}, {A, C} y {A, B, C}.'
+    en: '{A}, {A, B}, {A, C} and {A, B, C}.'
+- texto:
+    es: 'Una: solo el conjunto {A}'
+    en: 'One: only the set {A}'
+  porque:
+    es: Esa es la única clave candidata, pero superclaves hay más.
+    en: That is the only candidate key, but there are more superkeys.
+- texto:
+    es: 'Siete: todos los que no están vacíos'
+    en: 'Seven: all the non-empty ones'
+  porque:
+    es: '{B, C} no determina A.'
+    en: '{B, C} does not determine A.'
+- texto:
+    es: 'Dos: {A} y el de todas las columnas'
+    en: 'Two: {A} and the one with all the columns'
+  porque:
+    es: Faltan {A, B} y {A, C}.
+    en: '{A, B} and {A, C} are missing.'
+pistas:
+- es: Una superclave puede tener columnas de sobra.
+  en: A superkey may have superfluous columns.
+explicacion:
+  es: 'Cualquier conjunto que contenga una clave es superclave. B y C pueden estar o no: 2 · 2 = 4.'
+  en: 'Any set that contains a key is a superkey. B and C may or may not be there: 2 · 2 = 4.'

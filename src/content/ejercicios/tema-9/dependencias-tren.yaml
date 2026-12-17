@@ -1,0 +1,42 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'Cada billete es para un tren, un asiento y un viajero. Un tren, identificado por su número y solo
+    para un día, recorre una línea. No se venden dos billetes para el mismo asiento del mismo tren.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'Each ticket is for one train, one seat and one passenger. A train, identified by its number and
+    only for one day, runs on one line. Two tickets are not sold for the same seat of the same train.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Billete|Ticket
+  columnas:
+  - billete|ticket
+  - tren|train
+  - linea|line
+  - asiento|seat
+  - viajero|passenger
+  dependencias:
+  - billete -> tren, asiento, viajero
+  - tren -> linea
+  - tren, asiento -> billete
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: billete → tren, asiento, viajero; tren → linea; tren, asiento → billete. También vale
+    separar las derechas o escribir otra lista que diga lo mismo.'
+  en: 'These follow: ticket → train, seat, passenger; train → line; train, seat → ticket. Splitting the
+    right-hand sides, or writing another list that says the same, is valid too.'

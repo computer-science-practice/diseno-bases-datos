@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-armstrong
+enunciado:
+  es: ¿Cuál de estas deducciones es falsa?
+  en: Which of these deductions is false?
+opciones:
+- texto:
+    es: De A → B y A → C se deduce A → B, C
+    en: From A → B and A → C we deduce A → B, C
+  porque:
+    es: Es la unión, y es correcta.
+    en: It is union, and it is correct.
+- texto:
+    es: De A, B → C se deduce B → C
+    en: From A, B → C we deduce B → C
+  correcta: true
+  porque:
+    es: La izquierda no se puede separar.
+    en: The left-hand side cannot be split.
+- texto:
+    es: De A → B se deduce A, C → B
+    en: From A → B we deduce A, C → B
+  porque:
+    es: Añadir algo a la izquierda siempre vale.
+    en: Adding something to the left is always valid.
+- texto:
+    es: De A → B y B, D → C se deduce A, D → C
+    en: From A → B and B, D → C we deduce A, D → C
+  porque:
+    es: Es la pseudotransitividad, y es correcta.
+    en: It is pseudotransitivity, and it is correct.
+pistas:
+- es: Comprueba cada una con la clausura de su izquierda.
+  en: Check each one with the closure of its left-hand side.
+explicacion:
+  es: En B⁺ solo está B, así que B → C no se deduce de A, B → C.
+  en: B⁺ only contains B, so B → C is not deduced from A, B → C.

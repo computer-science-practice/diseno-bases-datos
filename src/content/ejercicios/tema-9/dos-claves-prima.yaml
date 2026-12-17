@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- columna-prima
+- buscar-todas-las-claves
+enunciado:
+  es: En Reserva(pista, hora, socio, telefono) las claves candidatas son {pista, hora} y {socio, hora}.
+    Se elige {pista, hora} como primaria. ¿Qué columnas son primas?
+  en: In Booking(court, time, member, phone) the candidate keys are {court, time} and {member, time}.
+    {court, time} is chosen as primary. Which columns are prime?
+opciones:
+- texto:
+    es: pista, hora y socio
+    en: court, time and member
+  correcta: true
+  porque:
+    es: Cada una está en alguna clave candidata.
+    en: Each one is in some candidate key.
+- texto:
+    es: las cuatro columnas de la tabla
+    en: all four columns of the table
+  porque:
+    es: telefono no está en ninguna clave.
+    en: phone is not in any key.
+- texto:
+    es: solo hora, que está en las dos claves
+    en: only time, which is in both keys
+  porque:
+    es: Basta con estar en una.
+    en: Being in one is enough.
+- texto:
+    es: pista y hora
+    en: court and time
+  porque:
+    es: socio también está en una clave candidata, aunque no sea la primaria.
+    en: member is in a candidate key too, although not in the primary one.
+pistas:
+- es: ¿Importa cuál se ha elegido como primaria?
+  en: Does it matter which one was chosen as primary?
+explicacion:
+  es: Para saber si una columna es prima cuentan todas las claves candidatas.
+  en: To know whether a column is prime, all the candidate keys count.

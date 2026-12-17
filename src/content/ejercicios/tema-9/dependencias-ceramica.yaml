@@ -1,0 +1,41 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'En un taller de cerámica, cada pieza tiene un autor, un peso y el horno en el que se coció. Cada
+    horno trabaja siempre a la misma temperatura.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'In a pottery workshop, each piece has a maker, a weight and the kiln it was fired in. Each kiln
+    always works at the same temperature.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Pieza|Piece
+  columnas:
+  - pieza|piece
+  - autor|maker
+  - peso|weight
+  - horno|kiln
+  - temperatura|temperature
+  dependencias:
+  - pieza -> autor, peso, horno
+  - horno -> temperatura
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: pieza → autor, peso, horno; horno → temperatura. También vale separar las derechas
+    o escribir otra lista que diga lo mismo.'
+  en: 'These follow: piece → maker, weight, kiln; kiln → temperature. Splitting the right-hand sides,
+    or writing another list that says the same, is valid too.'

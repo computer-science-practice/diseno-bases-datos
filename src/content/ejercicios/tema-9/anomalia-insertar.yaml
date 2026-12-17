@@ -1,0 +1,38 @@
+tipo: test
+dificultad: baja
+conceptos:
+- anomalias
+enunciado:
+  es: Una tabla guarda a los alumnos de una autoescuela junto con su coche y la matrícula del coche. Su
+    clave es el alumno. Llega un coche nuevo, aún sin alumnos, y no se puede guardar. ¿Qué anomalía es?
+  en: A table stores the learners of a driving school together with their car and its number plate. Its
+    key is the learner. A new car arrives, with no learners yet, and it cannot be stored. Which anomaly
+    is it?
+opciones:
+- texto:
+    es: De borrado
+    en: Deletion
+  porque:
+    es: No se ha borrado nada.
+    en: Nothing has been deleted.
+- texto:
+    es: De modificación
+    en: Update
+  porque:
+    es: No se ha cambiado nada.
+    en: Nothing has been changed.
+- texto:
+    es: De inserción
+    en: Insertion
+  correcta: true
+  porque:
+    es: Algo no se puede guardar sin otra cosa.
+    en: Something cannot be stored without something else.
+pistas:
+- es: ¿Qué se estaba intentando hacer?
+  en: What was being attempted?
+explicacion:
+  es: 'La clave es el alumno y no admite NULL, así que un coche sin alumnos no cabe: es una anomalía de
+    inserción.'
+  en: 'The key is the learner and does not admit NULL, so a car without learners does not fit: it is an
+    insertion anomaly.'

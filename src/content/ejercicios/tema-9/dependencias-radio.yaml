@@ -1,0 +1,40 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'Cada programa de radio tiene una duración y se hace en una sola emisora. Cada emisora está en una
+    ciudad, que puede tener varias.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'Each radio programme has a length and is made at a single station. Each station is in one city,
+    which may have several.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Programa|Programme
+  columnas:
+  - programa|programme
+  - emisora|station
+  - ciudad|city
+  - duracion|length
+  dependencias:
+  - programa -> emisora, duracion
+  - emisora -> ciudad
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: programa → emisora, duracion; emisora → ciudad. También vale separar las derechas
+    o escribir otra lista que diga lo mismo.'
+  en: 'These follow: programme → station, length; station → city. Splitting the right-hand sides, or writing
+    another list that says the same, is valid too.'

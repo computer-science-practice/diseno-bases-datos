@@ -1,0 +1,41 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'En una liga, cada equipo juega como mucho un partido en cada jornada. De cada partido se apunta
+    quién juega en casa, quién de visitante y la jornada. Dos equipos pueden volver a jugar en el mismo
+    campo en otra jornada.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'In a league, each team plays at most one match in each round. For each match, who plays at home,
+    who plays away and the round are noted down. Two teams may play again at the same ground in another
+    round.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Partido|Match
+  columnas:
+  - local|home
+  - jornada|round
+  - visitante|away
+  dependencias:
+  - local, jornada -> visitante
+  - jornada, visitante -> local
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: local, jornada → visitante; jornada, visitante → local. También vale separar las derechas
+    o escribir otra lista que diga lo mismo.'
+  en: 'These follow: home, round → away; round, away → home. Splitting the right-hand sides, or writing
+    another list that says the same, is valid too.'

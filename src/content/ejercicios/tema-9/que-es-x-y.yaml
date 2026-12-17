@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-funcional
+enunciado:
+  es: ¿Qué quiere decir X → Y?
+  en: What does X → Y mean?
+opciones:
+- texto:
+    es: Dos filas con el mismo Y tienen siempre el mismo X
+    en: Two rows with the same Y always have the same X
+  porque:
+    es: Eso es Y → X.
+    en: That is Y → X.
+- texto:
+    es: El valor de Y se calcula sumando los de X
+    en: The value of Y is calculated by adding up those of X
+  porque:
+    es: No tiene que haber ninguna cuenta.
+    en: There need not be any calculation.
+- texto:
+    es: X es la clave primaria de la tabla
+    en: X is the primary key of the table
+  porque:
+    es: X puede no ser clave.
+    en: X need not be a key.
+- texto:
+    es: Dos filas con el mismo X tienen siempre el mismo Y
+    en: Two rows with the same X always have the same Y
+  correcta: true
+  porque:
+    es: Es la definición.
+    en: That is the definition.
+pistas:
+- es: Piensa en el monitor y su sede.
+  en: Think of the instructor and their base.
+explicacion:
+  es: 'X → Y dice que, sabiendo X, Y ya está decidido: dos filas que coinciden en X coinciden en Y.'
+  en: 'X → Y says that, knowing X, Y is already decided: two rows that agree on X agree on Y.'

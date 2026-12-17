@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Billete|Ticket
+  columnas:
+  - billete|ticket
+  - tren|train
+  - linea|line
+  - asiento|seat
+  - viajero|passenger
+  dependencias:
+  - billete -> tren, asiento, viajero
+  - tren -> linea
+  - tren, asiento -> billete
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: 'Empieza por las columnas sueltas: calcula la clausura de cada una.'
+  en: 'Start with single columns: calculate the closure of each one.'
+explicacion:
+  es: 'Todas las columnas están a la derecha de alguna dependencia, así que ninguna va en todas las claves
+    a la fuerza. Con {billete} se llega a todas: billete → tren, asiento, viajero; tren → linea. Con {tren,
+    asiento} se llega a todas: tren → linea; tren, asiento → billete; billete → tren, asiento, viajero.
+    Ningún otro conjunto llega sin contener alguna de estas.'
+  en: 'All the columns are on the right of some dependency, so none has to go in all the keys. With {ticket}
+    we reach all of them: ticket → train, seat, passenger; train → line. With {train, seat} we reach all
+    of them: train → line; train, seat → ticket; ticket → train, seat, passenger. No other set does so
+    without containing one of these.'

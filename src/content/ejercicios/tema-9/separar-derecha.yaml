@@ -1,0 +1,27 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-armstrong
+enunciado:
+  es: ¿Verdadero o falso? De A → B, C se deduce A → C.
+  en: True or false? A → C is deduced from A → B, C.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+pistas:
+- es: ¿Qué lado se quiere separar?
+  en: Which side is being split?
+explicacion:
+  es: 'Es la descomposición: si A decide B y C, decide cada una.'
+  en: 'It is decomposition: if A decides B and C, it decides each one.'

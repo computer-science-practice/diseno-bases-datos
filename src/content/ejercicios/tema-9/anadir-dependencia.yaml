@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- buscar-todas-las-claves
+- clausura
+enunciado:
+  es: En R(A, B, C) solo se cumple A → B, y la clave es {A, C}. Si se añade la regla B → A, ¿qué cambia?
+  en: In R(A, B, C) only A → B holds, and the key is {A, C}. If the rule B → A is added, what changes?
+opciones:
+- texto:
+    es: La clave pasa a ser {A, B}
+    en: The key becomes {A, B}
+  porque:
+    es: Sin C no se llega a C.
+    en: Without C you do not reach C.
+- texto:
+    es: No cambia nada, porque ya se deducía
+    en: Nothing changes, because it was already deduced
+  porque:
+    es: De A → B no se deduce B → A.
+    en: B → A is not deduced from A → B.
+- texto:
+    es: La clave pasa a ser solo {C}
+    en: The key becomes just {C}
+  porque:
+    es: C no determina nada.
+    en: C determines nothing.
+- texto:
+    es: Aparece otra clave candidata, {B, C}
+    en: Another candidate key appears, {B, C}
+  correcta: true
+  porque:
+    es: Con B se llega a A, y C sigue haciendo falta.
+    en: B leads to A, and C is still needed.
+pistas:
+- es: Calcula la clausura de {B, C} antes y después.
+  en: Calculate the closure of {B, C} before and after.
+explicacion:
+  es: '{B, C}⁺ era {B, C} y ahora es {A, B, C}. {A, C} sigue siendo clave.'
+  en: '{B, C}⁺ was {B, C} and now it is {A, B, C}. {A, C} is still a key.'

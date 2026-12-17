@@ -1,0 +1,43 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'Un museo da a cada cuadro un número de inventario. De cada uno se sabe el título, la sala en la
+    que está y el artista. Cada sala está en una planta, y de cada artista se guarda su país.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'A museum gives each painting an inventory number. For each one, the title, the room it is in and
+    the artist are known. Each room is on one floor, and the country of each artist is kept.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Cuadro|Painting
+  columnas:
+  - inventario|inventory
+  - titulo|title
+  - sala|room
+  - planta|floor
+  - artista|artist
+  - pais|country
+  dependencias:
+  - inventario -> titulo, sala, artista
+  - sala -> planta
+  - artista -> pais
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: inventario → titulo, sala, artista; sala → planta; artista → pais. También vale separar
+    las derechas o escribir otra lista que diga lo mismo.'
+  en: 'These follow: inventory → title, room, artist; room → floor; artist → country. Splitting the right-hand
+    sides, or writing another list that says the same, is valid too.'

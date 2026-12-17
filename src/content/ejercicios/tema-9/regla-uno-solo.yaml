@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia-funcional
+enunciado:
+  es: '"Cada enfermero trabaja en una sola planta". ¿Qué dependencia es?'
+  en: '"Each nurse works on a single floor". Which dependency is it?'
+opciones:
+- texto:
+    es: planta → enfermero
+    en: floor → nurse
+  porque:
+    es: Eso dice que en cada planta hay un solo enfermero.
+    en: That says that there is a single nurse on each floor.
+- texto:
+    es: enfermero → planta
+    en: nurse → floor
+  correcta: true
+  porque:
+    es: Sabiendo quién es, la planta está decidida.
+    en: Knowing who it is, the floor is decided.
+- texto:
+    es: enfermero, planta → enfermero
+    en: nurse, floor → nurse
+  porque:
+    es: 'Es trivial: no dice nada.'
+    en: 'It is trivial: it says nothing.'
+- texto:
+    es: 'Las dos: enfermero → planta y planta → enfermero'
+    en: 'Both: nurse → floor and floor → nurse'
+  porque:
+    es: La segunda no la dice la frase.
+    en: The sentence does not say the second one.
+pistas:
+- es: '"Cada A tiene un solo B". ¿Qué queda decidido al saber A?'
+  en: '"Each A has a single B". What is decided when A is known?'
+explicacion:
+  es: '"Cada A tiene un solo B" es A → B.'
+  en: '"Each A has a single B" is A → B.'

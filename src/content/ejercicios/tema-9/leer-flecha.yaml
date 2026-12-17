@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-funcional
+enunciado:
+  es: En una tabla de una biblioteca se cumple isbn → titulo. ¿Qué se puede asegurar?
+  en: In a library table, isbn → title holds. What can be guaranteed?
+opciones:
+- texto:
+    es: No hay dos filas con el mismo título
+    en: There are no two rows with the same title
+  porque:
+    es: Puede haberlas, con el mismo ISBN o con otro.
+    en: There may be, with the same ISBN or another.
+- texto:
+    es: Cada título tiene un solo ISBN
+    en: Each title has a single ISBN
+  porque:
+    es: 'Al revés no se sabe: un título puede tener varias ediciones.'
+    en: 'The other way round is unknown: a title may have several editions.'
+- texto:
+    es: No hay dos filas con el mismo ISBN
+    en: There are no two rows with the same ISBN
+  porque:
+    es: Puede haberlas, si el título coincide.
+    en: There may be, as long as the title is the same.
+- texto:
+    es: Cada ISBN tiene un solo título
+    en: Each ISBN has a single title
+  correcta: true
+  porque:
+    es: Dos filas con el mismo ISBN llevan el mismo título.
+    en: Two rows with the same ISBN have the same title.
+pistas:
+- es: ¿Qué lado decide al otro?
+  en: Which side decides the other?
+explicacion:
+  es: La flecha va de lo que se sabe a lo que queda decidido. Al revés no se deduce nada.
+  en: The arrow goes from what is known to what is decided. Nothing follows the other way round.

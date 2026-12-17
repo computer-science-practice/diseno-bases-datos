@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- columna-prima
+enunciado:
+  es: ¿Cuándo es prima una columna?
+  en: When is a column prime?
+opciones:
+- texto:
+    es: Cuando está en alguna clave candidata
+    en: When it is in some candidate key
+  correcta: true
+  porque:
+    es: En cualquiera, no solo en la primaria.
+    en: In any of them, not only in the primary one.
+- texto:
+    es: Cuando es clave candidata ella sola
+    en: When it is a candidate key on its own
+  porque:
+    es: Puede ser solo una parte.
+    en: It may be just a part.
+- texto:
+    es: Cuando está en todas las claves candidatas
+    en: When it is in all the candidate keys
+  porque:
+    es: Basta con una.
+    en: One is enough.
+- texto:
+    es: Cuando no depende de ninguna otra
+    en: When it does not depend on any other
+  porque:
+    es: Una columna prima puede depender de otras.
+    en: A prime column may depend on others.
+pistas:
+- es: Basta con aparecer una vez.
+  en: Appearing once is enough.
+explicacion:
+  es: Es prima la columna que forma parte de alguna clave candidata, sea o no la primaria.
+  en: A column is prime if it is part of some candidate key, whether or not it is the primary one.

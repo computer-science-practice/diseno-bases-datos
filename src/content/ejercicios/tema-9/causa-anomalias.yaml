@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- anomalias
+enunciado:
+  es: ¿Cuál es la causa de las tres anomalías?
+  en: What causes the three anomalies?
+opciones:
+- texto:
+    es: La tabla habla de varias cosas a la vez
+    en: The table talks about several things at once
+  correcta: true
+  porque:
+    es: Por eso se repite lo de una en cada fila de la otra.
+    en: That is why what is said of one is repeated in each row of the other.
+- texto:
+    es: La tabla tiene demasiadas filas
+    en: The table has too many rows
+  porque:
+    es: Con cinco filas pasa igual.
+    en: The same happens with five rows.
+- texto:
+    es: La tabla no tiene clave primaria
+    en: The table has no primary key
+  porque:
+    es: Puede tenerla y dar los mismos problemas.
+    en: It may have one and cause the same problems.
+- texto:
+    es: Las columnas admiten NULL
+    en: The columns admit NULL
+  porque:
+    es: No hace falta ningún NULL para repetir datos.
+    en: No NULL is needed for data to be repeated.
+pistas:
+- es: 'Piensa en la tabla de inscripciones del tema: ¿de qué habla cada fila?'
+  en: 'Think of the enrolment table in the topic: what does each row talk about?'
+explicacion:
+  es: Si una fila habla de un montañero, un curso y un monitor, lo que se sabe de cada uno se repite en
+    todas las filas en las que sale.
+  en: If a row talks about a hiker, a course and an instructor, what is known about each is repeated in
+    all the rows where it appears.

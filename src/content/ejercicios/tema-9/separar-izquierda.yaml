@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- reglas-de-armstrong
+- dependencia-completa
+enunciado:
+  es: ¿Verdadero o falso? De A, B → C se deduce A → C.
+  en: True or false? A → C is deduced from A, B → C.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: 'Piensa en la fecha de una inscripción: ¿basta con saber la licencia?'
+  en: 'Think of the date of an enrolment: is knowing the licence enough?'
+explicacion:
+  es: La derecha se puede separar, la izquierda no. Para saber C hacen falta A y B juntas.
+  en: The right-hand side can be split, the left-hand side cannot. To know C you need A and B together.

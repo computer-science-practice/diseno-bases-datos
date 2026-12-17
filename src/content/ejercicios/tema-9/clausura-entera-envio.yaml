@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {destino, peso}? Marca su clausura entera.
+  en: Which columns does {destination, weight} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Envio|Parcel
+  columnas:
+  - envio|parcel
+  - destino|destination
+  - zona|area
+  - peso|weight
+  - precio|price
+  dependencias:
+  - envio -> destino, peso
+  - destino -> zona
+  - zona, peso -> precio
+de:
+- destino
+- peso
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con destino, peso. Con destino → zona se añade zona. Con zona, peso → precio se añade
+    precio. Con las demás dependencias no se llega a envio.
+  en: We start with destination, weight. With destination → area we add area. With area, weight → price
+    we add price. The other dependencies do not lead to parcel.

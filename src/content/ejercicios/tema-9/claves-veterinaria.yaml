@@ -1,0 +1,34 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Visita|Visit
+  columnas:
+  - mascota|pet
+  - especie|species
+  - familia|family
+  - telefono|phone
+  - fecha|date
+  - motivo|reason
+  dependencias:
+  - mascota -> especie, familia
+  - familia -> telefono
+  - mascota, fecha -> motivo
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: mascota, fecha tienen que estar en todas. Calcula hasta dónde llegan juntas.
+  en: pet, date must be in all of them. Calculate how far they reach together.
+explicacion:
+  es: 'mascota, fecha no están a la derecha de ninguna dependencia: van en todas las claves. Con eso ya
+    se llega a todas: mascota → especie, familia; familia → telefono; mascota, fecha → motivo. Es la única
+    clave.'
+  en: 'pet, date are not on the right of any dependency: they go in all the keys. That already leads to
+    all of them: pet → species, family; family → phone; pet, date → reason. It is the only key.'

@@ -1,0 +1,35 @@
+tipo: test
+dificultad: baja
+conceptos:
+- anomalias
+enunciado:
+  es: En la misma tabla Pedido(numero, cliente, direccion), un cliente con 30 pedidos se muda, y hay que
+    cambiar su dirección en 30 filas. ¿Qué anomalía es?
+  en: In the same table Order(number, customer, address), a customer with 30 orders moves house, and the
+    address has to be changed in 30 rows. Which anomaly is it?
+opciones:
+- texto:
+    es: De modificación
+    en: Update
+  correcta: true
+  porque:
+    es: Un solo cambio obliga a tocar muchas filas.
+    en: A single change forces you to touch many rows.
+- texto:
+    es: De inserción
+    en: Insertion
+  porque:
+    es: No se añade ninguna fila.
+    en: No row is added.
+- texto:
+    es: De borrado
+    en: Deletion
+  porque:
+    es: No se quita ninguna fila.
+    en: No row is removed.
+pistas:
+- es: Cuenta cuántos cambios ha habido en la realidad y cuántos en la tabla.
+  en: Count how many changes there have been in reality and how many in the table.
+explicacion:
+  es: 'Si se olvida una de las 30 filas, la tabla se contradice: es una anomalía de modificación.'
+  en: 'If one of the 30 rows is forgotten, the table contradicts itself: it is an update anomaly.'

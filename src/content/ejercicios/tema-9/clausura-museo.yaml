@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {sala, artista}? Marca su clausura entera.
+  en: Which columns does {room, artist} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Cuadro|Painting
+  columnas:
+  - inventario|inventory
+  - titulo|title
+  - sala|room
+  - planta|floor
+  - artista|artist
+  - pais|country
+  dependencias:
+  - inventario -> titulo, sala, artista
+  - sala -> planta
+  - artista -> pais
+de:
+- sala
+- artista
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con sala, artista. Con sala → planta se añade planta. Con artista → pais se añade pais.
+    Con las demás dependencias no se llega a inventario, titulo.
+  en: We start with room, artist. With room → floor we add floor. With artist → country we add country.
+    The other dependencies do not lead to inventory, title.

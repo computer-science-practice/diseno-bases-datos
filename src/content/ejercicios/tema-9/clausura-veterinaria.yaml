@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {mascota}? Marca su clausura entera.
+  en: Which columns does {pet} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Visita|Visit
+  columnas:
+  - mascota|pet
+  - especie|species
+  - familia|family
+  - telefono|phone
+  - fecha|date
+  - motivo|reason
+  dependencias:
+  - mascota -> especie, familia
+  - familia -> telefono
+  - mascota, fecha -> motivo
+de:
+- mascota
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con mascota. Con mascota → especie, familia se añade especie, familia. Con familia →
+    telefono se añade telefono. Con las demás dependencias no se llega a fecha, motivo.
+  en: We start with pet. With pet → species, family we add species, family. With family → phone we add
+    phone. The other dependencies do not lead to date, reason.

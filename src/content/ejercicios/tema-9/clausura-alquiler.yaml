@@ -1,0 +1,38 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {bici}? Marca su clausura entera.
+  en: Which columns does {bike} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Alquiler|Rental
+  columnas:
+  - socio|member
+  - nombre|name
+  - bici|bike
+  - modelo|model
+  - tarifa|rate
+  - dia|day
+  - horas|hours
+  dependencias:
+  - socio -> nombre
+  - bici -> modelo
+  - modelo -> tarifa
+  - socio, bici, dia -> horas
+de:
+- bici
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con bici. Con bici → modelo se añade modelo. Con modelo → tarifa se añade tarifa. Con
+    las demás dependencias no se llega a socio, nombre, dia, horas.
+  en: We start with bike. With bike → model we add model. With model → rate we add rate. The other dependencies
+    do not lead to member, name, day, hours.

@@ -1,0 +1,32 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  dependencias:
+  - A, B -> C
+  - C, D -> B
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: A, D tienen que estar en todas. Calcula hasta dónde llegan juntas.
+  en: A, D must be in all of them. Calculate how far they reach together.
+explicacion:
+  es: 'A, D no están a la derecha de ninguna dependencia: van en todas las claves. Solas no bastan: su
+    clausura es {A, D}. Con {A, B, D} se llega a todas: A, B → C. Con {A, C, D} se llega a todas: C, D
+    → B. Ningún otro conjunto llega sin contener alguna de estas.'
+  en: 'A, D are not on the right of any dependency: they go in all the keys. On their own they are not
+    enough: their closure is {A, D}. With {A, B, D} we reach all of them: A, B → C. With {A, C, D} we
+    reach all of them: C, D → B. No other set does so without containing one of these.'

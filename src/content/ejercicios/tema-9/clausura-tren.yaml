@@ -1,0 +1,35 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {tren}? Marca su clausura entera.
+  en: Which columns does {train} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Billete|Ticket
+  columnas:
+  - billete|ticket
+  - tren|train
+  - linea|line
+  - asiento|seat
+  - viajero|passenger
+  dependencias:
+  - billete -> tren, asiento, viajero
+  - tren -> linea
+  - tren, asiento -> billete
+de:
+- tren
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con tren. Con tren → linea se añade linea. Con las demás dependencias no se llega a billete,
+    asiento, viajero.
+  en: We start with train. With train → line we add line. The other dependencies do not lead to ticket,
+    seat, passenger.

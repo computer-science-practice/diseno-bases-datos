@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencias-y-datos
+enunciado:
+  es: ¿Para qué sirve agrupar una tabla por modelo y buscar los grupos con más de un precio distinto?
+  en: What is the use of grouping a table by model and looking for groups with more than one different
+    price?
+opciones:
+- texto:
+    es: Para encontrar filas que desmientan modelo → precio
+    en: To find rows that disprove model → price
+  correcta: true
+  porque:
+    es: Cada grupo que salga es un contraejemplo.
+    en: Each group that comes out is a counterexample.
+- texto:
+    es: Para encontrar filas que desmientan precio → modelo
+    en: To find rows that disprove price → model
+  porque:
+    es: Habría que agrupar por precio.
+    en: You would have to group by price.
+- texto:
+    es: Para demostrar que modelo es una clave
+    en: To prove that model is a key
+  porque:
+    es: Una clave no se demuestra con los datos.
+    en: A key is not proved with data.
+- texto:
+    es: Para demostrar que se cumple modelo → precio
+    en: To prove that model → price holds
+  porque:
+    es: Si no sale nada, solo se sabe que hoy no hay contraejemplos.
+    en: If nothing comes out, all you know is that there are no counterexamples today.
+pistas:
+- es: Si sale un grupo, ¿qué tienen en común sus filas y en qué se distinguen?
+  en: If a group comes out, what do its rows have in common and how do they differ?
+explicacion:
+  es: Un grupo con dos precios son dos filas con el mismo modelo y distinto precio.
+  en: A group with two prices is two rows with the same model and a different price.

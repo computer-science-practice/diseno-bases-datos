@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Ensayo|Rehearsal
+  columnas:
+  - ensayo|rehearsal
+  - sala|room
+  - dia|day
+  - coro|choir
+  - director|conductor
+  dependencias:
+  - ensayo -> sala, dia, coro
+  - sala, dia -> ensayo
+  - coro -> director
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: 'Empieza por las columnas sueltas: calcula la clausura de cada una.'
+  en: 'Start with single columns: calculate the closure of each one.'
+explicacion:
+  es: 'Todas las columnas están a la derecha de alguna dependencia, así que ninguna va en todas las claves
+    a la fuerza. Con {ensayo} se llega a todas: ensayo → sala, dia, coro; coro → director. Con {sala,
+    dia} se llega a todas: sala, dia → ensayo; ensayo → sala, dia, coro; coro → director. Ningún otro
+    conjunto llega sin contener alguna de estas.'
+  en: 'All the columns are on the right of some dependency, so none has to go in all the keys. With {rehearsal}
+    we reach all of them: rehearsal → room, day, choir; choir → conductor. With {room, day} we reach all
+    of them: room, day → rehearsal; rehearsal → room, day, choir; choir → conductor. No other set does
+    so without containing one of these.'

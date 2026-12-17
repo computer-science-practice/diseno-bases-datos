@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- reglas-de-armstrong
+enunciado:
+  es: De pedido → cliente y cliente → ciudad se deduce pedido → ciudad. ¿Por qué regla?
+  en: From order → customer and customer → city we deduce order → city. By which rule?
+opciones:
+- texto:
+    es: Aumento
+    en: Augmentation
+  porque:
+    es: Esa añade lo mismo a los dos lados.
+    en: That one adds the same to both sides.
+- texto:
+    es: Reflexividad
+    en: Reflexivity
+  porque:
+    es: Esa da las triviales.
+    en: That one gives the trivial ones.
+- texto:
+    es: Descomposición
+    en: Decomposition
+  porque:
+    es: Esa separa la derecha.
+    en: That one splits the right-hand side.
+- texto:
+    es: Transitividad
+    en: Transitivity
+  correcta: true
+  porque:
+    es: Se encadenan dos.
+    en: Two are chained.
+pistas:
+- es: Fíjate en cliente, que sale en las dos.
+  en: Look at customer, which appears in both.
+explicacion:
+  es: 'Si X → Y e Y → Z, entonces X → Z: es la transitividad.'
+  en: 'If X → Y and Y → Z, then X → Z: it is transitivity.'

@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Alquiler|Rental
+  columnas:
+  - socio|member
+  - nombre|name
+  - bici|bike
+  - modelo|model
+  - tarifa|rate
+  - dia|day
+  - horas|hours
+  dependencias:
+  - socio -> nombre
+  - bici -> modelo
+  - modelo -> tarifa
+  - socio, bici, dia -> horas
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: socio, bici, dia tienen que estar en todas. Calcula hasta dónde llegan juntas.
+  en: member, bike, day must be in all of them. Calculate how far they reach together.
+explicacion:
+  es: 'socio, bici, dia no están a la derecha de ninguna dependencia: van en todas las claves. Con eso
+    ya se llega a todas: socio → nombre; bici → modelo; modelo → tarifa; socio, bici, dia → horas. Es
+    la única clave.'
+  en: 'member, bike, day are not on the right of any dependency: they go in all the keys. That already
+    leads to all of them: member → name; bike → model; model → rate; member, bike, day → hours. It is
+    the only key.'

@@ -1,0 +1,37 @@
+tipo: test
+dificultad: baja
+conceptos:
+- anomalias
+enunciado:
+  es: En una tabla Pedido(numero, cliente, direccion) se borra el único pedido de una clienta, y con él
+    se pierde su dirección. ¿Qué anomalía es?
+  en: In a table Order(number, customer, address) the only order of a customer is deleted, and her address
+    is lost with it. Which anomaly is it?
+opciones:
+- texto:
+    es: De borrado
+    en: Deletion
+  correcta: true
+  porque:
+    es: Al quitar una cosa desaparece otra.
+    en: Removing one thing makes another disappear.
+- texto:
+    es: De inserción
+    en: Insertion
+  porque:
+    es: No se estaba guardando nada.
+    en: Nothing was being stored.
+- texto:
+    es: De modificación
+    en: Update
+  porque:
+    es: No se ha cambiado ningún valor.
+    en: No value has been changed.
+pistas:
+- es: ¿Qué operación ha causado el problema?
+  en: Which operation caused the problem?
+explicacion:
+  es: 'La fila hablaba del pedido y de la clienta. Al quitar el pedido se va también lo que se sabía de
+    ella: anomalía de borrado.'
+  en: 'The row talked about the order and the customer. Removing the order also takes away what was known
+    about her: a deletion anomaly.'

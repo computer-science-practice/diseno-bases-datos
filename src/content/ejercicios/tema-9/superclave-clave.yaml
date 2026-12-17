@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-con-dependencias
+enunciado:
+  es: Si X⁺ contiene todas las columnas, X es…
+  en: If X⁺ contains all the columns, X is…
+opciones:
+- texto:
+    es: una columna prima de la tabla
+    en: a prime column of the table
+  porque:
+    es: Prima es una columna, y X es un conjunto.
+    en: Prime is said of a column, and X is a set.
+- texto:
+    es: una dependencia trivial
+    en: a trivial dependency
+  porque:
+    es: X es un conjunto de columnas, no una dependencia.
+    en: X is a set of columns, not a dependency.
+- texto:
+    es: superclave, y quizá clave candidata
+    en: a superkey, and perhaps a candidate key
+  correcta: true
+  porque:
+    es: Falta ver si le sobra alguna columna.
+    en: It remains to be seen whether some column is superfluous.
+- texto:
+    es: clave candidata, seguro
+    en: a candidate key, for sure
+  porque:
+    es: Podría sobrarle alguna columna.
+    en: Some column might be superfluous.
+pistas:
+- es: ¿Qué pasa si a una clave se le añade una columna cualquiera?
+  en: What happens if any column is added to a key?
+explicacion:
+  es: Superclave es la que llega a todas. Candidata es, además, la que no tiene nada de sobra.
+  en: A superkey reaches all of them. A candidate key also has nothing superfluous.

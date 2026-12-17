@@ -1,0 +1,30 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Entreno|Training
+  columnas:
+  - calle|lane
+  - hora|time
+  - club
+  - responsable|manager
+  dependencias:
+  - calle, hora -> club
+  - club -> responsable
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: calle, hora tienen que estar en todas. Calcula hasta dónde llegan juntas.
+  en: lane, time must be in all of them. Calculate how far they reach together.
+explicacion:
+  es: 'calle, hora no están a la derecha de ninguna dependencia: van en todas las claves. Con eso ya se
+    llega a todas: calle, hora → club; club → responsable. Es la única clave.'
+  en: 'lane, time are not on the right of any dependency: they go in all the keys. That already leads
+    to all of them: lane, time → club; club → manager. It is the only key.'

@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {nombre, recinto}? Marca su clausura entera.
+  en: Which columns does {name, enclosure} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Animal|Animal
+  columnas:
+  - chip
+  - nombre|name
+  - especie|species
+  - recinto|enclosure
+  - cuidador|keeper
+  dependencias:
+  - chip -> nombre, especie, recinto
+  - recinto -> cuidador
+  - nombre, recinto -> chip
+de:
+- nombre
+- recinto
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con nombre, recinto. Con recinto → cuidador se añade cuidador. Con nombre, recinto →
+    chip se añade chip. Con chip → nombre, especie, recinto se añade especie. Están todas las columnas.
+  en: We start with name, enclosure. With enclosure → keeper we add keeper. With name, enclosure → chip
+    we add chip. With chip → name, species, enclosure we add species. All the columns are there.

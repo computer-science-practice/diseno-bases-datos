@@ -1,0 +1,31 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+- clave-con-dependencias
+- clausura
+enunciado:
+  es: Encuentra todas las claves candidatas. Puede haber una o varias.
+  en: Find all the candidate keys. There may be one or several.
+pide: claves
+tabla:
+  nombre: Siembra|Sowing
+  columnas:
+  - parcela|plot
+  - temporada|season
+  - cultivo|crop
+  - familia|family
+  - riego|watering
+  dependencias:
+  - parcela, temporada -> cultivo
+  - cultivo -> familia, riego
+pistas:
+- es: ¿Hay alguna columna que no determine nadie?
+  en: Is there any column that nothing determines?
+- es: parcela, temporada tienen que estar en todas. Calcula hasta dónde llegan juntas.
+  en: plot, season must be in all of them. Calculate how far they reach together.
+explicacion:
+  es: 'parcela, temporada no están a la derecha de ninguna dependencia: van en todas las claves. Con eso
+    ya se llega a todas: parcela, temporada → cultivo; cultivo → familia, riego. Es la única clave.'
+  en: 'plot, season are not on the right of any dependency: they go in all the keys. That already leads
+    to all of them: plot, season → crop; crop → family, watering. It is the only key.'

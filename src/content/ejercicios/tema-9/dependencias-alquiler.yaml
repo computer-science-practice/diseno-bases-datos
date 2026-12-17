@@ -1,0 +1,47 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'Una asociación presta bicis a sus socios. Cada socio tiene un número y un nombre; cada bici es
+    de un modelo, y la tarifa depende del modelo. Un socio puede llevarse la misma bici varios días, pero
+    como mucho una vez al día, y se apuntan las horas.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'An association lends bikes to its members. Each member has a number and a name; each bike is of
+    one model, and the rate depends on the model. A member may take the same bike on several days, but
+    at most once a day, and the hours are noted down.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Alquiler|Rental
+  columnas:
+  - socio|member
+  - nombre|name
+  - bici|bike
+  - modelo|model
+  - tarifa|rate
+  - dia|day
+  - horas|hours
+  dependencias:
+  - socio -> nombre
+  - bici -> modelo
+  - modelo -> tarifa
+  - socio, bici, dia -> horas
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: socio → nombre; bici → modelo; modelo → tarifa; socio, bici, dia → horas. También
+    vale separar las derechas o escribir otra lista que diga lo mismo.'
+  en: 'These follow: member → name; bike → model; model → rate; member, bike, day → hours. Splitting the
+    right-hand sides, or writing another list that says the same, is valid too.'

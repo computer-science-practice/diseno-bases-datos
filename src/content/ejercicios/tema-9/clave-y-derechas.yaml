@@ -1,0 +1,36 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-todas-las-claves
+enunciado:
+  es: Una columna está a la derecha de una dependencia no trivial y nunca a la izquierda de ninguna. ¿Puede
+    estar en una clave candidata?
+  en: A column is on the right of a non-trivial dependency and never on the left of any. Can it be in
+    a candidate key?
+opciones:
+- texto:
+    es: No, en ninguna
+    en: No, in none of them
+  correcta: true
+  porque:
+    es: Nunca ayuda a llegar a otras, y a ella se llega desde otras.
+    en: It never helps to reach others, and it is reached from others.
+- texto:
+    es: Sí, pero solo en una
+    en: Yes, but only in one
+  porque:
+    es: En cualquiera que estuviera, sobraría.
+    en: In any key containing it, it would be superfluous.
+- texto:
+    es: Sí, en todas
+    en: Yes, in all of them
+  porque:
+    es: Eso pasa con las que no están a la derecha de ninguna.
+    en: That happens with those that are not on the right of any.
+pistas:
+- es: ¿Aporta algo tenerla en el conjunto del que se parte?
+  en: Does having it in the starting set contribute anything?
+explicacion:
+  es: 'Si estuviera en una clave, se podría quitar: las demás columnas siguen llegando a todo, y también
+    a ella.'
+  en: 'If it were in a key, it could be removed: the other columns still reach everything, including it.'

@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencias-y-datos
+enunciado:
+  es: ¿Verdadero o falso? En una tabla con 50 000 filas no hay dos con el mismo apellido y distinta ciudad.
+    Entonces, apellido → ciudad es una dependencia de la tabla.
+  en: True or false? In a table with 50,000 rows there are no two with the same surname and a different
+    city. Therefore, surname → city is a dependency of the table.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Podría llegar mañana una fila que lo desmienta?
+  en: Could a row arrive tomorrow that disproves it?
+explicacion:
+  es: 'Los datos solo pueden desmentir una dependencia. Que hoy se cumpla puede ser casualidad: hay que
+    saber si es una regla.'
+  en: 'Data can only disprove a dependency. That it holds today may be a coincidence: you have to know
+    whether it is a rule.'

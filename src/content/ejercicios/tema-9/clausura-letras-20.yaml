@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {F}? Marca su clausura entera.
+  en: Which columns does {F} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  - E
+  - F
+  dependencias:
+  - F -> E
+  - E -> D
+  - D -> C
+  - B, C -> A
+de:
+- F
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con F. Con F → E se añade E. Con E → D se añade D. Con D → C se añade C. Con las demás
+    dependencias no se llega a A, B.
+  en: We start with F. With F → E we add E. With E → D we add D. With D → C we add C. The other dependencies
+    do not lead to A, B.

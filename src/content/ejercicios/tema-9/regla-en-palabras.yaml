@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia-funcional
+enunciado:
+  es: '"Una sala no puede tener dos conciertos que empiecen a la misma hora". ¿Qué dependencia es, en
+    Concierto(id, sala, inicio, grupo)?'
+  en: '"A hall cannot have two concerts starting at the same time". Which dependency is it, in Concert(id,
+    hall, start, band)?'
+opciones:
+- texto:
+    es: sala, inicio → id
+    en: hall, start → id
+  correcta: true
+  porque:
+    es: Una sala y una hora deciden qué concierto es.
+    en: A hall and a time decide which concert it is.
+- texto:
+    es: id → sala, inicio
+    en: id → hall, start
+  porque:
+    es: 'Es cierta, pero dice otra cosa: que cada concierto es en una sala y a una hora.'
+    en: 'It is true, but it says something else: that each concert is in one hall and at one time.'
+- texto:
+    es: inicio → sala
+    en: start → hall
+  porque:
+    es: Eso dice que a cada hora solo hay conciertos en una sala.
+    en: That says that at each time there are only concerts in one hall.
+- texto:
+    es: sala → inicio
+    en: hall → start
+  porque:
+    es: Eso dice que en cada sala todos los conciertos empiezan a la misma hora.
+    en: That says that in each hall all the concerts start at the same time.
+pistas:
+- es: ¿Qué dos datos, si coinciden, obligan a que sea el mismo concierto?
+  en: Which two pieces of data, if they match, force it to be the same concert?
+explicacion:
+  es: '"No puede haber dos X con el mismo Y y Z" se escribe Y, Z → X.'
+  en: '"There cannot be two X with the same Y and Z" is written Y, Z → X.'

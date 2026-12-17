@@ -1,0 +1,39 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- dependencia-funcional
+- dependencias-y-datos
+- dependencia-completa
+enunciado:
+  es: 'Cada repartidor lleva un solo producto, aunque puede ir a varios barrios. En cada barrio, cada
+    producto lo lleva un solo repartidor.
+
+
+    Escribe las dependencias funcionales que salen de este texto. No hace falta poner las que se deducen
+    de otras.'
+  en: 'Each driver delivers a single product, although they may go to several districts. In each district,
+    each product is delivered by a single driver.
+
+
+    Write the functional dependencies that follow from this text. There is no need to include those deduced
+    from others.'
+pide: dependencias
+tabla:
+  nombre: Reparto|Delivery
+  columnas:
+  - barrio|district
+  - producto|product
+  - repartidor|driver
+  dependencias:
+  - repartidor -> producto
+  - barrio, producto -> repartidor
+pistas:
+- es: 'De cada frase, pregúntate: si sé esto, ¿qué otra cosa queda decidida?'
+  en: 'For each sentence, ask yourself: if I know this, what else is decided?'
+- es: Si un dato depende de dos cosas a la vez, las dos van juntas a la izquierda.
+  en: If a piece of data depends on two things at once, both go together on the left.
+explicacion:
+  es: 'Salen estas: repartidor → producto; barrio, producto → repartidor. También vale separar las derechas
+    o escribir otra lista que diga lo mismo.'
+  en: 'These follow: driver → product; district, product → driver. Splitting the right-hand sides, or
+    writing another list that says the same, is valid too.'

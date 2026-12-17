@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-completa
+enunciado:
+  es: En una biblioteca se cumple socio → nombre y socio, libro, fecha → devuelto. Un socio puede sacar
+    el mismo libro en fechas distintas. ¿Qué dependencia es completa?
+  en: In a library, member → name and member, book, date → returned hold. A member can borrow the same
+    book on different dates. Which dependency is full?
+opciones:
+- texto:
+    es: socio, libro → devuelto
+    en: member, book → returned
+  porque:
+    es: 'Ni siquiera se cumple: cambia con la fecha.'
+    en: 'It does not even hold: it changes with the date.'
+- texto:
+    es: socio, libro, fecha → nombre
+    en: member, book, date → name
+  porque:
+    es: 'El libro y la fecha sobran: basta con el socio.'
+    en: 'The book and the date are superfluous: the member is enough.'
+- texto:
+    es: socio, libro, fecha → devuelto
+    en: member, book, date → returned
+  correcta: true
+  porque:
+    es: Las tres hacen falta para saber si se ha devuelto.
+    en: All three are needed to know whether it has been returned.
+- texto:
+    es: socio, fecha → nombre
+    en: member, date → name
+  porque:
+    es: La fecha sobra.
+    en: The date is superfluous.
+pistas:
+- es: Quita una columna de la izquierda y mira si se sigue cumpliendo.
+  en: Remove a column from the left and see whether it still holds.
+explicacion:
+  es: Es completa si al quitar cualquier columna de la izquierda deja de cumplirse.
+  en: It is full if it no longer holds when any column on the left is removed.

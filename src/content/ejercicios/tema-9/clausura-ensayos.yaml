@@ -1,0 +1,35 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- clausura
+- dependencia-funcional
+enunciado:
+  es: ¿Qué columnas determina {coro}? Marca su clausura entera.
+  en: Which columns does {choir} determine? Mark its whole closure.
+pide: clausura
+tabla:
+  nombre: Ensayo|Rehearsal
+  columnas:
+  - ensayo|rehearsal
+  - sala|room
+  - dia|day
+  - coro|choir
+  - director|conductor
+  dependencias:
+  - ensayo -> sala, dia, coro
+  - sala, dia -> ensayo
+  - coro -> director
+de:
+- coro
+pistas:
+- es: Las columnas de las que partes también cuentan.
+  en: The columns you start from count too.
+- es: Una dependencia solo sirve si ya tienes toda su izquierda. Cada vez que añadas algo, vuelve a mirar
+    las que no servían.
+  en: A dependency is only useful if you already have its whole left-hand side. Each time you add something,
+    look again at those that were no use.
+explicacion:
+  es: Se empieza con coro. Con coro → director se añade director. Con las demás dependencias no se llega
+    a ensayo, sala, dia.
+  en: We start with choir. With choir → conductor we add conductor. The other dependencies do not lead
+    to rehearsal, room, day.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-trivial
+enunciado:
+  es: ¿Cuál de estas dependencias es trivial?
+  en: Which of these dependencies is trivial?
+opciones:
+- texto:
+    es: dni → nombre
+    en: dni → name
+  porque:
+    es: nombre no está a la izquierda.
+    en: name is not on the left.
+- texto:
+    es: dni, fecha → fecha
+    en: dni, date → date
+  correcta: true
+  porque:
+    es: La derecha ya está en la izquierda.
+    en: The right-hand side is already in the left-hand side.
+- texto:
+    es: fecha → dni, fecha
+    en: date → dni, date
+  porque:
+    es: 'dni no está a la izquierda: esa parte sí dice algo.'
+    en: 'dni is not on the left: that part does say something.'
+- texto:
+    es: dni, fecha → hora
+    en: dni, date → time
+  porque:
+    es: hora no está a la izquierda.
+    en: time is not on the left.
+pistas:
+- es: ¿Cuál se cumple en cualquier tabla, sin saber nada de ella?
+  en: Which one holds in any table, without knowing anything about it?
+explicacion:
+  es: Es trivial la que tiene toda la derecha dentro de la izquierda. Se cumple siempre y no dice nada.
+  en: A dependency is trivial if its whole right-hand side is within its left-hand side. It always holds
+    and says nothing.
