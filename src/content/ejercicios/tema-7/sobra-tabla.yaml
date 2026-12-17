@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-que-sobra
+enunciado:
+  es: 'Al pasar un diagrama salen estas dos tablas de una sola columna: Fecha(dia) y Provincia(nombre).
+    ¿Qué conviene hacer?'
+  en: 'Turning a diagram into tables gives these two single-column tables: Date(day) and Province(name).
+    What is advisable?'
+opciones:
+- texto:
+    es: Quitar Fecha y dejar Provincia
+    en: Remove Date and keep Province
+  correcta: true
+  porque:
+    es: Cualquier día vale; las provincias son una lista cerrada.
+    en: Any day is valid; the provinces are a closed list.
+- texto:
+    es: Quitar las dos
+    en: Remove both
+  porque:
+    es: Sin Provincia cada uno la escribiría a su manera.
+    en: Without Province everyone would write it in their own way.
+- texto:
+    es: Quitar Provincia y dejar Fecha
+    en: Remove Province and keep Date
+  porque:
+    es: Es justo al revés.
+    en: It is exactly the other way round.
+- texto:
+    es: Dejar las dos
+    en: Keep both
+  porque:
+    es: Habría que apuntar cada día antes de usarlo.
+    en: Each day would have to be recorded before being used.
+pistas:
+- es: ¿Cuál de las dos impide que se guarde algo absurdo?
+  en: Which of the two prevents something absurd from being stored?
+explicacion:
+  es: Una tabla de una sola columna vale la pena si sirve de lista de valores permitidos.
+  en: A single-column table is worthwhile if it serves as a list of allowed values.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-pasa-al-borrar
+enunciado:
+  es: '¿Qué conviene escribir en la clave foránea?
+
+
+    No se puede perder ninguna factura, ni dejarla sin cliente.'
+  en: 'What should be written in the foreign key?
+
+
+    No invoice can be lost, nor be left without a customer.'
+opciones:
+- texto:
+    es: '`ON DELETE CASCADE`'
+    en: '`ON DELETE CASCADE`'
+  porque:
+    es: Se borrarían filas que hay que conservar.
+    en: Rows that must be kept would be deleted.
+- texto:
+    es: 'Nada: se rechaza'
+    en: 'Nothing: it is rejected'
+  correcta: true
+  porque:
+    es: Mientras haya facturas, el cliente no se puede borrar.
+    en: As long as there are invoices, the customer cannot be deleted.
+- texto:
+    es: '`ON DELETE SET NULL`'
+    en: '`ON DELETE SET NULL`'
+  porque:
+    es: Quedarían filas sin saber de quién son, o no se puede porque no admite NULL.
+    en: Rows would be left without knowing whose they are, or it is impossible because it does not allow
+      NULL.
+pistas:
+- es: ¿Qué se quiere que pase con las filas que señalan a la borrada?
+  en: What should happen to the rows that point to the deleted one?
+explicacion:
+  es: Mientras haya facturas, el cliente no se puede borrar.
+  en: As long as there are invoices, the customer cannot be deleted.

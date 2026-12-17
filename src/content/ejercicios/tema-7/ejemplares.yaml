@@ -1,0 +1,74 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- debil-a-tabla
+- uno-a-varios-a-tablas
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      libro:
+        nombre: Libro|Book
+        atributos:
+        - isbn {id}|isbn {id}
+        - titulo|title
+      ejemplar:
+        nombre: Ejemplar|Copy
+        atributos:
+        - numero {parcial}|number {partial}
+      estanteria:
+        nombre: Estanteria|Shelf
+        atributos:
+        - codigo {id}|code {id}
+    relaciones:
+    - de: libro
+      a: ejemplar
+      m:
+      - '1'
+      - 0..*
+      tipo: composicion
+    - de: estanteria
+      a: ejemplar
+      m:
+      - 0..1
+      - 0..*
+tablas:
+  libro:
+    nombre: Libro|Book
+    columnas:
+      isbn: isbn
+      titulo: titulo|title
+  ejemplar:
+    nombre: Ejemplar|Copy
+    columnas:
+      numero: numero|number
+  estanteria:
+    nombre: Estanteria|Shelf
+    columnas:
+      codigo: codigo|code
+solucion:
+  libro:
+  - isbn*
+  - titulo
+  ejemplar:
+  - '>libro*'
+  - numero*
+  - '>estanteria?'
+  estanteria:
+  - codigo*
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Las dos claves foráneas van en Ejemplar, pero solo la del libro ayuda a identificarlo. La de la
+    estantería puede faltar.
+  en: Both foreign keys go in Copy, but only the one to the book helps to identify it. The one to the
+    shelf may be missing.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-foranea-compuesta
+enunciado:
+  es: Aula tiene la clave (edificio, numero). En Examen se ponen dos claves foráneas por separado, `edificio`
+    a Edificio y `numero` a Aula. ¿Qué pasa?
+  en: Classroom has the key (building, number). In Exam two separate foreign keys are written, `building`
+    to Building and `number` to Classroom. What happens?
+opciones:
+- texto:
+    es: La primera no se puede crear, porque Examen ya apunta a Aula
+    en: The first cannot be created, because Exam already points to Classroom
+  porque:
+    es: Se puede apuntar a varias tablas.
+    en: You can point to several tables.
+- texto:
+    es: La segunda no se puede crear, porque `numero` no es única en Aula
+    en: The second cannot be created, because `number` is not unique in Classroom
+  correcta: true
+  porque:
+    es: Hay un aula 1 en muchos edificios.
+    en: There is a classroom 1 in many buildings.
+- texto:
+    es: Funciona igual que una sola clave foránea con las dos columnas juntas
+    en: It works the same as a single foreign key with both columns together
+  porque:
+    es: Una sola obliga a que exista la pareja.
+    en: A single one requires the pair to exist.
+- texto:
+    es: Se crean las dos, pero el aula se queda siempre vacía
+    en: Both are created, but the classroom is always left empty
+  porque:
+    es: El error sale al crear la tabla.
+    en: The error comes up when creating the table.
+pistas:
+- es: ¿A qué columnas puede apuntar una clave foránea?
+  en: Which columns can a foreign key point to?
+explicacion:
+  es: 'Tiene que apuntar a algo único: la pareja entera, `FOREIGN KEY (edificio, numero)`.'
+  en: 'It has to point to something unique: the whole pair, `FOREIGN KEY (building, number)`.'

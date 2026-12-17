@@ -1,0 +1,56 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- reflexiva-a-tablas
+- varios-a-varios-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      usuaria:
+        nombre: Usuaria|User
+        atributos:
+        - alias {id}|alias {id}
+        - ciudad|city
+    relaciones:
+    - de: usuaria
+      a: usuaria
+      m:
+      - 0..*
+      - 0..*
+      roles:
+      - seguidora|follower
+      - seguida|followed
+tablas:
+  usuaria:
+    nombre: Usuaria|User
+    columnas:
+      alias: alias
+      ciudad: ciudad|city
+nombres:
+  nueva>usuaria:
+  - seguidora|follower
+  - seguida|followed
+solucion:
+  usuaria:
+  - alias*
+  - ciudad
+  nuevas:
+  - - '>usuaria*'
+    - '>usuaria*'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: 'De varios a varios: una tabla nueva con dos claves foráneas a la misma tabla, una por papel. La
+    clave es la pareja.'
+  en: 'Many to many: a new table with two foreign keys to the same table, one per role. The key is the
+    pair.'

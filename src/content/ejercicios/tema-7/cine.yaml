@@ -1,0 +1,58 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- debil-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      cine:
+        nombre: Cine|Cinema
+        atributos:
+        - nombre {id}|name {id}
+        - ciudad|city
+      sala:
+        nombre: Sala|Screen
+        atributos:
+        - numero {parcial}|number {partial}
+        - butacas|seats
+    relaciones:
+    - de: cine
+      a: sala
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+tablas:
+  cine:
+    nombre: Cine|Cinema
+    columnas:
+      nombre: nombre|name
+      ciudad: ciudad|city
+  sala:
+    nombre: Sala|Screen
+    columnas:
+      numero: numero|number
+      butacas: butacas|seats
+solucion:
+  cine:
+  - nombre*
+  - ciudad
+  sala:
+  - '>cine*'
+  - numero*
+  - butacas
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Todos los cines tienen una sala 1. La clave de Sala necesita también el cine.
+  en: Every cinema has a screen 1. The key of Screen needs the cinema too.

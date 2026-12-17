@@ -1,0 +1,64 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- uno-a-uno-a-tablas
+- cuando-admite-null
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      nadadora:
+        nombre: Nadadora|Swimmer
+        atributos:
+        - ficha {id}|licence {id}
+        - nombre|name
+      taquilla:
+        nombre: Taquilla|Locker
+        atributos:
+        - numero {id}|number {id}
+    relaciones:
+    - de: nadadora
+      a: taquilla
+      m:
+      - 0..1
+      - 0..1
+tablas:
+  nadadora:
+    nombre: Nadadora|Swimmer
+    columnas:
+      ficha: ficha|licence
+      nombre: nombre|name
+  taquilla:
+    nombre: Taquilla|Locker
+    columnas:
+      numero: numero|number
+solucion:
+  nadadora:
+  - ficha*
+  - nombre
+  - '>taquilla!?'
+  taquilla:
+  - numero*
+alternativas:
+- nadadora:
+  - ficha*
+  - nombre
+  taquilla:
+  - numero*
+  - '>nadadora!?'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Puede ir en cualquiera de las dos, porque en las dos puede quedar vacía. En las dos tiene que ser
+    alternativa, para que no se repita, y admitir NULL.
+  en: It can go in either, because it may be empty in both. In both it has to be alternative, so that
+    it is not repeated, and allow NULL.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- uno-a-uno-a-tablas
+enunciado:
+  es: Un diagrama dice que cada capitana lleva un barco y cada barco, una capitana. Se hace Barco(matricula,
+    capitana), con `capitana` como clave foránea y nada más. ¿Qué se podría guardar por error?
+  en: A diagram says that each captain commands one ship and each ship has one captain. Ship(registration,
+    captain) is made, with `captain` as a foreign key and nothing else. What could be stored by mistake?
+opciones:
+- texto:
+    es: Un barco con dos capitanas
+    en: A ship with two captains
+  porque:
+    es: En la casilla solo cabe una.
+    en: Only one fits in the cell.
+- texto:
+    es: Dos barcos con la misma matrícula
+    en: Two ships with the same registration
+  porque:
+    es: Lo impide la clave primaria.
+    en: The primary key prevents it.
+- texto:
+    es: Un barco con una capitana que no existe
+    en: A ship with a captain who does not exist
+  porque:
+    es: Lo impide la clave foránea.
+    en: The foreign key prevents it.
+- texto:
+    es: Dos barcos con la misma capitana
+    en: Two ships with the same captain
+  correcta: true
+  porque:
+    es: Falta declararla clave alternativa.
+    en: It has not been declared an alternative key.
+pistas:
+- es: ¿Qué tipo de relación guarda esa tabla tal como está?
+  en: What kind of relationship does that table store as it is?
+explicacion:
+  es: Sin `UNIQUE`, es una relación de uno a varios.
+  en: Without `UNIQUE`, it is a one-to-many relationship.

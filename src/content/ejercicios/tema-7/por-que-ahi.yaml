@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uno-a-varios-a-tablas
+enunciado:
+  es: Un autobús tiene muchos viajes y cada viaje, un autobús. ¿Por qué la clave foránea no va en Autobús?
+  en: A bus has many trips and each trip, one bus. Why does the foreign key not go in Bus?
+opciones:
+- texto:
+    es: Porque un autobús puede no tener viajes
+    en: Because a bus may have no trips
+  porque:
+    es: Eso se arreglaría con NULL.
+    en: That would be solved with NULL.
+- texto:
+    es: Porque Autobús ya tiene una clave primaria
+    en: Because Bus already has a primary key
+  porque:
+    es: Una tabla puede tener las dos cosas.
+    en: A table can have both.
+- texto:
+    es: Porque en una casilla no cabe una lista de viajes
+    en: Because a list of trips does not fit in a cell
+  correcta: true
+  porque:
+    es: Cada casilla guarda un valor.
+    en: Each cell stores one value.
+- texto:
+    es: Porque hay menos autobuses que viajes
+    en: Because there are fewer buses than trips
+  porque:
+    es: La cantidad de filas no importa.
+    en: The number of rows does not matter.
+pistas:
+- es: Intenta escribir la fila del autobús 7, que hace doce viajes.
+  en: Try to write the row of bus 7, which makes twelve trips.
+explicacion:
+  es: Va en el lado de varios, donde hay un solo valor por fila.
+  en: It goes on the many side, where there is a single value per row.

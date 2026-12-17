@@ -1,0 +1,98 @@
+tipo: tablas
+dificultad: alta
+conceptos:
+- asociativa-a-tabla
+- clave-foranea-compuesta
+- uno-a-varios-a-tablas
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      usuario:
+        nombre: Usuario|User
+        en:
+        - 0
+        - 0
+        atributos:
+        - alias {id}|alias {id}
+      foto:
+        nombre: Foto|Photo
+        en:
+        - 2
+        - 0
+        atributos:
+        - numero {id}|number {id}
+      comentario:
+        nombre: Comentario|Comment
+        en:
+        - 1
+        - 1
+        atributos:
+        - texto|text
+      denuncia:
+        nombre: Denuncia|Report
+        en:
+        - 1
+        - 2
+        atributos:
+        - codigo {id}|code {id}
+        - motivo|reason
+    relaciones:
+    - de: usuario
+      a: foto
+      m:
+      - 0..*
+      - 0..*
+      asociativa: comentario
+    - de: comentario
+      a: denuncia
+      m:
+      - '1'
+      - 0..*
+tablas:
+  usuario:
+    nombre: Usuario|User
+    columnas:
+      alias: alias
+  foto:
+    nombre: Foto|Photo
+    columnas:
+      numero: numero|number
+  comentario:
+    nombre: Comentario|Comment
+    columnas:
+      texto: texto|text
+  denuncia:
+    nombre: Denuncia|Report
+    columnas:
+      codigo: codigo|code
+      motivo: motivo|reason
+solucion:
+  usuario:
+  - alias*
+  foto:
+  - numero*
+  comentario:
+  - '>usuario*'
+  - '>foto*'
+  - texto
+  denuncia:
+  - codigo*
+  - motivo
+  - '>comentario'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Denuncia apunta a la clave completa de Comentario, que son dos columnas juntas. Apuntar por separado
+    al usuario y a la foto dejaría denunciar un comentario que no existe.
+  en: Report points to the complete key of Comment, which is two columns together. Pointing separately
+    to the user and to the photo would allow reporting a comment that does not exist.

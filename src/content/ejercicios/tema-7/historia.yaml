@@ -1,0 +1,74 @@
+tipo: tablas
+dificultad: alta
+conceptos:
+- debil-a-tabla
+- uno-a-varios-a-tablas
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      guarda:
+        nombre: Guarda|Warden
+        atributos:
+        - dni {id}|idCard {id}
+      puesto:
+        nombre: Puesto|Posting
+        atributos:
+        - inicio {parcial}|start {partial}
+        - fin [0..1]|end [0..1]
+      faro:
+        nombre: Faro|Lighthouse
+        atributos:
+        - nombre {id}|name {id}
+    relaciones:
+    - de: guarda
+      a: puesto
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+    - de: faro
+      a: puesto
+      m:
+      - '1'
+      - 0..*
+tablas:
+  guarda:
+    nombre: Guarda|Warden
+    columnas:
+      dni: dni|idCard
+  puesto:
+    nombre: Puesto|Posting
+    columnas:
+      inicio: inicio|start
+      fin: fin|end
+  faro:
+    nombre: Faro|Lighthouse
+    columnas:
+      nombre: nombre|name
+solucion:
+  guarda:
+  - dni*
+  puesto:
+  - '>guarda*'
+  - inicio*
+  - fin?
+  - '>faro'
+  faro:
+  - nombre*
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Un mismo guarda puede volver al mismo faro, así que la clave es el guarda y la fecha de inicio.
+    El faro queda fuera de la clave, y el fin puede faltar.
+  en: The same warden can return to the same lighthouse, so the key is the warden and the start date.
+    The lighthouse stays outside the key, and the end may be missing.

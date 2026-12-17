@@ -1,0 +1,60 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- uno-a-uno-a-tablas
+- cuando-admite-null
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias. Que no queden huecos que se puedan evitar.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary. Leave no gaps that can be avoided.'
+figura:
+  diagrama:
+    entidades:
+      vecina:
+        nombre: Vecina|Resident
+        atributos:
+        - dni {id}|idCard {id}
+        - nombre|name
+      garaje:
+        nombre: Garaje|Garage
+        atributos:
+        - letra {id}|letter {id}
+        - metros|metres
+    relaciones:
+    - de: vecina
+      a: garaje
+      m:
+      - '1'
+      - 0..1
+tablas:
+  vecina:
+    nombre: Vecina|Resident
+    columnas:
+      dni: dni|idCard
+      nombre: nombre|name
+  garaje:
+    nombre: Garaje|Garage
+    columnas:
+      letra: letra|letter
+      metros: metros|metres
+solucion:
+  vecina:
+  - dni*
+  - nombre
+  garaje:
+  - letra*
+  - metros
+  - '>vecina!'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: 'Todo garaje tiene una vecina, pero hay vecinas sin garaje: en Garaje no quedan huecos. Tiene que
+    ser también clave alternativa, o una vecina podría tener dos.'
+  en: 'Every garage has a resident, but some residents have no garage: in Garage there are no gaps. It
+    also has to be an alternative key, or a resident could have two.'

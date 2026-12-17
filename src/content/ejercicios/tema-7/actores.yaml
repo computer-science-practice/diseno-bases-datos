@@ -1,0 +1,61 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- varios-a-varios-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      actriz:
+        nombre: Actriz|Actress
+        atributos:
+        - dni {id}|idCard {id}
+        - nombre|name
+      pelicula:
+        nombre: Pelicula|Film
+        atributos:
+        - codigo {id}|code {id}
+        - titulo|title
+    relaciones:
+    - de: actriz
+      a: pelicula
+      m:
+      - 0..*
+      - 1..*
+tablas:
+  actriz:
+    nombre: Actriz|Actress
+    columnas:
+      dni: dni|idCard
+      nombre: nombre|name
+  pelicula:
+    nombre: Pelicula|Film
+    columnas:
+      codigo: codigo|code
+      titulo: titulo|title
+solucion:
+  actriz:
+  - dni*
+  - nombre
+  pelicula:
+  - codigo*
+  - titulo
+  nuevas:
+  - - '>actriz*'
+    - '>pelicula*'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Ninguna de las dos cabe en una casilla de la otra. Hace falta una tabla con una fila por pareja,
+    y la pareja es la clave.
+  en: Neither fits in a cell of the other. A table with one row per pair is needed, and the pair is the
+    key.

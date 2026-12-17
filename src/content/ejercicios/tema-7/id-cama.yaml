@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- debil-a-tabla
+- entidad-a-tabla
+enunciado:
+  es: Para no arrastrar una clave de tres columnas, a Cama se le da un `id` como clave primaria. ¿Qué
+    hay que hacer con `refugio`, `habitacion` y `letra`?
+  en: To avoid dragging along a three-column key, Bed is given an `id` as primary key. What has to be
+    done with `hut`, `room` and `letter`?
+opciones:
+- texto:
+    es: 'Nada: con el `id` no se puede repetir una cama'
+    en: 'Nothing: with the `id` a bed cannot be repeated'
+  porque:
+    es: Se puede, con dos números distintos.
+    en: It can, with two different numbers.
+- texto:
+    es: Declarar `UNIQUE` en cada una de las tres
+    en: Declare `UNIQUE` on each of the three
+  porque:
+    es: Solo habría una cama por refugio.
+    en: There would only be one bed per hut.
+- texto:
+    es: Quitarlas, porque el `id` ya identifica la cama
+    en: Remove them, because the `id` already identifies the bed
+  porque:
+    es: No se sabría dónde está la cama.
+    en: You would not know where the bed is.
+- texto:
+    es: Declararlas clave alternativa, las tres juntas
+    en: Declare them an alternative key, all three together
+  correcta: true
+  porque:
+    es: Sigue sin poder haber dos camas A en la misma habitación.
+    en: There still cannot be two beds A in the same room.
+pistas:
+- es: ¿Qué regla se pierde al cambiar de clave primaria?
+  en: Which rule is lost when the primary key is changed?
+explicacion:
+  es: La clave inventada no quita la regla de antes, y hay que declararla.
+  en: The invented key does not remove the previous rule, which has to be declared.

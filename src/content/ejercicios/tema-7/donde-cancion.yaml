@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uno-a-varios-a-tablas
+- varios-a-varios-a-tabla
+- uno-a-uno-a-tablas
+enunciado:
+  es: '¿Dónde va la clave foránea?
+
+
+    Canción y Lista. Una canción puede estar en muchas listas, y cada lista tiene muchas canciones.'
+  en: 'Where does the foreign key go?
+
+
+    Song and Playlist. A song can be in many playlists, and each playlist has many songs.'
+opciones:
+- texto:
+    es: En la tabla de la segunda
+    en: In the table of the second one
+  porque:
+    es: Ahí habría que guardar varios valores en una casilla, o quedarían huecos que se pueden evitar.
+    en: You would have to store several values in one cell, or there would be avoidable gaps.
+- texto:
+    es: En una tabla nueva, con las dos
+    en: In a new table, with both
+  correcta: true
+  porque:
+    es: Hay varios en los dos lados.
+    en: There are several on both sides.
+- texto:
+    es: En la tabla de la primera
+    en: In the table of the first one
+  porque:
+    es: Ahí habría que guardar varios valores en una casilla, o quedarían huecos que se pueden evitar.
+    en: You would have to store several values in one cell, or there would be avoidable gaps.
+pistas:
+- es: ¿En qué tabla habría un solo valor en cada fila?
+  en: In which table would there be a single value in each row?
+explicacion:
+  es: Hay varios en los dos lados.
+  en: There are several on both sides.

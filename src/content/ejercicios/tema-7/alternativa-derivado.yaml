@@ -1,0 +1,63 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- entidad-a-tabla
+- uno-a-varios-a-tablas
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      paciente:
+        nombre: Paciente|Patient
+        atributos:
+        - historia {id}|record {id}
+        - dni {alt}|idCard {alt}
+        - nacimiento|birth
+        - /edad|/age
+      medica:
+        nombre: Medica|Doctor
+        atributos:
+        - colegiada {id}|licence {id}
+    relaciones:
+    - de: medica
+      a: paciente
+      m:
+      - '1'
+      - 0..*
+tablas:
+  paciente:
+    nombre: Paciente|Patient
+    columnas:
+      historia: historia|record
+      dni: dni|idCard
+      nacimiento: nacimiento|birth
+  medica:
+    nombre: Medica|Doctor
+    columnas:
+      colegiada: colegiada|licence
+sueltos:
+  edad: edad|age
+solucion:
+  paciente:
+  - historia*
+  - dni!
+  - nacimiento
+  - '>medica'
+  medica:
+  - colegiada*
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: La edad se calcula, así que no se guarda. El DNI es la clave alternativa, y la médica va en Paciente,
+    que es el lado de varios.
+  en: The age is calculated, so it is not stored. The ID card is the alternative key, and the doctor goes
+    in Patient, which is the many side.

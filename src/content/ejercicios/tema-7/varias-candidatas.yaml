@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ternaria-a-tabla
+enunciado:
+  es: Una ternaria une Árbitro, Campo y Hora, con `1` junto a Árbitro y `1` junto a Campo. ¿Cuántas claves
+    candidatas tiene su tabla?
+  en: A ternary relationship joins Referee, Pitch and Hour, with `1` next to Referee and `1` next to Pitch.
+    How many candidate keys does its table have?
+opciones:
+- texto:
+    es: Tres, una por cada pareja
+    en: Three, one for each pair
+  porque:
+    es: Junto a Hora no hay un 1.
+    en: There is no 1 next to Hour.
+- texto:
+    es: 'Una: las tres columnas, siempre juntas'
+    en: 'One: the three columns, always together'
+  porque:
+    es: No es mínima.
+    en: It is not minimal.
+- texto:
+    es: 'Una sola: árbitro con campo'
+    en: 'Only one: referee with pitch'
+  porque:
+    es: El mismo árbitro puede repetir campo a otra hora.
+    en: The same referee can return to the pitch at another hour.
+- texto:
+    es: 'Dos: campo con hora, y árbitro con hora'
+    en: 'Two: pitch with hour, and referee with hour'
+  correcta: true
+  porque:
+    es: Una por cada máximo 1.
+    en: One for each maximum of 1.
+pistas:
+- es: Quita de la clave, por turno, cada columna que tenga un 1.
+  en: Remove from the key, in turn, each column that has a 1.
+explicacion:
+  es: Se elige una como primaria, y la otra se declara `UNIQUE`.
+  en: One is chosen as primary, and the other is declared `UNIQUE`.

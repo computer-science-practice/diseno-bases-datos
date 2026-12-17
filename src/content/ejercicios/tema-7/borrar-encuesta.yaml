@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-pasa-al-borrar
+enunciado:
+  es: '¿Qué conviene escribir en la clave foránea?
+
+
+    Una encuesta se puede borrar entera, con sus preguntas.'
+  en: 'What should be written in the foreign key?
+
+
+    A survey can be deleted as a whole, with its questions.'
+opciones:
+- texto:
+    es: '`ON DELETE CASCADE`'
+    en: '`ON DELETE CASCADE`'
+  correcta: true
+  porque:
+    es: Las preguntas no tienen sentido sin la encuesta.
+    en: The questions make no sense without the survey.
+- texto:
+    es: 'Nada: se rechaza'
+    en: 'Nothing: it is rejected'
+  porque:
+    es: Se quiere poder borrar.
+    en: We want to be able to delete.
+- texto:
+    es: '`ON DELETE SET NULL`'
+    en: '`ON DELETE SET NULL`'
+  porque:
+    es: Quedarían filas sin saber de quién son, o no se puede porque no admite NULL.
+    en: Rows would be left without knowing whose they are, or it is impossible because it does not allow
+      NULL.
+pistas:
+- es: ¿Qué se quiere que pase con las filas que señalan a la borrada?
+  en: What should happen to the rows that point to the deleted one?
+explicacion:
+  es: Las preguntas no tienen sentido sin la encuesta.
+  en: The questions make no sense without the survey.

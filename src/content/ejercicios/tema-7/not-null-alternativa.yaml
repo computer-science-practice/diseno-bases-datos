@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-a-tabla
+enunciado:
+  es: En el diagrama, `correo {alt}` es obligatorio. ¿Cómo se declara en SQL?
+  en: In the diagram, `email {alt}` is compulsory. How is it declared in SQL?
+opciones:
+- texto:
+    es: '`correo varchar(80) NOT NULL`'
+    en: '`email varchar(80) NOT NULL`'
+  porque:
+    es: Se podría repetir.
+    en: It could be repeated.
+- texto:
+    es: '`correo varchar(80) NOT NULL UNIQUE`'
+    en: '`email varchar(80) NOT NULL UNIQUE`'
+  correcta: true
+  porque:
+    es: Ni se repite ni falta.
+    en: It is neither repeated nor missing.
+- texto:
+    es: '`correo varchar(80) PRIMARY KEY`'
+    en: '`email varchar(80) PRIMARY KEY`'
+  porque:
+    es: La primaria es otra, y solo hay una.
+    en: The primary key is another one, and there is only one.
+- texto:
+    es: '`correo varchar(80) UNIQUE`'
+    en: '`email varchar(80) UNIQUE`'
+  porque:
+    es: Admitiría filas sin correo.
+    en: It would allow rows without an email.
+pistas:
+- es: 'Son dos reglas: no repetirse y no faltar.'
+  en: 'There are two rules: not being repeated and not being missing.'
+explicacion:
+  es: '`UNIQUE` no impide que la columna esté vacía.'
+  en: '`UNIQUE` does not prevent the column from being empty.'

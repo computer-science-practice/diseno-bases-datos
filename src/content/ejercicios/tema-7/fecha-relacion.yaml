@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- uno-a-varios-a-tablas
+- cuando-admite-null
+enunciado:
+  es: Una deportista puede tener una entrenadora, y se guarda desde cuándo. La clave foránea está en Deportista
+    y admite NULL. ¿Dónde va `desde`?
+  en: An athlete may have a coach, and the date since when is stored. The foreign key is in Athlete and
+    allows NULL. Where does `since` go?
+opciones:
+- texto:
+    es: En Entrenadora, y admite NULL
+    en: In Coach, and it allows NULL
+  porque:
+    es: Una entrenadora tiene muchas deportistas, cada una con su fecha.
+    en: A coach has many athletes, each with their own date.
+- texto:
+    es: En Deportista, y también admite NULL
+    en: In Athlete, and it also allows NULL
+  correcta: true
+  porque:
+    es: Sin entrenadora no hay fecha.
+    en: Without a coach there is no date.
+- texto:
+    es: En Deportista, y no admite NULL
+    en: In Athlete, and it does not allow NULL
+  porque:
+    es: Las que no tienen entrenadora necesitarían una fecha.
+    en: Those without a coach would need a date.
+- texto:
+    es: En una tabla nueva, con las dos claves primarias
+    en: In a new table, with both primary keys
+  porque:
+    es: Cabe en Deportista.
+    en: It fits in Athlete.
+pistas:
+- es: Los atributos de la relación viajan con la clave foránea.
+  en: The attributes of the relationship travel with the foreign key.
+explicacion:
+  es: Va junto a la clave foránea, y las dos están vacías a la vez.
+  en: It goes next to the foreign key, and both are empty at the same time.

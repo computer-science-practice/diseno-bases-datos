@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- entidad-a-tabla
+- clave-foranea-compuesta
+enunciado:
+  es: Una tabla tiene `UNIQUE (fila, asiento)`. Ya está la fila B, asiento 4. ¿Cuál se rechaza?
+  en: A table has `UNIQUE (row, seat)`. Row B, seat 4 is already there. Which is rejected?
+opciones:
+- texto:
+    es: Las dos que repiten la fila o el asiento
+    en: Both of those that repeat the row or the seat
+  porque:
+    es: Eso sería con `UNIQUE` en cada columna.
+    en: That would be with `UNIQUE` on each column.
+- texto:
+    es: Una con fila C y asiento 4
+    en: One with row C and seat 4
+  porque:
+    es: La pareja es distinta.
+    en: The pair is different.
+- texto:
+    es: Otra con fila B y asiento 4
+    en: Another with row B and seat 4
+  correcta: true
+  porque:
+    es: Es la misma pareja.
+    en: It is the same pair.
+- texto:
+    es: Una con fila B y asiento 5
+    en: One with row B and seat 5
+  porque:
+    es: La pareja es distinta.
+    en: The pair is different.
+pistas:
+- es: ¿Es una regla o son dos?
+  en: Is it one rule or two?
+explicacion:
+  es: '`UNIQUE (a, b)` es una sola regla sobre la pareja.'
+  en: '`UNIQUE (a, b)` is a single rule about the pair.'

@@ -1,0 +1,106 @@
+tipo: tablas
+dificultad: alta
+conceptos:
+- debil-a-tabla
+- uno-a-varios-a-tablas
+- cuando-admite-null
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      cliente:
+        nombre: Cliente|Customer
+        en:
+        - 0
+        - 0
+        atributos:
+        - dni {id}|idCard {id}
+      pedido:
+        nombre: Pedido|Order
+        en:
+        - 1
+        - 0
+        atributos:
+        - numero {id}|number {id}
+        - fecha|date
+      linea:
+        nombre: Linea|Line
+        en:
+        - 1
+        - 1
+        atributos:
+        - posicion {parcial}|position {partial}
+        - cantidad|quantity
+      producto:
+        nombre: Producto|Product
+        en:
+        - 0
+        - 1
+        atributos:
+        - referencia {id}|reference {id}
+    relaciones:
+    - de: cliente
+      a: pedido
+      m:
+      - '1'
+      - 0..*
+    - de: pedido
+      a: linea
+      m:
+      - '1'
+      - 1..*
+      tipo: composicion
+    - de: producto
+      a: linea
+      m:
+      - '1'
+      - 0..*
+tablas:
+  cliente:
+    nombre: Cliente|Customer
+    columnas:
+      dni: dni|idCard
+  pedido:
+    nombre: Pedido|Order
+    columnas:
+      numero: numero|number
+      fecha: fecha|date
+  linea:
+    nombre: Linea|Line
+    columnas:
+      posicion: posicion|position
+      cantidad: cantidad|quantity
+  producto:
+    nombre: Producto|Product
+    columnas:
+      referencia: referencia|reference
+solucion:
+  cliente:
+  - dni*
+  pedido:
+  - numero*
+  - fecha
+  - '>cliente'
+  linea:
+  - '>pedido*'
+  - posicion*
+  - cantidad
+  - '>producto'
+  producto:
+  - referencia*
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: 'Pedido se identifica solo y apunta a su cliente. Línea es débil: lleva el pedido en la clave. El
+    producto va en Línea, pero fuera de la clave.'
+  en: 'Order identifies itself and points to its customer. Line is weak: it carries the order in its key.
+    The product goes in Line, but outside the key.'

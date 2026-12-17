@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uno-a-varios-a-tablas
+- varios-a-varios-a-tabla
+- uno-a-uno-a-tablas
+enunciado:
+  es: '¿Dónde va la clave foránea?
+
+
+    País y Capital. Cada capital es de un país y cada país tiene una, pero hay países sin la suya apuntada.'
+  en: 'Where does the foreign key go?
+
+
+    Country and Capital. Each capital belongs to one country and each country has one, but for some countries
+    it is not recorded.'
+opciones:
+- texto:
+    es: En una tabla nueva, con las dos
+    en: In a new table, with both
+  porque:
+    es: 'Cabe en una de las dos tablas: no hace falta otra.'
+    en: 'It fits in one of the two tables: another one is not needed.'
+- texto:
+    es: En la tabla de la segunda
+    en: In the table of the second one
+  correcta: true
+  porque:
+    es: Toda capital tiene país, así que en Capital no hay huecos. Además tiene que ser clave alternativa.
+    en: Every capital has a country, so there are no gaps in Capital. It also has to be an alternative
+      key.
+- texto:
+    es: En la tabla de la primera
+    en: In the table of the first one
+  porque:
+    es: Ahí habría que guardar varios valores en una casilla, o quedarían huecos que se pueden evitar.
+    en: You would have to store several values in one cell, or there would be avoidable gaps.
+pistas:
+- es: ¿En qué tabla habría un solo valor en cada fila?
+  en: In which table would there be a single value in each row?
+explicacion:
+  es: Toda capital tiene país, así que en Capital no hay huecos. Además tiene que ser clave alternativa.
+  en: Every capital has a country, so there are no gaps in Capital. It also has to be an alternative key.

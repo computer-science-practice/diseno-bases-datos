@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- ternaria-a-tabla
+enunciado:
+  es: 'Una ternaria une Profesora, Aula y Hora, y pasa a una tabla con tres claves. ¿Cuál es la clave
+    primaria si las multiplicidades son estas?
+
+
+    `0..*` junto a las tres.'
+  en: 'A ternary relationship joins Teacher, Classroom and Hour, and becomes a table with three keys.
+    What is the primary key if the multiplicities are these?
+
+
+    `0..*` next to all three.'
+opciones:
+- texto:
+    es: Aula y hora
+    en: Classroom and hour
+  porque:
+    es: No determinan una sola profesora.
+    en: They do not determine a single teacher.
+- texto:
+    es: Profesora y aula
+    en: Teacher and classroom
+  porque:
+    es: No determinan una sola hora.
+    en: They do not determine a single hour.
+- texto:
+    es: Profesora y hora
+    en: Teacher and hour
+  porque:
+    es: No determinan una sola aula.
+    en: They do not determine a single classroom.
+- texto:
+    es: Las tres columnas juntas
+    en: The three columns together
+  correcta: true
+  porque:
+    es: Ninguna pareja determina a la tercera.
+    en: No pair determines the third.
+pistas:
+- es: Un 1 junto a una entidad dice que las otras dos juntas la determinan.
+  en: A 1 next to an entity says that the other two together determine it.
+explicacion:
+  es: Ninguna pareja determina a la tercera.
+  en: No pair determines the third.

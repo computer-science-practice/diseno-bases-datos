@@ -1,0 +1,53 @@
+tipo: tablas
+dificultad: media
+conceptos:
+- reflexiva-a-tablas
+- cuando-admite-null
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      empleada:
+        nombre: Empleada|Employee
+        atributos:
+        - codigo {id}|code {id}
+        - nombre|name
+    relaciones:
+    - de: empleada
+      a: empleada
+      m:
+      - 0..1
+      - 0..*
+      roles:
+      - jefa|boss
+      - subordinada|subordinate
+tablas:
+  empleada:
+    nombre: Empleada|Employee
+    columnas:
+      codigo: codigo|code
+      nombre: nombre|name
+nombres:
+  empleada>empleada:
+  - jefa|boss
+solucion:
+  empleada:
+  - codigo*
+  - nombre
+  - '>empleada?'
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: 'Es de uno a varios, como cualquier otra: cada empleada tiene como mucho una jefa. La clave foránea
+    apunta a su propia tabla, y la directora la tiene vacía.'
+  en: 'It is one to many, like any other: each employee has at most one boss. The foreign key points to
+    its own table, and for the director it is empty.'

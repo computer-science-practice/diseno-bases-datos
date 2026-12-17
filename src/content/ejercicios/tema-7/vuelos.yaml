@@ -1,0 +1,77 @@
+tipo: tablas
+dificultad: alta
+conceptos:
+- uno-a-varios-a-tablas
+- multivalor-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias. De las escalas solo se guarda el nombre
+    de la ciudad.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary. Only the name of the city is
+    stored for stopovers.'
+figura:
+  diagrama:
+    entidades:
+      vuelo:
+        nombre: Vuelo|Flight
+        atributos:
+        - codigo {id}|code {id}
+        - escala [0..*]|stopover [0..*]
+      aeropuerto:
+        nombre: Aeropuerto|Airport
+        atributos:
+        - siglas {id}|initials {id}
+        - ciudad|city
+    relaciones:
+    - de: vuelo
+      a: aeropuerto
+      m:
+      - 0..*
+      - '1'
+      nombre: sale de ▸|leaves from ▸
+    - de: vuelo
+      a: aeropuerto
+      m:
+      - 0..*
+      - '1'
+      nombre: llega a ▸|arrives at ▸
+tablas:
+  vuelo:
+    nombre: Vuelo|Flight
+    columnas:
+      codigo: codigo|code
+  aeropuerto:
+    nombre: Aeropuerto|Airport
+    columnas:
+      siglas: siglas|initials
+      ciudad: ciudad|city
+sueltos:
+  escala: escala|stopover
+nombres:
+  vuelo>aeropuerto:
+  - origen|origin
+  - destino|destination
+solucion:
+  vuelo:
+  - codigo*
+  - '>aeropuerto'
+  - '>aeropuerto'
+  aeropuerto:
+  - siglas*
+  - ciudad
+  nuevas:
+  - - '>vuelo*'
+    - escala*
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: Son dos relaciones, así que hay dos claves foráneas a la misma tabla, con nombres distintos. Las
+    escalas, que son varias, van en su tabla.
+  en: They are two relationships, so there are two foreign keys to the same table, with different names.
+    The stopovers, being several, go in their own table.

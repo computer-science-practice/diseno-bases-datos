@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multivalor-a-tabla
+enunciado:
+  es: ¿Qué problema tiene guardar los idiomas de una persona en `idioma1`, `idioma2` e `idioma3`?
+  en: What is the problem with storing a person's languages in `language1`, `language2` and `language3`?
+opciones:
+- texto:
+    es: Que una tabla no puede tener tres columnas parecidas con el mismo tipo de dato
+    en: That a table cannot have three similar columns with the same type of data
+  porque:
+    es: Sí puede.
+    en: It can.
+- texto:
+    es: Que entonces la tabla se quedaría sin ninguna clave primaria
+    en: That the table would then be left without any primary key
+  porque:
+    es: La clave no cambia.
+    en: The key does not change.
+- texto:
+    es: Que los valores de las tres columnas se repetirían siempre en todas las filas
+    en: That the values of the three columns would always be repeated in all the rows
+  porque:
+    es: No tienen por qué.
+    en: They need not be.
+- texto:
+    es: Quien hable cuatro no cabe, y buscar uno obliga a mirar tres columnas
+    en: Someone who speaks four does not fit, and searching for one means looking in three columns
+  correcta: true
+  porque:
+    es: Y casi todos dejarán huecos.
+    en: And almost everyone will leave gaps.
+pistas:
+- es: ¿Qué pasa con quien habla uno, y con quien habla cinco?
+  en: What happens with someone who speaks one, and with someone who speaks five?
+explicacion:
+  es: Una tabla con una fila por idioma no tiene ninguno de esos problemas.
+  en: A table with one row per language has none of those problems.

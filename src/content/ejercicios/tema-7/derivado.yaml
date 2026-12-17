@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entidad-a-tabla
+enunciado:
+  es: ¿Qué se hace con un atributo derivado, como `/total`, al pasar a tablas?
+  en: What is done with a derived attribute, such as `/total`, when turning it into tables?
+opciones:
+- texto:
+    es: Se guarda en una columna que admite NULL
+    en: It is stored in a column that allows NULL
+  porque:
+    es: Eso es para los opcionales.
+    en: That is for optional ones.
+- texto:
+    es: Se añade a la clave primaria
+    en: It is added to the primary key
+  porque:
+    es: No identifica nada.
+    en: It identifies nothing.
+- texto:
+    es: 'No se guarda: se calcula al consultar'
+    en: 'It is not stored: it is calculated when querying'
+  correcta: true
+  porque:
+    es: Guardado, se podría quedar viejo.
+    en: If stored, it could get out of date.
+- texto:
+    es: Se guarda en una tabla aparte
+    en: It is stored in a separate table
+  porque:
+    es: Eso es para los multivalor.
+    en: That is for multivalued ones.
+pistas:
+- es: ¿De dónde sale su valor?
+  en: Where does its value come from?
+explicacion:
+  es: Como se puede sacar de otros datos, guardarlo es redundancia.
+  en: As it can be worked out from other data, storing it is redundancy.

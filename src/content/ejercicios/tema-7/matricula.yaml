@@ -1,0 +1,77 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- asociativa-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      alumna:
+        nombre: Alumna|Student
+        atributos:
+        - numero {id}|number {id}
+        - nombre|name
+        en:
+        - 0
+        - 0
+      asignatura:
+        nombre: Asignatura|Subject
+        atributos:
+        - codigo {id}|code {id}
+        en:
+        - 2
+        - 0
+      matricula:
+        nombre: Matricula|Enrolment
+        atributos:
+        - nota [0..1]|mark [0..1]
+        en:
+        - 1
+        - 1
+    relaciones:
+    - de: alumna
+      a: asignatura
+      m:
+      - 0..*
+      - 0..*
+      asociativa: matricula
+tablas:
+  alumna:
+    nombre: Alumna|Student
+    columnas:
+      numero: numero|number
+      nombre: nombre|name
+  asignatura:
+    nombre: Asignatura|Subject
+    columnas:
+      codigo: codigo|code
+  matricula:
+    nombre: Matricula|Enrolment
+    columnas:
+      nota: nota|mark
+solucion:
+  alumna:
+  - numero*
+  - nombre
+  asignatura:
+  - codigo*
+  matricula:
+  - '>alumna*'
+  - '>asignatura*'
+  - nota?
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: 'Matrícula es una sola tabla con las dos claves y la nota. Cada pareja aparece una vez: las dos
+    claves foráneas forman la primaria.'
+  en: 'Enrolment is a single table with both keys and the mark. Each pair appears once: the two foreign
+    keys make up the primary key.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-pasa-al-borrar
+enunciado:
+  es: '¿Qué conviene escribir en la clave foránea?
+
+
+    Si una tutora deja el centro, sus alumnos siguen en él, sin tutora hasta que se les dé otra.'
+  en: 'What should be written in the foreign key?
+
+
+    If a tutor leaves the school, her students stay, without a tutor until they are given another.'
+opciones:
+- texto:
+    es: 'Nada: se rechaza'
+    en: 'Nothing: it is rejected'
+  porque:
+    es: Se quiere poder borrar.
+    en: We want to be able to delete.
+- texto:
+    es: '`ON DELETE SET NULL`'
+    en: '`ON DELETE SET NULL`'
+  correcta: true
+  porque:
+    es: Los alumnos se conservan, y la columna se queda vacía.
+    en: The students are kept, and the column is left empty.
+- texto:
+    es: '`ON DELETE CASCADE`'
+    en: '`ON DELETE CASCADE`'
+  porque:
+    es: Se borrarían filas que hay que conservar.
+    en: Rows that must be kept would be deleted.
+pistas:
+- es: ¿Qué se quiere que pase con las filas que señalan a la borrada?
+  en: What should happen to the rows that point to the deleted one?
+explicacion:
+  es: Los alumnos se conservan, y la columna se queda vacía.
+  en: The students are kept, and the column is left empty.

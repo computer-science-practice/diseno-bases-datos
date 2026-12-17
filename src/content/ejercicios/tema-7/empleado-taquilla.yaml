@@ -1,0 +1,58 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- uno-a-varios-a-tablas
+- cuando-admite-null
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary.'
+figura:
+  diagrama:
+    entidades:
+      empleada:
+        nombre: Empleada|Employee
+        atributos:
+        - codigo {id}|code {id}
+        - nombre|name
+      proyecto:
+        nombre: Proyecto|Project
+        atributos:
+        - numero {id}|number {id}
+        - lema|motto
+    relaciones:
+    - de: proyecto
+      a: empleada
+      m:
+      - 0..1
+      - 0..*
+tablas:
+  empleada:
+    nombre: Empleada|Employee
+    columnas:
+      codigo: codigo|code
+      nombre: nombre|name
+  proyecto:
+    nombre: Proyecto|Project
+    columnas:
+      numero: numero|number
+      lema: lema|motto
+solucion:
+  empleada:
+  - codigo*
+  - nombre
+  - '>proyecto?'
+  proyecto:
+  - numero*
+  - lema
+pistas:
+- es: 'Para cada línea, mira los máximos: ¿en qué tabla cabe el dato en una sola casilla?'
+  en: 'For each line, look at the maximums: in which table does the data fit in a single cell?'
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+- es: Para lo que admite NULL, mira los mínimos.
+  en: For what allows NULL, look at the minimums.
+explicacion:
+  es: La clave foránea va en el lado de varios, Empleada. Como puede no tener proyecto, admite NULL.
+  en: The foreign key goes on the many side, Employee. As she may have no project, it allows NULL.

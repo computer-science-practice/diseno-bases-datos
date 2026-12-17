@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- uno-a-varios-a-tablas
+- varios-a-varios-a-tabla
+- uno-a-uno-a-tablas
+enunciado:
+  es: '¿Dónde va la clave foránea?
+
+
+    Equipo y Jugador. Un equipo tiene muchos jugadores; cada jugador, un solo equipo.'
+  en: 'Where does the foreign key go?
+
+
+    Team and Player. A team has many players; each player, a single team.'
+opciones:
+- texto:
+    es: En la tabla de la primera
+    en: In the table of the first one
+  porque:
+    es: Ahí habría que guardar varios valores en una casilla, o quedarían huecos que se pueden evitar.
+    en: You would have to store several values in one cell, or there would be avoidable gaps.
+- texto:
+    es: En una tabla nueva, con las dos
+    en: In a new table, with both
+  porque:
+    es: 'Cabe en una de las dos tablas: no hace falta otra.'
+    en: 'It fits in one of the two tables: another one is not needed.'
+- texto:
+    es: En la tabla de la segunda
+    en: In the table of the second one
+  correcta: true
+  porque:
+    es: Cada jugador tiene un equipo, y cabe en su fila.
+    en: Each player has one team, and it fits in their row.
+pistas:
+- es: ¿En qué tabla habría un solo valor en cada fila?
+  en: In which table would there be a single value in each row?
+explicacion:
+  es: Cada jugador tiene un equipo, y cabe en su fila.
+  en: Each player has one team, and it fits in their row.

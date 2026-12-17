@@ -1,0 +1,46 @@
+tipo: tablas
+dificultad: baja
+conceptos:
+- multivalor-a-tabla
+enunciado:
+  es: 'Pasa este diagrama a tablas. Cada entidad ya tiene la suya: añade lo que falte y marca las claves
+    y lo que admite NULL. No crees más tablas de las necesarias. Dos socios pueden compartir un teléfono.'
+  en: 'Turn this diagram into tables. Each entity already has its own: add what is missing and mark the
+    keys and what allows NULL. Do not create more tables than necessary. Two members can share a phone.'
+figura:
+  diagrama:
+    entidades:
+      socio:
+        nombre: Socio|Member
+        atributos:
+        - numero {id}|number {id}
+        - nombre|name
+        - telefono [0..*]|phone [0..*]
+        - correo [0..1]|email [0..1]
+tablas:
+  socio:
+    nombre: Socio|Member
+    columnas:
+      numero: numero|number
+      nombre: nombre|name
+      correo: correo|email
+sueltos:
+  telefono: telefono|phone
+solucion:
+  socio:
+  - numero*
+  - nombre
+  - correo?
+  nuevas:
+  - - '>socio*'
+    - telefono*
+pistas:
+- es: ¿Cuántos valores de cada dato puede tener un socio?
+  en: How many values of each piece of data can a member have?
+- es: ¿Qué no se puede repetir en cada tabla? Piensa en lo que decía el diagrama de cada pareja.
+  en: What cannot be repeated in each table? Think of what the diagram said about each pair.
+explicacion:
+  es: En una casilla no caben varios teléfonos. Van en una tabla con una fila por cada uno. El correo,
+    como mucho uno, se queda en Socio.
+  en: Several phones do not fit in one cell. They go in a table with one row for each. The email, at most
+    one, stays in Member.
