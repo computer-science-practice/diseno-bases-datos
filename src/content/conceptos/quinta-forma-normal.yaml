@@ -1,0 +1,10 @@
+nombre: { es: "Quinta forma normal", en: "Fifth normal form" }
+tipo: regla
+definicion:
+  es: "Todas las dependencias de reunión se deducen de las claves candidatas. Si no, la tabla se puede repartir en tres o más y reconstruirla sin perder nada."
+  en: "All the join dependencies are deduced from the candidate keys. Otherwise, the table can be divided into three or more and rebuilt without losing anything."
+alias: { es: ["5FN", "dependencia de reunión", "FNPR"], en: ["5NF", "join dependency", "PJNF"] }
+relacionados: [cuarta-forma-normal]
+errores:
+  - es: "Repartir en tres una tabla que no tiene una regla que lo permita."
+    en: "Dividing into three a table with no rule that allows it."

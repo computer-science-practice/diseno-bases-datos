@@ -1,0 +1,6 @@
+nombre: { es: "Averiguar la forma normal", en: "Finding out the normal form" }
+tipo: metodo
+definicion:
+  es: "Se buscan todas las claves. Si cada izquierda es superclave, FNBC. Si las que fallan tienen la derecha prima, 3FN. Si ninguna parte de una clave determina una columna no prima, 2FN. Si no, 1FN."
+  en: "All the keys are found. If each left-hand side is a superkey, BCNF. If those that fail have a prime right-hand side, 3NF. If no part of a key determines a non-prime column, 2NF. Otherwise, 1NF."
+relacionados: [forma-normal, buscar-todas-las-claves, columna-prima]

@@ -25,7 +25,7 @@ A condensed version of each topic, for revision.
 ## Normalisation
 
 9. [Dependencies and keys](tema-9/)
-10. Normal forms
+10. [Normal forms](tema-10/)
 11. Decomposing without losing anything
 
 ## The database at work

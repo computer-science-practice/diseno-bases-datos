@@ -1,0 +1,10 @@
+nombre: { es: "Primera forma normal", en: "First normal form" }
+tipo: regla
+definicion:
+  es: "Cada casilla tiene un solo valor, no una lista ni otra tabla."
+  en: "Each cell has a single value, not a list or another table."
+ejemplo:
+  es: "Los idiomas de un monitor van en una tabla con una fila por idioma."
+  en: "An instructor's languages go in a table with one row per language."
+alias: { es: ["1FN"], en: ["1NF"] }
+relacionados: [forma-normal, atributo-multivalor]

@@ -1,0 +1,7 @@
+nombre: { es: "Cuarta forma normal", en: "Fourth normal form" }
+tipo: regla
+definicion:
+  es: "En cada dependencia multivaluada no trivial X →→ Y, X es superclave."
+  en: "In each non-trivial multivalued dependency X →→ Y, X is a superkey."
+alias: { es: ["4FN"], en: ["4NF"] }
+relacionados: [dependencia-multivaluada, forma-normal-de-boyce-codd, quinta-forma-normal]

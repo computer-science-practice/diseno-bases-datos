@@ -45,7 +45,7 @@ orden.
 ### Normalización
 
 9. [Dependencias y claves](temario/tema-9/) · [resumen](resumen/tema-9/)
-10. Formas normales
+10. [Formas normales](temario/tema-10/) · [resumen](resumen/tema-10/)
 11. Descomponer sin perder nada
 
 ### La base de datos en marcha

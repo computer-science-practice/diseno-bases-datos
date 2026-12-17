@@ -1,0 +1,10 @@
+nombre: { es: "Dependencia multivaluada", en: "Multivalued dependency" }
+tipo: definicion
+definicion:
+  es: "X →→ Y: cada X tiene un conjunto de valores de Y, que se combina entero con el resto de columnas porque no tiene relación con ellas."
+  en: "X →→ Y: each X has a set of values of Y, which is combined whole with the rest of the columns because it is unrelated to them."
+ejemplo:
+  es: "monitor →→ idioma, en una tabla que guarda también las técnicas."
+  en: "instructor →→ language, in a table that also stores the techniques."
+alias: { es: ["dependencia multivalor"], en: ["MVD"] }
+relacionados: [cuarta-forma-normal, dependencia-funcional, ternaria-o-binarias]

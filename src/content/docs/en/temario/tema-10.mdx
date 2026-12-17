@@ -1,0 +1,228 @@
+---
+title: 'Topic 10. Normal forms'
+description: What each normal form requires, from first to fifth, with an example of each failure, and how to find out which one a table is in.
+sidebar:
+  label: '10. Normal forms'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+<Explica concepto="forma-normal">
+
+A **normal form** is a condition required of a table so that it does not repeat data. There are six important ones, from less to more demanding:
+
+> 1NF, 2NF, 3NF, BCNF, 4NF, 5NF
+
+Each one includes the previous ones: a table in 3NF is also in 2NF and in 1NF. The normal form of a table is the highest one it meets.
+
+**Normalising** is dividing a table into others that meet a higher normal form. This topic explains what is required; the next one, how to divide well.
+
+</Explica>
+
+We continue with the enrolments:
+
+> Enrolment(<u>licence</u>, name, <u>course</u>, title, instructor, base, date)
+
+- licence → name
+- course → title, instructor
+- instructor → base
+- licence, course → date
+
+## First normal form
+
+<Explica concepto="primera-forma-normal">
+
+A table is in **1NF** if each cell has **a single value**, and not a list or another table. This one is not:
+
+| instructor | languages |
+|---|---|
+| Iker | Spanish, Basque |
+| Marta | Spanish, French |
+
+Finding who speaks French means chopping up texts, and nothing prevents writing "Frnch" or separating with another sign. The solution is one row for each value: InstructorLanguage(<u>instructor</u>, <u>language</u>).
+
+The patch of having language1, language2 and language3 is no good either. It follows the letter of the rule, but three columns have to be searched, and the fourth language does not fit.
+
+Whether a value is "a single one" depends on its use. A date has a day, a month and a year, and it is one value. A full name is too, until you have to sort by surname.
+
+</Explica>
+
+In the relational model, all tables have to be in 1NF. PostgreSQL admits columns with lists, and sometimes they are convenient, but foreign keys cannot be put on each element of them.
+
+## Second normal form
+
+<Explica concepto="segunda-forma-normal">
+
+A table is in **2NF** if it is in 1NF and no **non-prime** column depends on **a part** of a candidate key.
+
+The key of Enrolment is licence and course. Two groups fail:
+
+- name depends only on licence.
+- title, instructor and base depend only on course.
+
+Only date needs the whole key. Each group is taken out to its own table, together with the part of the key that determines it:
+
+> Hiker(<u>licence</u>, name)
+>
+> Course(<u>course</u>, title, instructor, base)
+>
+> Enrolment(<u>licence</u>, <u>course</u>, date)\
+> &nbsp;&nbsp;&nbsp;licence points to Hiker\
+> &nbsp;&nbsp;&nbsp;course points to Course
+
+If **all** the candidate keys have one column, there are no parts, and the table is in 2NF straight away.
+
+</Explica>
+
+## Third normal form
+
+<Explica concepto="tercera-forma-normal">
+
+In Course the key is a single column, so it is in 2NF. But Iker's base is still repeated in each course he teaches. instructor → base is to blame.
+
+A table is in **3NF** if, in each non-trivial dependency X → A, at least one of these two holds:
+
+- X is a superkey.
+- A is a prime column.
+
+In Course, instructor is not a superkey and base is not prime. It fails. The dependency is taken out to its own table:
+
+> Instructor(<u>instructor</u>, base)
+>
+> Course(<u>course</u>, title, instructor)\
+> &nbsp;&nbsp;&nbsp;instructor points to Instructor
+
+It is also explained like this: in 3NF, a non-prime column does not depend on the key **through another one** that is not a key. The chain course → instructor → base is a **transitive dependency**.
+
+</Explica>
+
+The four tables are the same ones that would have come from a good diagram: Hiker, Course, Instructor and Enrolment.
+
+## Boyce–Codd normal form
+
+<Explica concepto="forma-normal-de-boyce-codd">
+
+The second condition of 3NF, the one about the prime column, is an exception. It lets some repetitions through. **BCNF** removes it:
+
+> In each non-trivial dependency X → A, **X is a superkey**.
+
+It is the easiest to remember: only keys determine.
+
+Almost all the tables in 3NF are also in BCNF. For one not to be, there must be several candidate keys, of more than one column, that overlap. For example, private lessons:
+
+- Each instructor teaches **a single** technique: instructor → technique.
+- A hiker has, for each technique, a single instructor: hiker, technique → instructor.
+
+| hiker | technique | instructor |
+|---|---|---|
+| Nuria | climbing | Iker |
+| Pau | climbing | Iker |
+| Nuria | ice | Marta |
+| Leire | climbing | Jon |
+
+The candidate keys are {hiker, technique} and {hiker, instructor}. All three columns are prime, so it is in 3NF. But in instructor → technique, instructor is not a superkey: it is not in BCNF. And it shows: that Iker teaches climbing is written twice.
+
+It is divided into two:
+
+> InstructorTechnique(<u>instructor</u>, technique)
+>
+> Lesson(<u>hiker</u>, <u>instructor</u>)\
+> &nbsp;&nbsp;&nbsp;instructor points to InstructorTechnique
+
+It has a price, which is seen in the next topic: neither of the two tables prevents Nuria from having two climbing instructors.
+
+</Explica>
+
+## Fourth normal form
+
+<Explica concepto="dependencia-multivaluada">
+
+Instructors speak languages and teach techniques. The two things **have nothing to do** with each other. Somebody has put them together, assuming now that an instructor can teach several techniques:
+
+| instructor | language | technique |
+|---|---|---|
+| Iker | Spanish | climbing |
+| Iker | Spanish | navigation |
+| Iker | Basque | climbing |
+| Iker | Basque | navigation |
+
+So as not to suggest that in Basque he only teaches climbing, all the combinations have to be there. If he learns French, that is two more rows.
+
+That is a **multivalued dependency**, instructor →→ language. Each instructor has a set of languages, and that whole set is combined with the rest of the columns. They always come in pairs: if instructor →→ language holds, so does instructor →→ technique.
+
+It is trivial if the right-hand side is in the left-hand side, or if between the two they add up to all the columns. And every functional dependency is also a multivalued one, with a set of a single value.
+
+</Explica>
+
+<Explica concepto="cuarta-forma-normal">
+
+A table is in **4NF** if, in each non-trivial multivalued dependency X →→ Y, X is a superkey.
+
+The previous table has no functional dependency other than trivial ones. Its key is all three columns, and it is in BCNF. It is not in 4NF, because instructor is not a superkey. It is split there:
+
+> InstructorLanguage(<u>instructor</u>, <u>language</u>)
+>
+> InstructorTechnique(<u>instructor</u>, <u>technique</u>)
+
+Four rows become two and two. With 5 languages and 6 techniques, from 30 to 11.
+
+</Explica>
+
+Careful: it is only valid if they really are independent. If we stored in which language each technique is taught, the combinations would say something, and the three-column table would be the right one. It is the difference from topic 3 between a ternary relationship and several binary ones.
+
+## Fifth normal form
+
+<Explica concepto="quinta-forma-normal">
+
+There are tables that cannot be split into two without spoiling them, but can be split into **three or more**. Instructors teach techniques in huts, with this rule:
+
+> If an instructor teaches a technique, the technique is taught in a hut and the instructor works in that hut, **then** they teach it there.
+
+| instructor | technique | hut |
+|---|---|---|
+| Iker | climbing | R001 |
+| Iker | navigation | R002 |
+| Marta | climbing | R002 |
+| Iker | climbing | R002 |
+
+The last row is forced by the other three. Iker teaches climbing, climbing is taught in R002 and Iker works in R002. Forgetting it would be a mistake.
+
+With that rule, the table is always the combination of three tables of two columns: instructor and technique, technique and hut, instructor and hut. We say that there is a **join dependency**.
+
+A table is in **5NF** if all its join dependencies are deduced from the candidate keys. This one is not, and it is divided into the three.
+
+In practice it is hardly ever needed. Rules like that are rare, and **without the rule** the three-column table is fine as it is.
+
+</Explica>
+
+## Which normal form it is in
+
+<Explica concepto="averiguar-la-forma-normal">
+
+With the functional dependencies in front of you:
+
+1. Find **all** the candidate keys, and mark the prime columns.
+2. Leave a single column on the right of each dependency, and remove the trivial ones.
+3. Are all the left-hand sides superkeys? **BCNF**.
+4. If some are not, is their right-hand side prime in all those cases? **3NF**.
+5. If not, calculate the closure of each part of each key. Does any non-prime column appear? **1NF**. None? **2NF**.
+
+| Table and dependencies | Keys | Normal form |
+|---|---|---|
+| R(A, B, C), A, B → C | {A, B} | BCNF |
+| R(A, B, C), A, B → C; C → B | {A, B} and {A, C} | 3NF |
+| R(A, B, C), A → B; B → C | {A} | 2NF |
+| R(A, B, C, D), A, B → C; A → D | {A, B} | 1NF |
+
+A table with two columns is always in BCNF. And if there are multivalued dependencies, once BCNF is reached, 4NF and 5NF are looked at.
+
+</Explica>
+
+## To practise
+
+1. Which normal form is Sale(receipt, product, unitPrice, quantity, shop, city), from the previous topic, in? Say which dependency prevents it from reaching the next one.
+2. Say the normal form of R(A, B, C, D) with A → B, C; C → D.
+3. Say the normal form of R(A, B, C, D) with A, B → C; C → D; D → A.
+4. A table has three columns and no functional dependency, except the trivial ones. Which normal form is it in, at least?
+5. A person has several telephones and several hobbies. What goes wrong when it is all stored in Person(dni, telephone, hobby)? What is the normal form of that table?

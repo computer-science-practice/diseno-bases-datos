@@ -1,0 +1,7 @@
+nombre: { es: "Forma normal", en: "Normal form" }
+tipo: definicion
+definicion:
+  es: "Una condición que se pide a una tabla para que no repita datos: 1FN, 2FN, 3FN, FNBC, 4FN y 5FN. Cada una incluye a las anteriores."
+  en: "A condition required of a table so that it does not repeat data: 1NF, 2NF, 3NF, BCNF, 4NF and 5NF. Each one includes the previous ones."
+alias: { es: ["normalizar", "normalización"], en: ["normalise", "normalisation"] }
+relacionados: [anomalias, averiguar-la-forma-normal]

@@ -1,0 +1,10 @@
+nombre: { es: "Tercera forma normal", en: "Third normal form" }
+tipo: regla
+definicion:
+  es: "En cada dependencia no trivial X → A, X es superclave o A es una columna prima."
+  en: "In each non-trivial dependency X → A, X is a superkey or A is a prime column."
+ejemplo:
+  es: "Con clave curso, falla monitor → sede."
+  en: "With key course, instructor → base fails."
+alias: { es: ["3FN", "dependencia transitiva"], en: ["3NF", "transitive dependency"] }
+relacionados: [columna-prima, forma-normal-de-boyce-codd, segunda-forma-normal]

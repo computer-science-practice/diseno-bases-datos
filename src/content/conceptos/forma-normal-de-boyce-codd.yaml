@@ -1,0 +1,10 @@
+nombre: { es: "Forma normal de Boyce y Codd", en: "Boyce–Codd normal form" }
+tipo: regla
+definicion:
+  es: "En cada dependencia no trivial X → A, X es superclave. Es la 3FN sin la excepción de las columnas primas."
+  en: "In each non-trivial dependency X → A, X is a superkey. It is 3NF without the exception of prime columns."
+ejemplo:
+  es: "Con claves {montanero, tecnica} y {montanero, monitor}, falla monitor → tecnica."
+  en: "With keys {hiker, technique} and {hiker, instructor}, instructor → technique fails."
+alias: { es: ["FNBC", "BCNF"], en: ["BCNF"] }
+relacionados: [tercera-forma-normal, clave-con-dependencias]

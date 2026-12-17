@@ -1,0 +1,228 @@
+---
+title: 'Tema 10. Formas normales'
+description: Qué exige cada forma normal, de la primera a la quinta, con un ejemplo de cada fallo, y cómo averiguar en cuál está una tabla.
+sidebar:
+  label: '10. Formas normales'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+<Explica concepto="forma-normal">
+
+Una **forma normal** es una condición que se le pide a una tabla para que no repita datos. Hay seis importantes, de menos a más exigente:
+
+> 1FN, 2FN, 3FN, FNBC, 4FN, 5FN
+
+Cada una incluye a las anteriores: una tabla en 3FN está también en 2FN y en 1FN. La forma normal de una tabla es la más alta que cumple.
+
+**Normalizar** es repartir una tabla en otras que cumplan una forma normal más alta. Este tema explica qué se exige; el siguiente, cómo repartir bien.
+
+</Explica>
+
+Seguimos con las inscripciones:
+
+> Inscripcion(<u>licencia</u>, nombre, <u>curso</u>, titulo, monitor, sede, fecha)
+
+- licencia → nombre
+- curso → titulo, monitor
+- monitor → sede
+- licencia, curso → fecha
+
+## Primera forma normal
+
+<Explica concepto="primera-forma-normal">
+
+Una tabla está en **1FN** si cada casilla tiene **un solo valor**, y no una lista ni otra tabla. Esta no lo está:
+
+| monitor | idiomas |
+|---|---|
+| Iker | español, euskera |
+| Marta | español, francés |
+
+Buscar quién habla francés obliga a trocear textos, y nada impide escribir "frances" o separar con otro signo. La solución es una fila por cada valor: IdiomaDeMonitor(<u>monitor</u>, <u>idioma</u>).
+
+Tampoco vale el arreglo de poner idioma1, idioma2 e idioma3. Cumple la letra, pero hay que buscar en tres columnas, y el cuarto idioma no cabe.
+
+Que un valor sea "uno solo" depende del uso. Una fecha tiene día, mes y año, y es un valor. Un nombre completo también lo es, hasta que haya que ordenar por apellido.
+
+</Explica>
+
+En el modelo relacional, todas las tablas tienen que estar en 1FN. PostgreSQL admite columnas con listas, y a veces son cómodas, pero en ellas no se pueden poner claves foráneas a cada elemento.
+
+## Segunda forma normal
+
+<Explica concepto="segunda-forma-normal">
+
+Una tabla está en **2FN** si está en 1FN y ninguna columna **no prima** depende de **una parte** de una clave candidata.
+
+La clave de Inscripcion es licencia y curso. Fallan dos:
+
+- nombre depende solo de licencia.
+- titulo, monitor y sede dependen solo de curso.
+
+Solo fecha necesita la clave entera. Se saca cada grupo a su tabla, junto con la parte de la clave que lo determina:
+
+> Montanero(<u>licencia</u>, nombre)
+>
+> Curso(<u>curso</u>, titulo, monitor, sede)
+>
+> Inscripcion(<u>licencia</u>, <u>curso</u>, fecha)\
+> &nbsp;&nbsp;&nbsp;licencia apunta a Montanero\
+> &nbsp;&nbsp;&nbsp;curso apunta a Curso
+
+Si **todas** las claves candidatas son de una columna, no hay partes, y la tabla está en 2FN sin más.
+
+</Explica>
+
+## Tercera forma normal
+
+<Explica concepto="tercera-forma-normal">
+
+En Curso la clave es una sola columna, así que está en 2FN. Pero la sede de Iker sigue repetida en cada curso que da. La culpa es de monitor → sede.
+
+Una tabla está en **3FN** si, en cada dependencia no trivial X → A, se cumple al menos una de las dos:
+
+- X es superclave.
+- A es una columna prima.
+
+En Curso, monitor no es superclave y sede no es prima. Falla. Se saca la dependencia a su tabla:
+
+> Monitor(<u>monitor</u>, sede)
+>
+> Curso(<u>curso</u>, titulo, monitor)\
+> &nbsp;&nbsp;&nbsp;monitor apunta a Monitor
+
+También se explica así: en 3FN, una columna no prima no depende de la clave **a través de otra** que no es clave. La cadena curso → monitor → sede es una **dependencia transitiva**.
+
+</Explica>
+
+Las cuatro tablas son las mismas que habrían salido de un buen diagrama: Montañero, Curso, Monitor e Inscripción.
+
+## Forma normal de Boyce y Codd
+
+<Explica concepto="forma-normal-de-boyce-codd">
+
+La segunda condición de la 3FN, la de la columna prima, es una excepción. Deja pasar algunas repeticiones. La **FNBC** la quita:
+
+> En cada dependencia no trivial X → A, **X es superclave**.
+
+Es la más fácil de recordar: solo las claves determinan.
+
+Casi todas las tablas en 3FN están también en FNBC. Para que no, tiene que haber varias claves candidatas, de más de una columna, que se pisen. Por ejemplo, las clases particulares:
+
+- Cada monitor enseña **una sola** técnica: monitor → tecnica.
+- Un montañero tiene, para cada técnica, un solo monitor: montanero, tecnica → monitor.
+
+| montanero | tecnica | monitor |
+|---|---|---|
+| Nuria | escalada | Iker |
+| Pau | escalada | Iker |
+| Nuria | hielo | Marta |
+| Leire | escalada | Jon |
+
+Las claves candidatas son {montanero, tecnica} y {montanero, monitor}. Las tres columnas son primas, así que está en 3FN. Pero en monitor → tecnica, monitor no es superclave: no está en FNBC. Y se nota: que Iker enseña escalada está escrito dos veces.
+
+Se reparte en dos:
+
+> TecnicaDeMonitor(<u>monitor</u>, tecnica)
+>
+> Clase(<u>montanero</u>, <u>monitor</u>)\
+> &nbsp;&nbsp;&nbsp;monitor apunta a TecnicaDeMonitor
+
+Tiene un precio, que se ve en el tema siguiente: ninguna de las dos tablas impide que Nuria tenga dos monitores de escalada.
+
+</Explica>
+
+## Cuarta forma normal
+
+<Explica concepto="dependencia-multivaluada">
+
+Los monitores hablan idiomas y enseñan técnicas. Las dos cosas **no tienen nada que ver** entre sí. Alguien las ha puesto juntas, suponiendo ahora que un monitor puede enseñar varias técnicas:
+
+| monitor | idioma | tecnica |
+|---|---|---|
+| Iker | español | escalada |
+| Iker | español | orientación |
+| Iker | euskera | escalada |
+| Iker | euskera | orientación |
+
+Para no insinuar que en euskera solo enseña escalada, hay que poner todas las combinaciones. Si aprende francés, son dos filas más.
+
+Eso es una **dependencia multivaluada**, monitor →→ idioma. Cada monitor tiene un conjunto de idiomas, y ese conjunto se combina entero con el resto de columnas. Siempre van por parejas: si se cumple monitor →→ idioma, también monitor →→ tecnica.
+
+Es trivial si la derecha está en la izquierda, o si entre las dos partes suman todas las columnas. Y toda dependencia funcional es también multivaluada, con un conjunto de un solo valor.
+
+</Explica>
+
+<Explica concepto="cuarta-forma-normal">
+
+Una tabla está en **4FN** si, en cada dependencia multivaluada no trivial X →→ Y, X es superclave.
+
+La tabla anterior no tiene ninguna dependencia funcional que no sea trivial. Su clave son las tres columnas, y está en FNBC. No está en 4FN, porque monitor no es superclave. Se parte por ahí:
+
+> IdiomaDeMonitor(<u>monitor</u>, <u>idioma</u>)
+>
+> TecnicaDeMonitor(<u>monitor</u>, <u>tecnica</u>)
+
+De cuatro filas se pasa a dos y dos. Con 5 idiomas y 6 técnicas, de 30 a 11.
+
+</Explica>
+
+Ojo: solo vale si de verdad son independientes. Si se guardara en qué idioma da cada técnica, las combinaciones dirían algo, y la tabla de tres columnas sería la correcta. Es la diferencia del tema 3 entre una relación ternaria y varias binarias.
+
+## Quinta forma normal
+
+<Explica concepto="quinta-forma-normal">
+
+Hay tablas que no se pueden partir en dos sin estropearlas, pero sí en **tres o más**. Los monitores enseñan técnicas en refugios, con esta regla:
+
+> Si un monitor enseña una técnica, la técnica se da en un refugio y el monitor trabaja en ese refugio, **entonces** la enseña allí.
+
+| monitor | tecnica | refugio |
+|---|---|---|
+| Iker | escalada | R001 |
+| Iker | orientación | R002 |
+| Marta | escalada | R002 |
+| Iker | escalada | R002 |
+
+La última fila es obligada por las otras tres. Iker enseña escalada, la escalada se da en R002 e Iker trabaja en R002. Olvidarla sería un error.
+
+Con esa regla, la tabla es siempre la combinación de tres tablas de dos columnas: monitor y técnica, técnica y refugio, monitor y refugio. Se dice que hay una **dependencia de reunión**.
+
+Una tabla está en **5FN** si todas sus dependencias de reunión se deducen de las claves candidatas. Esta no lo está, y se reparte en las tres.
+
+En la práctica casi nunca hace falta. Reglas como esa son raras, y **sin la regla** la tabla de tres columnas está bien como está.
+
+</Explica>
+
+## En qué forma normal está
+
+<Explica concepto="averiguar-la-forma-normal">
+
+Con las dependencias funcionales delante:
+
+1. Busca **todas** las claves candidatas, y marca las columnas primas.
+2. Deja una sola columna a la derecha de cada dependencia, y quita las triviales.
+3. ¿Todas las izquierdas son superclave? **FNBC**.
+4. Si alguna no lo es, ¿su derecha es prima, en todos esos casos? **3FN**.
+5. Si no, calcula la clausura de cada parte de cada clave. ¿Aparece alguna columna no prima? **1FN**. ¿Ninguna? **2FN**.
+
+| Tabla y dependencias | Claves | Forma normal |
+|---|---|---|
+| R(A, B, C), A, B → C | {A, B} | FNBC |
+| R(A, B, C), A, B → C; C → B | {A, B} y {A, C} | 3FN |
+| R(A, B, C), A → B; B → C | {A} | 2FN |
+| R(A, B, C, D), A, B → C; A → D | {A, B} | 1FN |
+
+Una tabla de dos columnas está siempre en FNBC. Y si hay dependencias multivaluadas, al llegar a FNBC se miran la 4FN y la 5FN.
+
+</Explica>
+
+## Para practicar
+
+1. ¿En qué forma normal está Venta(tique, producto, precioUnidad, cantidad, tienda, ciudad), del tema anterior? Di qué dependencia impide pasar a la siguiente.
+2. Di la forma normal de R(A, B, C, D) con A → B, C; C → D.
+3. Di la forma normal de R(A, B, C, D) con A, B → C; C → D; D → A.
+4. Una tabla tiene tres columnas y ninguna dependencia funcional, salvo las triviales. ¿En qué forma normal está, como mínimo?
+5. Una persona tiene varios teléfonos y varias aficiones. ¿Qué falla al guardarlo todo en Persona(dni, telefono, aficion)? ¿Cuál es la forma normal de esa tabla?

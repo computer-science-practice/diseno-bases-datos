@@ -1,0 +1,13 @@
+nombre: { es: "Segunda forma normal", en: "Second normal form" }
+tipo: regla
+definicion:
+  es: "Está en 1FN y ninguna columna no prima depende de una parte de una clave candidata."
+  en: "It is in 1NF and no non-prime column depends on a part of a candidate key."
+ejemplo:
+  es: "Con clave licencia y curso, falla licencia → nombre."
+  en: "With key licence and course, licence → name fails."
+alias: { es: ["2FN"], en: ["2NF"] }
+relacionados: [dependencia-completa, columna-prima, tercera-forma-normal]
+errores:
+  - es: "Mirar solo las partes de la clave primaria, si hay más claves candidatas."
+    en: "Looking only at the parts of the primary key, if there are more candidate keys."

@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Normalización
 
 9. [Dependencias y claves](tema-9/)
-10. Formas normales
+10. [Formas normales](tema-10/)
 11. Descomponer sin perder nada
 
 ## La base de datos en marcha
