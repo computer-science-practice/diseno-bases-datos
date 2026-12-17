@@ -1,0 +1,44 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- metodo-de-sintesis
+- descomposicion-sin-perdida
+- conservar-dependencias
+enunciado:
+  es: Divídela en tablas que estén en FNBC, sin pérdida y sin perder dependencias.
+  en: Divide it into tables in BCNF, without loss and without losing dependencies.
+pide: dividir
+tabla:
+  nombre: Alquiler|Rental
+  columnas:
+  - socio|member
+  - nombre|name
+  - bici|bike
+  - modelo|model
+  - tarifa|rate
+  - dia|day
+  - horas|hours
+  dependencias:
+  - socio -> nombre
+  - bici -> modelo
+  - modelo -> tarifa
+  - socio, bici, dia -> horas
+hasta: FNBC
+conservar: true
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'Un recubrimiento mínimo es socio → nombre; bici → modelo; modelo → tarifa; socio, bici, dia → horas.
+    Se hace una tabla con cada izquierda y lo que determina. Quedan: (socio, nombre); (bici, modelo);
+    (modelo, tarifa); (socio, bici, dia, horas). En todas, solo las claves determinan: están en FNBC.
+    Puede haber otras divisiones correctas.'
+  en: 'A minimal cover is member → name; bike → model; model → rate; member, bike, day → hours. A table
+    is made with each left-hand side and what it determines. We are left with: (member, name); (bike,
+    model); (model, rate); (member, bike, day, hours). In all of them, only keys determine: they are in
+    BCNF. There may be other correct divisions.'

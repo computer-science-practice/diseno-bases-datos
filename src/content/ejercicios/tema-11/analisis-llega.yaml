@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-analisis
+enunciado:
+  es: ¿Qué puede perder el método de análisis?
+  en: What can the analysis method lose?
+opciones:
+- texto:
+    es: Información, pero nunca ninguna dependencia
+    en: Information, but never any dependency
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Alguna dependencia, pero nunca información
+    en: Some dependency, but never information
+  correcta: true
+  porque:
+    es: Cada corte comparte la clave de una de las partes.
+    en: Each cut shares the key of one of the parts.
+- texto:
+    es: Alguna dependencia y también información
+    en: Some dependency and information as well
+  porque:
+    es: La información no se pierde.
+    en: Information is not lost.
+- texto:
+    es: 'Nada: siempre lo conserva todo'
+    en: 'Nothing: it always preserves everything'
+  porque:
+    es: Una regla puede quedar entre dos tablas.
+    en: A rule may be left between two tables.
+pistas:
+- es: ¿Qué comparten las dos partes de cada corte?
+  en: What do the two parts of each cut share?
+explicacion:
+  es: Al partir por X → Y se comparte X, que es clave de la primera parte. Las columnas de otra dependencia,
+    en cambio, pueden quedar separadas.
+  en: Cutting along X → Y shares X, which is a key of the first part. The columns of another dependency,
+    on the other hand, may end up apart.

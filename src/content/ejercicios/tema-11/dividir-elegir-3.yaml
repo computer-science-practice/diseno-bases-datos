@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- metodo-de-analisis
+- fnbc-o-3fn
+- descomposicion-sin-perdida
+- criterio-sin-perdida
+enunciado:
+  es: Divídela en tablas que estén en FNBC, sin pérdida. Puede que se pierda alguna dependencia.
+  en: Divide it into tables in BCNF, without loss. Some dependency may be lost.
+pide: dividir
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  dependencias:
+  - A, B -> C, D
+  - C -> B, D
+hasta: FNBC
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'En (A, B, C, D), la dependencia C → B, D no sale de una superclave. Se parte en (B, C, D); (A,
+    C). Resultado: (B, C, D); (A, C). Por el camino se pierde A, B → C, D: ninguna clave la vigila. Puede
+    haber otras divisiones correctas.'
+  en: 'In (A, B, C, D), the dependency C → B, D does not start from a superkey. It is split into (B, C,
+    D); (A, C). Result: (B, C, D); (A, C). Along the way A, B → C, D is lost: no key enforces it. There
+    may be other correct divisions.'

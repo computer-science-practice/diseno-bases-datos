@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: R(A, B, C, D, E) cumple A, B → C; C → D; D → E; E → B. Se reparte en (A, C, D) y (B, D, E). ¿Qué
+    pasa con ese reparto?
+  en: R(A, B, C, D, E) satisfies A, B → C; C → D; D → E; E → B. It is split into (A, C, D) and (B, D,
+    E). What happens with that split?
+opciones:
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  porque:
+    es: A, B → C no se deduce de las que quedan dentro de cada tabla.
+    en: A, B → C cannot be deduced from those left inside each table.
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  correcta: true
+  porque:
+    es: Es lo que dan las dos comprobaciones.
+    en: It is what the two checks give.
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  porque:
+    es: 'Comparten D, y {D}⁺ = {B, D, E}: es superclave de (B, D, E), así que no hay pérdida.'
+    en: 'They share D, and {D}⁺ = {B, D, E}: it is a superkey of (B, D, E), so there is no loss.'
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: 'Comparten D, y {D}⁺ = {B, D, E}: es superclave de (B, D, E), así que no hay pérdida.'
+    en: 'They share D, and {D}⁺ = {B, D, E}: it is a superkey of (B, D, E), so there is no loss.'
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten D, y {D}⁺ = {B, D, E}: es superclave de (B, D, E), así que no hay pérdida. A, B → C no
+    se deduce de las que quedan dentro de cada tabla.'
+  en: 'They share D, and {D}⁺ = {B, D, E}: it is a superkey of (B, D, E), so there is no loss. A, B →
+    C cannot be deduced from those left inside each table.'

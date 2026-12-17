@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criterio-sin-perdida
+enunciado:
+  es: R(A, B, C, D) cumple A → B y A → C. Se reparte en (A, B), (A, C) y (A, D). ¿Hay pérdida?
+  en: R(A, B, C, D) satisfies A → B and A → C. It is split into (A, B), (A, C) and (A, D). Is there loss?
+opciones:
+- texto:
+    es: 'Sí: {A, D} es la clave y la tabla (A, D) no tiene las demás columnas'
+    en: 'Yes: {A, D} is the key and the table (A, D) does not have the other columns'
+  porque:
+    es: 'No hace falta que las tenga: se llega a ellas con A.'
+    en: 'It does not need to: they are reached from A.'
+- texto:
+    es: 'Sí: con tres partes siempre salen filas de más al unirlas'
+    en: 'Yes: with three parts, extra rows always come out when joining'
+  porque:
+    es: Depende de qué compartan.
+    en: It depends on what they share.
+- texto:
+    es: 'No: en cada paso se comparte A, que es clave de la parte que se separa'
+    en: 'No: each step shares A, which is the key of the part being separated'
+  correcta: true
+  porque:
+    es: Primero sale (A, B) y después (A, C).
+    en: First (A, B) comes out, and then (A, C).
+- texto:
+    es: 'No: basta con que las tres compartan alguna columna'
+    en: 'No: it is enough for the three to share some column'
+  porque:
+    es: Además, lo compartido tiene que ser clave de una parte en cada paso.
+    en: What is shared must also be a key of one part at each step.
+pistas:
+- es: 'Ve de dos en dos: ¿qué corte fue el primero?'
+  en: 'Go two at a time: which cut came first?'
+explicacion:
+  es: (A, B) y (A, C, D) comparten A, clave de la primera. Después (A, C) y (A, D) comparten A, clave
+    de (A, C).
+  en: (A, B) and (A, C, D) share A, the key of the first. Then (A, C) and (A, D) share A, the key of (A,
+    C).

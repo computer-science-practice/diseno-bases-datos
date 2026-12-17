@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conservar-dependencias
+enunciado:
+  es: ¿Qué quiere decir que un reparto conserva las dependencias?
+  en: What does it mean for a split to preserve the dependencies?
+opciones:
+- texto:
+    es: Que al unir las tablas salen las mismas filas que al principio
+    en: That joining the tables gives the same rows as at the start
+  porque:
+    es: Eso es no tener pérdida.
+    en: That is having no loss.
+- texto:
+    es: Que cada dependencia tiene una tabla para ella sola
+    en: That each dependency has a table of its own
+  porque:
+    es: Pueden estar varias en la misma.
+    en: Several can be in the same one.
+- texto:
+    es: Que cada tabla nueva tiene todas las columnas de la original
+    en: That each new table has all the columns of the original
+  porque:
+    es: Entonces no se habría repartido nada.
+    en: Then nothing would have been split.
+- texto:
+    es: Que todas se deducen de las que quedan dentro de cada tabla
+    en: That all of them can be deduced from those left inside each table
+  correcta: true
+  porque:
+    es: Se pueden vigilar sin unir tablas.
+    en: They can be enforced without joining tables.
+pistas:
+- es: ¿Cuándo puede vigilar una regla una clave?
+  en: When can a key enforce a rule?
+explicacion:
+  es: Una regla con sus columnas en tablas distintas no la puede vigilar ninguna clave.
+  en: A rule whose columns are in different tables cannot be enforced by any key.

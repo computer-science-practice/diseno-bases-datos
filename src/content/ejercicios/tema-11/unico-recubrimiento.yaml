@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- recubrimiento-minimo
+enunciado:
+  es: ¿Verdadero o falso? Una lista de dependencias tiene siempre un solo recubrimiento mínimo.
+  en: True or false? A list of dependencies always has a single minimal cover.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: Prueba con A → B, B → A, A → C y B → C.
+  en: Try A → B, B → A, A → C and B → C.
+explicacion:
+  es: En ese ejemplo se puede quitar A → C o B → C, pero no las dos. Según cuál se quite, queda uno u
+    otro.
+  en: In that example you can remove A → C or B → C, but not both. Depending on which one you remove,
+    you get one or the other.

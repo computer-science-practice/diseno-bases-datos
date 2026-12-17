@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- recubrimiento-minimo
+enunciado:
+  es: ¿Por qué se quita lo que sobra a la izquierda antes de buscar dependencias que sobren enteras?
+  en: Why do you remove what is superfluous on the left before looking for dependencies that are superfluous
+    altogether?
+opciones:
+- texto:
+    es: Porque así el resultado es siempre único, se mire en el orden que se mire
+    en: Because that way the result is always unique, whatever order you look in
+  porque:
+    es: Puede haber varios recubrimientos mínimos.
+    en: There may be several minimal covers.
+- texto:
+    es: Porque una dependencia con la izquierda más corta puede hacer que sobre otra
+    en: Because a dependency with a shorter left-hand side may make another one superfluous
+  correcta: true
+  porque:
+    es: Dice más que antes, o lo mismo con menos.
+    en: It says more than before, or the same with less.
+- texto:
+    es: Porque al quitar dependencias cambian las columnas de la tabla
+    en: Because removing dependencies changes the columns of the table
+  porque:
+    es: Las columnas no cambian.
+    en: The columns do not change.
+- texto:
+    es: Porque las dependencias con dos columnas a la izquierda no pueden sobrar enteras
+    en: Because dependencies with two columns on the left cannot be superfluous altogether
+  porque:
+    es: Sí pueden.
+    en: They can.
+pistas:
+- es: Si primero decides que todas hacen falta y luego acortas una, ¿sigue siendo cierto?
+  en: If you first decide that they are all needed and then shorten one, is it still true?
+explicacion:
+  es: Con el orden cambiado podría quedar una dependencia de más sin que nadie la vuelva a mirar.
+  en: With the order changed, an extra dependency might be left with nobody looking at it again.

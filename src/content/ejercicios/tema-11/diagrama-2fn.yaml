@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- normalizar-y-uml
+enunciado:
+  es: Una tabla salida de un diagrama falla la 2FN. ¿Qué error suele haber en el diagrama?
+  en: A table that came from a diagram fails 2NF. What mistake is there usually in the diagram?
+opciones:
+- texto:
+    es: Una entidad escondida como atributos de otra
+    en: An entity hidden as attributes of another
+  porque:
+    es: Eso suele dar un fallo de 3FN.
+    en: That usually gives a 3NF fault.
+- texto:
+    es: Un atributo que puede tener varios valores
+    en: An attribute that may have several values
+  porque:
+    es: Eso da un fallo de 1FN.
+    en: That gives a 1NF fault.
+- texto:
+    es: Un atributo de una entidad puesto en una relación
+    en: An attribute of an entity placed in a relationship
+  correcta: true
+  porque:
+    es: Depende solo de una de las entidades que se relacionan.
+    en: It depends on only one of the related entities.
+- texto:
+    es: Dos relaciones binarias dibujadas como una ternaria
+    en: Two binary relationships drawn as a ternary one
+  porque:
+    es: Eso da un fallo de 4FN.
+    en: That gives a 4NF fault.
+pistas:
+- es: La clave de la tabla de una relación de muchos a muchos tiene dos partes.
+  en: The key of a many-to-many relationship's table has two parts.
+explicacion:
+  es: Si el nombre del alumno se pone en la matrícula, en vez de en el alumno, depende solo de una parte
+    de la clave.
+  en: If the student's name is put in the enrolment, rather than in the student, it depends on only a
+    part of the key.

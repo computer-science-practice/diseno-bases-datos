@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- desnormalizar
+enunciado:
+  es: ¿Qué tiene que estar decidido antes de repetir un dato a propósito?
+  en: What has to be decided before repeating a piece of data on purpose?
+opciones:
+- texto:
+    es: Quién mantiene iguales las copias cuando el dato cambia
+    en: Who keeps the copies equal when the data changes
+  correcta: true
+  porque:
+    es: Si no, acabarán siendo distintas.
+    en: Otherwise, they will end up different.
+- texto:
+    es: Qué columna se borra para dejar sitio a la copia
+    en: Which column is deleted to make room for the copy
+  porque:
+    es: No hay que borrar nada.
+    en: Nothing has to be deleted.
+- texto:
+    es: En qué forma normal va a quedar la tabla después
+    en: Which normal form the table will be in afterwards
+  porque:
+    es: 'Se sabe que bajará: es lo que se acepta.'
+    en: 'It is known that it will go down: that is what is accepted.'
+- texto:
+    es: Cuántas claves candidatas tendrá la tabla nueva
+    en: How many candidate keys the new table will have
+  porque:
+    es: No es lo que da problemas.
+    en: That is not what causes trouble.
+pistas:
+- es: ¿Qué pasa el día que cambia el dato original?
+  en: What happens the day the original data changes?
+explicacion:
+  es: También hay que haber medido que la consulta va lenta y que se consulta mucho más de lo que se cambia.
+  en: You must also have measured that the query is slow and that it is read far more often than it is
+    changed.

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: media
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: Siembra(parcela, temporada, cultivo, familia, riego) cumple parcela, temporada → cultivo; cultivo
+    → familia, riego. Se reparte en (parcela, temporada, cultivo) y (cultivo, familia, riego). ¿Qué pasa
+    con ese reparto?
+  en: Sowing(plot, season, crop, family, watering) satisfies plot, season → crop; crop → family, watering.
+    It is split into (plot, season, crop) and (crop, family, watering). What happens with that split?
+opciones:
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  correcta: true
+  porque:
+    es: Se cumplen las dos cosas.
+    en: Both things hold.
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  porque:
+    es: 'Comparten cultivo, y {cultivo}⁺ = {cultivo, familia, riego}: es superclave de (cultivo, familia,
+      riego), así que no hay pérdida.'
+    en: 'They share crop, and {crop}⁺ = {crop, family, watering}: it is a superkey of (crop, family, watering),
+      so there is no loss.'
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: 'Comparten cultivo, y {cultivo}⁺ = {cultivo, familia, riego}: es superclave de (cultivo, familia,
+      riego), así que no hay pérdida.'
+    en: 'They share crop, and {crop}⁺ = {crop, family, watering}: it is a superkey of (crop, family, watering),
+      so there is no loss.'
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  porque:
+    es: Todas las dependencias se deducen de las que quedan dentro de cada tabla.
+    en: All the dependencies can be deduced from those left inside each table.
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten cultivo, y {cultivo}⁺ = {cultivo, familia, riego}: es superclave de (cultivo, familia,
+    riego), así que no hay pérdida. Todas las dependencias se deducen de las que quedan dentro de cada
+    tabla.'
+  en: 'They share crop, and {crop}⁺ = {crop, family, watering}: it is a superkey of (crop, family, watering),
+    so there is no loss. All the dependencies can be deduced from those left inside each table.'

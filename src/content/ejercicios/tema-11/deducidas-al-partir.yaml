@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-analisis
+enunciado:
+  es: R(A, B, C, D) cumple A → B y B → C. Al partirla sale la tabla (A, C, D). ¿Qué dependencia hay que
+    mirar en ella?
+  en: R(A, B, C, D) satisfies A → B and B → C. Splitting it gives the table (A, C, D). Which dependency
+    has to be looked at in it?
+opciones:
+- texto:
+    es: Ninguna, porque B ya no está
+    en: None, because B is no longer there
+  porque:
+    es: Que falte B no hace falsa A → C.
+    en: B being missing does not make A → C false.
+- texto:
+    es: C → D, la que queda
+    en: C → D, the one left
+  porque:
+    es: Nadie ha dicho que se cumpla.
+    en: Nobody has said it holds.
+- texto:
+    es: A → C, que se deduce
+    en: A → C, which is deduced
+  correcta: true
+  porque:
+    es: Se cumplía a través de B y se sigue cumpliendo sin ella.
+    en: It held through B, and still holds without it.
+- texto:
+    es: B → C, como al principio
+    en: B → C, as at the start
+  porque:
+    es: B no está en esta tabla.
+    en: B is not in this table.
+pistas:
+- es: Calcula A⁺ en la tabla del principio.
+  en: Calculate A⁺ in the original table.
+explicacion:
+  es: Las dependencias que se cumplen en una parte son todas las deducidas que caben en ella, no solo
+    las escritas.
+  en: The dependencies that hold in a part are all the deduced ones that fit in it, not just the written
+    ones.

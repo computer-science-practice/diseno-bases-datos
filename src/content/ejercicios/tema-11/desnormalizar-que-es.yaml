@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desnormalizar
+enunciado:
+  es: Alguien diseña una sola tabla enorme con todo, sin pensar en las formas normales, y dice que la
+    ha desnormalizado para que vaya rápida. ¿Es eso desnormalizar?
+  en: Someone designs a single huge table with everything, without thinking about normal forms, and says
+    they have denormalised it to make it fast. Is that denormalising?
+opciones:
+- texto:
+    es: Sí, siempre que la tabla tenga una clave primaria
+    en: Yes, as long as the table has a primary key
+  porque:
+    es: La clave no cambia nada.
+    en: The key changes nothing.
+- texto:
+    es: 'Sí: desnormalizar es juntarlo todo en una tabla'
+    en: 'Yes: denormalising is putting everything in one table'
+  porque:
+    es: Es repetir un dato concreto, por una consulta concreta.
+    en: It is repeating a particular piece of data, for a particular query.
+- texto:
+    es: 'No: desnormalizar es quitar los índices de la tabla'
+    en: 'No: denormalising is removing the indexes from the table'
+  porque:
+    es: Los índices no tienen que ver con eso.
+    en: Indexes have nothing to do with it.
+- texto:
+    es: 'No: no se ha diseñado ni medido nada antes'
+    en: 'No: nothing has been designed or measured first'
+  correcta: true
+  porque:
+    es: Desnormalizar es repetir algo a propósito en un diseño normalizado.
+    en: Denormalising is repeating something on purpose in a normalised design.
+pistas:
+- es: ¿Qué va primero, normalizar o desnormalizar?
+  en: Which comes first, normalising or denormalising?
+explicacion:
+  es: Primero se normaliza; después, si se ha medido que hace falta, se repite algo a propósito.
+  en: First you normalise; then, if measuring shows it is needed, you repeat something on purpose.

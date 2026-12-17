@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- metodo-de-sintesis
+- descomposicion-sin-perdida
+- conservar-dependencias
+enunciado:
+  es: Divídela en tablas que estén en 3FN, sin pérdida y sin perder dependencias.
+  en: Divide it into tables in 3NF, without loss and without losing dependencies.
+pide: dividir
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  - E
+  dependencias:
+  - A, C -> D
+  - A, E -> C
+  - D -> B
+hasta: 3FN
+conservar: true
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'Un recubrimiento mínimo es A, C → D; A, E → C; D → B. Se hace una tabla con cada izquierda y lo
+    que determina. Quedan: (A, C, D); (A, C, E); (B, D). Puede haber otras divisiones correctas.'
+  en: 'A minimal cover is A, C → D; A, E → C; D → B. A table is made with each left-hand side and what
+    it determines. We are left with: (A, C, D); (A, C, E); (B, D). There may be other correct divisions.'

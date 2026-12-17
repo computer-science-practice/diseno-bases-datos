@@ -1,0 +1,51 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: Pieza(pieza, autor, peso, horno, temperatura) cumple pieza → autor, peso, horno; horno → temperatura.
+    Se reparte en (pieza, autor, peso, horno) y (horno, temperatura). ¿Qué pasa con ese reparto?
+  en: Piece(piece, maker, weight, kiln, temperature) satisfies piece → maker, weight, kiln; kiln → temperature.
+    It is split into (piece, maker, weight, kiln) and (kiln, temperature). What happens with that split?
+opciones:
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  porque:
+    es: 'Comparten horno, y {horno}⁺ = {horno, temperatura}: es superclave de (horno, temperatura), así
+      que no hay pérdida.'
+    en: 'They share kiln, and {kiln}⁺ = {kiln, temperature}: it is a superkey of (kiln, temperature),
+      so there is no loss.'
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  porque:
+    es: Todas las dependencias se deducen de las que quedan dentro de cada tabla.
+    en: All the dependencies can be deduced from those left inside each table.
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  correcta: true
+  porque:
+    es: Se cumplen las dos cosas.
+    en: Both things hold.
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: 'Comparten horno, y {horno}⁺ = {horno, temperatura}: es superclave de (horno, temperatura), así
+      que no hay pérdida.'
+    en: 'They share kiln, and {kiln}⁺ = {kiln, temperature}: it is a superkey of (kiln, temperature),
+      so there is no loss.'
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten horno, y {horno}⁺ = {horno, temperatura}: es superclave de (horno, temperatura), así
+    que no hay pérdida. Todas las dependencias se deducen de las que quedan dentro de cada tabla.'
+  en: 'They share kiln, and {kiln}⁺ = {kiln, temperature}: it is a superkey of (kiln, temperature), so
+    there is no loss. All the dependencies can be deduced from those left inside each table.'

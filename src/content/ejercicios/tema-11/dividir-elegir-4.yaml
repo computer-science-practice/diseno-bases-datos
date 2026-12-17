@@ -1,0 +1,42 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- metodo-de-analisis
+- fnbc-o-3fn
+- descomposicion-sin-perdida
+- criterio-sin-perdida
+enunciado:
+  es: Divídela en tablas que estén en FNBC, sin pérdida. Puede que se pierda alguna dependencia.
+  en: Divide it into tables in BCNF, without loss. Some dependency may be lost.
+pide: dividir
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  - E
+  dependencias:
+  - A -> D
+  - A, D -> C
+  - B -> C
+  - C, D -> B
+hasta: FNBC
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'En (A, B, C, D, E), la dependencia A → B, C, D no sale de una superclave. Se parte en (A, B, C,
+    D); (A, E). En (A, B, C, D), la dependencia B → C no sale de una superclave. Se parte en (B, C); (A,
+    B, D). Resultado: (A, E); (B, C); (A, B, D). Por el camino se pierde C, D → B: ninguna clave la vigila.
+    Puede haber otras divisiones correctas.'
+  en: 'In (A, B, C, D, E), the dependency A → B, C, D does not start from a superkey. It is split into
+    (A, B, C, D); (A, E). In (A, B, C, D), the dependency B → C does not start from a superkey. It is
+    split into (B, C); (A, B, D). Result: (A, E); (B, C); (A, B, D). Along the way C, D → B is lost: no
+    key enforces it. There may be other correct divisions.'

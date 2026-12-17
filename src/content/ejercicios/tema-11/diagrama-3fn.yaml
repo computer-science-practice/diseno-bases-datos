@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- normalizar-y-uml
+enunciado:
+  es: Libro(isbn, titulo, editorial, paisEditorial), con editorial → paisEditorial. ¿Cómo se arregla en
+    el diagrama?
+  en: Book(isbn, title, publisher, publisherCountry), with publisher → publisherCountry. How is it fixed
+    in the diagram?
+opciones:
+- texto:
+    es: Haciendo una relación de Libro consigo mismo
+    en: By making a relationship from Book to itself
+  porque:
+    es: El país es de la editorial, no de otro libro.
+    en: The country belongs to the publisher, not to another book.
+- texto:
+    es: Quitando el país, que no hace falta guardar
+    en: By removing the country, which need not be stored
+  porque:
+    es: Se perdería un dato que se quería guardar.
+    en: You would lose a piece of data you wanted to store.
+- texto:
+    es: Haciendo de Editorial una entidad, con su país
+    en: By making Publisher an entity, with its country
+  correcta: true
+  porque:
+    es: Estaba escondida como atributos de Libro.
+    en: It was hidden as attributes of Book.
+- texto:
+    es: Poniendo el país como clave de la entidad Libro
+    en: By making the country the key of the Book entity
+  porque:
+    es: El país no identifica un libro.
+    en: The country does not identify a book.
+pistas:
+- es: ¿De quién es el país?
+  en: Whose country is it?
+explicacion:
+  es: Un grupo de atributos que habla de otra cosa suele ser una entidad que falta.
+  en: A group of attributes that talks about something else is usually a missing entity.

@@ -1,0 +1,39 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- metodo-de-sintesis
+- descomposicion-sin-perdida
+- conservar-dependencias
+enunciado:
+  es: Divídela en tablas que estén en 3FN, sin pérdida y sin perder dependencias.
+  en: Divide it into tables in 3NF, without loss and without losing dependencies.
+pide: dividir
+tabla:
+  nombre: Envio|Parcel
+  columnas:
+  - envio|parcel
+  - destino|destination
+  - zona|area
+  - peso|weight
+  - precio|price
+  dependencias:
+  - envio -> destino, peso
+  - destino -> zona
+  - zona, peso -> precio
+hasta: 3FN
+conservar: true
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'Un recubrimiento mínimo es envio → destino; envio → peso; destino → zona; zona, peso → precio.
+    Se hace una tabla con cada izquierda y lo que determina. Quedan: (envio, destino, peso); (destino,
+    zona); (zona, peso, precio). Puede haber otras divisiones correctas.'
+  en: 'A minimal cover is parcel → destination; parcel → weight; destination → area; area, weight → price.
+    A table is made with each left-hand side and what it determines. We are left with: (parcel, destination,
+    weight); (destination, area); (area, weight, price). There may be other correct divisions.'

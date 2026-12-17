@@ -1,0 +1,37 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- metodo-de-sintesis
+- descomposicion-sin-perdida
+- conservar-dependencias
+enunciado:
+  es: Divídela en tablas que estén en FNBC, sin pérdida y sin perder dependencias.
+  en: Divide it into tables in BCNF, without loss and without losing dependencies.
+pide: dividir
+tabla:
+  nombre: Programa|Programme
+  columnas:
+  - programa|programme
+  - emisora|station
+  - ciudad|city
+  - duracion|length
+  dependencias:
+  - programa -> emisora, duracion
+  - emisora -> ciudad
+hasta: FNBC
+conservar: true
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'Un recubrimiento mínimo es programa → emisora; programa → duracion; emisora → ciudad. Se hace una
+    tabla con cada izquierda y lo que determina. Quedan: (programa, emisora, duracion); (emisora, ciudad).
+    En todas, solo las claves determinan: están en FNBC. Puede haber otras divisiones correctas.'
+  en: 'A minimal cover is programme → station; programme → length; station → city. A table is made with
+    each left-hand side and what it determines. We are left with: (programme, station, length); (station,
+    city). In all of them, only keys determine: they are in BCNF. There may be other correct divisions.'

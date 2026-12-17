@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: Pieza(pieza, autor, peso, horno, temperatura) cumple pieza → autor, peso, horno; horno → temperatura.
+    Se reparte en (pieza, autor, peso, horno) y (pieza, temperatura). ¿Qué pasa con ese reparto?
+  en: Piece(piece, maker, weight, kiln, temperature) satisfies piece → maker, weight, kiln; kiln → temperature.
+    It is split into (piece, maker, weight, kiln) and (piece, temperature). What happens with that split?
+opciones:
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  correcta: true
+  porque:
+    es: Es lo que dan las dos comprobaciones.
+    en: It is what the two checks give.
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: 'Comparten pieza, y {pieza}⁺ = {pieza, autor, peso, horno, temperatura}: es superclave de (pieza,
+      autor, peso, horno), así que no hay pérdida.'
+    en: 'They share piece, and {piece}⁺ = {piece, maker, weight, kiln, temperature}: it is a superkey
+      of (piece, maker, weight, kiln), so there is no loss.'
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  porque:
+    es: 'Comparten pieza, y {pieza}⁺ = {pieza, autor, peso, horno, temperatura}: es superclave de (pieza,
+      autor, peso, horno), así que no hay pérdida.'
+    en: 'They share piece, and {piece}⁺ = {piece, maker, weight, kiln, temperature}: it is a superkey
+      of (piece, maker, weight, kiln), so there is no loss.'
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  porque:
+    es: horno → temperatura no se deduce de las que quedan dentro de cada tabla.
+    en: kiln → temperature cannot be deduced from those left inside each table.
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten pieza, y {pieza}⁺ = {pieza, autor, peso, horno, temperatura}: es superclave de (pieza,
+    autor, peso, horno), así que no hay pérdida. horno → temperatura no se deduce de las que quedan dentro
+    de cada tabla.'
+  en: 'They share piece, and {piece}⁺ = {piece, maker, weight, kiln, temperature}: it is a superkey of
+    (piece, maker, weight, kiln), so there is no loss. kiln → temperature cannot be deduced from those
+    left inside each table.'

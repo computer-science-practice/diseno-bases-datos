@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- metodo-de-sintesis
+enunciado:
+  es: ¿Qué asegura siempre el método de síntesis?
+  en: What does the synthesis method always guarantee?
+opciones:
+- texto:
+    es: FNBC, sin pérdida, pero quizá sin alguna dependencia
+    en: BCNF, with no loss, but perhaps without some dependency
+  porque:
+    es: Ese es el análisis.
+    en: That is analysis.
+- texto:
+    es: 3FN, sin pérdida y con todas las dependencias
+    en: 3NF, with no loss and with all the dependencies
+  correcta: true
+  porque:
+    es: Es su gran ventaja.
+    en: That is its great advantage.
+- texto:
+    es: 3FN y todas las dependencias, pero quizá con pérdida
+    en: 3NF and all the dependencies, but perhaps with loss
+  porque:
+    es: La tabla con la clave evita la pérdida.
+    en: The table with the key avoids the loss.
+- texto:
+    es: FNBC, sin pérdida y con todas las dependencias
+    en: BCNF, with no loss and with all the dependencies
+  porque:
+    es: No siempre es posible tener las tres cosas.
+    en: It is not always possible to have all three.
+pistas:
+- es: Es el que parte de las dependencias, y no de la tabla.
+  en: It is the one that starts from the dependencies, not from the table.
+explicacion:
+  es: A cambio de quedarse en 3FN, la síntesis nunca pierde nada.
+  en: In exchange for stopping at 3NF, synthesis never loses anything.

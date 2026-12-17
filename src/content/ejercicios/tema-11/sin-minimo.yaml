@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recubrimiento-minimo
+- metodo-de-sintesis
+enunciado:
+  es: Se aplica la síntesis a A → B; B → C; A → C sin calcular antes un recubrimiento mínimo. ¿Qué sale?
+  en: Synthesis is applied to A → B; B → C; A → C without first calculating a minimal cover. What comes
+    out?
+opciones:
+- texto:
+    es: '(A, B) y (B, C): lo mismo que con el recubrimiento'
+    en: '(A, B) and (B, C): the same as with the cover'
+  porque:
+    es: Al juntar las de izquierda A, C entra en la primera.
+    en: When those with A on the left are grouped, C goes into the first one.
+- texto:
+    es: '(A, C) y (B, C): se pierde A → B por el camino'
+    en: '(A, C) and (B, C): A → B is lost along the way'
+  porque:
+    es: A → B está en la lista, así que tiene su sitio.
+    en: A → B is in the list, so it has its place.
+- texto:
+    es: '(A, B, C) sola: es la tabla del principio, sin repartir'
+    en: '(A, B, C) alone: it is the original table, not split'
+  correcta: true
+  porque:
+    es: A determina B y C, y (B, C) se quita porque cabe en la otra.
+    en: A determines B and C, and (B, C) is removed because it fits in the other one.
+- texto:
+    es: '(A, B), (B, C) y (A, C): una por cada dependencia'
+    en: '(A, B), (B, C) and (A, C): one per dependency'
+  porque:
+    es: Las que tienen la misma izquierda van juntas.
+    en: Those with the same left-hand side go together.
+pistas:
+- es: Junta las dependencias que tienen la misma izquierda, y mira si alguna tabla cabe en otra.
+  en: Group the dependencies that have the same left-hand side, and see whether some table fits in another.
+explicacion:
+  es: Sobra A → C. Sin ella salen (A, B) y (B, C); con ella, la tabla se queda en 2FN, como estaba.
+  en: A → C is superfluous. Without it, (A, B) and (B, C) come out; with it, the table stays in 2NF, as
+    it was.

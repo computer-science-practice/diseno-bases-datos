@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- criterio-sin-perdida
+enunciado:
+  es: Al repartir una tabla en dos, ¿qué asegura que no hay pérdida?
+  en: When splitting a table into two, what guarantees that there is no loss?
+opciones:
+- texto:
+    es: Que no compartan ninguna columna, para no repetir nada
+    en: That they share no column, so nothing is repeated
+  porque:
+    es: Entonces se combinaría todo con todo.
+    en: Then everything would be combined with everything.
+- texto:
+    es: Que lo compartido sea superclave de al menos una de las dos
+    en: That what they share is a superkey of at least one of the two
+  correcta: true
+  porque:
+    es: Cada fila de la otra encuentra una sola pareja.
+    en: Each row of the other finds a single match.
+- texto:
+    es: Que entre las dos tengan todas las columnas
+    en: That between them they have all the columns
+  porque:
+    es: Hace falta, pero no basta.
+    en: It is necessary, but not enough.
+- texto:
+    es: Que compartan al menos una columna, sea la que sea
+    en: That they share at least one column, whichever it is
+  porque:
+    es: Si no es clave de ninguna, salen filas de más.
+    en: If it is not a key of either, extra rows come out.
+pistas:
+- es: ¿Cuándo encuentra cada fila una sola pareja?
+  en: When does each row find a single match?
+explicacion:
+  es: Si lo compartido es clave de una tabla, al unir no puede aparecer ninguna fila de más.
+  en: If what is shared is a key of one table, no extra row can appear when joining.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- metodo-de-sintesis
+enunciado:
+  es: R(A, B, C, D) solo cumple A → B y C → D. La síntesis da (A, B) y (C, D). ¿Qué falta?
+  en: R(A, B, C, D) only satisfies A → B and C → D. Synthesis gives (A, B) and (C, D). What is missing?
+opciones:
+- texto:
+    es: Una tabla (A, B, C, D)
+    en: A table (A, B, C, D)
+  porque:
+    es: Esa es la del principio, con sus problemas.
+    en: That is the original one, with its problems.
+- texto:
+    es: Una tabla (A, C)
+    en: A table (A, C)
+  correcta: true
+  porque:
+    es: '{A, C} es la clave y no está entera en ninguna.'
+    en: '{A, C} is the key and is not whole in either.'
+- texto:
+    es: Una tabla (B, D)
+    en: A table (B, D)
+  porque:
+    es: '{B, D} no es clave.'
+    en: '{B, D} is not a key.'
+- texto:
+    es: Nada más
+    en: Nothing else
+  porque:
+    es: Así no se sabe qué A va con qué C.
+    en: That way you do not know which A goes with which C.
+pistas:
+- es: ¿Cuál es la clave de R? ¿Dónde ha quedado?
+  en: What is the key of R? Where has it ended up?
+explicacion:
+  es: Sin una tabla que contenga una clave de la original, se pierde cómo se combinaban las filas.
+  en: Without a table containing a key of the original, how the rows were combined is lost.

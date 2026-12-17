@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: Envio(envio, destino, zona, peso, precio) cumple envio → destino, peso; destino → zona; zona, peso
+    → precio. Se reparte en (envio, destino, zona, peso) y (envio, precio). ¿Qué pasa con ese reparto?
+  en: Parcel(parcel, destination, area, weight, price) satisfies parcel → destination, weight; destination
+    → area; area, weight → price. It is split into (parcel, destination, area, weight) and (parcel, price).
+    What happens with that split?
+opciones:
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: 'Comparten envio, y {envio}⁺ = {envio, destino, zona, peso, precio}: es superclave de (envio,
+      destino, zona, peso), así que no hay pérdida.'
+    en: 'They share parcel, and {parcel}⁺ = {parcel, destination, area, weight, price}: it is a superkey
+      of (parcel, destination, area, weight), so there is no loss.'
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  correcta: true
+  porque:
+    es: Es lo que dan las dos comprobaciones.
+    en: It is what the two checks give.
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  porque:
+    es: zona, peso → precio no se deduce de las que quedan dentro de cada tabla.
+    en: area, weight → price cannot be deduced from those left inside each table.
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  porque:
+    es: 'Comparten envio, y {envio}⁺ = {envio, destino, zona, peso, precio}: es superclave de (envio,
+      destino, zona, peso), así que no hay pérdida.'
+    en: 'They share parcel, and {parcel}⁺ = {parcel, destination, area, weight, price}: it is a superkey
+      of (parcel, destination, area, weight), so there is no loss.'
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten envio, y {envio}⁺ = {envio, destino, zona, peso, precio}: es superclave de (envio, destino,
+    zona, peso), así que no hay pérdida. zona, peso → precio no se deduce de las que quedan dentro de
+    cada tabla.'
+  en: 'They share parcel, and {parcel}⁺ = {parcel, destination, area, weight, price}: it is a superkey
+    of (parcel, destination, area, weight), so there is no loss. area, weight → price cannot be deduced
+    from those left inside each table.'

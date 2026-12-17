@@ -1,0 +1,42 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- metodo-de-sintesis
+- descomposicion-sin-perdida
+- conservar-dependencias
+enunciado:
+  es: Divídela en tablas que estén en FNBC, sin pérdida y sin perder dependencias.
+  en: Divide it into tables in BCNF, without loss and without losing dependencies.
+pide: dividir
+tabla:
+  nombre: Visita|Visit
+  columnas:
+  - mascota|pet
+  - especie|species
+  - familia|family
+  - telefono|phone
+  - fecha|date
+  - motivo|reason
+  dependencias:
+  - mascota -> especie, familia
+  - familia -> telefono
+  - mascota, fecha -> motivo
+hasta: FNBC
+conservar: true
+pistas:
+- es: ¿Qué dependencias tienen a la izquierda algo que no es clave? Cada una habla de otra cosa.
+  en: Which dependencies have something on the left that is not a key? Each one talks about something
+    else.
+- es: Saca cada una a su tabla, y deja su izquierda también en la de partida, para poder unirlas. Comprueba
+    al final que alguna tabla contiene una clave de la original.
+  en: Take each one out to its own table, and leave its left-hand side in the original one too, so that
+    they can be joined. Check at the end that some table contains a key of the original.
+explicacion:
+  es: 'Un recubrimiento mínimo es mascota → especie; mascota → familia; familia → telefono; mascota, fecha
+    → motivo. Se hace una tabla con cada izquierda y lo que determina. Quedan: (mascota, especie, familia);
+    (familia, telefono); (mascota, fecha, motivo). En todas, solo las claves determinan: están en FNBC.
+    Puede haber otras divisiones correctas.'
+  en: 'A minimal cover is pet → species; pet → family; family → phone; pet, date → reason. A table is
+    made with each left-hand side and what it determines. We are left with: (pet, species, family); (family,
+    phone); (pet, date, reason). In all of them, only keys determine: they are in BCNF. There may be other
+    correct divisions.'

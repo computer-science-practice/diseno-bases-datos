@@ -1,0 +1,30 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- recubrimiento-minimo
+- clausura
+enunciado:
+  es: Escribe un recubrimiento mínimo de estas dependencias.
+  en: Write a minimal cover of these dependencies.
+pide: recubrimiento
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  dependencias:
+  - D -> A
+  - A -> B
+  - B, D -> C
+pistas:
+- es: Busca primero qué sobra a la izquierda, y después qué dependencias sobran enteras.
+  en: Look first for what is superfluous on the left, and then for dependencies that are superfluous altogether.
+- es: Para saber si una sobra, tápala y calcula la clausura de su izquierda con las demás.
+  en: To find out whether one is superfluous, cover it up and calculate the closure of its left-hand side
+    with the others.
+explicacion:
+  es: 'En B, D → C sobra B, porque {D}⁺ ya contiene C. Queda D → C. Resultado: D → A; A → B; D → C.'
+  en: 'In B, D → C, B is superfluous, because {D}⁺ already contains C. D → C is left. Result: D → A; A
+    → B; D → C.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- fnbc-o-3fn
+enunciado:
+  es: En una tabla no se puede llegar a la FNBC sin perder una dependencia. ¿Qué se suele recomendar?
+  en: A table cannot reach BCNF without losing a dependency. What is usually recommended?
+opciones:
+- texto:
+    es: Tener las dos versiones a la vez, y elegir en cada consulta
+    en: Have both versions at once, and choose in each query
+  porque:
+    es: Habría que mantener iguales las dos.
+    en: Both would have to be kept equal.
+- texto:
+    es: 'Llegar siempre a la FNBC: las repeticiones son lo peor que puede pasar'
+    en: 'Always reach BCNF: repetitions are the worst that can happen'
+  porque:
+    es: Una regla incumplida deja datos falsos.
+    en: A broken rule leaves false data.
+- texto:
+    es: Dejarla en 1FN, para no tener que unir tablas al consultar
+    en: Leave it in 1NF, so as not to join tables when querying
+  porque:
+    es: Se tendrían todas las anomalías.
+    en: It would have all the anomalies.
+- texto:
+    es: 'Dejarla en 3FN: una regla sin vigilar es peor que una repetición'
+    en: 'Leave it in 3NF: an unenforced rule is worse than a repetition'
+  correcta: true
+  porque:
+    es: Y la clave sigue vigilando la regla.
+    en: And the key still enforces the rule.
+pistas:
+- es: ¿Qué es peor, escribir un dato dos veces o que nadie impida un dato falso?
+  en: Which is worse, writing a value twice or nobody preventing a false one?
+explicacion:
+  es: Si aun así se elige la FNBC, la regla se apunta en la lista de requisitos que se pierden.
+  en: If BCNF is chosen anyway, the rule is noted in the list of requirements that are lost.

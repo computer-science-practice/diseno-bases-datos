@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- criterio-sin-perdida
+enunciado:
+  es: Una tabla (monitor, idioma, tecnica) cumple solo monitor →→ idioma. Se reparte en (monitor, idioma)
+    y (monitor, tecnica). ¿Hay pérdida?
+  en: A table (instructor, language, technique) satisfies only instructor →→ language. It is split into
+    (instructor, language) and (instructor, technique). Is there loss?
+opciones:
+- texto:
+    es: 'No: ninguna tabla de tres columnas puede tener pérdida al partirla'
+    en: 'No: no three-column table can have loss when split'
+  porque:
+    es: Muchas la tienen.
+    en: Many do.
+- texto:
+    es: 'No: ya estaban todas las combinaciones, y la unión las vuelve a dar'
+    en: 'No: all the combinations were already there, and the join gives them back'
+  correcta: true
+  porque:
+    es: Eso es lo que dice la dependencia multivaluada.
+    en: That is what the multivalued dependency says.
+- texto:
+    es: 'Sí: al unirlas salen parejas de idioma y técnica que no estaban'
+    en: 'Yes: joining them gives pairs of language and technique that were not there'
+  porque:
+    es: Estaban todas, porque son independientes.
+    en: They were all there, because they are independent.
+- texto:
+    es: 'Sí: monitor no es clave de ninguna de las dos tablas nuevas'
+    en: 'Yes: instructor is not a key of either of the two new tables'
+  porque:
+    es: El criterio de la superclave es para dependencias funcionales; aquí se usa la multivaluada.
+    en: The superkey criterion is for functional dependencies; here the multivalued one is used.
+pistas:
+- es: ¿Qué combinaciones había en la tabla original?
+  en: Which combinations were in the original table?
+explicacion:
+  es: Con X →→ Y se puede partir en (X, Y) y (X, el resto) sin pérdida. Así se llega a la 4FN.
+  en: With X →→ Y you can split into (X, Y) and (X, the rest) without loss. That is how 4NF is reached.

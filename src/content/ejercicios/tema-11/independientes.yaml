@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: ¿Verdadero o falso? Si un reparto conserva todas las dependencias, seguro que no tiene pérdida.
+  en: True or false? If a split preserves all the dependencies, it certainly has no loss.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: Prueba con A → B y C → D, repartida en (A, B) y (C, D).
+  en: Try A → B and C → D, split into (A, B) and (C, D).
+explicacion:
+  es: Son dos comprobaciones independientes. En ese ejemplo se conservan las dos dependencias, pero ya
+    no se sabe qué A iba con qué C.
+  en: They are two independent checks. In that example both dependencies are preserved, but you no longer
+    know which A went with which C.

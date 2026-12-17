@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- criterio-sin-perdida
+- conservar-dependencias
+- descomposicion-sin-perdida
+enunciado:
+  es: Programa(programa, emisora, ciudad, duracion) cumple programa → emisora, duracion; emisora → ciudad.
+    Se reparte en (programa, ciudad, duracion) y (emisora, ciudad). ¿Qué pasa con ese reparto?
+  en: Programme(programme, station, city, length) satisfies programme → station, length; station → city.
+    It is split into (programme, city, length) and (station, city). What happens with that split?
+opciones:
+- texto:
+    es: Pierde información y también alguna dependencia
+    en: It loses information and some dependency as well
+  correcta: true
+  porque:
+    es: Es lo que dan las dos comprobaciones.
+    en: It is what the two checks give.
+- texto:
+    es: No pierde información y conserva las dependencias
+    en: It loses no information and preserves the dependencies
+  porque:
+    es: 'Comparten ciudad, y {ciudad}⁺ = {ciudad}: no es superclave de ninguna, así que hay pérdida.'
+    en: 'They share city, and {city}⁺ = {city}: it is not a superkey of either, so there is loss.'
+- texto:
+    es: Pierde información, pero conserva las dependencias
+    en: It loses information, but preserves the dependencies
+  porque:
+    es: programa → emisora, duracion no se deduce de las que quedan dentro de cada tabla.
+    en: programme → station, length cannot be deduced from those left inside each table.
+- texto:
+    es: No pierde información, pero sí alguna dependencia
+    en: It loses no information, but it does lose some dependency
+  porque:
+    es: 'Comparten ciudad, y {ciudad}⁺ = {ciudad}: no es superclave de ninguna, así que hay pérdida.'
+    en: 'They share city, and {city}⁺ = {city}: it is not a superkey of either, so there is loss.'
+pistas:
+- es: 'Son dos preguntas distintas: contesta a una y después a la otra.'
+  en: 'They are two different questions: answer one and then the other.'
+- es: Mira qué columnas comparten las dos tablas y hasta dónde llegan.
+  en: Look at which columns the two tables share and how far they reach.
+explicacion:
+  es: 'Comparten ciudad, y {ciudad}⁺ = {ciudad}: no es superclave de ninguna, así que hay pérdida. programa
+    → emisora, duracion no se deduce de las que quedan dentro de cada tabla.'
+  en: 'They share city, and {city}⁺ = {city}: it is not a superkey of either, so there is loss. programme
+    → station, length cannot be deduced from those left inside each table.'

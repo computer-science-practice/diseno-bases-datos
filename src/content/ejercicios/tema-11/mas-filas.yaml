@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descomposicion-sin-perdida
+enunciado:
+  es: Se reparte una tabla de 40 filas en dos, y al unirlas salen 52. ¿Qué ha pasado?
+  en: A table with 40 rows is split into two, and joining them gives 52. What has happened?
+opciones:
+- texto:
+    es: 'Se ha ganado información: hay 12 filas nuevas que antes faltaban'
+    en: 'Information has been gained: there are 12 new rows that were missing before'
+  porque:
+    es: Esas filas dicen cosas que no son verdad.
+    en: Those rows say things that are not true.
+- texto:
+    es: 'Se ha perdido información: ya no se sabe cuáles eran las 40'
+    en: 'Information has been lost: you no longer know which were the 40'
+  correcta: true
+  porque:
+    es: Las 12 de más no se distinguen de las buenas.
+    en: The 12 extra ones cannot be told apart from the right ones.
+- texto:
+    es: 'Nada grave: las 40 del principio están entre las 52 que salen'
+    en: 'Nothing serious: the original 40 are among the 52 that come out'
+  porque:
+    es: Están, pero no se sabe cuáles son.
+    en: They are, but you do not know which ones they are.
+- texto:
+    es: 'La unión está mal escrita: nunca pueden salir más filas que antes'
+    en: 'The join is wrong: there can never be more rows than before'
+  porque:
+    es: Sí pueden, si lo compartido no es clave de ninguna.
+    en: There can be, if what they share is not a key of either.
+pistas:
+- es: ¿Podrías borrar las 12 que sobran?
+  en: Could you delete the 12 extra ones?
+explicacion:
+  es: Las filas de más se llaman tuplas espurias. Más filas no es más información.
+  en: The extra rows are called spurious tuples. More rows is not more information.

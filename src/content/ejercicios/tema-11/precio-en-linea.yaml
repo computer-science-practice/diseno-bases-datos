@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- desnormalizar
+enunciado:
+  es: En cada línea de un pedido se guarda el precio al que se vendió el producto, que puede ser distinto
+    del precio actual de la tabla de productos. ¿Es una repetición que haya que quitar?
+  en: Each order line stores the price at which the product was sold, which may differ from the current
+    price in the product table. Is it a repetition to be removed?
+opciones:
+- texto:
+    es: Sí, pero se deja así para que la consulta vaya rápida
+    en: Yes, but it is left like that so the query is fast
+  porque:
+    es: 'No es por velocidad: sin ese dato se perdería a cuánto se vendió.'
+    en: 'It is not for speed: without it, the selling price would be lost.'
+- texto:
+    es: 'No: son dos datos distintos, el de entonces y el de ahora'
+    en: 'No: they are two different pieces of data, the one then and the one now'
+  correcta: true
+  porque:
+    es: Si el precio cambia, los pedidos antiguos no cambian.
+    en: If the price changes, old orders do not.
+- texto:
+    es: No, porque los números se pueden repetir sin problema
+    en: No, because numbers can be repeated without trouble
+  porque:
+    es: Un número repetido da los mismos problemas que un texto.
+    en: A repeated number causes the same problems as text.
+- texto:
+    es: 'Sí: producto → precio, así que falla la 2FN'
+    en: 'Yes: product → price, so 2NF fails'
+  porque:
+    es: 'En la línea esa dependencia no se cumple: el mismo producto puede tener dos precios.'
+    en: 'In the line that dependency does not hold: the same product may have two prices.'
+pistas:
+- es: ¿Qué pasa con un pedido del año pasado si hoy sube el precio?
+  en: What happens to last year's order if the price goes up today?
+explicacion:
+  es: Para saber si algo es una repetición, hay que mirar qué significa, no solo cómo se llama.
+  en: To know whether something is a repetition, look at what it means, not just what it is called.
