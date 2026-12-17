@@ -1,0 +1,9 @@
+nombre: { es: "De ternaria a tabla", en: "From ternary to table" }
+tipo: regla
+definicion:
+  es: "Una tabla con las claves de las tres entidades. Si todos los máximos son varios, la clave primaria son las tres; si uno es 1, esa columna queda fuera."
+  en: "A table with the keys of the three entities. If all the maximums are many, the primary key is all three; if one is 1, that column is left out."
+ejemplo:
+  es: "Salida(guia, dia, ruta), con clave guia y dia."
+  en: "Outing(guide, day, route), with key guide and day."
+relacionados: [relacion-ternaria, multiplicidad-de-una-ternaria, varios-a-varios-a-tabla]

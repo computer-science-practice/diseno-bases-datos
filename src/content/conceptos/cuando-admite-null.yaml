@@ -1,0 +1,9 @@
+nombre: { es: "Cuándo una clave foránea admite NULL", en: "When a foreign key admits NULL" }
+tipo: regla
+definicion:
+  es: "Cuando el extremo al que apunta tiene mínimo 0, es decir, cuando la fila puede no estar unida a ninguna."
+  en: "When the end it points to has minimum 0, that is, when the row may not be joined to any."
+ejemplo:
+  es: "Un voluntario puede no tener refugio."
+  en: "A volunteer may not have a hut."
+relacionados: [valor-nulo, participacion-obligatoria, uno-a-varios-a-tablas]

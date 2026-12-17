@@ -1,0 +1,12 @@
+nombre: { es: "De multivalor a tabla", en: "From multivalued to table" }
+tipo: regla
+definicion:
+  es: "Un atributo con varios valores va a una tabla aparte, con la clave de su entidad y el valor."
+  en: "An attribute with several values goes to a separate table, with the key of its entity and the value."
+ejemplo:
+  es: "TelefonoRefugio(refugio, telefono)."
+  en: "HutPhone(hut, phone)."
+relacionados: [atributo-multivalor, entidad-a-tabla]
+errores:
+  - es: "Crear `telefono1`, `telefono2` y `telefono3`."
+    en: "Creating `phone1`, `phone2` and `phone3`."

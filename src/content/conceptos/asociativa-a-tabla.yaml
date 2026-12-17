@@ -1,0 +1,9 @@
+nombre: { es: "De entidad asociativa a tabla", en: "From associative entity to table" }
+tipo: regla
+definicion:
+  es: "Es la tabla de su relación, con los atributos propios. Si otra tabla la señala, usa su clave completa."
+  en: "It is the table of its relationship, with its own attributes. If another table points to it, it uses its full key."
+ejemplo:
+  es: "Valoracion(montanero, refugio, puntuacion)."
+  en: "Review(hiker, hut, score)."
+relacionados: [entidad-asociativa, varios-a-varios-a-tabla, clave-foranea-compuesta]

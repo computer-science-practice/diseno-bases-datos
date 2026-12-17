@@ -1,0 +1,7 @@
+nombre: { es: "Qué pasa al borrar", en: "What happens when deleting" }
+tipo: regla
+definicion:
+  es: "Al borrar una fila señalada por otras, el SGBD lo rechaza, borra también las otras (`CASCADE`) o pone su clave foránea a `NULL` (`SET NULL`), según se haya declarado."
+  en: "When a row pointed to by others is deleted, the DBMS rejects it, deletes the others too (`CASCADE`) or sets their foreign key to `NULL` (`SET NULL`), as declared."
+alias: { es: ["ON DELETE", "integridad referencial"], en: ["ON DELETE", "referential integrity"] }
+relacionados: [clave-foranea, composicion]

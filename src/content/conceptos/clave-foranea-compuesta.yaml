@@ -1,0 +1,12 @@
+nombre: { es: "Clave foránea compuesta", en: "Composite foreign key" }
+tipo: definicion
+definicion:
+  es: "Una clave foránea de varias columnas, que juntas señalan una clave de las mismas columnas en otra tabla."
+  en: "A foreign key of several columns, which together point to a key with the same columns in another table."
+ejemplo:
+  es: "`FOREIGN KEY (refugio, habitacion) REFERENCES habitacion (refugio, numero)`."
+  en: "`FOREIGN KEY (hut, room) REFERENCES room (hut, number)`."
+relacionados: [clave-foranea, clave-compuesta, debil-a-tabla]
+errores:
+  - es: "Partirla en dos claves foráneas de una columna."
+    en: "Splitting it into two foreign keys of one column."

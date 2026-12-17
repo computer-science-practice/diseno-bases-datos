@@ -19,7 +19,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 ## From the diagram to the tables
 
 6. [Reviewing the diagram](tema-6/)
-7. Turning it into tables
+7. [Turning it into tables](tema-7/)
 8. Hierarchies and constraints in tables
 
 ## Normalisation

@@ -1,0 +1,296 @@
+---
+title: 'Topic 7. Turning it into tables'
+description: The rules for turning a diagram into a schema of tables, with their primary and foreign keys, and when a column admits NULL.
+sidebar:
+  label: '7. Turning it into tables'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+The diagram has been reviewed. Now the real logical design begins: turning it into tables.
+
+It is the most mechanical part of the whole subject. There is a rule for each piece of the diagram, and almost all of them boil down to one question: **where does the foreign key go?**
+
+## How the schema is written
+
+We will use the short form of topic 1, with three additions:
+
+> Volunteer(<u>idCard</u>, name, licence, valley, hut)\
+> &nbsp;&nbsp;&nbsp;alternative: licence\
+> &nbsp;&nbsp;&nbsp;valley points to Valley\
+> &nbsp;&nbsp;&nbsp;hut points to Hut, admits NULL
+
+The primary key is underlined. Below it we write the alternative keys, where each foreign key points and which columns admit `NULL`. Those not mentioned do not admit it.
+
+## Each entity, a table
+
+<Explica concepto="entidad-a-tabla">
+
+A strong entity becomes a table:
+
+- each simple attribute, a column;
+- the `{id}` key, the primary key;
+- each `{alt}`, an alternative key;
+- the optional ones `[0..1]`, columns that admit `NULL`;
+- derived ones are not stored: they are calculated when querying.
+
+The Hiker entity of topic 2 becomes:
+
+> Hiker(<u>licence</u>, country, document, name, birthDate)\
+> &nbsp;&nbsp;&nbsp;alternative: country and document, together
+
+In SQL, an alternative key is `UNIQUE`. As it must also always be known, `NOT NULL` is added:
+
+```sql
+CREATE TABLE hiker (
+  licence     integer PRIMARY KEY,
+  country     char(2) NOT NULL,
+  document    varchar(20) NOT NULL,
+  name        varchar(60) NOT NULL,
+  birth_date  date NOT NULL,
+  UNIQUE (country, document)
+);
+```
+
+`UNIQUE (country, document)` is a single rule about the pair. Putting `UNIQUE` on each column would say something else: that there can only be one hiker from each country.
+
+</Explica>
+
+<Explica concepto="multivalor-a-tabla">
+
+A multivalued attribute does not fit in one cell. It goes to **its own table**, with the key of its entity and the value:
+
+> HutPhone(<u>hut</u>, <u>phone</u>)\
+> &nbsp;&nbsp;&nbsp;hut points to Hut
+
+The key is the two columns together, because a hut has several phones. If a phone cannot belong to two huts, `phone` is enough.
+
+And `phone1`, `phone2`, `phone3`? It is almost always a bad idea. There are empty gaps, the one with four does not fit, and to look for a number you have to check three columns.
+
+</Explica>
+
+## One to many
+
+<Explica concepto="uno-a-varios-a-tablas">
+
+Each hut is in one valley; a valley has many huts.
+
+<Diagrama nombre="tema-3/esta-en" />
+
+The foreign key goes **on the many side**:
+
+> Valley(<u>name</u>)
+>
+> Hut(<u>code</u>, name, valley)\
+> &nbsp;&nbsp;&nbsp;alternative: name\
+> &nbsp;&nbsp;&nbsp;valley points to Valley
+
+Why there? Each hut has **one** valley, and one value fits in one cell. The other way round, each valley would have to store a list of huts, and it does not fit.
+
+</Explica>
+
+<Explica concepto="cuando-admite-null">
+
+Can the foreign key be `NULL`? It depends on the **minimum at the end it points to**:
+
+- `1`: it does not admit it. Every hut has a valley.
+- `0..1`: it admits it. A volunteer may not have a hut yet.
+
+If almost all of them are going to be empty, there is another option: a separate table, Assignment(<u>volunteer</u>, hut), with a row only for those that have one. The `NULL`s are saved in exchange for one more table.
+
+</Explica>
+
+If the relationship has attributes, they travel with the foreign key. The date on which the volunteer started at their hut would go in Volunteer, and would admit `NULL` at the same time as `hut`.
+
+## Many to many
+
+<Explica concepto="varios-a-varios-a-tabla">
+
+<Diagrama nombre="tema-3/varios-a-varios" />
+
+Here the foreign key does not fit on either side. Neither does the hiker have a single route, nor the route a single hiker. **A new table** with both keys is needed:
+
+> HasDone(<u>hiker</u>, <u>route</u>)\
+> &nbsp;&nbsp;&nbsp;hiker points to Hiker\
+> &nbsp;&nbsp;&nbsp;route points to Route
+
+There is one row for each link. The primary key is the two columns **together**, so the same pair cannot be repeated, which is exactly what the diagram said.
+
+</Explica>
+
+<Explica concepto="asociativa-a-tabla">
+
+An **associative entity** is the same, with its attributes:
+
+> Review(<u>hiker</u>, <u>hut</u>, score, comment)\
+> &nbsp;&nbsp;&nbsp;hiker points to Hiker\
+> &nbsp;&nbsp;&nbsp;hut points to Hut\
+> &nbsp;&nbsp;&nbsp;comment admits NULL
+
+If another entity is related to it, it has to point to **its full key**, which is two columns. The reply to a review:
+
+> Reply(<u>hiker</u>, <u>hut</u>, date, text)\
+> &nbsp;&nbsp;&nbsp;hiker and hut, together, point to Review
+
+As each review has at most one reply, that same pair serves as the key.
+
+</Explica>
+
+## One to one
+
+<Explica concepto="uno-a-uno-a-tablas">
+
+<Diagrama nombre="tema-3/uno-a-uno" />
+
+The foreign key fits in either of the two. It goes where **it leaves no gaps**. Every warden runs a hut, but there are huts without a warden. So, in Warden:
+
+> Warden(<u>idCard</u>, name, hut)\
+> &nbsp;&nbsp;&nbsp;alternative: hut\
+> &nbsp;&nbsp;&nbsp;hut points to Hut
+
+What must not be forgotten is that `hut` is also an **alternative key**. Otherwise, two wardens could run the same hut, and it would be a one-to-many relationship.
+
+If both sides are mandatory, ask yourself whether it is not all a single table.
+
+</Explica>
+
+## With itself
+
+<Explica concepto="reflexiva-a-tablas">
+
+Reflexive relationships follow the same rules. The sponsor one is one to many: each newcomer has at most one sponsor. The foreign key points **to its own table**:
+
+> Hiker(<u>licence</u>, name, sponsor)\
+> &nbsp;&nbsp;&nbsp;sponsor points to Hiker, admits NULL
+
+The name of the column comes from the role. Calling it `licence2` helps nobody.
+
+If it were many to many, like "is a friend of", it would go in a table with two columns pointing to Hiker. And if there are no different roles, as in friendship, you have to decide whether each pair is stored once or twice.
+
+</Explica>
+
+## Weak entities
+
+<Explica concepto="debil-a-tabla">
+
+<Diagrama nombre="tema-4/cama" />
+
+The table of a weak entity carries the key of its strong one, **and that key is part of its own**:
+
+> Room(<u>hut</u>, <u>number</u>, floor)\
+> &nbsp;&nbsp;&nbsp;hut points to Hut
+>
+> Bed(<u>hut</u>, <u>room</u>, <u>letter</u>, isBunk)\
+> &nbsp;&nbsp;&nbsp;hut and room, together, point to Room
+
+With several levels, the key keeps growing. If it becomes awkward, an `id` can be invented for Bed. Then `hut`, `room` and `letter` remain as an alternative key, all together. If that is forgotten, the same bed can be stored twice.
+
+</Explica>
+
+<Explica concepto="clave-foranea-compuesta">
+
+Notice "together". It is **one** foreign key of two columns, not two foreign keys:
+
+```sql
+CREATE TABLE hut (
+  code  char(4) PRIMARY KEY,
+  name  varchar(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE room (
+  hut     char(4) REFERENCES hut (code) ON DELETE CASCADE,
+  number  integer,
+  floor   integer NOT NULL,
+  PRIMARY KEY (hut, number)
+);
+
+CREATE TABLE bed (
+  hut      char(4),
+  room     integer,
+  letter   char(1),
+  is_bunk  boolean NOT NULL,
+  PRIMARY KEY (hut, room, letter),
+  FOREIGN KEY (hut, room)
+    REFERENCES room (hut, number) ON DELETE CASCADE
+);
+```
+
+Separately it would not work. `room` alone cannot point to `number`, because room 1 exists in many huts: it is not the key of anything.
+
+The columns of a primary key do not admit `NULL`, even if it is not written.
+
+</Explica>
+
+<Explica concepto="que-pasa-al-borrar">
+
+And if a hut that has rooms is deleted? That is decided in the foreign key:
+
+| Written | When the row pointed to is deleted |
+|---|---|
+| Nothing | The deletion is rejected |
+| `ON DELETE CASCADE` | Those pointing to it are deleted too |
+| `ON DELETE SET NULL` | Their foreign key becomes `NULL` |
+
+In a composition, the natural choice is `CASCADE`: without a hut there are no rooms. In everything else, think twice. Accounting will not be amused if deleting a hiker makes their already charged bookings disappear.
+
+`ON UPDATE CASCADE` does the same when the key is **changed**. In **Oracle** it does not exist, one more reason to choose keys that do not change.
+
+</Explica>
+
+## Three or more
+
+<Explica concepto="ternaria-a-tabla">
+
+<Diagrama nombre="tema-3/ternaria" />
+
+A table always comes out, with one foreign key for each entity:
+
+> Outing(<u>guide</u>, <u>day</u>, route)\
+> &nbsp;&nbsp;&nbsp;guide points to Guide\
+> &nbsp;&nbsp;&nbsp;route points to Route
+
+What is the primary key? The **maximums** tell you:
+
+- If all three are "many", the three columns together.
+- If one is 1, that column **leaves** the key. Here, a guide and a day determine the route, so `guide` and `day` are enough.
+- If there is more than one, there are several candidate keys, one for each maximum of 1. One is chosen and the others remain as alternatives.
+
+Putting all three columns in the key would be a mistake: it would let Irene lead two routes on the same day.
+
+</Explica>
+
+<Explica concepto="tabla-que-sobra">
+
+And the Day table? It would have a single column, the date, and it would have to be filled before writing down each outing. It adds nothing, so **it is removed**, and `day` remains as an ordinary column.
+
+This works for any entity of which only the key is stored, if any value is valid. With Valley it is not so clear. The table, even with a single column, serves as a **list of permitted values**: it stops someone from writing "Aran", "Arán" and "Arán V.".
+
+</Explica>
+
+## The rules in a table
+
+| In the diagram | In the tables |
+|---|---|
+| Strong entity | A table |
+| Multivalued attribute | A table with the key and the value |
+| One to many | Foreign key on the many side |
+| One to one | Foreign key on one side, and also alternative |
+| Many to many | A table with both keys |
+| Associative entity | That same table, with the attributes |
+| Weak entity | A table with the strong one's key inside its own |
+| Three or more | A table with all the keys. Those with maximum 1 do not go in the primary one |
+| Minimum 0 where it points | The foreign key admits `NULL` |
+
+The order also helps: first the strong entities, then the weak ones, and after that the relationships.
+
+Hierarchies and the rules lost along the way are the next topic.
+
+## To practise
+
+1. Turn into tables: a customer places orders, and each order has several products with their quantity. Write the foreign keys.
+2. An employee has a boss, who is another employee, except the director. Which table or tables come out? Which column admits `NULL`?
+3. A teacher examines a subject in a classroom. With a subject and a classroom fixed, there is a single teacher; the other two maximums are many. What is the primary key?
+4. What is the difference between `UNIQUE (a, b)` and putting `UNIQUE` on `a` and on `b`? Give an example of a row that the first accepts and the second rejects.
+5. Turn the complete diagram of topic 3 into tables.

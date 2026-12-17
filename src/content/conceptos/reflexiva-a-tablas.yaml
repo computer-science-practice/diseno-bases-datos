@@ -1,0 +1,9 @@
+nombre: { es: "De reflexiva a tablas", en: "From reflexive to tables" }
+tipo: regla
+definicion:
+  es: "Se siguen las mismas reglas, con claves foráneas que apuntan a la propia tabla. El nombre de la columna sale del papel."
+  en: "The same rules are followed, with foreign keys that point to the table itself. The name of the column comes from the role."
+ejemplo:
+  es: "`padrino`, en Montanero, apunta a Montanero."
+  en: "`sponsor`, in Hiker, points to Hiker."
+relacionados: [relacion-reflexiva, papel-en-una-relacion, uno-a-varios-a-tablas]

@@ -1,0 +1,9 @@
+nombre: { es: "De entidad débil a tabla", en: "From weak entity to table" }
+tipo: regla
+definicion:
+  es: "Su clave primaria es la de la fuerte más la clave parcial. La parte de la fuerte es también clave foránea."
+  en: "Its primary key is that of the strong one plus the partial key. The strong one's part is also a foreign key."
+ejemplo:
+  es: "Habitacion(refugio, numero, planta)."
+  en: "Room(hut, number, floor)."
+relacionados: [entidad-debil, clave-parcial, clave-foranea-compuesta]

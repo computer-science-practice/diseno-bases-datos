@@ -1,0 +1,10 @@
+nombre: { es: "De entidad a tabla", en: "From entity to table" }
+tipo: regla
+definicion:
+  es: "Cada entidad fuerte es una tabla: los atributos son columnas, `{id}` es la clave primaria, `{alt}` es una clave alternativa y los opcionales admiten `NULL`."
+  en: "Each strong entity is a table: attributes are columns, `{id}` is the primary key, `{alt}` is an alternative key and optional ones admit `NULL`."
+alias: { es: ["UNIQUE", "modelo relacional"], en: ["UNIQUE", "relational model"] }
+relacionados: [clave-primaria, clave-alternativa, multivalor-a-tabla]
+errores:
+  - es: "Poner `UNIQUE` en cada columna cuando la clave alternativa es la pareja."
+    en: "Putting `UNIQUE` on each column when the alternative key is the pair."

@@ -1,0 +1,296 @@
+---
+title: 'Tema 7. Pasar a tablas'
+description: Las reglas para convertir un diagrama en un esquema de tablas, con sus claves primarias y foráneas, y cuándo una columna admite NULL.
+sidebar:
+  label: '7. Pasar a tablas'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+El diagrama está revisado. Ahora empieza el diseño lógico de verdad: convertirlo en tablas.
+
+Es la parte más mecánica de toda la asignatura. Hay una regla para cada pieza del diagrama, y casi todas se resumen en una pregunta: **¿dónde va la clave foránea?**
+
+## Cómo se escribe el esquema
+
+Usaremos la forma corta del tema 1, con tres añadidos:
+
+> Voluntario(<u>dni</u>, nombre, licencia, valle, refugio)\
+> &nbsp;&nbsp;&nbsp;alternativa: licencia\
+> &nbsp;&nbsp;&nbsp;valle apunta a Valle\
+> &nbsp;&nbsp;&nbsp;refugio apunta a Refugio, admite NULL
+
+La clave primaria va subrayada. Debajo se escriben las claves alternativas, adónde apunta cada clave foránea y qué columnas admiten `NULL`. Las que no se nombran no lo admiten.
+
+## Cada entidad, una tabla
+
+<Explica concepto="entidad-a-tabla">
+
+Una entidad fuerte se convierte en una tabla:
+
+- cada atributo simple, en una columna;
+- la clave `{id}`, en clave primaria;
+- cada `{alt}`, en clave alternativa;
+- los opcionales `[0..1]`, en columnas que admiten `NULL`;
+- los derivados no se guardan: se calculan al consultar.
+
+La entidad Montañero del tema 2 queda así:
+
+> Montanero(<u>licencia</u>, pais, documento, nombre, fechaNacimiento)\
+> &nbsp;&nbsp;&nbsp;alternativa: pais y documento, juntas
+
+En SQL, una clave alternativa es `UNIQUE`. Como también tiene que conocerse siempre, se le añade `NOT NULL`:
+
+```sql
+CREATE TABLE montanero (
+  licencia          integer PRIMARY KEY,
+  pais              char(2) NOT NULL,
+  documento         varchar(20) NOT NULL,
+  nombre            varchar(60) NOT NULL,
+  fecha_nacimiento  date NOT NULL,
+  UNIQUE (pais, documento)
+);
+```
+
+`UNIQUE (pais, documento)` es una sola regla sobre la pareja. Poner `UNIQUE` en cada columna diría otra cosa: que solo puede haber un montañero de cada país.
+
+</Explica>
+
+<Explica concepto="multivalor-a-tabla">
+
+Un atributo multivalor no cabe en una casilla. Va a **su propia tabla**, con la clave de su entidad y el valor:
+
+> TelefonoRefugio(<u>refugio</u>, <u>telefono</u>)\
+> &nbsp;&nbsp;&nbsp;refugio apunta a Refugio
+
+La clave son las dos columnas juntas, porque un refugio tiene varios teléfonos. Si un teléfono no puede ser de dos refugios, basta con `telefono`.
+
+¿Y `telefono1`, `telefono2`, `telefono3`? Casi siempre es mala idea. Hay huecos vacíos, el que tenga cuatro no cabe y para buscar un número hay que mirar en tres columnas.
+
+</Explica>
+
+## De uno a varios
+
+<Explica concepto="uno-a-varios-a-tablas">
+
+Cada refugio está en un valle; un valle tiene muchos refugios.
+
+<Diagrama nombre="tema-3/esta-en" />
+
+La clave foránea va **en el lado de varios**:
+
+> Valle(<u>nombre</u>)
+>
+> Refugio(<u>codigo</u>, nombre, valle)\
+> &nbsp;&nbsp;&nbsp;alternativa: nombre\
+> &nbsp;&nbsp;&nbsp;valle apunta a Valle
+
+¿Por qué ahí? Cada refugio tiene **un** valle, y un valor cabe en una casilla. Al revés, cada valle tendría que guardar una lista de refugios, y no cabe.
+
+</Explica>
+
+<Explica concepto="cuando-admite-null">
+
+¿Puede la clave foránea valer `NULL`? Lo dice el **mínimo del extremo al que apunta**:
+
+- `1`: no lo admite. Todo refugio tiene valle.
+- `0..1`: lo admite. Un voluntario puede no tener refugio todavía.
+
+Si casi todos van a estar vacíos, hay otra opción: una tabla aparte, Asignacion(<u>voluntario</u>, refugio), con una fila solo para los que tienen. Se ahorran los `NULL` a cambio de una tabla más.
+
+</Explica>
+
+Si la relación tiene atributos, viajan con la clave foránea. La fecha en la que el voluntario empezó en su refugio iría en Voluntario, y admitiría `NULL` a la vez que `refugio`.
+
+## De varios a varios
+
+<Explica concepto="varios-a-varios-a-tabla">
+
+<Diagrama nombre="tema-3/varios-a-varios" />
+
+Aquí la clave foránea no cabe en ningún lado. Ni el montañero tiene una sola ruta, ni la ruta un solo montañero. Hace falta **una tabla nueva** con las dos claves:
+
+> HaHecho(<u>montanero</u>, <u>ruta</u>)\
+> &nbsp;&nbsp;&nbsp;montanero apunta a Montanero\
+> &nbsp;&nbsp;&nbsp;ruta apunta a Ruta
+
+Hay una fila por cada enlace. La clave primaria son las dos columnas **juntas**, así que la misma pareja no se puede repetir, que es justo lo que decía el diagrama.
+
+</Explica>
+
+<Explica concepto="asociativa-a-tabla">
+
+Una **entidad asociativa** es lo mismo, con sus atributos:
+
+> Valoracion(<u>montanero</u>, <u>refugio</u>, puntuacion, comentario)\
+> &nbsp;&nbsp;&nbsp;montanero apunta a Montanero\
+> &nbsp;&nbsp;&nbsp;refugio apunta a Refugio\
+> &nbsp;&nbsp;&nbsp;comentario admite NULL
+
+Si otra entidad se relaciona con ella, tiene que apuntar a **su clave completa**, que son dos columnas. La respuesta a una valoración:
+
+> Respuesta(<u>montanero</u>, <u>refugio</u>, fecha, texto)\
+> &nbsp;&nbsp;&nbsp;montanero y refugio, juntas, apuntan a Valoracion
+
+Como cada valoración tiene una respuesta como mucho, esa misma pareja sirve de clave.
+
+</Explica>
+
+## De uno a uno
+
+<Explica concepto="uno-a-uno-a-tablas">
+
+<Diagrama nombre="tema-3/uno-a-uno" />
+
+La clave foránea cabe en cualquiera de las dos. Se pone donde **no deje huecos**. Todo guarda lleva un refugio, pero hay refugios sin guarda. Entonces, en Guarda:
+
+> Guarda(<u>dni</u>, nombre, refugio)\
+> &nbsp;&nbsp;&nbsp;alternativa: refugio\
+> &nbsp;&nbsp;&nbsp;refugio apunta a Refugio
+
+Lo que no se puede olvidar es que `refugio` sea también **clave alternativa**. Si no, dos guardas podrían llevar el mismo refugio, y sería una relación de uno a varios.
+
+Si los dos lados son obligatorios, pregúntate si no es todo una sola tabla.
+
+</Explica>
+
+## Consigo misma
+
+<Explica concepto="reflexiva-a-tablas">
+
+Las relaciones reflexivas siguen las mismas reglas. La del padrino es de uno a varios: cada nuevo tiene un padrino como mucho. La clave foránea apunta **a su propia tabla**:
+
+> Montanero(<u>licencia</u>, nombre, padrino)\
+> &nbsp;&nbsp;&nbsp;padrino apunta a Montanero, admite NULL
+
+El nombre de la columna sale del papel. Llamarla `licencia2` no ayuda a nadie.
+
+Si fuera de varios a varios, como "es amigo de", iría en una tabla con dos columnas que apuntan a Montanero. Y si no hay papeles distintos, como en la amistad, hay que decidir si cada pareja se guarda una vez o dos.
+
+</Explica>
+
+## Entidades débiles
+
+<Explica concepto="debil-a-tabla">
+
+<Diagrama nombre="tema-4/cama" />
+
+La tabla de una entidad débil lleva la clave de su fuerte, **y esa clave es parte de la suya**:
+
+> Habitacion(<u>refugio</u>, <u>numero</u>, planta)\
+> &nbsp;&nbsp;&nbsp;refugio apunta a Refugio
+>
+> Cama(<u>refugio</u>, <u>habitacion</u>, <u>letra</u>, esLitera)\
+> &nbsp;&nbsp;&nbsp;refugio y habitacion, juntas, apuntan a Habitacion
+
+Con varios niveles, la clave va creciendo. Si resulta incómoda, se puede inventar un `id` para Cama. Entonces `refugio`, `habitacion` y `letra` quedan como clave alternativa, todas juntas. Si se olvida, se podrá guardar dos veces la misma cama.
+
+</Explica>
+
+<Explica concepto="clave-foranea-compuesta">
+
+Fíjate en "juntas". Es **una** clave foránea de dos columnas, no dos claves foráneas:
+
+```sql
+CREATE TABLE refugio (
+  codigo  char(4) PRIMARY KEY,
+  nombre  varchar(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE habitacion (
+  refugio  char(4) REFERENCES refugio (codigo) ON DELETE CASCADE,
+  numero   integer,
+  planta   integer NOT NULL,
+  PRIMARY KEY (refugio, numero)
+);
+
+CREATE TABLE cama (
+  refugio     char(4),
+  habitacion  integer,
+  letra       char(1),
+  es_litera   boolean NOT NULL,
+  PRIMARY KEY (refugio, habitacion, letra),
+  FOREIGN KEY (refugio, habitacion)
+    REFERENCES habitacion (refugio, numero) ON DELETE CASCADE
+);
+```
+
+Por separado no funcionaría. `habitacion` sola no puede apuntar a `numero`, porque la habitación 1 existe en muchos refugios: no es clave de nada.
+
+Las columnas de una clave primaria no admiten `NULL`, aunque no se escriba.
+
+</Explica>
+
+<Explica concepto="que-pasa-al-borrar">
+
+¿Y si se borra un refugio que tiene habitaciones? Se decide en la clave foránea:
+
+| Se escribe | Al borrar la fila señalada |
+|---|---|
+| Nada | Se rechaza el borrado |
+| `ON DELETE CASCADE` | Se borran también las que la señalan |
+| `ON DELETE SET NULL` | Su clave foránea pasa a `NULL` |
+
+En una composición, lo natural es `CASCADE`: sin refugio no hay habitaciones. En lo demás, piénsalo dos veces. Que al borrar un montañero desaparezcan sus reservas ya cobradas no le hará gracia a la contabilidad.
+
+`ON UPDATE CASCADE` hace lo mismo al **cambiar** la clave. En **Oracle** no existe, otro motivo para elegir claves que no cambien.
+
+</Explica>
+
+## De tres o más
+
+<Explica concepto="ternaria-a-tabla">
+
+<Diagrama nombre="tema-3/ternaria" />
+
+Siempre sale una tabla, con una clave foránea por entidad:
+
+> Salida(<u>guia</u>, <u>dia</u>, ruta)\
+> &nbsp;&nbsp;&nbsp;guia apunta a Guia\
+> &nbsp;&nbsp;&nbsp;ruta apunta a Ruta
+
+¿Cuál es la clave primaria? La dan los **máximos**:
+
+- Si los tres son "varios", las tres columnas juntas.
+- Si uno es 1, esa columna **sale** de la clave. Aquí, un guía y un día determinan la ruta, así que bastan `guia` y `dia`.
+- Si hay más de uno, hay varias claves candidatas, una por cada máximo 1. Se elige una y las otras quedan como alternativas.
+
+Poner las tres columnas en la clave sería un error: dejaría que Irene llevara dos rutas el mismo día.
+
+</Explica>
+
+<Explica concepto="tabla-que-sobra">
+
+¿Y la tabla Dia? Tendría una sola columna, la fecha, y habría que llenarla antes de apuntar cada salida. No aporta nada, así que **se elimina**, y `dia` se queda como una columna normal.
+
+Vale para cualquier entidad de la que solo se guarda la clave, si cualquier valor es válido. Con Valle no está tan claro. La tabla, aunque tenga una sola columna, sirve de **lista de valores permitidos**: evita que alguien escriba "Aran", "Arán" y "V. de Arán".
+
+</Explica>
+
+## Las reglas en una tabla
+
+| En el diagrama | En las tablas |
+|---|---|
+| Entidad fuerte | Una tabla |
+| Atributo multivalor | Una tabla con la clave y el valor |
+| Uno a varios | Clave foránea en el lado de varios |
+| Uno a uno | Clave foránea en un lado, y además alternativa |
+| Varios a varios | Una tabla con las dos claves |
+| Entidad asociativa | Esa misma tabla, con los atributos |
+| Entidad débil | Una tabla con la clave de la fuerte dentro de la suya |
+| Tres o más | Una tabla con todas las claves. Las de máximo 1 no entran en la primaria |
+| Mínimo 0 hacia donde apunta | La clave foránea admite `NULL` |
+
+El orden también ayuda: primero las entidades fuertes, luego las débiles, y después las relaciones.
+
+Las jerarquías y las reglas que se pierden por el camino son el tema siguiente.
+
+## Para practicar
+
+1. Pasa a tablas: un cliente hace pedidos, y cada pedido tiene varios productos con su cantidad. Escribe las claves foráneas.
+2. Un empleado tiene un jefe, que es otro empleado, salvo la directora. ¿Qué tabla o tablas salen? ¿Qué columna admite `NULL`?
+3. Un profesor examina de una asignatura en un aula. Fijadas una asignatura y un aula, hay un solo profesor; los otros dos máximos son varios. ¿Cuál es la clave primaria?
+4. ¿Qué diferencia hay entre `UNIQUE (a, b)` y poner `UNIQUE` en `a` y en `b`? Pon un ejemplo de fila que acepte la primera y rechace la segunda.
+5. Pasa a tablas el diagrama completo del tema 3.

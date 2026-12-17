@@ -19,7 +19,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Del diagrama a las tablas
 
 6. [Revisar el diagrama](tema-6/)
-7. Pasar a tablas
+7. [Pasar a tablas](tema-7/)
 8. Jerarquías y restricciones en tablas
 
 ## Normalización

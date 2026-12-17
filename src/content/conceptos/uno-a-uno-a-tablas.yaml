@@ -1,0 +1,12 @@
+nombre: { es: "De uno a uno a tablas", en: "From one to one to tables" }
+tipo: regla
+definicion:
+  es: "La clave foránea va en la tabla donde no deje `NULL`, y se declara además como clave alternativa."
+  en: "The foreign key goes in the table where it leaves no `NULL`, and it is also declared as an alternative key."
+ejemplo:
+  es: "Guarda lleva la clave de su refugio, con `UNIQUE`."
+  en: "Warden carries the key of its hut, with `UNIQUE`."
+relacionados: [clases-de-relacion, uno-a-varios-a-tablas, clave-alternativa]
+errores:
+  - es: "Olvidar el `UNIQUE`. Entonces es una relación de uno a varios."
+    en: "Forgetting `UNIQUE`. Then it is a one-to-many relationship."

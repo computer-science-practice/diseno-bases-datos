@@ -1,0 +1,12 @@
+nombre: { es: "De uno a varios a tablas", en: "From one to many to tables" }
+tipo: regla
+definicion:
+  es: "La clave foránea va en la tabla del lado de varios, porque cada fila de ese lado se une a una sola del otro."
+  en: "The foreign key goes in the table on the many side, because each row on that side is joined to a single one on the other."
+ejemplo:
+  es: "Refugio lleva la clave de su valle."
+  en: "Hut carries the key of its valley."
+relacionados: [clases-de-relacion, clave-foranea, cuando-admite-null]
+errores:
+  - es: "Ponerla en el lado de uno, donde haría falta una lista."
+    en: "Putting it on the one side, where a list would be needed."

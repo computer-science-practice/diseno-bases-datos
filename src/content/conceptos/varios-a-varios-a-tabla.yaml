@@ -1,0 +1,10 @@
+nombre: { es: "De varios a varios a tabla", en: "From many to many to table" }
+tipo: regla
+definicion:
+  es: "La relación es una tabla nueva con las claves de las dos entidades. Juntas forman su clave primaria."
+  en: "The relationship is a new table with the keys of both entities. Together they form its primary key."
+ejemplo:
+  es: "HaHecho(montanero, ruta)."
+  en: "HasDone(hiker, route)."
+alias: { es: ["tabla intermedia"], en: ["junction table"] }
+relacionados: [clases-de-relacion, asociativa-a-tabla, una-vez-por-pareja]

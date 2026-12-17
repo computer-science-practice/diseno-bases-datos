@@ -1,0 +1,9 @@
+nombre: { es: "Tablas que sobran", en: "Unnecessary tables" }
+tipo: metodo
+definicion:
+  es: "Una tabla que solo tiene su clave se puede quitar si cualquier valor es válido. Si hace de lista de valores permitidos, se deja."
+  en: "A table that only has its key can be removed if any value is valid. If it acts as a list of permitted values, it stays."
+ejemplo:
+  es: "La tabla Dia sobra; la de valles, puede que no."
+  en: "The Day table is unnecessary; the one for valleys may not be."
+relacionados: [ternaria-a-tabla, dominio]
