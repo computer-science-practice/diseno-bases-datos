@@ -48,7 +48,11 @@ export function drawTree(tree, lang) {
 		y += Math.max(...level.map((n) => n.h)) + LEVEL;
 	}
 	const height = y - LEVEL + MARGIN;
-	const width = Math.ceil(root.span + 2 * MARGIN);
+	// Un nodo más ancho que sus hijos puede quedar descentrado: se ajusta el dibujo a lo que ocupa.
+	const all = levels.flat();
+	const shift = MARGIN - Math.min(...all.map((n) => n.x));
+	for (const n of all) [n.x, n.cx] = [n.x + shift, n.cx + shift];
+	const width = Math.ceil(Math.max(...all.map((n) => n.x + n.w)) + MARGIN);
 
 	const under = [];
 	const over = [];

@@ -26,3 +26,9 @@ test('los textos salen en cada idioma', () => {
 	assert.match(drawTree(t, 'es').svg, />por código</);
 	assert.match(drawTree(t, 'en').svg, />on code</);
 });
+
+test('un nodo más ancho que sus hijos no se corta', () => {
+	const t = { raiz: { texto: 'un texto mucho más ancho que los de abajo', hijos: [{ texto: 'a' }, { texto: 'algo más largo' }] } };
+	const { svg, width } = drawTree(t, 'es');
+	for (const m of svg.matchAll(/<rect[^>]* x="(-?[\d.]+)"[^>]* width="([\d.]+)"/g)) assert.ok(Number(m[1]) >= 0 && Number(m[1]) + Number(m[2]) <= width);
+});
