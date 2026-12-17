@@ -1,0 +1,10 @@
+nombre: { es: "Relación ternaria", en: "Ternary relationship" }
+tipo: definicion
+definicion:
+  es: "La que une tres entidades a la vez, porque hacen falta las tres para describir cada enlace. Se dibuja con un rombo."
+  en: "One that joins three entities at once, because all three are needed to describe each link. It is drawn with a diamond."
+ejemplo:
+  es: "Un guía lleva una ruta un día."
+  en: "A guide leads a route on a day."
+alias: { es: ["relación n-aria", "aridad"], en: ["n-ary relationship", "degree"] }
+relacionados: [multiplicidad-de-una-ternaria, ternaria-o-binarias]

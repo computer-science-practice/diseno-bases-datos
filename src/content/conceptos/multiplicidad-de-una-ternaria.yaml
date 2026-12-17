@@ -1,0 +1,12 @@
+nombre: { es: "Multiplicidad de una ternaria", en: "Multiplicity of a ternary relationship" }
+tipo: regla
+definicion:
+  es: "Cada número dice cuántas ocurrencias de ese lado hay para una ocurrencia fija de cada una de las otras dos entidades."
+  en: "Each number says how many instances on that side there are for one fixed instance of each of the other two entities."
+ejemplo:
+  es: "`0..1` en Ruta: un guía, en un día, lleva como mucho una."
+  en: "`0..1` at Route: a guide, on one day, leads at most one."
+relacionados: [relacion-ternaria, multiplicidad]
+errores:
+  - es: "Leerla como si hubiera solo dos entidades."
+    en: "Reading it as if there were only two entities."

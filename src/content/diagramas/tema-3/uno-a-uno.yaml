@@ -1,0 +1,5 @@
+entidades:
+  guarda: { nombre: "Guarda|Warden", en: [0, 0], atributos: ["dni {id}|idCard {id}"] }
+  refugio: { nombre: "Refugio|Hut", en: [1, 0], atributos: ["codigo {id}|code {id}"] }
+relaciones:
+  - { de: guarda, a: refugio, m: ["0..1", "1"], nombre: "lleva ▸|runs ▸" }

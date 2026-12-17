@@ -1,0 +1,5 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}"] }
+  ruta: { nombre: "Ruta|Route", en: [1, 0], atributos: ["codigo {id}|code {id}"] }
+relaciones:
+  - { de: montanero, a: ruta, m: ["0..*", "0..*"], nombre: "ha hecho ▸|has done ▸" }

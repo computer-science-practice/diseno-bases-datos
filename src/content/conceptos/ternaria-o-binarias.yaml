@@ -1,0 +1,9 @@
+nombre: { es: "¿Ternaria o binarias?", en: "Ternary or binary?" }
+tipo: metodo
+definicion:
+  es: "Se quita una de las tres entidades. Si la frase que queda tiene sentido completo, son relaciones de dos; si queda a medias, es ternaria."
+  en: "Remove one of the three entities. If the remaining sentence makes complete sense, they are relationships of two; if it is incomplete, it is ternary."
+relacionados: [relacion-ternaria, relacion]
+errores:
+  - es: "Dibujar una ternaria cuando un dato depende solo de una de las entidades."
+    en: "Drawing a ternary relationship when something depends on only one of the entities."

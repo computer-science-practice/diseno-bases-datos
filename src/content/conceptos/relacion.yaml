@@ -1,0 +1,13 @@
+nombre: { es: "Relación entre entidades", en: "Relationship between entities" }
+tipo: definicion
+definicion:
+  es: "Une ocurrencias de unas entidades con ocurrencias de otras. En UML se llama asociación y se dibuja con una línea."
+  en: "Joins instances of some entities with instances of others. In UML it is called an association and is drawn as a line."
+ejemplo:
+  es: "Un refugio está en un valle."
+  en: "A hut is in a valley."
+alias: { es: ["asociación", "interrelación", "enlace"], en: ["association", "link"] }
+relacionados: [entidad, multiplicidad, papel-en-una-relacion]
+errores:
+  - es: "Repetir la relación con un atributo dentro de la caja."
+    en: "Repeating the relationship with an attribute inside the box."

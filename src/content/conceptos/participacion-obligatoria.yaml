@@ -1,0 +1,13 @@
+nombre: { es: "Participación obligatoria", en: "Mandatory participation" }
+tipo: definicion
+definicion:
+  es: "Un mínimo de 1 obliga a estar unido desde que se guarda la ocurrencia. Con un mínimo de 0, la participación es opcional."
+  en: "A minimum of 1 requires being joined from the moment the instance is stored. With a minimum of 0, participation is optional."
+ejemplo:
+  es: "No puede haber un refugio sin valle."
+  en: "There cannot be a hut without a valley."
+alias: { es: ["participación total", "participación parcial"], en: ["total participation", "partial participation"] }
+relacionados: [multiplicidad, leer-las-multiplicidades]
+errores:
+  - es: "Exigir un mínimo de 1 que no se puede cumplir al empezar, cuando aún no hay datos."
+    en: "Requiring a minimum of 1 that cannot be met at the start, when there are no data yet."

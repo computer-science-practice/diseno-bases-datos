@@ -1,0 +1,12 @@
+nombre: { es: "Leer las multiplicidades", en: "Reading multiplicities" }
+tipo: metodo
+definicion:
+  es: "Se toma una sola ocurrencia de un lado y se mira el número del otro extremo. Después, al revés."
+  en: "Take a single instance on one side and look at the number at the other end. Then, the other way round."
+ejemplo:
+  es: "Con `1` junto a Valle, un refugio está en un solo valle."
+  en: "With `1` next to Valley, a hut is in a single valley."
+relacionados: [multiplicidad, relacion]
+errores:
+  - es: "Mirar el número que está junto a la entidad de la que se parte."
+    en: "Looking at the number next to the entity you start from."

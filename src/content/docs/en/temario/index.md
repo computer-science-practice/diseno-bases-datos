@@ -12,7 +12,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 1. [How a database is designed](tema-1/)
 2. [Entities, attributes and keys](tema-2/)
-3. Relationships
+3. [Relationships](tema-3/)
 4. Associative and weak entities
 5. Hierarchies and constraints
 

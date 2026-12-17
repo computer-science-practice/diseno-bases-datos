@@ -1,0 +1,10 @@
+nombre: { es: "Multiplicidad", en: "Multiplicity" }
+tipo: definicion
+definicion:
+  es: "Los números del extremo de una relación: el mínimo y el máximo de ocurrencias de ese lado con las que se une una ocurrencia del otro."
+  en: "The numbers at the end of a relationship: the minimum and maximum of instances on that side joined to one instance on the other."
+ejemplo:
+  es: "`0..*`: las que sean, también ninguna."
+  en: "`0..*`: any number, also none."
+alias: { es: ["cardinalidad"], en: ["cardinality"] }
+relacionados: [leer-las-multiplicidades, clases-de-relacion, participacion-obligatoria]

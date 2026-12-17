@@ -1,0 +1,10 @@
+nombre: { es: "Papel en una relación", en: "Role in a relationship" }
+tipo: definicion
+definicion:
+  es: "El nombre de lo que hace una entidad en una relación. Se escribe en su extremo y distingue dos relaciones entre las mismas entidades."
+  en: "The name of what an entity does in a relationship. It is written at its end and tells apart two relationships between the same entities."
+ejemplo:
+  es: "Un refugio puede ser la salida o la llegada de una ruta."
+  en: "A hut can be the start or the end of a route."
+alias: { es: ["rol"], en: ["role name"] }
+relacionados: [relacion, relacion-reflexiva]

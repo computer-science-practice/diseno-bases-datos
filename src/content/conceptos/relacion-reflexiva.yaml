@@ -1,0 +1,10 @@
+nombre: { es: "Relación reflexiva", en: "Reflexive relationship" }
+tipo: definicion
+definicion:
+  es: "La que une ocurrencias de una entidad con otras de la misma entidad. Necesita papeles para saber qué multiplicidad es de quién."
+  en: "One that joins instances of an entity with others of the same entity. It needs roles to know which multiplicity belongs to whom."
+ejemplo:
+  es: "Un montañero presenta a otro."
+  en: "A hiker introduces another."
+alias: { es: ["relación recursiva"], en: ["recursive relationship"] }
+relacionados: [relacion, papel-en-una-relacion, participacion-obligatoria]

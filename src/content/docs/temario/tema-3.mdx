@@ -1,0 +1,185 @@
+---
+title: 'Tema 3. Relaciones'
+description: Cómo se unen las entidades en el diagrama. Multiplicidades, papeles, relaciones de una entidad consigo misma y relaciones de tres.
+sidebar:
+  label: '3. Relaciones'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+Las cajas sueltas no cuentan gran cosa. Lo interesante está entre ellas: qué refugios hay en un valle, qué rutas ha hecho cada montañero, quién lleva cada refugio.
+
+Los requisitos nuevos de la federación:
+
+> Cada refugio está en un valle. Algunos refugios los lleva un guarda, y cada guarda lleva uno. Las rutas salen de un refugio y llegan a otro, o al mismo. Guardamos qué rutas ha hecho cada montañero.
+
+## Unir dos entidades
+
+<Explica concepto="relacion">
+
+Una **relación** une ocurrencias de unas entidades con ocurrencias de otras. En UML se llama **asociación** y se dibuja como una línea:
+
+<Diagrama nombre="tema-3/esta-en" />
+
+El nombre es un verbo, y la flechita dice en qué sentido se lee: "un refugio está en un valle". La línea vale para los dos lados. Con ella se sabe el valle de un refugio y también los refugios de un valle.
+
+Cada unión concreta, como "Collado Negro está en Arán", es un **enlace**. Entre un refugio y un valle determinados hay un enlace o no lo hay: no puede haber dos iguales.
+
+</Explica>
+
+Fíjate en lo que **no** hay: en Refugio no aparece ningún atributo `valle`. Ya lo dice la línea. Escribirlo además en la caja sería decirlo dos veces, y las claves foráneas no existen hasta el diseño lógico.
+
+## Cuántos con cuántos
+
+<Explica concepto="multiplicidad">
+
+Los números de los extremos son las **multiplicidades**. Dicen con cuántas ocurrencias se puede unir cada una, con un mínimo y un máximo:
+
+| Se escribe | Significa |
+|---|---|
+| `1` | Exactamente uno. Es lo mismo que `1..1` |
+| `0..1` | Uno o ninguno |
+| `0..*` | Los que sean. También se escribe `*` |
+| `1..*` | Uno o más |
+| `2..6` | Entre dos y seis |
+
+</Explica>
+
+<Explica concepto="leer-las-multiplicidades">
+
+Para leerlas, ponte en **una sola** ocurrencia de un lado y mira el número del **otro** extremo:
+
+1. Tengo **un** refugio. Voy al otro extremo, el del valle: pone `1`. Está en exactamente un valle.
+2. Tengo **un** valle. Voy al otro extremo, el del refugio: pone `0..*`. Puede tener muchos refugios, o ninguno.
+
+Para escribirlas, se hace igual: dos preguntas, una por cada lado, y la respuesta se pone lejos de donde estás.
+
+Ponerlas al revés es el error más frecuente del tema. Cuando acabes, lee el diagrama en voz alta. Si sale "un refugio está en muchos valles", están cambiadas.
+
+</Explica>
+
+<Explica concepto="clases-de-relacion">
+
+Según los **máximos**, hay tres clases de relaciones entre dos entidades:
+
+**De uno a varios** (1:N), como refugio y valle. Es la más habitual.
+
+**De varios a varios** (N:M). Un montañero hace muchas rutas, y una ruta la hacen muchos montañeros:
+
+<Diagrama nombre="tema-3/varios-a-varios" />
+
+**De uno a uno** (1:1). Un guarda lleva un refugio, y un refugio tiene como mucho un guarda:
+
+<Diagrama nombre="tema-3/uno-a-uno" />
+
+La clase decidirá qué tablas salen en el tema 7. Por eso es tan importante acertar con los máximos.
+
+Cuando veas una de uno a uno, desconfía un momento. A veces son dos entidades de verdad, como aquí: el guarda es una persona y el refugio, un edificio. Otras veces es una sola partida en dos sin motivo.
+
+</Explica>
+
+<Explica concepto="participacion-obligatoria">
+
+El **mínimo** dice si hace falta estar unido a alguien:
+
+- **Mínimo 1**: la participación es **obligatoria**. No puede haber un refugio sin valle.
+- **Mínimo 0**: es **opcional**. Puede haber un valle sin refugios.
+
+Un mínimo de 1 es una promesa seria: desde que se guarda el refugio, se tiene que saber su valle. Antes de ponerlo, piensa en el primer día. ¿Se apuntan los valles antes que los refugios? Entonces un valle empieza con cero.
+
+En la relación del guarda se ven los dos casos. Todo guarda lleva un refugio, y hay refugios sin guarda, los libres.
+
+</Explica>
+
+## Papeles
+
+<Explica concepto="papel-en-una-relacion">
+
+Una ruta sale de un refugio y llega a otro. Son **dos relaciones distintas** entre las mismas entidades:
+
+<Diagrama nombre="tema-3/paralelas" />
+
+Al final de cada línea, junto a Refugio, se ha escrito qué hace ahí ese refugio: es la salida o es la llegada. Se llama **papel**, o rol.
+
+Con una sola línea y la multiplicidad `2` se sabría que hay dos refugios, pero no cuál es cuál. Si la ruta vuelve al punto de partida, los dos enlaces van al mismo refugio, y no pasa nada.
+
+</Explica>
+
+<Explica concepto="relacion-reflexiva">
+
+Una relación puede unir una entidad **consigo misma**. Para entrar en la federación, a cada montañero nuevo lo puede presentar otro que ya lo es:
+
+<Diagrama nombre="tema-3/reflexiva" />
+
+Se llama **reflexiva** o recursiva. Une dos montañeros distintos, no a cada uno con él mismo. Aquí los papeles son imprescindibles, porque sin ellos no se sabe qué número es de quién:
+
+- A un **nuevo** lo presenta como mucho un **padrino**: `0..1`.
+- Un **padrino** puede presentar a muchos **nuevos**: `0..*`.
+
+El mínimo del padrino tiene que ser 0. Si todos necesitaran uno, el primero de la federación no habría podido entrar.
+
+El diagrama deja pasar cosas raras, como que alguien sea padrino de sí mismo. Si hay que prohibirlo, se escribe aparte. Lo veremos en el tema 5.
+
+</Explica>
+
+## Relaciones de tres
+
+<Explica concepto="relacion-ternaria">
+
+La federación organiza salidas: un guía lleva una ruta un día. Hacen falta **las tres cosas a la vez** para describirlo, así que la relación une tres entidades. Es **ternaria**, y se dibuja con un rombo:
+
+<Diagrama nombre="tema-3/ternaria" />
+
+¿No bastaría con tres líneas, una por cada pareja? Supón estas salidas:
+
+| Guía | Ruta | Día |
+|---|---|---|
+| Irene | Los Lagos | 4 de julio |
+| Irene | La Cresta | 5 de julio |
+| Pablo | Los Lagos | 5 de julio |
+
+Con parejas sueltas se sabría que Irene ha llevado Los Lagos, que Irene trabajó el día 5 y que Los Lagos se hizo el día 5. Alguien deduciría que Irene llevó Los Lagos el 5, y es falso: fue Pablo. **Al separar, se pierde quién iba con qué.**
+
+</Explica>
+
+<Explica concepto="multiplicidad-de-una-ternaria">
+
+En una ternaria, cada número se lee **fijando una ocurrencia de cada una de las otras dos**:
+
+| Fijas | Miras en | Pone | Se lee |
+|---|---|---|---|
+| Un guía y un día | Ruta | `0..1` | Ese guía, ese día, lleva como mucho una ruta |
+| Una ruta y un día | Guía | `0..*` | Esa ruta, ese día, la pueden llevar varios guías |
+| Un guía y una ruta | Día | `0..*` | Ese guía puede llevar esa ruta muchos días |
+
+El mínimo es casi siempre 0. Un `1` en Ruta diría que **todos** los guías llevan una ruta **todos** los días.
+
+</Explica>
+
+<Explica concepto="ternaria-o-binarias">
+
+Antes de dibujar un rombo, comprueba que hace falta. "Cada ruta es de un nivel, y la llevan varios guías" no es una ternaria, aunque nombre tres cosas. El nivel depende solo de la ruta, lo lleve quien lo lleve. Son dos relaciones de dos.
+
+La prueba: quita una de las tres y mira si lo que queda sigue teniendo sentido **completo**. "La ruta es de nivel alto" lo tiene. "Irene lleva Los Lagos" no, falta el día.
+
+También hay relaciones de cuatro o más, y se leen igual. Son raras. Si te sale una, revisa si no son varias más pequeñas.
+
+</Explica>
+
+`Día` parece una entidad extraña: solo tiene la fecha, y nadie va a "dar de alta" los días. Está porque el día forma parte de lo que identifica una salida. En el tema 7 se verá que casi nunca acaba siendo una tabla.
+
+## Todo junto
+
+<Diagrama nombre="tema-3/completo" />
+
+Compáralo con los requisitos, frase a frase. Cada frase tiene que estar en el diagrama, y cada cosa del diagrama tiene que salir de una frase o de algo que se haya preguntado.
+
+## Para practicar
+
+1. Escribe las multiplicidades de: un libro lo publica una editorial; un actor trabaja en varias películas; una persona tiene como mucho un carné de conducir.
+2. Lee en voz alta este diagrama, en los dos sentidos: `Aula` con `1` en su extremo, `Examen` con `0..*` en el suyo.
+3. Dibuja la relación "es jefe de" entre empleados, con sus papeles y sus multiplicidades. ¿Quién tiene 0 jefes?
+4. Un médico receta un medicamento a un paciente. ¿Ternaria o binarias? ¿Y "un médico trabaja en un hospital, que está en una ciudad"?
+5. En la ternaria de las salidas, la federación decide que cada ruta la lleve un solo guía al día. ¿Qué número cambia?

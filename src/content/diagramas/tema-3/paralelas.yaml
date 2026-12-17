@@ -1,0 +1,6 @@
+entidades:
+  ruta: { nombre: "Ruta|Route", en: [0, 0], atributos: ["codigo {id}|code {id}", "distancia|distance"] }
+  refugio: { nombre: "Refugio|Hut", en: [1, 0], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}"] }
+relaciones:
+  - { de: ruta, a: refugio, m: ["0..*", "1"], nombre: "sale de ▸|starts at ▸", roles: ["", "salida|start"] }
+  - { de: ruta, a: refugio, m: ["0..*", "1"], nombre: "llega a ▸|ends at ▸", roles: ["", "llegada|end"] }

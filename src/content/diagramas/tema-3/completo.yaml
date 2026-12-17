@@ -1,0 +1,12 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}", "nombre|name"] }
+  ruta: { nombre: "Ruta|Route", en: [1, 0], atributos: ["codigo {id}|code {id}", "distancia|distance"] }
+  refugio: { nombre: "Refugio|Hut", en: [1, 1], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}", "altitud|altitude"] }
+  guarda: { nombre: "Guarda|Warden", en: [0, 1], atributos: ["dni {id}|idCard {id}", "nombre|name"] }
+  valle: { nombre: "Valle|Valley", en: [2, 1], atributos: ["nombre {id}|name {id}", "telefonoRescate|rescuePhone"] }
+relaciones:
+  - { de: montanero, a: ruta, m: ["0..*", "0..*"], nombre: "ha hecho ▸|has done ▸" }
+  - { de: ruta, a: refugio, m: ["0..*", "1"], roles: ["", "salida|start"] }
+  - { de: ruta, a: refugio, m: ["0..*", "1"], roles: ["", "llegada|end"] }
+  - { de: guarda, a: refugio, m: ["0..1", "1"], nombre: "lleva ▸|runs ▸" }
+  - { de: refugio, a: valle, m: ["0..*", "1"], nombre: "está en ▸|is in ▸" }

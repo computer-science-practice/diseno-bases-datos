@@ -1,0 +1,10 @@
+nombre: { es: "Uno a uno, uno a varios y varios a varios", en: "One to one, one to many and many to many" }
+tipo: definicion
+definicion:
+  es: "Las tres clases de relaciones entre dos entidades, según el máximo de cada extremo: 1 y 1, 1 y varios, o varios y varios."
+  en: "The three kinds of relationships between two entities, depending on the maximum at each end: 1 and 1, 1 and many, or many and many."
+ejemplo:
+  es: "Montañero y ruta: varios a varios."
+  en: "Hiker and route: many to many."
+alias: { es: ["1:1", "1:N", "N:M"], en: ["1:1", "1:N", "N:M"] }
+relacionados: [multiplicidad, relacion]

@@ -1,0 +1,185 @@
+---
+title: 'Topic 3. Relationships'
+description: How entities are joined in the diagram. Multiplicities, roles, relationships of an entity with itself and relationships of three.
+sidebar:
+  label: '3. Relationships'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+Loose boxes do not say much. The interesting part is between them: which huts there are in a valley, which routes each hiker has done, who runs each hut.
+
+The federation's new requirements:
+
+> Each hut is in a valley. Some huts are run by a warden, and each warden runs one. Routes start at one hut and end at another, or at the same one. We store which routes each hiker has done.
+
+## Joining two entities
+
+<Explica concepto="relacion">
+
+A **relationship** joins instances of some entities with instances of others. In UML it is called an **association** and it is drawn as a line:
+
+<Diagrama nombre="tema-3/esta-en" />
+
+The name is a verb, and the small arrow says in which direction it is read: "a hut is in a valley". The line works both ways. With it you know the valley of a hut and also the huts of a valley.
+
+Each particular connection, such as "Collado Negro is in Arán", is a **link**. Between a given hut and a given valley there is a link or there is not: there cannot be two equal ones.
+
+</Explica>
+
+Notice what is **not** there: no `valley` attribute appears in Hut. The line already says it. Writing it in the box as well would be saying it twice, and foreign keys do not exist until logical design.
+
+## How many with how many
+
+<Explica concepto="multiplicidad">
+
+The numbers at the ends are the **multiplicities**. They say how many instances each one can be joined to, with a minimum and a maximum:
+
+| Written | Means |
+|---|---|
+| `1` | Exactly one. It is the same as `1..1` |
+| `0..1` | One or none |
+| `0..*` | Any number. Also written `*` |
+| `1..*` | One or more |
+| `2..6` | Between two and six |
+
+</Explica>
+
+<Explica concepto="leer-las-multiplicidades">
+
+To read them, stand on **a single** instance on one side and look at the number at the **other** end:
+
+1. I have **one** hut. I go to the other end, the valley's: it says `1`. It is in exactly one valley.
+2. I have **one** valley. I go to the other end, the hut's: it says `0..*`. It can have many huts, or none.
+
+To write them, do the same: two questions, one from each side, and the answer goes far from where you are.
+
+Putting them the wrong way round is the most frequent mistake in this topic. When you finish, read the diagram aloud. If it says "a hut is in many valleys", they are swapped.
+
+</Explica>
+
+<Explica concepto="clases-de-relacion">
+
+Depending on the **maximums**, there are three kinds of relationships between two entities:
+
+**One to many** (1:N), like hut and valley. It is the most common.
+
+**Many to many** (N:M). A hiker does many routes, and a route is done by many hikers:
+
+<Diagrama nombre="tema-3/varios-a-varios" />
+
+**One to one** (1:1). A warden runs one hut, and a hut has at most one warden:
+
+<Diagrama nombre="tema-3/uno-a-uno" />
+
+The kind will decide which tables come out in topic 7. That is why getting the maximums right matters so much.
+
+When you see a one-to-one, be suspicious for a moment. Sometimes they really are two entities, as here: the warden is a person and the hut, a building. Other times it is a single one split in two for no reason.
+
+</Explica>
+
+<Explica concepto="participacion-obligatoria">
+
+The **minimum** says whether you need to be joined to somebody:
+
+- **Minimum 1**: participation is **mandatory**. There cannot be a hut without a valley.
+- **Minimum 0**: it is **optional**. There can be a valley without huts.
+
+A minimum of 1 is a serious promise: from the moment the hut is stored, its valley must be known. Before writing it, think of the first day. Are valleys entered before huts? Then a valley starts with zero.
+
+The warden's relationship shows both cases. Every warden runs a hut, and there are huts without a warden, the unstaffed ones.
+
+</Explica>
+
+## Roles
+
+<Explica concepto="papel-en-una-relacion">
+
+A route starts at one hut and ends at another. They are **two different relationships** between the same entities:
+
+<Diagrama nombre="tema-3/paralelas" />
+
+At the end of each line, next to Hut, we have written what that hut does there: it is the start or it is the end. That is called a **role**.
+
+With a single line and the multiplicity `2` we would know that there are two huts, but not which is which. If the route returns to its starting point, both links go to the same hut, and that is fine.
+
+</Explica>
+
+<Explica concepto="relacion-reflexiva">
+
+A relationship can join an entity **with itself**. To enter the federation, each new hiker may be introduced by another who is already in:
+
+<Diagrama nombre="tema-3/reflexiva" />
+
+It is called **reflexive** or recursive. It joins two different hikers, not each one with themselves. Roles are essential here, because without them you do not know which number is whose:
+
+- A **newcomer** is introduced by at most one **sponsor**: `0..1`.
+- A **sponsor** can introduce many **newcomers**: `0..*`.
+
+The sponsor's minimum has to be 0. If everybody needed one, the first member of the federation could not have entered.
+
+The diagram lets odd things through, such as someone being their own sponsor. If that has to be forbidden, it is written separately. We will see it in topic 5.
+
+</Explica>
+
+## Relationships of three
+
+<Explica concepto="relacion-ternaria">
+
+The federation organises outings: a guide leads a route on a day. **All three things are needed at once** to describe it, so the relationship joins three entities. It is **ternary**, and it is drawn with a diamond:
+
+<Diagrama nombre="tema-3/ternaria" />
+
+Would three lines not be enough, one for each pair? Suppose these outings:
+
+| Guide | Route | Day |
+|---|---|---|
+| Irene | Los Lagos | 4 July |
+| Irene | La Cresta | 5 July |
+| Pablo | Los Lagos | 5 July |
+
+With separate pairs we would know that Irene has led Los Lagos, that Irene worked on the 5th and that Los Lagos was done on the 5th. Someone would deduce that Irene led Los Lagos on the 5th, and that is false: it was Pablo. **When separated, we lose who went with what.**
+
+</Explica>
+
+<Explica concepto="multiplicidad-de-una-ternaria">
+
+In a ternary relationship, each number is read by **fixing one instance of each of the other two**:
+
+| You fix | You look at | It says | It reads |
+|---|---|---|---|
+| A guide and a day | Route | `0..1` | That guide, that day, leads at most one route |
+| A route and a day | Guide | `0..*` | That route, that day, can be led by several guides |
+| A guide and a route | Day | `0..*` | That guide can lead that route on many days |
+
+The minimum is almost always 0. A `1` at Route would say that **every** guide leads a route **every** day.
+
+</Explica>
+
+<Explica concepto="ternaria-o-binarias">
+
+Before drawing a diamond, check that it is needed. "Each route has a level, and several guides lead it" is not ternary, even though it names three things. The level depends only on the route, whoever leads it. They are two relationships of two.
+
+The test: remove one of the three and see whether what is left still makes **complete** sense. "The route is of a high level" does. "Irene leads Los Lagos" does not, the day is missing.
+
+There are also relationships of four or more, and they are read in the same way. They are rare. If you get one, check whether it is not several smaller ones.
+
+</Explica>
+
+`Day` looks like a strange entity: it only has the date, and nobody is going to "register" days. It is there because the day is part of what identifies an outing. In topic 7 we will see that it hardly ever ends up being a table.
+
+## All together
+
+<Diagrama nombre="tema-3/completo" />
+
+Compare it with the requirements, sentence by sentence. Each sentence has to be in the diagram, and each thing in the diagram has to come from a sentence or from something that has been asked.
+
+## To practise
+
+1. Write the multiplicities of: a book is published by one publisher; an actor works in several films; a person has at most one driving licence.
+2. Read this diagram aloud, in both directions: `Classroom` with `1` at its end, `Exam` with `0..*` at its own.
+3. Draw the relationship "is the boss of" between employees, with its roles and multiplicities. Who has 0 bosses?
+4. A doctor prescribes a medicine to a patient. Ternary or binary? And "a doctor works in a hospital, which is in a city"?
+5. In the ternary relationship of the outings, the federation decides that each route is led by a single guide per day. Which number changes?

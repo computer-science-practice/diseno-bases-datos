@@ -32,7 +32,7 @@ orden.
 
 1. [Cómo se diseña una base de datos](temario/tema-1/) · [resumen](resumen/tema-1/)
 2. [Entidades, atributos y claves](temario/tema-2/) · [resumen](resumen/tema-2/)
-3. Relaciones
+3. [Relaciones](temario/tema-3/) · [resumen](resumen/tema-3/)
 4. Entidades asociativas y débiles
 5. Jerarquías y restricciones
 

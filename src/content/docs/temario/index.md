@@ -12,7 +12,7 @@ Explicación completa de cada tema de la asignatura. Los temas se publican uno a
 
 1. [Cómo se diseña una base de datos](tema-1/)
 2. [Entidades, atributos y claves](tema-2/)
-3. Relaciones
+3. [Relaciones](tema-3/)
 4. Entidades asociativas y débiles
 5. Jerarquías y restricciones
 
