@@ -135,7 +135,7 @@ The closure of course:
 | 2 | course → title, instructor | course, title, instructor |
 | 3 | instructor → base | course, title, instructor, base |
 
-licence, course → date cannot be used, because the licence is missing. We are left with course⁺ = {course, title, instructor, base}.
+licence, course → date cannot be used, because the licence is missing. We are left with course⁺ = \{course, title, instructor, base\}.
 
 The closure answers any question about dependencies. **X → Y is deduced if Y is within X⁺.** So course → base is true and course → date is not deduced.
 
@@ -150,7 +150,7 @@ In topic 2, the key was chosen by thinking about the meaning. With dependencies 
 - X is a **superkey** if X⁺ contains all the columns.
 - X is a **candidate key** if it is a superkey and, when any of its columns is removed, it no longer is.
 
-For Enrolment, {licence, course}⁺:
+For Enrolment, \{licence, course\}⁺:
 
 | Dependency | Added |
 |---|---|
@@ -159,7 +159,7 @@ For Enrolment, {licence, course}⁺:
 | instructor → base | base |
 | licence, course → date | date |
 
-They are all there, so it is a superkey. On its own, licence⁺ = {licence, name}, and we have already seen course⁺. Neither is enough: {licence, course} is a candidate key.
+They are all there, so it is a superkey. On its own, licence⁺ = \{licence, name\}, and we have already seen course⁺. Neither is enough: \{licence, course\} is a candidate key.
 
 </Explica>
 
@@ -170,7 +170,7 @@ Are there more? Trying all the combinations takes long. This order saves a lot. 
 > R(A, B, C, D, E), with A → B; B, C → D; D → A
 
 1. **The columns that are not on the right of any dependency** go in all the keys, because nothing determines them. Here, C and E.
-2. **Calculate their closure.** If all the columns already come out, that is the only key. {C, E}⁺ = {C, E}. Not enough.
+2. **Calculate their closure.** If all the columns already come out, that is the only key. \{C, E\}⁺ = \{C, E\}. Not enough.
 3. **Add one column** of those missing, and try:
 
 | Set | Closure | Key? |

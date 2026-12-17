@@ -1,0 +1,9 @@
+nombre: { es: "Criterio para no tener pérdida", en: "Criterion for a lossless split" }
+tipo: teorema
+definicion:
+  es: "Al repartir en dos según unas dependencias, no hay pérdida si las columnas compartidas son superclave de al menos una de las dos tablas."
+  en: "When dividing into two according to some dependencies, there is no loss if the shared columns are a superkey of at least one of the two tables."
+ejemplo:
+  es: "(curso, titulo, monitor) y (monitor, sede) comparten monitor, clave de la segunda."
+  en: "(course, title, instructor) and (instructor, base) share instructor, the key of the second."
+relacionados: [descomposicion-sin-perdida, clave-con-dependencias, clausura]

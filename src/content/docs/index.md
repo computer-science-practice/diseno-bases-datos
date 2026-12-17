@@ -46,7 +46,7 @@ orden.
 
 9. [Dependencias y claves](temario/tema-9/) · [resumen](resumen/tema-9/)
 10. [Formas normales](temario/tema-10/) · [resumen](resumen/tema-10/)
-11. Descomponer sin perder nada
+11. [Descomponer sin perder nada](temario/tema-11/) · [resumen](resumen/tema-11/)
 
 ### La base de datos en marcha
 

@@ -1,0 +1,206 @@
+---
+title: 'Topic 11. Decomposing without losing anything'
+description: How to divide a table into several without losing information or dependencies, the analysis and synthesis methods, and when it is better not to normalise.
+sidebar:
+  label: '11. Decomposing without losing anything'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+To normalise a table it has to be divided. But not just any division will do. When we finish, we must be able to answer two questions:
+
+- Can we get back to the original table?
+- Are the same rules still enforced?
+
+## Getting back
+
+<Explica concepto="descomposicion-sin-perdida">
+
+**Decomposing** a table is replacing it with others, each with part of its columns. Together they must have them all. A column can be in several, and in each new table the repeated rows are removed.
+
+To get back, they are joined on the columns they share. In SQL it is a `JOIN` on all those with the same name. It is a **lossless** decomposition if joining them always gives exactly the original rows.
+
+Let us see a bad one. We start from this piece of the courses:
+
+| course | title | instructor |
+|---|---|---|
+| C01 | Climbing | Iker |
+| C05 | Climbing | Marta |
+
+We divide it into (course, title) and (title, instructor). They share title. When they are joined:
+
+| course | title | instructor |
+|---|---|---|
+| C01 | Climbing | Iker |
+| C01 | Climbing | Marta |
+| C05 | Climbing | Iker |
+| C05 | Climbing | Marta |
+
+There are **more** rows than before, and even so information has been lost: we no longer know who teaches each course. The extra rows are called **spurious tuples**.
+
+</Explica>
+
+<Explica concepto="criterio-sin-perdida">
+
+There is no need to try with data. When a table is divided into **two**, there is no loss if the columns they share are a **superkey of at least one** of the two.
+
+- (course, title) and (title, instructor): they share title. Its closure is \{title\}. It is not a superkey of either. There is loss.
+- (course, title) and (course, instructor): they share course, which is the key of both. There is no loss.
+
+The reason is simple. If what is shared is a key of one, each row of the other finds **a single** match, and no extra row can appear.
+
+If it is divided into more than two, you can go two by two: each step has to meet it.
+
+</Explica>
+
+## Preserving the rules
+
+<Explica concepto="conservar-dependencias">
+
+A dependency can be enforced with a key if all its columns are in the **same table**. A decomposition **preserves the dependencies** if those that remain within each table are enough to deduce all the original ones.
+
+Let us take Course(<u>course</u>, title, instructor, base), where instructor → base. There are two lossless divisions:
+
+| Division | course → title, instructor | instructor → base |
+|---|---|---|
+| (course, title, instructor) and (instructor, base) | In the first | In the second |
+| (course, title, instructor) and (course, base) | In the first | **In neither** |
+
+In the second, Iker could be put in Jaca for one course and in Biescas for another, and no key would complain. It is worse, although both tables are in BCNF.
+
+Always check both things. They are independent: one can hold without the other.
+
+</Explica>
+
+## Keeping only the dependencies needed
+
+The methods that follow start from a list of dependencies. If anything in it is superfluous, extra tables will come out.
+
+<Explica concepto="recubrimiento-minimo">
+
+A **minimal cover** is a list of dependencies that says the same as the original one, with nothing superfluous. It is obtained in three steps, in this order:
+
+1. **Split the right-hand sides**, so that each has a single column.
+2. **Remove whatever is superfluous on the left.** In A, B → C, B is superfluous if C is in A⁺.
+3. **Remove the superfluous dependencies.** One is superfluous if, without it, it is deduced from the others.
+
+With A → B, C; B → C; A, B → D:
+
+| Step | What is left |
+|---|---|
+| 1 | A → B; A → C; B → C; A, B → D |
+| 2 | In A, B → D, B is superfluous, because A⁺ = \{A, B, C, D\}. A → D is left |
+| 3 | A → C is superfluous: it follows from A → B and B → C |
+
+Result: A → B; B → C; A → D.
+
+There may be more than one minimal cover, depending on the order in which things are looked at. They are all valid.
+
+</Explica>
+
+## Two methods
+
+<Explica concepto="metodo-de-analisis">
+
+**Analysis**: starting with one table and splitting it until everything is in **BCNF**.
+
+1. Look for a non-trivial dependency X → Y in which X is not a superkey. If there is none, you have finished.
+2. Split the table into two: one with X⁺, and another with X and everything that is not in X⁺.
+3. Repeat with each one.
+
+With Enrolment:
+
+| Table | Dependency that fails | It is split into |
+|---|---|---|
+| (licence, name, course, title, instructor, base, date) | licence → name | (licence, name) and (licence, course, title, instructor, base, date) |
+| (licence, course, title, instructor, base, date) | course → title, instructor, base | (course, title, instructor, base) and (licence, course, date) |
+| (course, title, instructor, base) | instructor → base | (instructor, base) and (course, title, instructor) |
+
+Four are left: (licence, name), (licence, course, date), (instructor, base) and (course, title, instructor).
+
+**There is never any loss**, because what is shared is always X, which is the key of the first. But **it may lose dependencies**, and the result changes depending on where you start.
+
+When searching in a table that has already been split, **deduced** dependencies count too. If a chain A → B → C is left without B, A → C still holds.
+
+</Explica>
+
+<Explica concepto="metodo-de-sintesis">
+
+**Synthesis**: forgetting the table and building the new ones from the dependencies. It reaches **3NF**.
+
+1. Calculate a minimal cover.
+2. Group the dependencies with the same left-hand side. Make a table with each group: its key is the left-hand side.
+3. If no table contains a candidate key of the original, add a table with one of them.
+4. Remove the tables whose columns are all in another one.
+
+With Enrolment:
+
+| Dependencies | Table |
+|---|---|
+| licence → name | (<u>licence</u>, name) |
+| course → title; course → instructor | (<u>course</u>, title, instructor) |
+| instructor → base | (<u>instructor</u>, base) |
+| licence, course → date | (<u>licence</u>, <u>course</u>, date) |
+
+The last one contains the key, so nothing is added. They are the same four.
+
+**There is never any loss and it always preserves the dependencies.** In exchange, it only guarantees 3NF.
+
+Step 3 is often forgotten. If the date were not stored, the only dependency of licence and course would disappear, and with it the table that says who is enrolled in what. Without step 3, it would be lost.
+
+</Explica>
+
+## When you have to choose
+
+<Explica concepto="fnbc-o-3fn">
+
+Normally both methods give the same. The difference appears with tables like the private lessons of the previous topic:
+
+> Lesson(hiker, technique, instructor), with hiker, technique → instructor; instructor → technique
+
+- **In 3NF** it stays as it is. The key (hiker, technique) prevents anybody from having two instructors for one technique. What each instructor teaches is repeated.
+- **In BCNF** they are (instructor, technique) and (hiker, instructor). Nothing is repeated. But hiker, technique → instructor no longer fits in either.
+
+No division achieves both things. The usual recommendation is to **stay in 3NF**: a rule that nobody enforces is worse than a repetition. If BCNF is chosen, the rule goes on the list of requirements that are lost, from topic 8.
+
+</Explica>
+
+For 4NF, the analysis is the same with multivalued dependencies: with X →→ Y, it is split into (X, Y) and (X, the rest).
+
+## When not to normalise
+
+<Explica concepto="desnormalizar">
+
+Normalising has a cost: what was in one table is in four, and to see it together they have to be joined. **Denormalising** is repeating data on purpose so that a very frequent query is faster. For example, storing in each hut the number of beds, which can be counted.
+
+It is a reasonable decision if three things hold:
+
+1. It has been **measured** that the query is slow, and an index does not fix it. Indexes are the next topic.
+2. It is queried much more than it is changed.
+3. It has been decided **who keeps the copies equal**: a trigger, for example.
+
+First you normalise and then, if needed, you denormalise. Skipping the first part is not denormalising, it is not having designed.
+
+</Explica>
+
+<Explica concepto="normalizar-y-uml">
+
+And if the database comes from a diagram? A good diagram almost always gives tables in BCNF, because each entity talks about a single thing. Normalisation is then useful for **reviewing**. Write the dependencies of each table and see whether the left-hand side is a key. When it fails, the mistake is usually in the diagram:
+
+| What fails | In the diagram |
+|---|---|
+| 1NF | An attribute with several values |
+| 2NF | An attribute of an entity put on a relationship |
+| 3NF | An entity hidden as attributes of another |
+| 4NF | Two binary relationships drawn as a ternary one |
+
+</Explica>
+
+## To practise
+
+1. Divide Sale(receipt, product, unitPrice, quantity, shop, city) by analysis and by synthesis. Does the same come out?
+2. Calculate a minimal cover of A → B; B → C; A → C; A, C → D.
+3. R(A, B, C, D) with A → B; C → D. What is the key? Apply synthesis. Which table comes out of step 3?
+4. Is there loss when dividing R(A, B, C, D), with B → C, into (A, B, D) and (B, C)? And into (A, B) and (B, C, D)?
+5. A shop stores in each order line the price of the product, which is already in the products table. Is it a repetition that has to be removed? Think about what happens when the price changes.

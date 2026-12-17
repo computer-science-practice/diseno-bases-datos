@@ -1,0 +1,10 @@
+nombre: { es: "Descomposición sin pérdida", en: "Lossless decomposition" }
+tipo: definicion
+definicion:
+  es: "Repartir una tabla en otras de manera que, al unirlas por lo que comparten, salgan siempre exactamente las filas del principio."
+  en: "Dividing a table into others so that joining them on what they share always gives exactly the original rows."
+alias: { es: ["tuplas espurias", "descomponer"], en: ["spurious tuples", "decompose"] }
+relacionados: [criterio-sin-perdida, conservar-dependencias]
+errores:
+  - es: "Pensar que no se pierde nada porque salen más filas. Si salen de más, no se sabe cuáles son las buenas."
+    en: "Thinking that nothing is lost because more rows come out. If there are extra ones, you cannot tell which are the good ones."

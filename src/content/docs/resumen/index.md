@@ -26,7 +26,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 9. [Dependencias y claves](tema-9/)
 10. [Formas normales](tema-10/)
-11. Descomponer sin perder nada
+11. [Descomponer sin perder nada](tema-11/)
 
 ## La base de datos en marcha
 

@@ -46,7 +46,7 @@ order.
 
 9. [Dependencies and keys](temario/tema-9/) · [summary](resumen/tema-9/)
 10. [Normal forms](temario/tema-10/) · [summary](resumen/tema-10/)
-11. Decomposing without losing anything
+11. [Decomposing without losing anything](temario/tema-11/) · [summary](resumen/tema-11/)
 
 ### The database at work
 

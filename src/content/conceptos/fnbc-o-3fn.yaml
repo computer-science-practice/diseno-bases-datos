@@ -1,0 +1,6 @@
+nombre: { es: "Elegir entre FNBC y 3FN", en: "Choosing between BCNF and 3NF" }
+tipo: regla
+definicion:
+  es: "Si no hay un reparto en FNBC que conserve las dependencias, lo habitual es quedarse en 3FN: se repite algo, pero todas las reglas se vigilan con claves."
+  en: "If no division into BCNF preserves the dependencies, the usual thing is to stay in 3NF: something is repeated, but all the rules are enforced with keys."
+relacionados: [forma-normal-de-boyce-codd, tercera-forma-normal, conservar-dependencias]

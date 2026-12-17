@@ -1,0 +1,6 @@
+nombre: { es: "Normalizar lo que viene de un diagrama", en: "Normalising what comes from a diagram" }
+tipo: regla
+definicion:
+  es: "Un buen diagrama da casi siempre tablas en FNBC. Normalizar sirve para revisarlo: lo que falla señala un error del diagrama."
+  en: "A good diagram almost always gives tables in BCNF. Normalising is useful for reviewing it: what fails points to a mistake in the diagram."
+relacionados: [forma-normal, averiguar-la-forma-normal]

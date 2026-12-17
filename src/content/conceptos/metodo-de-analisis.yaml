@@ -1,0 +1,7 @@
+nombre: { es: "Método de análisis", en: "Analysis method" }
+tipo: metodo
+definicion:
+  es: "Si X → Y incumple la FNBC, se parte la tabla en X⁺ y en X con el resto. Se repite. Nunca hay pérdida, pero puede perder dependencias."
+  en: "If X → Y breaks BCNF, the table is split into X⁺ and X with the rest. Repeat. There is never any loss, but dependencies may be lost."
+alias: { es: ["descomposición en FNBC"], en: ["BCNF decomposition"] }
+relacionados: [forma-normal-de-boyce-codd, criterio-sin-perdida, metodo-de-sintesis]

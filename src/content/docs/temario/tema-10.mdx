@@ -121,7 +121,7 @@ Casi todas las tablas en 3FN están también en FNBC. Para que no, tiene que hab
 | Nuria | hielo | Marta |
 | Leire | escalada | Jon |
 
-Las claves candidatas son {montanero, tecnica} y {montanero, monitor}. Las tres columnas son primas, así que está en 3FN. Pero en monitor → tecnica, monitor no es superclave: no está en FNBC. Y se nota: que Iker enseña escalada está escrito dos veces.
+Las claves candidatas son \{montanero, tecnica\} y \{montanero, monitor\}. Las tres columnas son primas, así que está en 3FN. Pero en monitor → tecnica, monitor no es superclave: no está en FNBC. Y se nota: que Iker enseña escalada está escrito dos veces.
 
 Se reparte en dos:
 
@@ -210,10 +210,10 @@ Con las dependencias funcionales delante:
 
 | Tabla y dependencias | Claves | Forma normal |
 |---|---|---|
-| R(A, B, C), A, B → C | {A, B} | FNBC |
-| R(A, B, C), A, B → C; C → B | {A, B} y {A, C} | 3FN |
-| R(A, B, C), A → B; B → C | {A} | 2FN |
-| R(A, B, C, D), A, B → C; A → D | {A, B} | 1FN |
+| R(A, B, C), A, B → C | \{A, B\} | FNBC |
+| R(A, B, C), A, B → C; C → B | \{A, B\} y \{A, C\} | 3FN |
+| R(A, B, C), A → B; B → C | \{A\} | 2FN |
+| R(A, B, C, D), A, B → C; A → D | \{A, B\} | 1FN |
 
 Una tabla de dos columnas está siempre en FNBC. Y si hay dependencias multivaluadas, al llegar a FNBC se miran la 4FN y la 5FN.
 

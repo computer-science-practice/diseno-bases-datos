@@ -135,7 +135,7 @@ La clausura de curso:
 | 2 | curso → titulo, monitor | curso, titulo, monitor |
 | 3 | monitor → sede | curso, titulo, monitor, sede |
 
-licencia, curso → fecha no se puede usar, porque falta la licencia. Queda curso⁺ = {curso, titulo, monitor, sede}.
+licencia, curso → fecha no se puede usar, porque falta la licencia. Queda curso⁺ = \{curso, titulo, monitor, sede\}.
 
 Con la clausura se contesta a cualquier pregunta sobre dependencias. **X → Y se deduce si Y está dentro de X⁺.** Así, curso → sede es cierta y curso → fecha no se deduce.
 
@@ -150,7 +150,7 @@ En el tema 2, la clave se elegía pensando en el significado. Con las dependenci
 - X es **superclave** si X⁺ contiene todas las columnas.
 - X es **clave candidata** si es superclave y, al quitar cualquiera de sus columnas, deja de serlo.
 
-Para Inscripcion, {licencia, curso}⁺:
+Para Inscripcion, \{licencia, curso\}⁺:
 
 | Dependencia | Se añade |
 |---|---|
@@ -159,7 +159,7 @@ Para Inscripcion, {licencia, curso}⁺:
 | monitor → sede | sede |
 | licencia, curso → fecha | fecha |
 
-Están todas, así que es superclave. Sola, licencia⁺ = {licencia, nombre}, y curso⁺ ya la hemos visto. Ninguna basta: {licencia, curso} es clave candidata.
+Están todas, así que es superclave. Sola, licencia⁺ = \{licencia, nombre\}, y curso⁺ ya la hemos visto. Ninguna basta: \{licencia, curso\} es clave candidata.
 
 </Explica>
 
@@ -170,7 +170,7 @@ Están todas, así que es superclave. Sola, licencia⁺ = {licencia, nombre}, y 
 > R(A, B, C, D, E), con A → B; B, C → D; D → A
 
 1. **Las columnas que no están a la derecha de ninguna dependencia** van en todas las claves, porque nada las determina. Aquí, C y E.
-2. **Calcula su clausura.** Si ya salen todas, esa es la única clave. {C, E}⁺ = {C, E}. No llega.
+2. **Calcula su clausura.** Si ya salen todas, esa es la única clave. \{C, E\}⁺ = \{C, E\}. No llega.
 3. **Añade una columna** de las que faltan, y prueba:
 
 | Conjunto | Clausura | ¿Clave? |

@@ -26,7 +26,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 9. [Dependencies and keys](tema-9/)
 10. [Normal forms](tema-10/)
-11. Decomposing without losing anything
+11. [Decomposing without losing anything](tema-11/)
 
 ## The database at work
 

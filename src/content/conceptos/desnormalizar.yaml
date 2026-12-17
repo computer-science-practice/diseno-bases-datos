@@ -1,0 +1,9 @@
+nombre: { es: "Desnormalizar", en: "Denormalising" }
+tipo: definicion
+definicion:
+  es: "Repetir datos a propósito para acelerar consultas frecuentes. Se hace después de normalizar y de medir, y con algo que mantenga iguales las copias."
+  en: "Repeating data on purpose to speed up frequent queries. It is done after normalising and measuring, and with something that keeps the copies equal."
+relacionados: [forma-normal, anomalias, disparador]
+errores:
+  - es: "Usarlo como excusa para no haber normalizado."
+    en: "Using it as an excuse for not having normalised."

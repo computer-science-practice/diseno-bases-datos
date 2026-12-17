@@ -1,0 +1,10 @@
+nombre: { es: "Recubrimiento mínimo", en: "Minimal cover" }
+tipo: metodo
+definicion:
+  es: "Una lista de dependencias que dice lo mismo que otra, sin nada de sobra: derechas de una columna, izquierdas completas y ninguna dependencia que salga de las demás."
+  en: "A list of dependencies that says the same as another, with nothing superfluous: single-column right-hand sides, nothing to spare on the left and no dependency that follows from the others."
+ejemplo:
+  es: "De A → B, C; B → C; A, B → D queda A → B; B → C; A → D."
+  en: "From A → B, C; B → C; A, B → D we are left with A → B; B → C; A → D."
+alias: { es: ["cobertura mínima", "recubrimiento canónico"], en: ["canonical cover", "minimal basis"] }
+relacionados: [clausura, dependencia-completa, metodo-de-sintesis]

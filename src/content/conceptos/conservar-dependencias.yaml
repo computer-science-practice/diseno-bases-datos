@@ -1,0 +1,6 @@
+nombre: { es: "Conservar las dependencias", en: "Dependency preservation" }
+tipo: definicion
+definicion:
+  es: "Una descomposición las conserva si las dependencias que quedan dentro de cada tabla bastan para deducir todas las del principio."
+  en: "A decomposition preserves them if the dependencies that remain within each table are enough to deduce all the original ones."
+relacionados: [descomposicion-sin-perdida, fnbc-o-3fn, requisitos-que-se-pierden]

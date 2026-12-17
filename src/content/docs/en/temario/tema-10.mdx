@@ -121,7 +121,7 @@ Almost all the tables in 3NF are also in BCNF. For one not to be, there must be 
 | Nuria | ice | Marta |
 | Leire | climbing | Jon |
 
-The candidate keys are {hiker, technique} and {hiker, instructor}. All three columns are prime, so it is in 3NF. But in instructor → technique, instructor is not a superkey: it is not in BCNF. And it shows: that Iker teaches climbing is written twice.
+The candidate keys are \{hiker, technique\} and \{hiker, instructor\}. All three columns are prime, so it is in 3NF. But in instructor → technique, instructor is not a superkey: it is not in BCNF. And it shows: that Iker teaches climbing is written twice.
 
 It is divided into two:
 
@@ -210,10 +210,10 @@ With the functional dependencies in front of you:
 
 | Table and dependencies | Keys | Normal form |
 |---|---|---|
-| R(A, B, C), A, B → C | {A, B} | BCNF |
-| R(A, B, C), A, B → C; C → B | {A, B} and {A, C} | 3NF |
-| R(A, B, C), A → B; B → C | {A} | 2NF |
-| R(A, B, C, D), A, B → C; A → D | {A, B} | 1NF |
+| R(A, B, C), A, B → C | \{A, B\} | BCNF |
+| R(A, B, C), A, B → C; C → B | \{A, B\} and \{A, C\} | 3NF |
+| R(A, B, C), A → B; B → C | \{A\} | 2NF |
+| R(A, B, C, D), A, B → C; A → D | \{A, B\} | 1NF |
 
 A table with two columns is always in BCNF. And if there are multivalued dependencies, once BCNF is reached, 4NF and 5NF are looked at.
 

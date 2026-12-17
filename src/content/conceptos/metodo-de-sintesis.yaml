@@ -1,0 +1,10 @@
+nombre: { es: "Método de síntesis", en: "Synthesis method" }
+tipo: metodo
+definicion:
+  es: "Con un recubrimiento mínimo, una tabla por cada izquierda, y otra con una clave candidata si ninguna la contiene. Da 3FN, sin pérdida y conservando las dependencias."
+  en: "With a minimal cover, one table for each left-hand side, and another with a candidate key if none contains one. It gives 3NF, lossless and preserving the dependencies."
+alias: { es: ["algoritmo de Bernstein"], en: ["Bernstein's algorithm"] }
+relacionados: [recubrimiento-minimo, tercera-forma-normal, metodo-de-analisis]
+errores:
+  - es: "Olvidar la tabla con la clave."
+    en: "Forgetting the table with the key."

@@ -1,0 +1,206 @@
+---
+title: 'Tema 11. Descomponer sin perder nada'
+description: Cómo repartir una tabla en varias sin perder información ni dependencias, los métodos de análisis y de síntesis, y cuándo conviene no normalizar.
+sidebar:
+  label: '11. Descomponer sin perder nada'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Para normalizar una tabla hay que repartirla. Pero no vale cualquier reparto. Al acabar, hay que poder contestar a dos preguntas:
+
+- ¿Se puede volver a la tabla del principio?
+- ¿Siguen vigiladas las mismas reglas?
+
+## Volver atrás
+
+<Explica concepto="descomposicion-sin-perdida">
+
+**Descomponer** una tabla es cambiarla por otras, cada una con parte de sus columnas. Juntas tienen que tenerlas todas. Una columna puede estar en varias, y en cada tabla nueva se quitan las filas repetidas.
+
+Para volver atrás se unen por las columnas que comparten. En SQL es un `JOIN` por todas las que se llaman igual. Es una descomposición **sin pérdida** si al unirlas salen siempre exactamente las filas del principio.
+
+Veamos una mala. Partimos de este trozo de los cursos:
+
+| curso | titulo | monitor |
+|---|---|---|
+| C01 | Escalada | Iker |
+| C05 | Escalada | Marta |
+
+La repartimos en (curso, titulo) y (titulo, monitor). Comparten titulo. Al unirlas:
+
+| curso | titulo | monitor |
+|---|---|---|
+| C01 | Escalada | Iker |
+| C01 | Escalada | Marta |
+| C05 | Escalada | Iker |
+| C05 | Escalada | Marta |
+
+Hay **más** filas que antes, y aun así se ha perdido información: ya no se sabe quién da cada curso. Las filas que sobran se llaman **tuplas espurias**.
+
+</Explica>
+
+<Explica concepto="criterio-sin-perdida">
+
+No hace falta probar con datos. Al repartir una tabla en **dos**, no hay pérdida si las columnas que comparten son **superclave de al menos una** de las dos.
+
+- (curso, titulo) y (titulo, monitor): comparten titulo. Su clausura es \{titulo\}. No es superclave de ninguna. Hay pérdida.
+- (curso, titulo) y (curso, monitor): comparten curso, que es clave de las dos. No hay pérdida.
+
+La razón es sencilla. Si lo compartido es clave de una, cada fila de la otra encuentra **una sola** pareja, y no puede aparecer ninguna fila de más.
+
+Si se reparte en más de dos, se puede ir de dos en dos: cada paso tiene que cumplirlo.
+
+</Explica>
+
+## Conservar las reglas
+
+<Explica concepto="conservar-dependencias">
+
+Una dependencia se puede vigilar con una clave si todas sus columnas están en la **misma tabla**. Una descomposición **conserva las dependencias** si las que quedan dentro de cada tabla bastan para deducir todas las del principio.
+
+Vamos con Curso(<u>curso</u>, titulo, monitor, sede), donde monitor → sede. Hay dos repartos sin pérdida:
+
+| Reparto | curso → titulo, monitor | monitor → sede |
+|---|---|---|
+| (curso, titulo, monitor) y (monitor, sede) | En la primera | En la segunda |
+| (curso, titulo, monitor) y (curso, sede) | En la primera | **En ninguna** |
+
+En el segundo se podría poner a Iker en Jaca para un curso y en Biescas para otro, y ninguna clave protestaría. Es peor, aunque las dos tablas estén en FNBC.
+
+Comprueba siempre las dos cosas. Son independientes: puede cumplirse una sin la otra.
+
+</Explica>
+
+## Dejar las dependencias en lo justo
+
+Los métodos que vienen parten de una lista de dependencias. Si en ella sobra algo, saldrán tablas de más.
+
+<Explica concepto="recubrimiento-minimo">
+
+Un **recubrimiento mínimo** es una lista de dependencias que dice lo mismo que la original, sin nada de sobra. Se consigue en tres pasos, en este orden:
+
+1. **Separa las derechas**, para que cada una tenga una sola columna.
+2. **Quita lo que sobre a la izquierda.** En A, B → C sobra B si C está en A⁺.
+3. **Quita las dependencias que sobren.** Una sobra si, sin ella, se deduce de las demás.
+
+Con A → B, C; B → C; A, B → D:
+
+| Paso | Queda |
+|---|---|
+| 1 | A → B; A → C; B → C; A, B → D |
+| 2 | En A, B → D sobra B, porque A⁺ = \{A, B, C, D\}. Queda A → D |
+| 3 | A → C sobra: sale de A → B y B → C |
+
+Resultado: A → B; B → C; A → D.
+
+Puede haber más de un recubrimiento mínimo, según el orden en que se mire. Todos valen.
+
+</Explica>
+
+## Dos métodos
+
+<Explica concepto="metodo-de-analisis">
+
+**Análisis**: empezar con una tabla y partirla hasta que todo esté en **FNBC**.
+
+1. Busca una dependencia X → Y no trivial en la que X no sea superclave. Si no hay, has terminado.
+2. Parte la tabla en dos: una con X⁺, y otra con X y todo lo que no está en X⁺.
+3. Repite con cada una.
+
+Con Inscripcion:
+
+| Tabla | Dependencia que falla | Se parte en |
+|---|---|---|
+| (licencia, nombre, curso, titulo, monitor, sede, fecha) | licencia → nombre | (licencia, nombre) y (licencia, curso, titulo, monitor, sede, fecha) |
+| (licencia, curso, titulo, monitor, sede, fecha) | curso → titulo, monitor, sede | (curso, titulo, monitor, sede) y (licencia, curso, fecha) |
+| (curso, titulo, monitor, sede) | monitor → sede | (monitor, sede) y (curso, titulo, monitor) |
+
+Quedan cuatro: (licencia, nombre), (licencia, curso, fecha), (monitor, sede) y (curso, titulo, monitor).
+
+**Nunca hay pérdida**, porque lo compartido es siempre X, que es clave de la primera. Pero **puede perder dependencias**, y el resultado cambia según por dónde se empiece.
+
+Al buscar en una tabla ya partida, cuentan también las dependencias **deducidas**. Si una cadena A → B → C se queda sin B, sigue cumpliéndose A → C.
+
+</Explica>
+
+<Explica concepto="metodo-de-sintesis">
+
+**Síntesis**: olvidar la tabla y construir las nuevas a partir de las dependencias. Llega a la **3FN**.
+
+1. Calcula un recubrimiento mínimo.
+2. Junta las dependencias con la misma izquierda. Haz una tabla con cada grupo: su clave es la izquierda.
+3. Si ninguna tabla contiene una clave candidata de la original, añade una tabla con una de ellas.
+4. Quita las tablas cuyas columnas estén todas en otra.
+
+Con Inscripcion:
+
+| Dependencias | Tabla |
+|---|---|
+| licencia → nombre | (<u>licencia</u>, nombre) |
+| curso → titulo; curso → monitor | (<u>curso</u>, titulo, monitor) |
+| monitor → sede | (<u>monitor</u>, sede) |
+| licencia, curso → fecha | (<u>licencia</u>, <u>curso</u>, fecha) |
+
+La última contiene la clave, así que no se añade nada. Son las mismas cuatro.
+
+**Nunca hay pérdida y siempre conserva las dependencias.** A cambio, solo asegura la 3FN.
+
+El paso 3 se olvida a menudo. Si no se guardara la fecha, la única dependencia de licencia y curso desaparecería, y con ella la tabla que dice quién está inscrito en qué. Sin el paso 3, se perdería.
+
+</Explica>
+
+## Cuando hay que elegir
+
+<Explica concepto="fnbc-o-3fn">
+
+Lo normal es que los dos métodos den lo mismo. La diferencia sale con tablas como la de las clases particulares del tema anterior:
+
+> Clase(montanero, tecnica, monitor), con montanero, tecnica → monitor; monitor → tecnica
+
+- **En 3FN** se queda como está. La clave (montanero, tecnica) impide que alguien tenga dos monitores de una técnica. Se repite qué enseña cada monitor.
+- **En FNBC** son (monitor, tecnica) y (montanero, monitor). Nada se repite. Pero montanero, tecnica → monitor ya no cabe en ninguna.
+
+No hay ningún reparto que consiga las dos cosas. La recomendación habitual es **quedarse en 3FN**: una regla que nadie vigila es peor que una repetición. Si se elige la FNBC, la regla va a la lista de requisitos que se pierden, del tema 8.
+
+</Explica>
+
+Para la 4FN, el análisis es el mismo con dependencias multivaluadas: con X →→ Y, se parte en (X, Y) y (X, el resto).
+
+## Cuándo no normalizar
+
+<Explica concepto="desnormalizar">
+
+Normalizar tiene un coste: lo que estaba en una tabla está en cuatro, y para verlo junto hay que unirlas. **Desnormalizar** es repetir datos a propósito para que una consulta muy frecuente sea más rápida. Por ejemplo, guardar en cada refugio el número de camas, que se puede contar.
+
+Es una decisión razonable si se cumplen tres cosas:
+
+1. Se ha **medido** que la consulta va lenta, y un índice no lo arregla. Los índices son el tema siguiente.
+2. Se consulta mucho más de lo que se cambia.
+3. Está decidido **quién mantiene iguales** las copias: un disparador, por ejemplo.
+
+Primero se normaliza y después, si hace falta, se desnormaliza. Saltarse lo primero no es desnormalizar, es no haber diseñado.
+
+</Explica>
+
+<Explica concepto="normalizar-y-uml">
+
+¿Y si la base viene de un diagrama? Un buen diagrama da casi siempre tablas en FNBC, porque cada entidad habla de una sola cosa. La normalización sirve entonces para **revisar**. Escribe las dependencias de cada tabla y mira si la izquierda es clave. Cuando falla, el error suele estar en el diagrama:
+
+| Falla | En el diagrama |
+|---|---|
+| 1FN | Un atributo con varios valores |
+| 2FN | Un atributo de una entidad puesto en una relación |
+| 3FN | Una entidad escondida como atributos de otra |
+| 4FN | Dos relaciones binarias dibujadas como una ternaria |
+
+</Explica>
+
+## Para practicar
+
+1. Reparte Venta(tique, producto, precioUnidad, cantidad, tienda, ciudad) por análisis y por síntesis. ¿Sale lo mismo?
+2. Calcula un recubrimiento mínimo de A → B; B → C; A → C; A, C → D.
+3. R(A, B, C, D) con A → B; C → D. ¿Cuál es la clave? Aplica la síntesis. ¿Qué tabla sale del paso 3?
+4. ¿Hay pérdida al repartir R(A, B, C, D), con B → C, en (A, B, D) y (B, C)? ¿Y en (A, B) y (B, C, D)?
+5. Una tienda guarda en cada línea de pedido el precio del producto, que ya está en la tabla de productos. ¿Es una repetición que haya que quitar? Piensa qué pasa cuando el precio cambia.
