@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- jerarquia-multiple
+- disjunta-o-solapada
+enunciado:
+  es: En un teatro hay actrices y técnicas. Algunas son las dos cosas, y de ellas no se guarda nada especial.
+    ¿Qué hace falta?
+  en: In a theatre there are actresses and technicians. Some are both, and nothing special is stored about
+    them. What is needed?
+opciones:
+- texto:
+    es: Dos triángulos, uno para cada clase
+    en: Two triangles, one for each class
+  porque:
+    es: 'Se dividen por la misma pregunta: qué hacen.'
+    en: 'They are divided by the same question: what they do.'
+- texto:
+    es: Una tercera específica que herede de las dos
+    en: A third specific entity inheriting from both
+  porque:
+    es: Solo si el caso tuviera datos propios.
+    en: Only if that case had data of its own.
+- texto:
+    es: Que la jerarquía sea solapada, y nada más
+    en: The hierarchy to be overlapping, and nothing else
+  correcta: true
+  porque:
+    es: Ya permite ser las dos cosas.
+    en: It already allows being both.
+- texto:
+    es: Apuntarlas dos veces, con claves distintas
+    en: Registering them twice, with different keys
+  porque:
+    es: La misma persona estaría repetida.
+    en: The same person would be repeated.
+pistas:
+- es: ¿Tiene ese caso algún dato que no tengan las otras?
+  en: Does that case have any data that the others do not?
+explicacion:
+  es: La herencia múltiple solo hace falta si el caso doble tiene algo propio.
+  en: Multiple inheritance is only needed if the double case has something of its own.

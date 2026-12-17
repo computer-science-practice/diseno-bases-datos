@@ -1,0 +1,83 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-hacer-una-jerarquia
+- herencia
+enunciado:
+  es: Según este diagrama, ¿quién puede tener un tutor?
+  en: According to this diagram, who can have a tutor?
+figura:
+  diagrama:
+    entidades:
+      alumna:
+        nombre: Alumna|Student
+        en:
+        - 1
+        - 0
+        atributos:
+        - código {id}|code {id}
+      becaria:
+        nombre: Becaria|Trainee
+        en:
+        - 0
+        - 1
+        atributos:
+        - horas|hours
+      externa:
+        nombre: Externa|External
+        en:
+        - 2
+        - 1
+        atributos:
+        - ciudad|city
+      tutor:
+        nombre: Tutor|Tutor
+        en:
+        - 0
+        - 2
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: tutor
+      a: becaria
+      m:
+      - '1'
+      - 0..*
+    jerarquias:
+    - general: alumna
+      especificas:
+      - becaria
+      - externa
+      restriccion: '{disjunta, incompleta}|{disjoint, incomplete}'
+opciones:
+- texto:
+    es: Todas las alumnas
+    en: All the students
+  porque:
+    es: La relación no está en la general.
+    en: The relationship is not on the general entity.
+- texto:
+    es: Solo las becarias, y alguna puede no tener
+    en: Only the trainees, and some may not have one
+  porque:
+    es: El mínimo es 1.
+    en: The minimum is 1.
+- texto:
+    es: Solo las becarias, y todas tienen uno
+    en: Only the trainees, and they all have one
+  correcta: true
+  porque:
+    es: La relación es suya, con un 1.
+    en: The relationship is theirs, with a 1.
+- texto:
+    es: Las becarias y las externas
+    en: The trainees and the external ones
+  porque:
+    es: Lo de una específica no pasa a las otras.
+    en: What belongs to one specific entity does not pass to the others.
+pistas:
+- es: ¿De qué caja sale la línea?
+  en: Which box does the line come from?
+explicacion:
+  es: Poner la relación en la específica dice más que un `0..1` en la general.
+  en: Putting the relationship on the specific entity says more than a `0..1` on the general one.

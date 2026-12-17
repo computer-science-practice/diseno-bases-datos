@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-xor
+- restriccion-de-subconjunto
+- restriccion-de-orden
+- atributo-de-solo-lectura
+- restriccion-escrita
+enunciado:
+  es: '¿Cómo se añade esta regla al diagrama?
+
+
+    Una cuenta es de una persona o de una empresa, y de una sola de las dos.'
+  en: 'How is this rule added to the diagram?
+
+
+    An account belongs to a person or to a company, and only to one of the two.'
+opciones:
+- texto:
+    es: Con `{ordenada}` en un extremo
+    en: With `{ordered}` at one end
+  porque:
+    es: Sirve cuando el orden es un dato que guardar.
+    en: It is for when the order is data to store.
+- texto:
+    es: Con `{soloLectura}`
+    en: With `{readOnly}`
+  porque:
+    es: Sirve para lo que no cambia una vez escrito.
+    en: It is for what does not change once written.
+- texto:
+    es: Escrita, en una nota o en una lista
+    en: Written, in a note or a list
+  porque:
+    es: Hay una marca para esta regla.
+    en: There is a mark for this rule.
+- texto:
+    es: Con `{subconjunto}` entre dos relaciones
+    en: With `{subset}` between two relationships
+  porque:
+    es: Sirve si cada enlace de una tiene que estar en la otra.
+    en: It is for when each link of one has to be in the other.
+- texto:
+    es: Con `{xor}` entre dos relaciones
+    en: With `{xor}` between two relationships
+  correcta: true
+  porque:
+    es: Cada cuenta tiene una de las dos relaciones.
+    en: Each account has one of the two relationships.
+pistas:
+- es: ¿Habla de dos relaciones, del orden, de algo que no cambia o de otra cosa?
+  en: Is it about two relationships, about the order, about something that does not change or about something
+    else?
+explicacion:
+  es: Cada cuenta tiene una de las dos relaciones.
+  en: Each account has one of the two relationships.

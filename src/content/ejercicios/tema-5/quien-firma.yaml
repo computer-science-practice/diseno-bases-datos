@@ -1,0 +1,84 @@
+tipo: test
+dificultad: alta
+conceptos:
+- herencia
+- completa-o-incompleta
+enunciado:
+  es: ¿Qué se puede guardar con este diagrama?
+  en: What can be stored with this diagram?
+figura:
+  diagrama:
+    entidades:
+      animal:
+        nombre: Animal|Animal
+        en:
+        - 1
+        - 0
+        atributos:
+        - chip {id}|microchip {id}
+      perro:
+        nombre: Perro|Dog
+        en:
+        - 0
+        - 1
+        atributos:
+        - raza|breed
+      ave:
+        nombre: Ave|Bird
+        en:
+        - 2
+        - 1
+        atributos:
+        - envergadura|wingspan
+      duena:
+        nombre: Dueña|Owner
+        en:
+        - 2
+        - 0
+        atributos:
+        - DNI {id}|ID card {id}
+    relaciones:
+    - de: animal
+      a: duena
+      m:
+      - 0..*
+      - 0..1
+    jerarquias:
+    - general: animal
+      especificas:
+      - perro
+      - ave
+      restriccion: '{disjunta, incompleta}|{disjoint, incomplete}'
+opciones:
+- texto:
+    es: Un ave con raza
+    en: A bird with a breed
+  porque:
+    es: La raza es solo de los perros.
+    en: Only dogs have a breed.
+- texto:
+    es: Un perro sin chip
+    en: A dog without a microchip
+  porque:
+    es: Hereda la clave, y nunca falta.
+    en: It inherits the key, which is never missing.
+- texto:
+    es: Una tortuga con dueña
+    en: A tortoise with an owner
+  correcta: true
+  porque:
+    es: Es incompleta, y la relación es de todos los animales.
+    en: It is incomplete, and the relationship belongs to all animals.
+- texto:
+    es: Un perro con dos dueñas
+    en: A dog with two owners
+  porque:
+    es: Como mucho, una.
+    en: At most one.
+pistas:
+- es: Para cada caso, mira qué hereda y qué es propio.
+  en: For each case, look at what is inherited and what is its own.
+explicacion:
+  es: La relación está en Animal, así que la heredan todos, también los que no son ni perro ni ave.
+  en: The relationship is on Animal, so they all inherit it, including those that are neither a dog nor
+    a bird.

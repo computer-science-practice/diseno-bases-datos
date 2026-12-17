@@ -1,0 +1,81 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-xor
+enunciado:
+  es: ¿Qué dice este diagrama de los paquetes?
+  en: What does this diagram say about parcels?
+figura:
+  diagrama:
+    entidades:
+      domicilio:
+        nombre: Domicilio|Home
+        en:
+        - 0
+        - 0
+        atributos:
+        - código {id}|code {id}
+      taquilla:
+        nombre: Taquilla|Locker
+        en:
+        - 0
+        - 1
+        atributos:
+        - número {id}|number {id}
+      paquete:
+        nombre: Paquete|Parcel
+        en:
+        - 1
+        - 0
+        atributos:
+        - localizador {id}|tracking {id}
+    relaciones:
+    - de: domicilio
+      a: paquete
+      m:
+      - '1'
+      - 0..*
+      nombre: recibe ▸|receives ▸
+    - de: taquilla
+      a: paquete
+      m:
+      - '1'
+      - 0..*
+      nombre: recibe ▸|receives ▸
+    vinculos:
+    - entre:
+      - 0
+      - 1
+      texto: '{xor}'
+opciones:
+- texto:
+    es: Que cada uno va a un domicilio, a una taquilla o a ningún sitio
+    en: That each one goes to a home, to a locker or nowhere
+  porque:
+    es: Ninguno no vale.
+    en: None is not allowed.
+- texto:
+    es: Que cada uno va a un domicilio o a una taquilla, y solo a una cosa
+    en: That each one goes to a home or to a locker, and only to one of them
+  correcta: true
+  porque:
+    es: '`{xor}` es exactamente una de las dos.'
+    en: '`{xor}` is exactly one of the two.'
+- texto:
+    es: Que cada uno va a un domicilio y también a una taquilla
+    en: That each one goes to a home and also to a locker
+  porque:
+    es: Eso sería sin la marca.
+    en: That would be without the mark.
+- texto:
+    es: Que cada uno va a un domicilio, a una taquilla o a los dos
+    en: That each one goes to a home, to a locker or to both
+  porque:
+    es: Los dos a la vez, no.
+    en: Not both at once.
+pistas:
+- es: ¿Cuántas de las dos líneas usa cada paquete?
+  en: How many of the two lines does each parcel use?
+explicacion:
+  es: 'Es "o una o la otra": ni las dos ni ninguna.'
+  en: 'It is "either one or the other": neither both nor none.'

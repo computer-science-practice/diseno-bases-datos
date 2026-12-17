@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-xor
+- restriccion-de-subconjunto
+- restriccion-de-orden
+- atributo-de-solo-lectura
+- restriccion-escrita
+enunciado:
+  es: '¿Cómo se añade esta regla al diagrama?
+
+
+    La delegada de una clase tiene que ser alumna de esa clase.'
+  en: 'How is this rule added to the diagram?
+
+
+    The representative of a class has to be a student of that class.'
+opciones:
+- texto:
+    es: Con `{subconjunto}` entre dos relaciones
+    en: With `{subset}` between two relationships
+  correcta: true
+  porque:
+    es: Cada enlace de "es delegada de" tiene que estar en "es alumna de".
+    en: Each link of "represents" has to be in "is a student of".
+- texto:
+    es: Con `{soloLectura}`
+    en: With `{readOnly}`
+  porque:
+    es: Sirve para lo que no cambia una vez escrito.
+    en: It is for what does not change once written.
+- texto:
+    es: Con `{xor}` entre dos relaciones
+    en: With `{xor}` between two relationships
+  porque:
+    es: Sirve para elegir una de dos relaciones.
+    en: It is for choosing one of two relationships.
+- texto:
+    es: Con `{ordenada}` en un extremo
+    en: With `{ordered}` at one end
+  porque:
+    es: Sirve cuando el orden es un dato que guardar.
+    en: It is for when the order is data to store.
+- texto:
+    es: Escrita, en una nota o en una lista
+    en: Written, in a note or a list
+  porque:
+    es: Hay una marca para esta regla.
+    en: There is a mark for this rule.
+pistas:
+- es: ¿Habla de dos relaciones, del orden, de algo que no cambia o de otra cosa?
+  en: Is it about two relationships, about the order, about something that does not change or about something
+    else?
+explicacion:
+  es: Cada enlace de "es delegada de" tiene que estar en "es alumna de".
+  en: Each link of "represents" has to be in "is a student of".

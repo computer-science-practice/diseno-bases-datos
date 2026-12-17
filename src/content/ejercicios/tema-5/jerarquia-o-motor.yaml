@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+- cuando-hacer-una-jerarquia
+enunciado:
+  es: '¿Conviene una jerarquía?
+
+
+    Coches y motores. Cada coche lleva uno.'
+  en: 'Is a hierarchy advisable?
+
+
+    Cars and engines. Each car has one.'
+opciones:
+- texto:
+    es: No, con un atributo basta
+    en: No, an attribute is enough
+  porque:
+    es: Con un atributo no se sabría dónde poner lo que es solo de una clase.
+    en: With an attribute there would be no place for what belongs to just one kind.
+- texto:
+    es: Sí, porque hay algo propio de cada clase
+    en: Yes, because each kind has something of its own
+  porque:
+    es: No se pide nada que sea solo de una clase.
+    en: Nothing is asked for that belongs to just one kind.
+- texto:
+    es: No, porque una cosa no es una clase de la otra
+    en: No, because one thing is not a kind of the other
+  correcta: true
+  porque:
+    es: 'Un motor no es un coche: es una parte de él.'
+    en: 'An engine is not a car: it is a part of one.'
+pistas:
+- es: Prueba la frase "un … es un …", y mira si alguna clase tiene datos o relaciones que las otras no.
+  en: Try the sentence "a … is a …", and see whether some kind has data or relationships the others do
+    not.
+explicacion:
+  es: 'Un motor no es un coche: es una parte de él.'
+  en: 'An engine is not a car: it is a part of one.'

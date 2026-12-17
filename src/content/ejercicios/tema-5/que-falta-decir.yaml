@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- completa-o-incompleta
+- disjunta-o-solapada
+- restriccion-escrita
+enunciado:
+  es: Los contratos de una agencia son indefinidos o de obra, con datos propios. El diagrama tiene el
+    triángulo sin nada escrito entre llaves. ¿Qué duda deja?
+  en: An agency's contracts are permanent or per project, each with their own data. The diagram has the
+    triangle with nothing written in braces. What doubt does it leave?
+opciones:
+- texto:
+    es: Cuál de las tres entidades es la general
+    en: Which of the three entities is the general one
+  porque:
+    es: Lo dice el triángulo.
+    en: The triangle says so.
+- texto:
+    es: Qué atributos hereda cada contrato
+    en: Which attributes each contract inherits
+  porque:
+    es: Los de la general, siempre.
+    en: Those of the general entity, always.
+- texto:
+    es: Cuál es la clave de cada específica
+    en: What the key of each specific entity is
+  porque:
+    es: Es la que heredan.
+    en: It is the one they inherit.
+- texto:
+    es: Si caben los de las dos clases, o los de ninguna
+    en: Whether both kinds at once, or neither, are possible
+  correcta: true
+  porque:
+    es: Sin las dos palabras no se sabe.
+    en: Without the two words you cannot tell.
+pistas:
+- es: ¿Qué contestan las dos palabras que faltan?
+  en: What do the two missing words answer?
+explicacion:
+  es: UML tiene valores por defecto, pero han cambiado con las versiones. Por eso se escribe siempre.
+  en: UML has default values, but they have changed between versions. That is why you always write it.

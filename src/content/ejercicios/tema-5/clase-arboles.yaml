@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disjunta-o-solapada
+- completa-o-incompleta
+enunciado:
+  es: '¿Cómo es esta jerarquía?
+
+
+    Los árboles de un parque, en frutales y protegidos. Un olivo puede ser las dos cosas, y un pino, ninguna.'
+  en: 'What is this hierarchy like?
+
+
+    The trees in a park, divided into fruit trees and protected trees. An olive tree may be both, and
+    a pine, neither.'
+opciones:
+- texto:
+    es: Solapada e incompleta
+    en: Overlapping and incomplete
+  correcta: true
+  porque:
+    es: Hay árboles en los dos grupos y árboles en ninguno.
+    en: There are trees in both groups and trees in neither.
+- texto:
+    es: Disjunta e incompleta
+    en: Disjoint and incomplete
+  porque:
+    es: Sería una clase o ninguna.
+    en: That would be one class or none.
+- texto:
+    es: Solapada y completa
+    en: Overlapping and complete
+  porque:
+    es: Sería una clase o más.
+    en: That would be one class or more.
+- texto:
+    es: Disjunta y completa
+    en: Disjoint and complete
+  porque:
+    es: Sería exactamente una clase para cada caso.
+    en: That would be exactly one class for each case.
+pistas:
+- es: 'Son dos preguntas: ¿puede algo estar en dos grupos?, ¿puede no estar en ninguno?'
+  en: 'There are two questions: can something be in two groups? can it be in none?'
+explicacion:
+  es: Hay árboles en los dos grupos y árboles en ninguno.
+  en: There are trees in both groups and trees in neither.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- restriccion-escrita
+enunciado:
+  es: Un examen es de una asignatura y lo corrige una profesora. Cada profesora da clase de unas asignaturas.
+    Se quiere que solo corrija exámenes de las suyas. ¿Qué hay que hacer?
+  en: An exam is for one subject and is marked by one teacher. Each teacher teaches certain subjects.
+    We want her to mark exams only for her own subjects. What has to be done?
+opciones:
+- texto:
+    es: Escribir la regla en una nota o en una lista
+    en: Write the rule in a note or in a list
+  correcta: true
+  porque:
+    es: El dibujo no lo impide, y no hay una marca para esto.
+    en: The drawing does not prevent it, and there is no mark for this.
+- texto:
+    es: Quitar la relación del examen con la profesora
+    en: Remove the exam's relationship with the teacher
+  porque:
+    es: Varias pueden dar la misma asignatura.
+    en: Several may teach the same subject.
+- texto:
+    es: Poner `{xor}` entre las relaciones del examen
+    en: Put `{xor}` between the exam's relationships
+  porque:
+    es: El examen necesita las dos.
+    en: The exam needs both.
+- texto:
+    es: Quitar la relación del examen con la asignatura
+    en: Remove the exam's relationship with the subject
+  porque:
+    es: Una profesora puede dar varias.
+    en: A teacher may teach several.
+pistas:
+- es: Del examen a la asignatura se llega directamente y pasando por la profesora.
+  en: From the exam you reach the subject directly and through the teacher.
+explicacion:
+  es: Son dos caminos que tienen que coincidir. Es una de las reglas que más se olvidan.
+  en: They are two paths that have to match. It is one of the most commonly forgotten rules.

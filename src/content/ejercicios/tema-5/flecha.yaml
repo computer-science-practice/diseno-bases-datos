@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+enunciado:
+  es: ¿A qué entidad apunta el triángulo de una jerarquía?
+  en: Which entity does the triangle of a hierarchy point to?
+opciones:
+- texto:
+    es: A la general
+    en: To the general one
+  correcta: true
+  porque:
+    es: 'Se lee de abajo arriba: "es un".'
+    en: 'It is read from the bottom up: "is a".'
+- texto:
+    es: A la que se creó primero
+    en: To the one created first
+  porque:
+    es: El dibujo no dice en qué orden se pensó.
+    en: The drawing does not say in which order it was thought of.
+- texto:
+    es: A la específica
+    en: To the specific one
+  porque:
+    es: De ellas salen las líneas.
+    en: The lines start from them.
+- texto:
+    es: A la que tenga más atributos
+    en: To the one with more attributes
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+pistas:
+- es: Lee "un gato es un animal" siguiendo la flecha.
+  en: Read "a cat is an animal" following the arrow.
+explicacion:
+  es: Va de lo específico a lo general.
+  en: It goes from the specific to the general.

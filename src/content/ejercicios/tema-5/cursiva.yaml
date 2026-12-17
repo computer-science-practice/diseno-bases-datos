@@ -1,0 +1,71 @@
+tipo: test
+dificultad: baja
+conceptos:
+- completa-o-incompleta
+enunciado:
+  es: En este diagrama, el nombre Publicación está en cursiva. ¿Qué quiere decir?
+  en: In this diagram, the name Publication is in italics. What does it mean?
+figura:
+  diagrama:
+    entidades:
+      publicacion:
+        nombre: Publicación|Publication
+        en:
+        - 1
+        - 0
+        atributos:
+        - código {id}|code {id}
+        - título|title
+        abstracta: true
+      libro:
+        nombre: Libro|Book
+        en:
+        - 0
+        - 1
+        atributos:
+        - páginas|pages
+      revista:
+        nombre: Revista|Magazine
+        en:
+        - 2
+        - 1
+        atributos:
+        - periodicidad|frequency
+    jerarquias:
+    - general: publicacion
+      especificas:
+      - libro
+      - revista
+      restriccion: '{disjunta, completa}|{disjoint, complete}'
+opciones:
+- texto:
+    es: Que Publicación es opcional y se puede quitar
+    en: That Publication is optional and can be removed
+  porque:
+    es: Tiene lo común a las dos.
+    en: It holds what both have in common.
+- texto:
+    es: Que no hay publicaciones que no sean libro ni revista
+    en: That there are no publications that are neither a book nor a magazine
+  correcta: true
+  porque:
+    es: 'Es abstracta: la jerarquía es completa.'
+    en: 'It is abstract: the hierarchy is complete.'
+- texto:
+    es: Que Publicación no tiene clave propia
+    en: That Publication has no key of its own
+  porque:
+    es: 'Sí la tiene: el código.'
+    en: 'It does: the code.'
+- texto:
+    es: Que una publicación puede ser libro y revista
+    en: That a publication can be a book and a magazine
+  porque:
+    es: Es disjunta.
+    en: It is disjoint.
+pistas:
+- es: Mira también lo que hay escrito entre llaves.
+  en: Look also at what is written in braces.
+explicacion:
+  es: Una entidad abstracta no tiene ocurrencias que sean solo eso.
+  en: An abstract entity has no occurrences that are only that.

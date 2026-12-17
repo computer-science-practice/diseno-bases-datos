@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+- cuando-hacer-una-jerarquia
+enunciado:
+  es: '¿Conviene una jerarquía?
+
+
+    Cursos presenciales y en línea. Los presenciales tienen lugar en un aula, que es otra entidad.'
+  en: 'Is a hierarchy advisable?
+
+
+    Face-to-face and online courses. Face-to-face ones take place in a classroom, which is another entity.'
+opciones:
+- texto:
+    es: No, porque una cosa no es una clase de la otra
+    en: No, because one thing is not a kind of the other
+  porque:
+    es: La frase con "es un" sí suena bien.
+    en: The sentence with "is a" does sound right.
+- texto:
+    es: No, con un atributo basta
+    en: No, an attribute is enough
+  porque:
+    es: Con un atributo no se sabría dónde poner lo que es solo de una clase.
+    en: With an attribute there would be no place for what belongs to just one kind.
+- texto:
+    es: Sí, porque hay algo propio de cada clase
+    en: Yes, because each kind has something of its own
+  correcta: true
+  porque:
+    es: La relación con Aula es solo de los presenciales.
+    en: Only face-to-face courses have the relationship with Classroom.
+pistas:
+- es: Prueba la frase "un … es un …", y mira si alguna clase tiene datos o relaciones que las otras no.
+  en: Try the sentence "a … is a …", and see whether some kind has data or relationships the others do
+    not.
+explicacion:
+  es: La relación con Aula es solo de los presenciales.
+  en: Only face-to-face courses have the relationship with Classroom.

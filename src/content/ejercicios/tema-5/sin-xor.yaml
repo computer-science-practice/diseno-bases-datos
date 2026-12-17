@@ -1,0 +1,76 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-xor
+enunciado:
+  es: Alguien ha olvidado una marca en este diagrama. Tal como está, ¿qué dice de los paquetes?
+  en: Someone has forgotten a mark in this diagram. As it stands, what does it say about parcels?
+figura:
+  diagrama:
+    entidades:
+      domicilio:
+        nombre: Domicilio|Home
+        en:
+        - 0
+        - 0
+        atributos:
+        - código {id}|code {id}
+      taquilla:
+        nombre: Taquilla|Locker
+        en:
+        - 0
+        - 1
+        atributos:
+        - número {id}|number {id}
+      paquete:
+        nombre: Paquete|Parcel
+        en:
+        - 1
+        - 0
+        atributos:
+        - localizador {id}|tracking {id}
+    relaciones:
+    - de: domicilio
+      a: paquete
+      m:
+      - '1'
+      - 0..*
+      nombre: recibe ▸|receives ▸
+    - de: taquilla
+      a: paquete
+      m:
+      - '1'
+      - 0..*
+      nombre: recibe ▸|receives ▸
+opciones:
+- texto:
+    es: Que cada uno va a un domicilio o a una taquilla
+    en: That each one goes to a home or to a locker
+  porque:
+    es: Eso es lo que se quería decir, y falta la marca.
+    en: That is what was meant, and the mark is missing.
+- texto:
+    es: 'Nada: sin la marca, el diagrama no vale'
+    en: 'Nothing: without the mark the diagram is not valid'
+  porque:
+    es: Se puede leer, pero dice otra cosa.
+    en: It can be read, but it says something else.
+- texto:
+    es: Que cada uno va a un domicilio y también a una taquilla
+    en: That each one goes to a home and also to a locker
+  correcta: true
+  porque:
+    es: Los dos `1` se cumplen a la vez.
+    en: Both `1`s hold at the same time.
+- texto:
+    es: Que los dos sitios son opcionales
+    en: That both places are optional
+  porque:
+    es: Serían `0..1`.
+    en: They would be `0..1`.
+pistas:
+- es: Lee cada multiplicidad por separado, como siempre.
+  en: Read each multiplicity separately, as always.
+explicacion:
+  es: Cada relación se lee por su cuenta. Para elegir una hace falta `{xor}`.
+  en: Each relationship is read on its own. To choose one, `{xor}` is needed.

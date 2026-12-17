@@ -1,0 +1,75 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-de-subconjunto
+enunciado:
+  es: ¿Qué prohíbe la marca de este diagrama?
+  en: What does the mark in this diagram forbid?
+figura:
+  diagrama:
+    entidades:
+      jugadora:
+        nombre: Jugadora|Player
+        en:
+        - 0
+        - 0
+        atributos:
+        - ficha {id}|licence {id}
+      equipo:
+        nombre: Equipo|Team
+        en:
+        - 1
+        - 0
+        atributos:
+        - nombre {id}|name {id}
+    relaciones:
+    - de: jugadora
+      a: equipo
+      m:
+      - 1..*
+      - '1'
+      nombre: juega en ▸|plays for ▸
+    - de: jugadora
+      a: equipo
+      m:
+      - '1'
+      - 0..1
+      nombre: capitanea ▸|captains ▸
+    vinculos:
+    - entre:
+      - 1
+      - 0
+      texto: '{subconjunto}|{subset}'
+      flecha: true
+opciones:
+- texto:
+    es: Que un equipo no tenga capitana
+    en: A team having no captain
+  porque:
+    es: Eso lo prohíbe el 1, no la marca.
+    en: That is forbidden by the 1, not by the mark.
+- texto:
+    es: Que una jugadora no sea capitana
+    en: A player not being captain
+  porque:
+    es: La mayoría no lo son, y está permitido.
+    en: Most of them are not, and it is allowed.
+- texto:
+    es: Que dos jugadoras sean del mismo equipo
+    en: Two players being in the same team
+  porque:
+    es: Es lo normal.
+    en: That is the usual thing.
+- texto:
+    es: Que la capitana de un equipo juegue en otro
+    en: A team's captain playing for another team
+  correcta: true
+  porque:
+    es: Quien capitanea tiene que jugar en ese equipo.
+    en: Whoever captains has to play for that team.
+pistas:
+- es: La flecha va de la relación pequeña a la grande.
+  en: The arrow goes from the small relationship to the large one.
+explicacion:
+  es: Cada enlace de "capitanea" tiene que estar también en "juega en".
+  en: Each link of "captains" also has to be in "plays for".

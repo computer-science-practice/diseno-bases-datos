@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- jerarquia-multiple
+enunciado:
+  es: Los empleados se dividen en fijos y temporales y, por otro lado, en presenciales y a distancia.
+    ¿Cómo se dibuja?
+  en: Employees are divided into permanent and temporary and, separately, into on-site and remote. How
+    is it drawn?
+opciones:
+- texto:
+    es: Con herencia múltiple
+    en: With multiple inheritance
+  porque:
+    es: Eso es una específica con dos generales.
+    en: That is one specific entity with two general ones.
+- texto:
+    es: Con Presencial debajo de Fijo
+    en: With On-site below Permanent
+  porque:
+    es: También hay temporales presenciales.
+    en: There are also on-site temporary ones.
+- texto:
+    es: Con un triángulo y cuatro específicas disjuntas
+    en: With one triangle and four disjoint specific entities
+  porque:
+    es: Un empleado no podría ser fijo y a distancia.
+    en: An employee could not be permanent and remote.
+- texto:
+    es: Con dos triángulos distintos en Empleado
+    en: With two different triangles on Employee
+  correcta: true
+  porque:
+    es: Son dos clasificaciones, y cada empleado tiene un sitio en cada una.
+    en: They are two classifications, and each employee has a place in each.
+pistas:
+- es: ¿Con cuántas preguntas distintas se divide a la gente?
+  en: By how many different questions are people divided?
+explicacion:
+  es: Cada pregunta es un triángulo, con su propio "disjunta" y "completa".
+  en: Each question is a triangle, with its own "disjoint" and "complete".

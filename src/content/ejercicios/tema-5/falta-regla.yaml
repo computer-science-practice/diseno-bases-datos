@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-escrita
+enunciado:
+  es: Persona tiene la relación reflexiva "es jefa de". ¿Qué regla hay que escribir aparte?
+  en: Person has the reflexive relationship "is the boss of". Which rule has to be written separately?
+opciones:
+- texto:
+    es: Que nadie es su propia jefa
+    en: That nobody is their own boss
+  correcta: true
+  porque:
+    es: El dibujo no lo impide.
+    en: The drawing does not prevent it.
+- texto:
+    es: Que cada una tiene como mucho una jefa
+    en: That each one has at most one boss
+  porque:
+    es: Eso lo dice la multiplicidad.
+    en: The multiplicity says that.
+- texto:
+    es: Que las dos son personas
+    en: That both are people
+  porque:
+    es: 'Ya se ve: la línea sale de Persona y vuelve a ella.'
+    en: 'You can already see it: the line leaves Person and comes back.'
+- texto:
+    es: Que una jefa puede llevar a varias
+    en: That a boss can manage several
+  porque:
+    es: También es la multiplicidad.
+    en: That is the multiplicity too.
+pistas:
+- es: ¿Qué enlace absurdo dejaría dibujar el diagrama?
+  en: What absurd link would the diagram allow?
+explicacion:
+  es: En las reflexivas, casi siempre hay que decir que nadie se une consigo mismo.
+  en: In reflexive ones, you almost always have to say that nobody is joined to themselves.

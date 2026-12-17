@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: ¿Verdadero o falso? En una jerarquía, la entidad general tiene también los atributos de las específicas.
+  en: True or false? In a hierarchy, the general entity also has the attributes of the specific ones.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: Todo gato es un animal. ¿Todo animal es un gato?
+  en: Every cat is an animal. Is every animal a cat?
+explicacion:
+  es: Se hereda hacia abajo, no hacia arriba.
+  en: Inheritance goes down, not up.

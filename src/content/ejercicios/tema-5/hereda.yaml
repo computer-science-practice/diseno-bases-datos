@@ -1,0 +1,71 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: ¿Qué datos se guardan de cada libro, según este diagrama?
+  en: What data is stored about each book, according to this diagram?
+figura:
+  diagrama:
+    entidades:
+      publicacion:
+        nombre: Publicación|Publication
+        en:
+        - 1
+        - 0
+        atributos:
+        - código {id}|code {id}
+        - título|title
+        abstracta: true
+      libro:
+        nombre: Libro|Book
+        en:
+        - 0
+        - 1
+        atributos:
+        - páginas|pages
+      revista:
+        nombre: Revista|Magazine
+        en:
+        - 2
+        - 1
+        atributos:
+        - periodicidad|frequency
+    jerarquias:
+    - general: publicacion
+      especificas:
+      - libro
+      - revista
+      restriccion: '{disjunta, completa}|{disjoint, complete}'
+opciones:
+- texto:
+    es: Código, título y páginas
+    en: Code, title and pages
+  correcta: true
+  porque:
+    es: Los suyos y los que hereda.
+    en: Its own and those it inherits.
+- texto:
+    es: Código y páginas
+    en: Code and pages
+  porque:
+    es: Hereda todos los atributos, no solo la clave.
+    en: It inherits all the attributes, not only the key.
+- texto:
+    es: Código, título, páginas y periodicidad
+    en: Code, title, pages and frequency
+  porque:
+    es: La periodicidad es solo de las revistas.
+    en: The frequency belongs only to magazines.
+- texto:
+    es: Solo las páginas
+    en: Only the pages
+  porque:
+    es: También hereda lo de Publicación.
+    en: It also inherits what Publication has.
+pistas:
+- es: Sigue la flecha hacia arriba.
+  en: Follow the arrow upwards.
+explicacion:
+  es: Una específica tiene todo lo de la general y, además, lo suyo.
+  en: A specific entity has everything the general one has and its own things as well.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+- cuando-hacer-una-jerarquia
+enunciado:
+  es: '¿Conviene una jerarquía?
+
+
+    Coches de gasolina y eléctricos. De los eléctricos se guarda la capacidad de la batería.'
+  en: 'Is a hierarchy advisable?
+
+
+    Petrol and electric cars. For the electric ones, the battery capacity is stored.'
+opciones:
+- texto:
+    es: Sí, porque hay algo propio de cada clase
+    en: Yes, because each kind has something of its own
+  correcta: true
+  porque:
+    es: La capacidad solo la tienen los eléctricos.
+    en: Only electric cars have a capacity.
+- texto:
+    es: No, con un atributo basta
+    en: No, an attribute is enough
+  porque:
+    es: Con un atributo no se sabría dónde poner lo que es solo de una clase.
+    en: With an attribute there would be no place for what belongs to just one kind.
+- texto:
+    es: No, porque una cosa no es una clase de la otra
+    en: No, because one thing is not a kind of the other
+  porque:
+    es: La frase con "es un" sí suena bien.
+    en: The sentence with "is a" does sound right.
+pistas:
+- es: Prueba la frase "un … es un …", y mira si alguna clase tiene datos o relaciones que las otras no.
+  en: Try the sentence "a … is a …", and see whether some kind has data or relationships the others do
+    not.
+explicacion:
+  es: La capacidad solo la tienen los eléctricos.
+  en: Only electric cars have a capacity.

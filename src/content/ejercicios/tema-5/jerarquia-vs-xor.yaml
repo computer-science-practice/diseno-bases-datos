@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- restriccion-xor
+- jerarquia
+enunciado:
+  es: Una multa se pone a un coche o a una bici, y a una sola de las dos cosas. Coche y Bici no tienen
+    nada más en común. ¿Qué dos diseños lo cuentan bien?
+  en: A fine is given to a car or to a bike, and to only one of them. Car and Bike have nothing else in
+    common. Which two designs tell it correctly?
+opciones:
+- texto:
+    es: Multa unida con `1` a Vehículo, con Coche y Bici como específicas, disjunta y completa
+    en: Fine joined with `1` to Vehicle, with Car and Bike as specific entities, disjoint and complete
+  correcta: true
+  porque:
+    es: Cada multa es de un vehículo, y cada vehículo es una de las dos cosas.
+    en: Each fine belongs to one vehicle, and each vehicle is one of the two.
+- texto:
+    es: Multa unida con `0..1` a Coche y con `0..1` a Bici
+    en: Fine joined with `0..1` to Car and with `0..1` to Bike
+  porque:
+    es: Una multa podría no ser de nada, o de las dos cosas.
+    en: A fine could belong to nothing, or to both.
+- texto:
+    es: Multa unida con `1` a Vehículo, con Coche y Bici como específicas, solapada e incompleta
+    en: Fine joined with `1` to Vehicle, with Car and Bike as specific entities, overlapping and incomplete
+  porque:
+    es: Habría vehículos que son las dos cosas, o ninguna.
+    en: There would be vehicles that are both, or neither.
+- texto:
+    es: Multa unida con `1` a Coche y con `1` a Bici, con `{xor}`
+    en: Fine joined with `1` to Car and with `1` to Bike, with `{xor}`
+  correcta: true
+  porque:
+    es: Exactamente una de las dos relaciones.
+    en: Exactly one of the two relationships.
+pistas:
+- es: Prueba en cada uno una multa sin nada y otra con las dos cosas.
+  en: Try, in each one, a fine with nothing and another with both.
+explicacion:
+  es: Hay más de un diagrama correcto. Los dos rechazan los mismos casos imposibles.
+  en: There is more than one correct diagram. Both reject the same impossible cases.

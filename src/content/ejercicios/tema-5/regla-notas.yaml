@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-xor
+- restriccion-de-subconjunto
+- restriccion-de-orden
+- atributo-de-solo-lectura
+- restriccion-escrita
+enunciado:
+  es: '¿Cómo se añade esta regla al diagrama?
+
+
+    La nota de un examen está entre 0 y 10.'
+  en: 'How is this rule added to the diagram?
+
+
+    The mark of an exam is between 0 and 10.'
+opciones:
+- texto:
+    es: Con `{subconjunto}` entre dos relaciones
+    en: With `{subset}` between two relationships
+  porque:
+    es: Sirve si cada enlace de una tiene que estar en la otra.
+    en: It is for when each link of one has to be in the other.
+- texto:
+    es: Con `{xor}` entre dos relaciones
+    en: With `{xor}` between two relationships
+  porque:
+    es: Sirve para elegir una de dos relaciones.
+    en: It is for choosing one of two relationships.
+- texto:
+    es: Con `{ordenada}` en un extremo
+    en: With `{ordered}` at one end
+  porque:
+    es: Sirve cuando el orden es un dato que guardar.
+    en: It is for when the order is data to store.
+- texto:
+    es: Escrita, en una nota o en una lista
+    en: Written, in a note or a list
+  correcta: true
+  porque:
+    es: 'No tiene marca: se escribe.'
+    en: 'It has no mark: it is written.'
+- texto:
+    es: Con `{soloLectura}`
+    en: With `{readOnly}`
+  porque:
+    es: Sirve para lo que no cambia una vez escrito.
+    en: It is for what does not change once written.
+pistas:
+- es: ¿Habla de dos relaciones, del orden, de algo que no cambia o de otra cosa?
+  en: Is it about two relationships, about the order, about something that does not change or about something
+    else?
+explicacion:
+  es: 'No tiene marca: se escribe.'
+  en: 'It has no mark: it is written.'

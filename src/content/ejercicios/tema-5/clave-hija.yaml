@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- herencia
+enunciado:
+  es: Vehículo tiene la clave `matricula`. Camión es una específica de Vehículo, con `toneladas`. ¿Cuál
+    es la clave de Camión?
+  en: Vehicle has the key `registration`. Truck is a specific entity of Vehicle, with `tonnes`. What is
+    the key of Truck?
+opciones:
+- texto:
+    es: La matrícula y las toneladas
+    en: The registration and the tonnes
+  porque:
+    es: Sobran las toneladas.
+    en: The tonnes are unnecessary.
+- texto:
+    es: Las toneladas
+    en: The tonnes
+  porque:
+    es: Dos camiones pueden cargar lo mismo.
+    en: Two trucks can carry the same.
+- texto:
+    es: La matrícula, que hereda
+    en: The registration, which it inherits
+  correcta: true
+  porque:
+    es: Un camión es un vehículo.
+    en: A truck is a vehicle.
+- texto:
+    es: No tiene, y hay que inventarla
+    en: It has none, and one has to be invented
+  porque:
+    es: La hereda.
+    en: It inherits one.
+pistas:
+- es: ¿Qué recibe una específica de la general?
+  en: What does a specific entity receive from the general one?
+explicacion:
+  es: Las específicas no llevan su propio `{id}`, porque heredan el de la general.
+  en: Specific entities do not have their own `{id}`, because they inherit the general one's.

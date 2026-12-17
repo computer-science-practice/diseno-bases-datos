@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disjunta-o-solapada
+- completa-o-incompleta
+enunciado:
+  es: '¿Cómo es esta jerarquía?
+
+
+    Los pagos de una tienda. Algunos son con tarjeta y otros a plazos, nunca las dos cosas. Los que son
+    en efectivo no tienen nada especial.'
+  en: 'What is this hierarchy like?
+
+
+    The payments in a shop. Some are by card and others in instalments, never both. Cash payments have
+    nothing special.'
+opciones:
+- texto:
+    es: Disjunta e incompleta
+    en: Disjoint and incomplete
+  correcta: true
+  porque:
+    es: Ningún pago está en los dos grupos, y los de efectivo no están en ninguno.
+    en: No payment is in both groups, and cash ones are in neither.
+- texto:
+    es: Solapada y completa
+    en: Overlapping and complete
+  porque:
+    es: Sería una clase o más.
+    en: That would be one class or more.
+- texto:
+    es: Solapada e incompleta
+    en: Overlapping and incomplete
+  porque:
+    es: Serían las clases que sean, también ninguna.
+    en: That would be any number of classes, including none.
+- texto:
+    es: Disjunta y completa
+    en: Disjoint and complete
+  porque:
+    es: Sería exactamente una clase para cada caso.
+    en: That would be exactly one class for each case.
+pistas:
+- es: 'Son dos preguntas: ¿puede algo estar en dos grupos?, ¿puede no estar en ninguno?'
+  en: 'There are two questions: can something be in two groups? can it be in none?'
+explicacion:
+  es: Ningún pago está en los dos grupos, y los de efectivo no están en ninguno.
+  en: No payment is in both groups, and cash ones are in neither.

@@ -1,0 +1,48 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disjunta-o-solapada
+- completa-o-incompleta
+enunciado:
+  es: '¿Cómo es esta jerarquía?
+
+
+    Los miembros de una banda de jazz, en cantantes e instrumentistas. Hay quien canta y toca, y todos
+    hacen algo.'
+  en: 'What is this hierarchy like?
+
+
+    The members of a jazz band, divided into singers and instrumentalists. Some sing and play, and everyone
+    does something.'
+opciones:
+- texto:
+    es: Solapada y completa
+    en: Overlapping and complete
+  correcta: true
+  porque:
+    es: Se puede ser las dos cosas, y nadie se queda fuera.
+    en: You can be both, and nobody is left out.
+- texto:
+    es: Disjunta y completa
+    en: Disjoint and complete
+  porque:
+    es: Sería exactamente una clase para cada caso.
+    en: That would be exactly one class for each case.
+- texto:
+    es: Disjunta e incompleta
+    en: Disjoint and incomplete
+  porque:
+    es: Sería una clase o ninguna.
+    en: That would be one class or none.
+- texto:
+    es: Solapada e incompleta
+    en: Overlapping and incomplete
+  porque:
+    es: Serían las clases que sean, también ninguna.
+    en: That would be any number of classes, including none.
+pistas:
+- es: 'Son dos preguntas: ¿puede algo estar en dos grupos?, ¿puede no estar en ninguno?'
+  en: 'There are two questions: can something be in two groups? can it be in none?'
+explicacion:
+  es: Se puede ser las dos cosas, y nadie se queda fuera.
+  en: You can be both, and nobody is left out.

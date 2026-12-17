@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- disjunta-o-solapada
+- completa-o-incompleta
+enunciado:
+  es: Según este diagrama, ¿en cuántas específicas puede estar una persona?
+  en: According to this diagram, how many specific entities can a person be in?
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+        en:
+        - 1
+        - 0
+        atributos:
+        - DNI {id}|ID card {id}
+      socia:
+        nombre: Socia|Member
+        en:
+        - 0
+        - 1
+        atributos:
+        - cuota|fee
+      monitora:
+        nombre: Monitora|Instructor
+        en:
+        - 2
+        - 1
+        atributos:
+        - título|certificate
+    jerarquias:
+    - general: persona
+      especificas:
+      - socia
+      - monitora
+      restriccion: '{solapada, incompleta}|{overlapping, incomplete}'
+opciones:
+- texto:
+    es: Siempre en una y solo una
+    en: Always in one and only one
+  porque:
+    es: Sería disjunta y completa.
+    en: It would be disjoint and complete.
+- texto:
+    es: En una o en las dos
+    en: In one or in both
+  porque:
+    es: Sería completa.
+    en: It would be complete.
+- texto:
+    es: En ninguna o en una
+    en: In none or in one
+  porque:
+    es: Sería disjunta.
+    en: It would be disjoint.
+- texto:
+    es: En ninguna, en una o en las dos
+    en: In none, in one or in both
+  correcta: true
+  porque:
+    es: Solapada permite las dos; incompleta, ninguna.
+    en: Overlapping allows both; incomplete, none.
+pistas:
+- es: Contesta por separado a "¿dos a la vez?" y a "¿ninguna?".
+  en: Answer "two at once?" and "none?" separately.
+explicacion:
+  es: Cada palabra contesta a una de las dos preguntas.
+  en: Each word answers one of the two questions.

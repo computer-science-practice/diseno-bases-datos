@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disjunta-o-solapada
+- completa-o-incompleta
+enunciado:
+  es: '¿Cómo es esta jerarquía?
+
+
+    Las bebidas de una carta, en calientes y frías. Todas son de una de las dos clases, y solo de una.'
+  en: 'What is this hierarchy like?
+
+
+    The drinks on a menu, divided into hot and cold. They are all of one of the two kinds, and only one.'
+opciones:
+- texto:
+    es: Disjunta y completa
+    en: Disjoint and complete
+  correcta: true
+  porque:
+    es: Exactamente una clase para cada bebida.
+    en: Exactly one class for each drink.
+- texto:
+    es: Disjunta e incompleta
+    en: Disjoint and incomplete
+  porque:
+    es: Sería una clase o ninguna.
+    en: That would be one class or none.
+- texto:
+    es: Solapada y completa
+    en: Overlapping and complete
+  porque:
+    es: Sería una clase o más.
+    en: That would be one class or more.
+- texto:
+    es: Solapada e incompleta
+    en: Overlapping and incomplete
+  porque:
+    es: Serían las clases que sean, también ninguna.
+    en: That would be any number of classes, including none.
+pistas:
+- es: 'Son dos preguntas: ¿puede algo estar en dos grupos?, ¿puede no estar en ninguno?'
+  en: 'There are two questions: can something be in two groups? can it be in none?'
+explicacion:
+  es: Exactamente una clase para cada bebida.
+  en: Exactly one class for each drink.

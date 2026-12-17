@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+- cuando-hacer-una-jerarquia
+enunciado:
+  es: '¿Conviene una jerarquía?
+
+
+    Camisetas de manga corta y de manga larga. De todas se guarda lo mismo.'
+  en: 'Is a hierarchy advisable?
+
+
+    Short-sleeved and long-sleeved T-shirts. The same is stored about all of them.'
+opciones:
+- texto:
+    es: No, con un atributo basta
+    en: No, an attribute is enough
+  correcta: true
+  porque:
+    es: 'Solo cambia una palabra: un atributo con dos valores.'
+    en: 'Only one word changes: an attribute with two values.'
+- texto:
+    es: No, porque una cosa no es una clase de la otra
+    en: No, because one thing is not a kind of the other
+  porque:
+    es: La frase con "es un" sí suena bien.
+    en: The sentence with "is a" does sound right.
+- texto:
+    es: Sí, porque hay algo propio de cada clase
+    en: Yes, because each kind has something of its own
+  porque:
+    es: No se pide nada que sea solo de una clase.
+    en: Nothing is asked for that belongs to just one kind.
+pistas:
+- es: Prueba la frase "un … es un …", y mira si alguna clase tiene datos o relaciones que las otras no.
+  en: Try the sentence "a … is a …", and see whether some kind has data or relationships the others do
+    not.
+explicacion:
+  es: 'Solo cambia una palabra: un atributo con dos valores.'
+  en: 'Only one word changes: an attribute with two values.'

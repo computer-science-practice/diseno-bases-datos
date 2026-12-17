@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jerarquia
+- cuando-hacer-una-jerarquia
+enunciado:
+  es: '¿Conviene una jerarquía?
+
+
+    Bolígrafos azules, negros y rojos, con el mismo precio y la misma marca.'
+  en: 'Is a hierarchy advisable?
+
+
+    Blue, black and red pens, with the same price and the same brand.'
+opciones:
+- texto:
+    es: No, con un atributo basta
+    en: No, an attribute is enough
+  correcta: true
+  porque:
+    es: El color es un dato más, y no trae nada propio.
+    en: The colour is one more piece of data, and brings nothing of its own.
+- texto:
+    es: No, porque una cosa no es una clase de la otra
+    en: No, because one thing is not a kind of the other
+  porque:
+    es: La frase con "es un" sí suena bien.
+    en: The sentence with "is a" does sound right.
+- texto:
+    es: Sí, porque hay algo propio de cada clase
+    en: Yes, because each kind has something of its own
+  porque:
+    es: No se pide nada que sea solo de una clase.
+    en: Nothing is asked for that belongs to just one kind.
+pistas:
+- es: Prueba la frase "un … es un …", y mira si alguna clase tiene datos o relaciones que las otras no.
+  en: Try the sentence "a … is a …", and see whether some kind has data or relationships the others do
+    not.
+explicacion:
+  es: El color es un dato más, y no trae nada propio.
+  en: The colour is one more piece of data, and brings nothing of its own.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- restriccion-escrita
+enunciado:
+  es: ¿Qué regla está bien escrita?
+  en: Which rule is well written?
+opciones:
+- texto:
+    es: '"Hay que controlar bien la entrada y la salida"'
+    en: '"Arrival and departure must be properly controlled"'
+  porque:
+    es: No dice qué se rechaza.
+    en: It does not say what is rejected.
+- texto:
+    es: '"La hora de salida es posterior a la de entrada"'
+    en: '"The departure time is later than the arrival time"'
+  correcta: true
+  porque:
+    es: Solo se puede entender de una forma.
+    en: It can only be understood in one way.
+- texto:
+    es: '"La salida y la entrada van en orden"'
+    en: '"Departure and arrival go in order"'
+  porque:
+    es: ¿En cuál?
+    en: Which order?
+- texto:
+    es: '"Las horas tienen que ser correctas"'
+    en: '"The times have to be correct"'
+  porque:
+    es: ¿Qué es correcto?
+    en: What is correct?
+pistas:
+- es: ¿Cuál podrían comprobar dos personas y llegar siempre a lo mismo?
+  en: Which one could two people check and always reach the same result?
+explicacion:
+  es: Una regla escrita tiene que decir qué se acepta y qué no, sin dejar dudas.
+  en: A written rule has to say what is accepted and what is not, leaving no doubt.
