@@ -1,0 +1,19 @@
+---
+// Un diagrama de clases de UML, de src/content/diagramas/<nombre>.yaml. Si es más ancho que la
+// página, se desplaza de lado.
+import { getEntry } from 'astro:content';
+import { drawDiagram } from '../uml/dibujar.js';
+import '../styles/figuras.css';
+
+interface Props {
+	nombre: string;
+}
+
+const { nombre } = Astro.props;
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
+const entry = await getEntry('diagramas', nombre);
+if (!entry) throw new Error(`No existe el diagrama "${nombre}".`);
+const { svg } = drawDiagram(entry.data, lang);
+---
+
+<figure class="figura not-content" tabindex="0" role="group" aria-label={lang === 'en' ? 'Diagram' : 'Diagrama'} set:html={svg} />
