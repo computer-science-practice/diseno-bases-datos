@@ -13,7 +13,7 @@ A condensed version of each topic, for revision.
 1. [How a database is designed](tema-1/)
 2. [Entities, attributes and keys](tema-2/)
 3. [Relationships](tema-3/)
-4. Associative and weak entities
+4. [Associative and weak entities](tema-4/)
 5. Hierarchies and constraints
 
 ## From the diagram to the tables

@@ -1,0 +1,9 @@
+nombre: { es: "Atributo de una relación", en: "Attribute of a relationship" }
+tipo: definicion
+definicion:
+  es: "Un dato que no es de ninguna de las entidades por separado, sino de cada enlace entre ellas: hay un valor para cada pareja."
+  en: "A piece of data that belongs to neither entity separately, but to each link between them: there is one value for each pair."
+ejemplo:
+  es: "La puntuación que un montañero da a un refugio."
+  en: "The score a hiker gives a hut."
+relacionados: [entidad-asociativa, donde-poner-el-atributo, relacion]

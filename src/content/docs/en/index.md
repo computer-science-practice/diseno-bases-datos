@@ -33,7 +33,7 @@ order.
 1. [How a database is designed](temario/tema-1/) · [summary](resumen/tema-1/)
 2. [Entities, attributes and keys](temario/tema-2/) · [summary](resumen/tema-2/)
 3. [Relationships](temario/tema-3/) · [summary](resumen/tema-3/)
-4. Associative and weak entities
+4. [Associative and weak entities](temario/tema-4/) · [summary](resumen/tema-4/)
 5. Hierarchies and constraints
 
 ### From the diagram to the tables

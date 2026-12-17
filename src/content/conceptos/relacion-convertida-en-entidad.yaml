@@ -1,0 +1,9 @@
+nombre: { es: "Convertir una relación en entidad", en: "Turning a relationship into an entity" }
+tipo: metodo
+definicion:
+  es: "Cuando la misma pareja puede repetirse, la relación pasa a ser una entidad con clave propia y una relación de uno a varios con cada entidad que unía."
+  en: "When the same pair can repeat, the relationship becomes an entity with its own key and a one-to-many relationship with each entity it joined."
+ejemplo:
+  es: "Reserva, con su número, unida a Montañero y a Refugio."
+  en: "Booking, with its number, joined to Hiker and to Hut."
+relacionados: [una-vez-por-pareja, entidad-asociativa, guardar-la-historia]

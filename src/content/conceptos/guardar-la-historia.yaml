@@ -1,0 +1,10 @@
+nombre: { es: "Guardar la historia", en: "Storing history" }
+tipo: metodo
+definicion:
+  es: "Para saber cómo fue cambiando algo, se crea una entidad con las fechas de inicio y de fin. Los máximos se piensan para todo el tiempo, no para hoy."
+  en: "To know how something has changed, an entity with start and end dates is created. The maximums are thought of for all time, not for today."
+ejemplo:
+  es: "Los destinos de cada guarda, con la fecha de fin vacía en el actual."
+  en: "The postings of each warden, with the end date empty in the current one."
+alias: { es: ["datos históricos", "intervalo de tiempo"], en: ["historical data", "time interval"] }
+relacionados: [relacion-convertida-en-entidad, atributo-opcional]

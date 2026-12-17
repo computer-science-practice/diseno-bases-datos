@@ -1,0 +1,7 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}", "nombre|name"] }
+  reserva: { nombre: "Reserva|Booking", en: [1, 0], atributos: ["numero {id}|number {id}", "entrada: fecha|arrival: date", "noches: entero|nights: integer"] }
+  refugio: { nombre: "Refugio|Hut", en: [2, 0], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}"] }
+relaciones:
+  - { de: montanero, a: reserva, m: ["1", "0..*"], nombre: "hace ▸|makes ▸" }
+  - { de: reserva, a: refugio, m: ["0..*", "1"], nombre: "en ▸|at ▸" }

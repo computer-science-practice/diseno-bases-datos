@@ -1,0 +1,13 @@
+nombre: { es: "Entidad asociativa", en: "Associative entity" }
+tipo: definicion
+definicion:
+  es: "Una relación tratada también como entidad, para que pueda tener atributos y otras relaciones. La identifican las entidades que une."
+  en: "A relationship also treated as an entity, so that it can have attributes and other relationships. It is identified by the entities it joins."
+ejemplo:
+  es: "Valoración, entre Montañero y Refugio."
+  en: "Review, between Hiker and Hut."
+alias: { es: ["clase asociación"], en: ["association class"] }
+relacionados: [atributo-de-una-relacion, una-vez-por-pareja, relacion-convertida-en-entidad]
+errores:
+  - es: "Usarla cuando la misma pareja puede repetirse."
+    en: "Using it when the same pair can repeat."

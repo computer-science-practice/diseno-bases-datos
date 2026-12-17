@@ -1,0 +1,10 @@
+nombre: { es: "Clave parcial", en: "Partial key" }
+tipo: definicion
+definicion:
+  es: "El atributo que distingue las ocurrencias débiles de una misma fuerte. La clave completa es la de la fuerte más la parcial."
+  en: "The attribute that tells apart the weak instances of the same strong one. The full key is that of the strong one plus the partial one."
+ejemplo:
+  es: "El número de habitación, dentro de un refugio."
+  en: "The room number, within a hut."
+alias: { es: ["discriminante"], en: ["discriminator"] }
+relacionados: [entidad-debil, clave-compuesta]

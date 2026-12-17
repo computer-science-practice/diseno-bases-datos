@@ -1,0 +1,6 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}", "nombre|name"] }
+  refugio: { nombre: "Refugio|Hut", en: [2, 0], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}"] }
+  valoracion: { nombre: "Valoración|Review", en: [1, 1], atributos: ["puntuacion: entero|score: integer", "comentario: texto [0..1]|comment: text [0..1]"] }
+relaciones:
+  - { de: montanero, a: refugio, m: ["0..*", "0..*"], asociativa: valoracion }

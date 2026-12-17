@@ -1,0 +1,9 @@
+nombre: { es: "Una vez por pareja", en: "Once per pair" }
+tipo: regla
+definicion:
+  es: "En una relación, y en su entidad asociativa, cada combinación de ocurrencias aparece como mucho una vez."
+  en: "In a relationship, and in its associative entity, each combination of instances appears at most once."
+ejemplo:
+  es: "Un montañero no puede tener dos valoraciones del mismo refugio."
+  en: "A hiker cannot have two reviews of the same hut."
+relacionados: [entidad-asociativa, relacion-convertida-en-entidad]

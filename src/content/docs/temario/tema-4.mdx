@@ -1,0 +1,177 @@
+---
+title: 'Tema 4. Entidades asociativas y débiles'
+description: Relaciones con datos propios, cosas que solo se identifican a través de otra, el todo y sus partes, y cómo guardar lo que fue cambiando.
+sidebar:
+  label: '4. Entidades asociativas y débiles'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+Los requisitos de la federación siguen creciendo:
+
+> Los montañeros puntúan del 1 al 5 los refugios que conocen. También pueden reservar. Cada refugio tiene habitaciones numeradas. Y queremos saber quién ha sido guarda de cada refugio a lo largo de los años.
+
+Con cajas y líneas no basta. ¿Dónde se pone la puntuación? ¿Cómo se identifica la habitación 3, si todos los refugios tienen una?
+
+## Datos que son de la relación
+
+<Explica concepto="atributo-de-una-relacion">
+
+¿De quién es la puntuación?
+
+- **Del montañero**, no: Nuria pondría la misma nota a todos los refugios.
+- **Del refugio**, tampoco: tendría una sola nota, fuera quien fuera.
+
+Es de **los dos juntos**: la nota que Nuria le pone a Collado Negro. Es un atributo de la relación.
+
+La prueba vale para cualquier dato dudoso. Completa la frase "un valor para cada…". Si sale "para cada montañero **y** refugio", es de la relación.
+
+</Explica>
+
+<Explica concepto="entidad-asociativa">
+
+En UML, los atributos de una relación van en una caja unida a la línea con trazos discontinuos. Es una **entidad asociativa**, que en UML se llama clase asociación:
+
+<Diagrama nombre="tema-4/valoracion" />
+
+La caja y la línea son **una sola cosa** dibujada en dos partes. Cada enlace entre un montañero y un refugio es una valoración, con su puntuación. Por eso no se marca ninguna clave: la identifican el montañero y el refugio.
+
+</Explica>
+
+<Explica concepto="donde-poner-el-atributo">
+
+Hace falta de verdad cuando la relación es **de varios a varios**. En las demás suele haber un sitio más sencillo.
+
+Piensa en "un refugio está en un valle", con la distancia al pueblo más cercano del valle. Cada refugio está en **un solo** valle, así que hay un solo valor para cada refugio. Se pone en Refugio y se acabó.
+
+</Explica>
+
+Como es también una entidad, puede tener sus propias relaciones. El guarda puede contestar a una valoración:
+
+<Diagrama nombre="tema-4/respuesta" />
+
+Una valoración tiene como mucho una respuesta. Y la respuesta es de **una valoración concreta**, no del montañero ni del refugio. Con una ternaria de montañero, refugio y respuesta se diría otra cosa: que una misma respuesta puede ir con varios refugios.
+
+## Cuando puede pasar más de una vez
+
+<Explica concepto="una-vez-por-pareja">
+
+En una relación, cada pareja aparece como mucho **una vez**. Con las valoraciones viene bien: si Nuria cambia de opinión, se cambia su nota, no se añade otra.
+
+Con las reservas no sirve. Nuria puede volver a Collado Negro todos los veranos. Si Reserva fuera la entidad asociativa de Montañero y Refugio, solo cabría una.
+
+Antes de usar una entidad asociativa, pregunta siempre: **¿la misma pareja puede repetirse?**
+
+</Explica>
+
+<Explica concepto="relacion-convertida-en-entidad">
+
+Si puede repetirse, la relación se convierte en una entidad normal, con su clave y dos relaciones de uno a varios:
+
+<Diagrama nombre="tema-4/reserva" />
+
+Ahora cada reserva es algo con identidad propia. Nuria puede tener diez en el mismo refugio, cada una con su número.
+
+Fíjate en dónde quedan los `0..*`: junto a Reserva, en los dos lados. Cada reserva es de **un** montañero y en **un** refugio.
+
+</Explica>
+
+## Cosas que necesitan a otra
+
+<Explica concepto="entidad-debil">
+
+Todos los refugios tienen una habitación 1. El número no la identifica: hay que decir "la 1 de Collado Negro". Habitación es una **entidad débil**, porque sus atributos no bastan para distinguirla y necesita la clave de otra. Refugio es aquí la entidad **fuerte**.
+
+<Diagrama nombre="tema-4/habitacion" />
+
+Se cumplen siempre dos cosas:
+
+- Cada ocurrencia débil está unida a **exactamente una** fuerte. Sin ella no se sabría cuál es.
+- Si desaparece la fuerte, desaparecen sus débiles.
+
+</Explica>
+
+<Explica concepto="clave-parcial">
+
+El número de habitación es una **clave parcial**: distingue las habitaciones **de un mismo refugio**. La clave completa junta la de la fuerte y la parcial, el código del refugio y el número.
+
+UML no tiene una marca para esto. Aquí usamos `{parcial}`. En el diagrama **no** se copia el código del refugio en la caja de Habitación. Ya lo aporta la línea.
+
+Una débil puede ser la fuerte de otra. En cada habitación, las camas se nombran con letras:
+
+<Diagrama nombre="tema-4/cama" />
+
+La clave de una cama tiene tres partes: refugio, habitación y letra.
+
+</Explica>
+
+No toda cosa que depende de otra es débil. Una reserva no existe sin su montañero, pero tiene un número que no se repite en toda la federación. Se identifica sola, así que es fuerte. **Débil habla de la clave, no de la importancia.**
+
+## El todo y las partes
+
+<Explica concepto="composicion">
+
+El rombo relleno es una **composición**: una relación entre un todo y sus partes. Va pegado al **todo**. Añade dos promesas:
+
+- Cada parte es de **un solo** todo.
+- Si se borra el todo, se borran sus partes.
+
+Encaja justo con las entidades débiles, y por eso las dibujamos así. Pero son dos ideas distintas: una parte puede tener una clave propia, y entonces hay composición sin que la entidad sea débil.
+
+</Explica>
+
+<Explica concepto="agregacion">
+
+El rombo hueco es una **agregación**. También hay un todo y unas partes, pero las partes viven por su cuenta y pueden ser de varios:
+
+<Diagrama nombre="tema-4/travesia" />
+
+Una travesía agrupa varias rutas. Si se anula la travesía, las rutas siguen ahí, y una ruta puede estar en dos travesías.
+
+Dice muy poco más que una línea normal. Si dudas entre agregación y nada, deja la línea sin rombo.
+
+</Explica>
+
+## Guardar la historia
+
+<Explica concepto="guardar-la-historia">
+
+En el tema 3, "un guarda lleva un refugio" contaba lo de **ahora**. Al cambiar de guarda, el dato anterior se pierde. Pero la federación quiere saber quién estuvo y cuándo.
+
+Cuando hay que guardar la historia, cambian dos cosas:
+
+- **Los máximos.** Ahora, uno a uno. A lo largo de los años, varios a varios.
+- **Aparecen fechas**: cuándo empieza y cuándo acaba.
+
+Y la pareja **puede repetirse**: Elsa llevó Las Hayas de 2019 a 2021 y ha vuelto en 2025. Así que hace falta una entidad:
+
+<Diagrama nombre="tema-4/destino" />
+
+`fin` es opcional, porque el destino actual aún no ha terminado. Y `inicio` es la clave parcial: un guarda no empieza en dos sitios el mismo día. Destino es débil respecto a Guarda.
+
+</Explica>
+
+Si solo importa un momento y no un periodo, es más fácil: basta con una fecha. La valoración podría llevar el día en que se puso.
+
+Queda algo que el diagrama **no** dice: que dos destinos del mismo guarda no se pueden solapar. Las reglas así se escriben aparte, y es parte del tema siguiente.
+
+## Cómo elegir
+
+| Pregunta | Respuesta | Se dibuja |
+|---|---|---|
+| ¿Un dato depende de las dos a la vez? | Sí, y la pareja no se repite | Entidad asociativa |
+| | Sí, y la pareja puede repetirse | Entidad propia con dos relaciones |
+| ¿Se identifica con sus propios atributos? | Sí | Entidad fuerte |
+| | No, necesita la clave de otra | Entidad débil |
+| ¿Es parte de un todo? | Sí, de uno solo, y muere con él | Composición |
+| | Sí, pero vive por su cuenta | Agregación, o una línea sin más |
+
+## Para practicar
+
+1. ¿Dónde pondrías cada dato? La nota de un alumno en una asignatura, la fecha en la que un empleado entró en su único departamento, la cantidad de cada producto en un pedido.
+2. Un paciente puede ir muchas veces al mismo médico. ¿Cita puede ser la entidad asociativa de Paciente y Médico? Dibuja tu solución.
+3. Di si son fuertes o débiles: las butacas de un cine, los capítulos de una serie, los coches de una empresa de alquiler con matrícula.
+4. ¿Composición, agregación o nada? Un pedido y sus líneas; un equipo y sus jugadores; un cliente y su ciudad.
+5. Una empresa quiere saber todos los precios que ha tenido cada producto. Dibuja las entidades, con sus claves. ¿Qué atributo es opcional?

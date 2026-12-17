@@ -1,0 +1,177 @@
+---
+title: 'Topic 4. Associative and weak entities'
+description: Relationships with their own data, things that are only identified through another, the whole and its parts, and how to store what has changed over time.
+sidebar:
+  label: '4. Associative and weak entities'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+The federation's requirements keep growing:
+
+> Hikers score the huts they know from 1 to 5. They can also make bookings. Each hut has numbered rooms. And we want to know who has been the warden of each hut over the years.
+
+Boxes and lines are not enough. Where does the score go? How is room 3 identified, if every hut has one?
+
+## Data that belong to the relationship
+
+<Explica concepto="atributo-de-una-relacion">
+
+Whose is the score?
+
+- **The hiker's**, no: Nuria would give all huts the same score.
+- **The hut's**, no either: it would have a single score, no matter whose.
+
+It belongs to **both together**: the score Nuria gives Collado Negro. It is an attribute of the relationship.
+
+The test works for any doubtful piece of data. Complete the sentence "one value for each…". If you get "for each hiker **and** hut", it belongs to the relationship.
+
+</Explica>
+
+<Explica concepto="entidad-asociativa">
+
+In UML, the attributes of a relationship go in a box joined to the line with dashes. It is an **associative entity**, which UML calls an association class:
+
+<Diagrama nombre="tema-4/valoracion" />
+
+The box and the line are **a single thing** drawn in two parts. Each link between a hiker and a hut is a review, with its score. That is why no key is marked: the hiker and the hut identify it.
+
+</Explica>
+
+<Explica concepto="donde-poner-el-atributo">
+
+It is really needed when the relationship is **many to many**. In the others there is usually a simpler place.
+
+Think of "a hut is in a valley", with the distance to the nearest village in the valley. Each hut is in **a single** valley, so there is a single value for each hut. Put it in Hut and that is that.
+
+</Explica>
+
+As it is also an entity, it can have its own relationships. The warden can reply to a review:
+
+<Diagrama nombre="tema-4/respuesta" />
+
+A review has at most one reply. And the reply belongs to **one particular review**, not to the hiker or the hut. A ternary relationship of hiker, hut and reply would say something else: that the same reply can go with several huts.
+
+## When it can happen more than once
+
+<Explica concepto="una-vez-por-pareja">
+
+In a relationship, each pair appears at most **once**. For reviews that is fine: if Nuria changes her mind, her score is changed, another one is not added.
+
+For bookings it will not do. Nuria can go back to Collado Negro every summer. If Booking were the associative entity of Hiker and Hut, only one would fit.
+
+Before using an associative entity, always ask: **can the same pair be repeated?**
+
+</Explica>
+
+<Explica concepto="relacion-convertida-en-entidad">
+
+If it can be repeated, the relationship becomes an ordinary entity, with its key and two one-to-many relationships:
+
+<Diagrama nombre="tema-4/reserva" />
+
+Now each booking is something with its own identity. Nuria can have ten in the same hut, each with its number.
+
+Notice where the `0..*` end up: next to Booking, on both sides. Each booking belongs to **one** hiker and is at **one** hut.
+
+</Explica>
+
+## Things that need another
+
+<Explica concepto="entidad-debil">
+
+Every hut has a room 1. The number does not identify it: you have to say "room 1 of Collado Negro". Room is a **weak entity**, because its attributes are not enough to tell it apart and it needs the key of another. Hut is the **strong** entity here.
+
+<Diagrama nombre="tema-4/habitacion" />
+
+Two things always hold:
+
+- Each weak instance is joined to **exactly one** strong one. Without it we would not know which one it is.
+- If the strong one disappears, so do its weak ones.
+
+</Explica>
+
+<Explica concepto="clave-parcial">
+
+The room number is a **partial key**: it tells apart the rooms **of the same hut**. The full key puts together that of the strong entity and the partial one, the hut's code and the number.
+
+UML has no mark for this. We use `{partial}` here. In the diagram the hut's code is **not** copied into the Room box. The line already provides it.
+
+A weak entity can be the strong one of another. In each room, the beds are named with letters:
+
+<Diagrama nombre="tema-4/cama" />
+
+The key of a bed has three parts: hut, room and letter.
+
+</Explica>
+
+Not everything that depends on something else is weak. A booking does not exist without its hiker, but it has a number that never repeats in the whole federation. It identifies itself, so it is strong. **Weak is about the key, not about importance.**
+
+## The whole and the parts
+
+<Explica concepto="composicion">
+
+The filled diamond is a **composition**: a relationship between a whole and its parts. It is attached to the **whole**. It adds two promises:
+
+- Each part belongs to **a single** whole.
+- If the whole is deleted, its parts are deleted.
+
+It fits weak entities exactly, which is why we draw them this way. But they are two different ideas: a part can have a key of its own, and then there is composition without the entity being weak.
+
+</Explica>
+
+<Explica concepto="agregacion">
+
+The hollow diamond is an **aggregation**. There is also a whole and some parts, but the parts live on their own and can belong to several:
+
+<Diagrama nombre="tema-4/travesia" />
+
+A trek groups several routes. If the trek is cancelled, the routes are still there, and a route can be in two treks.
+
+It says very little more than an ordinary line. If you hesitate between aggregation and nothing, leave the line without a diamond.
+
+</Explica>
+
+## Storing history
+
+<Explica concepto="guardar-la-historia">
+
+In topic 3, "a warden runs a hut" told how things are **now**. When the warden changes, the previous information is lost. But the federation wants to know who was there and when.
+
+When history has to be stored, two things change:
+
+- **The maximums.** Now, one to one. Over the years, many to many.
+- **Dates appear**: when it starts and when it ends.
+
+And the pair **can be repeated**: Elsa ran Las Hayas from 2019 to 2021 and came back in 2025. So an entity is needed:
+
+<Diagrama nombre="tema-4/destino" />
+
+`end` is optional, because the current posting has not finished yet. And `start` is the partial key: a warden does not start in two places on the same day. Posting is weak with respect to Warden.
+
+</Explica>
+
+If only a moment matters and not a period, it is easier: one date is enough. The review could carry the day it was written.
+
+There is something the diagram does **not** say: that two postings of the same warden cannot overlap. Rules like that are written separately, and that is part of the next topic.
+
+## How to choose
+
+| Question | Answer | Drawn as |
+|---|---|---|
+| Does a piece of data depend on both at once? | Yes, and the pair does not repeat | Associative entity |
+| | Yes, and the pair can repeat | Entity of its own with two relationships |
+| Is it identified by its own attributes? | Yes | Strong entity |
+| | No, it needs the key of another | Weak entity |
+| Is it part of a whole? | Yes, of a single one, and dies with it | Composition |
+| | Yes, but it lives on its own | Aggregation, or just a line |
+
+## To practise
+
+1. Where would you put each piece of data? A student's mark in a subject, the date on which an employee joined their only department, the quantity of each product in an order.
+2. A patient can see the same doctor many times. Can Appointment be the associative entity of Patient and Doctor? Draw your solution.
+3. Say whether they are strong or weak: the seats of a cinema, the episodes of a series, the cars with number plates of a car hire company.
+4. Composition, aggregation or nothing? An order and its lines; a team and its players; a customer and their city.
+5. A company wants to know every price each product has had. Draw the entities, with their keys. Which attribute is optional?

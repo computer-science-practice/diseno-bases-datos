@@ -1,0 +1,12 @@
+nombre: { es: "Composición", en: "Composition" }
+tipo: definicion
+definicion:
+  es: "Relación entre un todo y sus partes en la que cada parte es de un solo todo y desaparece con él. Se dibuja con un rombo relleno junto al todo."
+  en: "Relationship between a whole and its parts in which each part belongs to a single whole and disappears with it. It is drawn with a filled diamond next to the whole."
+ejemplo:
+  es: "Un refugio y sus habitaciones."
+  en: "A hut and its rooms."
+relacionados: [agregacion, entidad-debil]
+errores:
+  - es: "Pegar el rombo a la parte."
+    en: "Attaching the diamond to the part."

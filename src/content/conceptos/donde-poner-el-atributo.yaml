@@ -1,0 +1,6 @@
+nombre: { es: "Dónde poner el dato de una relación", en: "Where to put the data of a relationship" }
+tipo: regla
+definicion:
+  es: "Si una entidad se une como mucho a una de la otra, el dato cabe en ella. Si la relación es de varios a varios, hace falta una entidad asociativa."
+  en: "If an entity is joined to at most one of the other, the data fit in it. If the relationship is many to many, an associative entity is needed."
+relacionados: [atributo-de-una-relacion, entidad-asociativa, clases-de-relacion]

@@ -1,0 +1,9 @@
+nombre: { es: "Agregación", en: "Aggregation" }
+tipo: definicion
+definicion:
+  es: "Relación entre un todo y unas partes que existen por su cuenta y pueden ser de varios. Se dibuja con un rombo hueco junto al todo."
+  en: "Relationship between a whole and some parts that exist on their own and can belong to several. It is drawn with a hollow diamond next to the whole."
+ejemplo:
+  es: "Una travesía y sus rutas."
+  en: "A trek and its routes."
+relacionados: [composicion, relacion]

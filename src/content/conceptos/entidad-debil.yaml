@@ -1,0 +1,13 @@
+nombre: { es: "Entidad débil", en: "Weak entity" }
+tipo: definicion
+definicion:
+  es: "La que no se puede identificar solo con sus atributos: necesita la clave de otra entidad, la fuerte, a la que está unida siempre."
+  en: "One that cannot be identified by its attributes alone: it needs the key of another entity, the strong one, to which it is always joined."
+ejemplo:
+  es: "La habitación 1 de un refugio."
+  en: "Room 1 of a hut."
+alias: { es: ["entidad fuerte", "entidad dependiente"], en: ["strong entity", "dependent entity"] }
+relacionados: [clave-parcial, composicion, clave-candidata]
+errores:
+  - es: "Llamar débil a cualquier cosa que dependa de otra. Si tiene clave propia, es fuerte."
+    en: "Calling anything that depends on another weak. If it has its own key, it is strong."

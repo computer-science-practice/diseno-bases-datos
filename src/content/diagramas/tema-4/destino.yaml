@@ -1,0 +1,7 @@
+entidades:
+  guarda: { nombre: "Guarda|Warden", en: [0, 0], atributos: ["dni {id}|idCard {id}", "nombre|name"] }
+  destino: { nombre: "Destino|Posting", en: [1, 0], atributos: ["inicio: fecha {parcial}|start: date {partial}", "fin: fecha [0..1]|end: date [0..1]"] }
+  refugio: { nombre: "Refugio|Hut", en: [2, 0], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}"] }
+relaciones:
+  - { de: guarda, a: destino, m: ["1", "0..*"], tipo: composicion }
+  - { de: destino, a: refugio, m: ["0..*", "1"], nombre: "en ▸|at ▸" }

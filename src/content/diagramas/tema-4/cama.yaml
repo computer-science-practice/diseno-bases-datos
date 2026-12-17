@@ -1,0 +1,7 @@
+entidades:
+  refugio: { nombre: "Refugio|Hut", en: [0, 0], atributos: ["codigo {id}|code {id}", "nombre {alt}|name {alt}"] }
+  habitacion: { nombre: "Habitación|Room", en: [1, 0], atributos: ["numero {parcial}|number {partial}", "planta|floor"] }
+  cama: { nombre: "Cama|Bed", en: [2, 0], atributos: ["letra {parcial}|letter {partial}", "esLitera|isBunk"] }
+relaciones:
+  - { de: refugio, a: habitacion, m: ["1", "0..*"], tipo: composicion }
+  - { de: habitacion, a: cama, m: ["1", "1..*"], tipo: composicion }
