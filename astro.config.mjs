@@ -14,7 +14,8 @@ export default defineSubject({
 		diagrama: './src/components/exercises/Constructor.astro',
 		normalizacion: './src/components/exercises/Normalizacion.astro',
 	},
-	starlight: { customCss: ['./src/styles/diseno-bases-datos.css'] },
+	figures: './src/uml/figura.js',
+	starlight: { customCss: ['./src/styles/diseno-bases-datos.css', './src/styles/figuras.css'] },
 	description: {
 		es: 'Del problema a una base de datos que funciona: diagramas UML, paso a tablas, normalización, índices, consultas, vistas y permisos.',
 		en: 'From the problem to a working database: UML diagrams, turning them into tables, normalisation, indexes, queries, views and permissions.',
