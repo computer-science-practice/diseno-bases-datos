@@ -1,0 +1,6 @@
+nombre: { es: "Dibujar la relación que falta", en: "Drawing the missing relationship" }
+tipo: metodo
+definicion:
+  es: "Si hay dos hechos distintos, se dibujan dos relaciones, aunque formen un ciclo. Si tienen que coincidir, se escribe una restricción."
+  en: "If there are two different facts, two relationships are drawn, even if they form a cycle. If they have to match, a constraint is written."
+relacionados: [trampa-del-abanico, trampa-del-corte, restriccion-escrita]

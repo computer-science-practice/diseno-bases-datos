@@ -1,0 +1,10 @@
+nombre: { es: "Trampa del corte", en: "Chasm trap" }
+tipo: definicion
+definicion:
+  es: "Se confía en un camino que pasa por una relación opcional. Para las ocurrencias que no tienen ese enlace, el dato se pierde."
+  en: "A path that goes through an optional relationship is relied upon. For instances without that link, the information is lost."
+ejemplo:
+  es: "Un voluntario sin refugio se queda sin valle."
+  en: "A volunteer without a hut is left without a valley."
+alias: { es: ["trampa de la sima", "chasm trap"], en: ["chasm trap"] }
+relacionados: [trampa-del-abanico, relacion-que-falta, participacion-obligatoria]

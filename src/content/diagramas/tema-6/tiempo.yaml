@@ -1,0 +1,6 @@
+entidades:
+  montanero: { nombre: "Montañero|Hiker", en: [0, 0], atributos: ["licencia {id}|licence {id}"] }
+  ruta: { nombre: "Ruta|Route", en: [2, 0], atributos: ["codigo {id}|code {id}", "distancia|distance"] }
+  ascension: { nombre: "Recorrido|Completion", en: [1, 1], atributos: ["minutos|minutes"] }
+relaciones:
+  - { de: montanero, a: ruta, m: ["0..*", "0..*"], asociativa: ascension }

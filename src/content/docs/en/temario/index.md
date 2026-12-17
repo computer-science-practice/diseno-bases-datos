@@ -18,7 +18,7 @@ A full explanation of each topic in the subject. Topics are published one at a t
 
 ## From the diagram to the tables
 
-6. Reviewing the diagram
+6. [Reviewing the diagram](tema-6/)
 7. Turning it into tables
 8. Hierarchies and constraints in tables
 

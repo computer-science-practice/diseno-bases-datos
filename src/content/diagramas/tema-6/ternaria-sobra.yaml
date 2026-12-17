@@ -1,0 +1,6 @@
+entidades:
+  guia: { nombre: "Guía|Guide", en: [0, 0], atributos: ["dni {id}|idCard {id}"] }
+  ruta: { nombre: "Ruta|Route", en: [2, 0], atributos: ["codigo {id}|code {id}"] }
+  nivel: { nombre: "Nivel|Level", en: [1, 1], atributos: ["nombre {id}|name {id}"] }
+relaciones:
+  - { entre: [{ entidad: guia, m: "0..*" }, { entidad: ruta, m: "0..*" }, { entidad: nivel, m: "1" }], en: [1, 0] }

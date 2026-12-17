@@ -1,0 +1,13 @@
+nombre: { es: "Relación derivada", en: "Derived relationship" }
+tipo: definicion
+definicion:
+  es: "La que se deduce siempre de otras, llega a una sola ocurrencia y significa lo mismo. Guardarla es redundancia."
+  en: "One that always follows from others, arrives at a single instance and means the same. Storing it is redundancy."
+ejemplo:
+  es: "El valle de una habitación es el de su refugio."
+  en: "A room's valley is that of its hut."
+alias: { es: ["relación redundante"], en: ["redundant relationship"] }
+relacionados: [redundancia, atributo-derivado, trampa-del-corte]
+errores:
+  - es: "Quitar una relación que parece repetida pero significa otra cosa, como vivir y trabajar en una ciudad."
+    en: "Removing a relationship that looks repeated but means something else, such as living and working in a city."

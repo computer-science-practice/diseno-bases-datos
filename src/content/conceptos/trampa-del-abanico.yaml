@@ -1,0 +1,10 @@
+nombre: { es: "Trampa del abanico", en: "Fan trap" }
+tipo: definicion
+definicion:
+  es: "Dos relaciones de uno a varios que salen del mismo centro. No se sabe qué ocurrencia de un extremo va con cuál del otro."
+  en: "Two one-to-many relationships coming out of the same centre. We do not know which instance at one end goes with which at the other."
+ejemplo:
+  es: "Un valle tiene refugios y voluntarios, y no se sabe quién ayuda en cada refugio."
+  en: "A valley has huts and volunteers, and we do not know who helps at each hut."
+alias: { es: ["fan trap"], en: ["fan trap"] }
+relacionados: [trampa-del-corte, relacion-que-falta, clases-de-relacion]

@@ -1,0 +1,178 @@
+---
+title: 'Topic 6. Reviewing the diagram'
+description: The design errors that go unnoticed at first sight. The fan and chasm traps, ternary relationships wrongly split or unnecessary, repeated relationships and data out of place.
+sidebar:
+  label: '6. Reviewing the diagram'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../../components/Diagrama.astro';
+
+A diagram can be well drawn, with all its keys and multiplicities, and still **be unable to answer** what it is going to be asked. If it is turned into tables like that, the error stays inside.
+
+That is why logical design starts with a review. In this topic you will see the errors that come up most often and a way of finding them.
+
+## Testing with data
+
+<Explica concepto="probar-un-diagrama">
+
+Looking at the drawing is not enough. You have to **use it**:
+
+1. Write the questions the database will have to answer. They come from the requirements.
+2. Make up a few instances, three or four of each entity, and draw the links between them.
+3. Answer the questions by following **only** those links.
+
+If a question cannot be answered, or two possible answers come out, the diagram is wrong. Put the awkward cases in the example: one that has nothing, one that is repeated, one that has just arrived.
+
+</Explica>
+
+We will do it with a new requirement:
+
+> Each volunteer registers in a valley. Later they may be assigned a hut in that valley, to help there.
+
+The question is twofold: **which volunteers there are in each valley** and **who helps at each hut**.
+
+## The fan trap
+
+<Explica concepto="trampa-del-abanico">
+
+First attempt:
+
+<Diagrama nombre="tema-6/abanico" />
+
+Everything is true: a valley has huts and has volunteers. Let us test it with data. In the Arán valley there are the huts Collado Negro and Las Hayas, and the volunteers Iker and Sara.
+
+Who helps at Las Hayas? From the hut you get to the valley, and from the valley **two** volunteers come out. There is no way of knowing which one.
+
+It is the **fan trap**. It is recognised by its shape: an entity in the middle, with a `1` on each side and many at both ends, like the ribs of a fan. The path goes through the middle and opens up on the way out.
+
+It is not always an error. It is only one if somebody needs to know which end goes with which.
+
+</Explica>
+
+## The chasm trap
+
+<Explica concepto="trampa-del-corte">
+
+Second attempt. We put the hut in the middle, so that the path does not open up:
+
+<Diagrama nombre="tema-6/corte" />
+
+Now we do know who helps at each hut. And also the valley of each volunteer: that of their hut.
+
+And Leo, who registered yesterday and does not have a hut yet? He is in the Arán valley, but there is no path that gets to him. The information **has been lost**.
+
+It is the **chasm trap**. The path exists, but it goes through a relationship that may be missing. It is recognised by a **minimum 0** in the middle of the path.
+
+</Explica>
+
+<Explica concepto="relacion-que-falta">
+
+Both traps have the same cause: there are **two facts** and only one has been drawn, hoping to deduce the other. Here they are "registered in this valley" and "helps at this hut". Both are drawn:
+
+<Diagrama nombre="tema-6/corregido" />
+
+It works with Leo, and with both questions too. In exchange, there are now two paths from a volunteer to a valley, the direct one and the one through their hut. They have to match, so a [[restriccion-escrita|written constraint]] is added: "a volunteer's hut is in the valley where they registered".
+
+</Explica>
+
+## Unnecessary relationships
+
+<Explica concepto="relacion-derivada">
+
+The opposite also happens: drawing a relationship that already follows from others. If each room belongs to a hut and each hut is in a valley, the line "room is in valley" is unnecessary. It is a **derived relationship**.
+
+Storing it is [[redundancia|redundancy]]: it could be said that the room is in one valley and its hut in another.
+
+To know whether it is unnecessary, check that the other path:
+
+1. **always arrives**, without minimums of 0 along the way (otherwise, it is a chasm);
+2. **arrives at a single one**, without opening up (otherwise, it is a fan);
+3. **means the same**. An employee works in a shop that is in a city, and lives in a city. They are two different things, even if they sometimes coincide.
+
+If all three hold, remove it. And if seeing it helps somebody, leave it with a slash before its name, like derived attributes.
+
+</Explica>
+
+Notice that a cycle of lines is not bad in itself. It is a sign that these three questions have to be asked.
+
+## Ternary relationships
+
+<Explica concepto="ternaria-partida">
+
+In topic 3 you saw that an outing joins guide, route and day, and that separating it into pairs loses information. The error looks like this:
+
+<Diagrama nombre="tema-6/parejas" />
+
+With the outings of that example, Los Lagos is led by Irene and Pablo, and was done on the 4th and the 5th. Who led it on the 4th? Two answers come out, and only one is true. The diagram **makes up** outings that never happened.
+
+It is known as loss of affiliation. It is fixed by going back to the ternary relationship.
+
+</Explica>
+
+<Explica concepto="ternaria-que-sobra">
+
+The opposite error is putting in a ternary relationship something that does not belong there:
+
+<Diagrama nombre="tema-6/ternaria-sobra" />
+
+It comes from reading "guides lead routes of different levels". The warning is that `1` next to Level. With a guide and a route fixed, there is a single level. But if you change the guide, does the level change? No. **It depends only on the route**, so it is a relationship between two:
+
+<Diagrama nombre="tema-6/ternaria-arreglada" />
+
+With the ternary one, the level of Los Lagos would be repeated with each guide. And a route that nobody leads yet could not have a level.
+
+A `1` in a ternary relationship is not always wrong. If each guide led each route with different equipment, the equipment would depend on both. The question is always the same: does it depend on the other two, or on only one?
+
+</Explica>
+
+## Data out of place
+
+<Explica concepto="dato-fuera-de-su-sitio">
+
+Somebody puts `minutes` in Route. Whose minutes? If it is the expected time, that is fine. If it is what each hiker took, it is a piece of data of **each completion**:
+
+<Diagrama nombre="tema-6/tiempo" />
+
+The mistake comes from confusing a thing with one of the times it happens. It is very common, and almost always with these pairs:
+
+| The thing | What happens with it |
+|---|---|
+| A route, its distance | A completion, the minutes |
+| A book, its title | A copy, its condition |
+| A product, its current price | An order line, the price charged |
+| A play, its author | A performance, the time |
+
+The price one is the most expensive. If the booking does not store what was charged, raising the hut's price changes last year's invoices.
+
+To find it, say the attribute with its entity in a full sentence: "the minutes of the Los Lagos route **are**…". If you answer "it depends", that is not its place.
+
+</Explica>
+
+## More than one correct diagram
+
+Two people with the same requirements can make different diagrams, and both can be right. One draws a ternary relationship and the other, an entity Outing with three relationships. One makes a hierarchy and the other, an `{xor}`.
+
+To compare two designs, it does not matter which one looks more like yours. What matters is whether they answer the same questions, whether they reject the same impossible data and whether they store each thing once. If they tie, the simpler one wins.
+
+## The review, in order
+
+| Look for | Ask |
+|---|---|
+| A centre with `1` on both sides | Do we need to know which end goes with which? |
+| A path with a minimum 0 | What happens with those that do not have that link? |
+| A cycle of relationships | Is one unnecessary, or are they different facts that have to match? |
+| Three entities joined in pairs | Do we know who went with what? |
+| A ternary relationship with a `1` | Does it depend on the other two, or on one? |
+| Each attribute | Does the full sentence have a single answer? |
+
+Once it passes the review, the diagram is ready to become tables.
+
+## To practise
+
+1. A faculty has departments and has lecturers. Do we know which department each lecturer belongs to? Which trap is it and how is it fixed?
+2. A customer has cars and each car can have insurance from a company. We want to know which companies each customer works with, even if they took out insurance without having a car. What goes wrong?
+3. An actor plays a part in a film. Draw it. What would be lost with the three relationships in pairs?
+4. A person is born in a city, lives in a city, and each city is in a country. Is any relationship unnecessary? And if "the person lives in a country" is added?
+5. Which entity does each piece of data go in? The number of pages of a book, the return date, the price of a ticket, the length of a film, the delay of a flight.

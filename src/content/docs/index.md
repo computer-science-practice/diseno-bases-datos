@@ -38,7 +38,7 @@ orden.
 
 ### Del diagrama a las tablas
 
-6. Revisar el diagrama
+6. [Revisar el diagrama](temario/tema-6/) · [resumen](resumen/tema-6/)
 7. Pasar a tablas
 8. Jerarquías y restricciones en tablas
 

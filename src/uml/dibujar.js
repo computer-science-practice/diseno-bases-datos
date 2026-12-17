@@ -206,7 +206,7 @@ export function drawDiagram(diagram, lang) {
 			end(q, vertical ? [-dx, 0] : [0, -dy], e.mb, e.rb);
 			if (e.type) rhombus(p, da, e.type);
 			const flat = vertical ? [corner, q] : [p, corner];
-			label(e.name, (flat[0][0] + flat[1][0]) / 2 + (vertical ? 0 : (dx * textWidth(e.ma ?? '', { size: 13 })) / 2), flat[0][1] - 7, 'middle');
+			label(e.name, (flat[0][0] + flat[1][0]) / 2 + (dx * textWidth((vertical ? e.mb : e.ma) ?? '', { size: 13 }) * (vertical ? -1 : 1)) / 2, flat[0][1] - 7, 'middle');
 			e.mid = [(flat[0][0] + flat[1][0]) / 2, flat[0][1]];
 			e.segment = flat;
 		}

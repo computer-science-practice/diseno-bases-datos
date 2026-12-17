@@ -1,0 +1,7 @@
+entidades:
+  refugio: { nombre: "Refugio|Hut", en: [0, 0], atributos: ["codigo {id}|code {id}"] }
+  valle: { nombre: "Valle|Valley", en: [1, 0], atributos: ["nombre {id}|name {id}"] }
+  voluntario: { nombre: "Voluntario|Volunteer", en: [2, 0], atributos: ["dni {id}|idCard {id}"] }
+relaciones:
+  - { de: valle, a: refugio, m: ["1", "0..*"] }
+  - { de: valle, a: voluntario, m: ["1", "0..*"] }

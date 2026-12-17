@@ -1,0 +1,178 @@
+---
+title: 'Tema 6. Revisar el diagrama'
+description: Los errores de diseño que se escapan a primera vista. Las trampas del abanico y del corte, ternarias mal partidas o que sobran, relaciones repetidas y datos fuera de su sitio.
+sidebar:
+  label: '6. Revisar el diagrama'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '../../../components/Diagrama.astro';
+
+Un diagrama puede estar bien dibujado, con todas sus claves y multiplicidades, y aun así **no poder contestar** a lo que se le va a preguntar. Si se pasa a tablas así, el error se queda dentro.
+
+Por eso el diseño lógico empieza revisando. En este tema verás los errores que más se repiten y una forma de encontrarlos.
+
+## Probar con datos
+
+<Explica concepto="probar-un-diagrama">
+
+Mirar el dibujo no basta. Hay que **usarlo**:
+
+1. Escribe las preguntas que la base de datos tendrá que contestar. Salen de los requisitos.
+2. Inventa unas pocas ocurrencias, tres o cuatro de cada entidad, y dibuja los enlaces entre ellas.
+3. Contesta las preguntas siguiendo **solo** esos enlaces.
+
+Si una pregunta no se puede contestar, o salen dos respuestas posibles, el diagrama está mal. Mete en el ejemplo los casos incómodos: uno que no tenga nada, uno que se repita, uno recién llegado.
+
+</Explica>
+
+Lo vamos a hacer con un requisito nuevo:
+
+> Cada voluntario se apunta en un valle. Después se le puede asignar un refugio de ese valle, para ayudar allí.
+
+La pregunta es doble: **qué voluntarios hay en cada valle** y **quién ayuda en cada refugio**.
+
+## La trampa del abanico
+
+<Explica concepto="trampa-del-abanico">
+
+Primer intento:
+
+<Diagrama nombre="tema-6/abanico" />
+
+Todo es cierto: un valle tiene refugios y tiene voluntarios. Probemos con datos. En el valle de Arán están los refugios Collado Negro y Las Hayas, y los voluntarios Iker y Sara.
+
+¿Quién ayuda en Las Hayas? Desde el refugio se llega al valle, y desde el valle salen **dos** voluntarios. No hay forma de saber cuál.
+
+Es la **trampa del abanico**. Se reconoce por la forma: una entidad en el centro, con un `1` a cada lado y varios en los dos extremos, como las varillas de un abanico. El camino pasa por el centro y al salir se abre.
+
+No siempre es un error. Solo lo es si alguien necesita saber qué extremo va con cuál.
+
+</Explica>
+
+## La trampa del corte
+
+<Explica concepto="trampa-del-corte">
+
+Segundo intento. Ponemos el refugio en medio, para que el camino no se abra:
+
+<Diagrama nombre="tema-6/corte" />
+
+Ahora sí se sabe quién ayuda en cada refugio. Y de paso el valle de cada voluntario: el de su refugio.
+
+¿Y Leo, que se apuntó ayer y aún no tiene refugio? Está en el valle de Arán, pero no hay ningún camino que llegue hasta él. El dato **se ha perdido**.
+
+Es la **trampa del corte**, también llamada de la sima. El camino existe, pero pasa por una relación que puede faltar. Se reconoce por un **mínimo 0** en mitad del camino.
+
+</Explica>
+
+<Explica concepto="relacion-que-falta">
+
+Las dos trampas tienen la misma causa: hay **dos hechos** y se ha dibujado uno, esperando deducir el otro. Aquí son "se apuntó en este valle" y "ayuda en este refugio". Se dibujan los dos:
+
+<Diagrama nombre="tema-6/corregido" />
+
+Con Leo funciona, y con las dos preguntas también. A cambio, ahora hay dos caminos de un voluntario a un valle, el directo y el que pasa por su refugio. Tienen que coincidir, así que se añade una [[restriccion-escrita|restricción escrita]]: "el refugio de un voluntario está en el valle en el que se apuntó".
+
+</Explica>
+
+## Relaciones que sobran
+
+<Explica concepto="relacion-derivada">
+
+También pasa lo contrario: dibujar una relación que ya se deduce de otras. Si cada habitación es de un refugio y cada refugio está en un valle, la línea "habitación está en valle" sobra. Es una **relación derivada**.
+
+Guardarla es [[redundancia|redundancia]]: se podría decir que la habitación está en un valle y su refugio, en otro.
+
+Para saber si sobra, comprueba que el otro camino:
+
+1. **llega siempre**, sin mínimos 0 por el medio (si no, es un corte);
+2. **llega a uno solo**, sin abrirse (si no, es un abanico);
+3. **significa lo mismo**. Un empleado trabaja en una tienda que está en una ciudad, y vive en una ciudad. Son dos cosas distintas, aunque a veces coincidan.
+
+Si se cumplen las tres, quítala. Y si a alguien le ayuda verla, déjala con una barra delante del nombre, como los atributos derivados.
+
+</Explica>
+
+Fíjate en que un ciclo de líneas no es malo en sí. Es una señal de que hay que hacer estas tres preguntas.
+
+## Ternarias
+
+<Explica concepto="ternaria-partida">
+
+En el tema 3 viste que una salida une guía, ruta y día, y que separarla en parejas pierde información. El error aparece así:
+
+<Diagrama nombre="tema-6/parejas" />
+
+Con las salidas de aquel ejemplo, Los Lagos la llevan Irene y Pablo, y se hizo el 4 y el 5. ¿Quién la llevó el 4? Salen dos respuestas, y solo una es cierta. El diagrama **inventa** salidas que nunca hubo.
+
+Se conoce como pérdida de afiliación. Se arregla volviendo a la ternaria.
+
+</Explica>
+
+<Explica concepto="ternaria-que-sobra">
+
+El error contrario es meter en una ternaria algo que no le toca:
+
+<Diagrama nombre="tema-6/ternaria-sobra" />
+
+Sale de leer "los guías llevan rutas de distintos niveles". El aviso es ese `1` junto a Nivel. Fijados un guía y una ruta, hay un solo nivel. Pero si cambias de guía, ¿cambia el nivel? No. **Depende solo de la ruta**, así que es una relación entre dos:
+
+<Diagrama nombre="tema-6/ternaria-arreglada" />
+
+Con la ternaria, el nivel de Los Lagos se repetiría con cada guía. Y una ruta que todavía no lleva nadie no podría tener nivel.
+
+Un `1` en una ternaria no siempre está mal. Si cada guía llevara cada ruta con un equipo distinto, el equipo dependería de los dos. La pregunta es siempre la misma: ¿depende de las otras dos, o solo de una?
+
+</Explica>
+
+## Datos fuera de su sitio
+
+<Explica concepto="dato-fuera-de-su-sitio">
+
+Alguien pone `minutos` en Ruta. ¿Los minutos de quién? Si es el tiempo previsto, está bien. Si es lo que tardó cada montañero, es un dato de **cada recorrido**:
+
+<Diagrama nombre="tema-6/tiempo" />
+
+El fallo viene de confundir una cosa con una de sus realizaciones. Es muy común, y casi siempre con estas parejas:
+
+| La cosa | Lo que pasa con ella |
+|---|---|
+| Una ruta, su distancia | Un recorrido, los minutos |
+| Un libro, su título | Un ejemplar, su estado |
+| Un producto, su precio actual | Una línea de pedido, el precio que se cobró |
+| Una obra de teatro, su autor | Una función, la hora |
+
+La del precio es la que más dinero cuesta. Si la reserva no guarda lo que se cobró, al subir el precio del refugio cambian las facturas del año pasado.
+
+Para encontrarlo, di el atributo con su entidad en una frase entera: "los minutos de la ruta Los Lagos **son**…". Si contestas "depende", no es su sitio.
+
+</Explica>
+
+## Más de un diagrama correcto
+
+Dos personas con los mismos requisitos pueden hacer diagramas distintos, y los dos pueden estar bien. Una pone una ternaria y la otra, una entidad Salida con tres relaciones. Una hace una jerarquía y la otra, un `{xor}`.
+
+Para comparar dos diseños no importa cuál se parece más al tuyo. Importa si contestan a las mismas preguntas, si rechazan los mismos datos imposibles y si guardan cada cosa una vez. Si empatan, gana el más sencillo.
+
+## La revisión, en orden
+
+| Busca | Pregunta |
+|---|---|
+| Un centro con `1` a los dos lados | ¿Hace falta saber qué extremo va con cuál? |
+| Un camino con un mínimo 0 | ¿Qué pasa con los que no tienen ese enlace? |
+| Un ciclo de relaciones | ¿Sobra una, o son hechos distintos que tienen que coincidir? |
+| Tres entidades unidas por parejas | ¿Se sabe quién iba con qué? |
+| Una ternaria con un `1` | ¿Depende de las otras dos, o de una? |
+| Cada atributo | ¿La frase entera tiene una sola respuesta? |
+
+Cuando pase la revisión, el diagrama está listo para convertirse en tablas.
+
+## Para practicar
+
+1. Una facultad tiene departamentos y tiene profesores. ¿Se sabe de qué departamento es cada profesor? ¿Qué trampa es y cómo se arregla?
+2. Un cliente tiene coches y cada coche puede tener un seguro de una compañía. Se quiere saber con qué compañías trabaja cada cliente, también si contrató sin tener coche. ¿Qué falla?
+3. Un actor hace un papel en una película. Dibújalo. ¿Qué se perdería con las tres relaciones por parejas?
+4. Una persona nace en una ciudad, vive en una ciudad, y cada ciudad está en un país. ¿Sobra alguna relación? ¿Y si se añade "la persona vive en un país"?
+5. ¿En qué entidad va cada dato? El número de páginas de un libro, la fecha de devolución, el precio de una entrada, la duración de una película, el retraso de un vuelo.

@@ -1,0 +1,9 @@
+nombre: { es: "Dato fuera de su sitio", en: "Data out of place" }
+tipo: definicion
+definicion:
+  es: "Un atributo puesto en una entidad que no lo determina, por confundir una cosa con lo que pasa con ella."
+  en: "An attribute placed in an entity that does not determine it, from confusing a thing with what happens with it."
+ejemplo:
+  es: "Los minutos que tarda cada montañero no son de la ruta, sino de cada recorrido."
+  en: "The minutes each hiker takes do not belong to the route, but to each completion."
+relacionados: [atributo-de-una-relacion, entidad-asociativa]

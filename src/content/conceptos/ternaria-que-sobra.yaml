@@ -1,0 +1,9 @@
+nombre: { es: "Ternaria que sobra", en: "Unnecessary ternary" }
+tipo: definicion
+definicion:
+  es: "Una relación de tres en la que una de las entidades depende solo de otra de ellas. Se cambia por dos relaciones de dos."
+  en: "A relationship of three in which one of the entities depends on only one of the others. It is replaced by two relationships of two."
+ejemplo:
+  es: "El nivel de una ruta no depende del guía que la lleva."
+  en: "The level of a route does not depend on the guide who leads it."
+relacionados: [relacion-ternaria, ternaria-o-binarias, ternaria-partida]

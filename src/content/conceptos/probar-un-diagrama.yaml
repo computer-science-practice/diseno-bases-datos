@@ -1,0 +1,9 @@
+nombre: { es: "Probar un diagrama", en: "Testing a diagram" }
+tipo: metodo
+definicion:
+  es: "Se inventan unas pocas ocurrencias con sus enlaces y se contestan las preguntas de los requisitos siguiendo solo esos enlaces."
+  en: "A few instances with their links are made up and the questions from the requirements are answered by following only those links."
+relacionados: [trampa-del-abanico, trampa-del-corte, requisitos]
+errores:
+  - es: "Probar solo con casos normales. Los errores salen con el que no tiene nada o acaba de llegar."
+    en: "Testing only with normal cases. Errors show up with the one that has nothing or has just arrived."

@@ -1,0 +1,7 @@
+nombre: { es: "Ternaria partida en parejas", en: "Ternary split into pairs" }
+tipo: definicion
+definicion:
+  es: "Dibujar dos o tres relaciones de dos donde hacía falta una de tres. Al juntarlas aparecen combinaciones que nunca ocurrieron."
+  en: "Drawing two or three relationships of two where one of three was needed. Putting them together yields combinations that never happened."
+alias: { es: ["pérdida de afiliación"], en: ["loss of affiliation"] }
+relacionados: [relacion-ternaria, ternaria-o-binarias, ternaria-que-sobra]
