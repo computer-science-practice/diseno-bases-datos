@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- forma-normal-de-boyce-codd
+enunciado:
+  es: ¿Qué tiene que tener una tabla en 3FN para no estar en FNBC?
+  en: What must a table in 3NF have for it not to be in BCNF?
+opciones:
+- texto:
+    es: Una sola clave candidata, pero con muchas columnas
+    en: A single candidate key, but with many columns
+  porque:
+    es: Con una sola clave, 3FN y FNBC coinciden.
+    en: With a single key, 3NF and BCNF are the same.
+- texto:
+    es: Varias claves candidatas compuestas que compartan columnas
+    en: Several composite candidate keys that share columns
+  correcta: true
+  porque:
+    es: Si no, la excepción de la 3FN no se llega a usar.
+    en: Otherwise, the exception in 3NF is never used.
+- texto:
+    es: Una columna no prima que dependa de otra no prima
+    en: A non-prime column that depends on another non-prime one
+  porque:
+    es: Entonces no estaría ni en 3FN.
+    en: Then it would not even be in 3NF.
+- texto:
+    es: Varias claves candidatas, todas de una sola columna
+    en: Several candidate keys, all with a single column
+  porque:
+    es: Una izquierda que determinara una clave así sería ya superclave.
+    en: A left-hand side that determined such a key would already be a superkey.
+pistas:
+- es: ¿Cómo son las claves de la tabla de las clases particulares?
+  en: What are the keys of the private lessons table like?
+explicacion:
+  es: Tiene que haber X → A con X que no llegue a todo y A en una clave. Al cambiar A por X en esa clave
+    sale otra, que comparte columnas con ella.
+  en: There must be an X → A where X does not reach everything and A is in a key. Replacing A with X in
+    that key gives another, which shares columns with it.

@@ -1,0 +1,30 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-boyce-codd
+- averiguar-la-forma-normal
+enunciado:
+  es: ¿Verdadero o falso? Una tabla en 1FN con solo dos columnas está siempre en FNBC.
+  en: True or false? A table in 1NF with only two columns is always in BCNF.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+pistas:
+- es: Si A → B, ¿qué es A en esa tabla?
+  en: If A → B, what is A in that table?
+explicacion:
+  es: Si A → B, A llega a las dos columnas y es superclave. Con B → A pasa lo mismo, y sin dependencias
+    no hay nada que falle.
+  en: If A → B, A reaches both columns and is a superkey. The same goes for B → A, and without dependencies
+    there is nothing to fail.

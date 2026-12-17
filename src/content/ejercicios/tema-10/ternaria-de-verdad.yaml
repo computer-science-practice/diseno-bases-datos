@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuarta-forma-normal
+- dependencia-multivaluada
+enunciado:
+  es: 'Una tabla (interprete, instrumento, estilo) guarda qué instrumento usa cada intérprete en cada
+    estilo: alguien puede tocar jazz con el piano y folk con la gaita, y no al revés. ¿Hay que partirla?'
+  en: 'A table (performer, instrument, style) stores which instrument each performer uses in each style:
+    someone may play jazz on the piano and folk on the bagpipes, and not the other way round. Does it
+    have to be split?'
+opciones:
+- texto:
+    es: Sí, en (interprete, instrumento) y (instrumento, estilo)
+    en: Yes, into (performer, instrument) and (instrument, style)
+  porque:
+    es: Al unirlas se mezclarían los estilos de otros intérpretes.
+    en: Joining them would mix in the styles of other performers.
+- texto:
+    es: 'No: las tablas de tres columnas nunca se parten'
+    en: 'No: three-column tables are never split'
+  porque:
+    es: Se parten si dos columnas son independientes, o si falla otra forma.
+    en: They are split if two columns are independent, or if another form fails.
+- texto:
+    es: Sí, en (interprete, instrumento) y (interprete, estilo)
+    en: Yes, into (performer, instrument) and (performer, style)
+  porque:
+    es: Al unirlas saldría jazz con la gaita.
+    en: Joining them would give jazz on the bagpipes.
+- texto:
+    es: 'No: las combinaciones dicen algo que se perdería'
+    en: 'No: the combinations say something that would be lost'
+  correcta: true
+  porque:
+    es: Al partirla no se sabría con qué toca cada estilo.
+    en: After splitting, you would not know what they play each style on.
+pistas:
+- es: ¿Los estilos de alguien se combinan con todos sus instrumentos?
+  en: Are someone's styles combined with all their instruments?
+explicacion:
+  es: No hay dependencia multivaluada, porque instrumento y estilo están relacionados. Está en 4FN.
+  en: There is no multivalued dependency, because instrument and style are related. It is in 4NF.

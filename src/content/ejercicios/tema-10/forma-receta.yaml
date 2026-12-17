@@ -1,0 +1,38 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- averiguar-la-forma-normal
+- segunda-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Receta|Recipe
+  columnas:
+  - plato|dish
+  - cocinero|cook
+  - ingrediente|ingredient
+  - unidad|unit
+  - cantidad|quantity
+  dependencias:
+  - plato -> cocinero
+  - ingrediente -> unidad
+  - plato, ingrediente -> cantidad
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {plato, ingrediente}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una
+    parte de una clave?'
+  en: 'The key is {dish, ingredient}. Look at the left-hand side of each dependency: is it a superkey?
+    is it a part of a key?'
+explicacion:
+  es: 'La clave es {plato, ingrediente}. No son primas: cocinero, unidad, cantidad. En plato → cocinero,
+    la izquierda es solo una parte de la clave {plato, ingrediente}, y a la derecha hay algo no primo:
+    cocinero. No está en 2FN, se queda en 1FN.'
+  en: 'The key is {dish, ingredient}. Non-prime: cook, unit, quantity. In dish → cook, the left-hand side
+    is only a part of the key {dish, ingredient}, and on the right there is something non-prime: cook.
+    It is not in 2NF, so it stays in 1NF.'

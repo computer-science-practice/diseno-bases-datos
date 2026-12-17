@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- averiguar-la-forma-normal
+- forma-normal-de-boyce-codd
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  dependencias:
+  - A -> C
+  - A, C -> D
+  - B -> A, C
+  - C -> B
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'Las claves son {A}, {B}, {C}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una parte
+    de una clave?'
+  en: 'The keys are {A}, {B}, {C}. Look at the left-hand side of each dependency: is it a superkey? is
+    it a part of a key?'
+explicacion:
+  es: 'Las claves son {A}, {B} y {C}. No son primas: D. La izquierda de cada dependencia es superclave:
+    está en FNBC, y no hay nada que lo impida.'
+  en: 'The keys are {A}, {B} and {C}. Non-prime: D. The left-hand side of each dependency is a superkey:
+    it is in BCNF, and nothing prevents it.'

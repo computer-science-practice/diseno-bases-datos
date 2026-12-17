@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuarta-forma-normal
+enunciado:
+  es: ¿Cuándo no está en 4FN una tabla que ya está en FNBC?
+  en: When is a table that is already in BCNF not in 4NF?
+opciones:
+- texto:
+    es: Si guarda juntas dos listas independientes de una misma cosa
+    en: If it stores together two independent lists about the same thing
+  correcta: true
+  porque:
+    es: Es una dependencia multivaluada cuya izquierda no es superclave.
+    en: It is a multivalued dependency whose left-hand side is not a superkey.
+- texto:
+    es: Si alguna de sus claves candidatas tiene tres columnas o más
+    en: If any of its candidate keys has three columns or more
+  porque:
+    es: El tamaño de la clave no importa.
+    en: The size of the key does not matter.
+- texto:
+    es: Si una columna no prima depende de una parte de una clave
+    en: If a non-prime column depends on a part of a key
+  porque:
+    es: Eso ya impediría la 2FN.
+    en: That would already prevent 2NF.
+- texto:
+    es: Si una casilla guarda una lista de valores con comas
+    en: If a cell stores a list of values with commas
+  porque:
+    es: Eso ya impediría la 1FN.
+    en: That would already prevent 1NF.
+pistas:
+- es: Piensa en los idiomas y las técnicas de los monitores.
+  en: Think of the instructors' languages and techniques.
+explicacion:
+  es: La 4FN pide que, en cada X →→ Y no trivial, X sea superclave.
+  en: 4NF asks that, in each non-trivial X →→ Y, X be a superkey.

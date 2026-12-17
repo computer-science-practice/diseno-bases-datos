@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-multivaluada
+enunciado:
+  es: En la tabla (cocinero, idioma, especialidad), un cocinero tiene 5 especialidades que no dependen
+    del idioma. Aprende un idioma nuevo. ¿Cuántas filas hay que añadir?
+  en: In the table (cook, language, speciality), a cook has 5 specialities that do not depend on the language.
+    They learn a new language. How many rows must be added?
+opciones:
+- texto:
+    es: Cinco, una por especialidad
+    en: Five, one per speciality
+  correcta: true
+  porque:
+    es: El idioma se combina con todas.
+    en: The language is combined with all of them.
+- texto:
+    es: Dos, una por cada tabla
+    en: Two, one per table
+  porque:
+    es: Hay una sola tabla.
+    en: There is only one table.
+- texto:
+    es: Ninguna, basta con cambiar una
+    en: None, changing one is enough
+  porque:
+    es: Se perdería lo que ya había.
+    en: What was already there would be lost.
+- texto:
+    es: Una sola, la del idioma nuevo
+    en: Just one, for the new language
+  porque:
+    es: Parecería que en ese idioma solo tiene una especialidad.
+    en: It would look as if they only have one speciality in that language.
+pistas:
+- es: ¿Qué diría la tabla si se añadiera solo una fila?
+  en: What would the table say if only one row were added?
+explicacion:
+  es: Como las dos listas son independientes, hay que poner todas las combinaciones.
+  en: As the two lists are independent, all the combinations have to be there.

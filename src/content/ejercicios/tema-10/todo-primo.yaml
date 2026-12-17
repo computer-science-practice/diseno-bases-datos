@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- tercera-forma-normal
+- columna-prima
+enunciado:
+  es: Todas las columnas de una tabla en 1FN son primas. ¿Qué forma normal tiene asegurada, como mínimo?
+  en: All the columns of a table in 1NF are prime. Which normal form is it guaranteed to be in, at least?
+opciones:
+- texto:
+    es: La 2FN
+    en: 2NF
+  porque:
+    es: La cumple, pero se puede asegurar más.
+    en: It meets it, but more can be guaranteed.
+- texto:
+    es: La FNBC
+    en: BCNF
+  porque:
+    es: Podría haber una izquierda que no sea superclave.
+    en: There might be a left-hand side that is not a superkey.
+- texto:
+    es: La 3FN
+    en: 3NF
+  correcta: true
+  porque:
+    es: La derecha de cualquier dependencia es prima.
+    en: The right-hand side of any dependency is prime.
+- texto:
+    es: La 4FN
+    en: 4NF
+  porque:
+    es: Ni siquiera la FNBC está asegurada.
+    en: Not even BCNF is guaranteed.
+pistas:
+- es: ¿Qué excepción tiene la 3FN?
+  en: What exception does 3NF have?
+explicacion:
+  es: Sin columnas no primas, ni la 2FN ni la 3FN pueden fallar. La FNBC sí.
+  en: Without non-prime columns, neither 2NF nor 3NF can fail. BCNF can.

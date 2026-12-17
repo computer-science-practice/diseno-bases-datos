@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dependencia-multivaluada
+enunciado:
+  es: En una tabla (atleta, idioma, prueba) con atleta →→ idioma, están las filas (Noa, gallego, 100 m)
+    y (Noa, inglés, salto). ¿Qué tiene que haber también?
+  en: In a table (athlete, language, event) with athlete →→ language, the rows (Noa, Galician, 100 m)
+    and (Noa, English, jump) are there. What else must there be?
+opciones:
+- texto:
+    es: Solo (Noa, gallego, salto), por ejemplo
+    en: Only (Noa, Galician, jump), for example
+  porque:
+    es: También falta inglés con 100 m.
+    en: English with 100 m is missing too.
+- texto:
+    es: (Noa, gallego, inglés) y (Noa, salto, 100 m)
+    en: (Noa, Galician, English) and (Noa, jump, 100 m)
+  porque:
+    es: Cada valor va en su columna.
+    en: Each value goes in its own column.
+- texto:
+    es: 'Nada más: las dos filas son suficientes'
+    en: 'Nothing else: the two rows are enough'
+  porque:
+    es: Parecería que en gallego solo corre.
+    en: It would look as if they only run in Galician.
+- texto:
+    es: (Noa, gallego, salto) y (Noa, inglés, 100 m)
+    en: (Noa, Galician, jump) and (Noa, English, 100 m)
+  correcta: true
+  porque:
+    es: Cada idioma se combina con cada prueba.
+    en: Each language is combined with each event.
+pistas:
+- es: Escribe todas las parejas de idioma y prueba.
+  en: Write all the pairs of language and event.
+explicacion:
+  es: Con 2 idiomas y 2 pruebas independientes hay 4 filas.
+  en: With 2 languages and 2 independent events there are 4 rows.

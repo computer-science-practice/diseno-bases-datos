@@ -1,0 +1,33 @@
+tipo: normalizacion
+dificultad: baja
+conceptos:
+- averiguar-la-forma-normal
+- tercera-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: R
+  columnas:
+  - A
+  - B
+  - C
+  - D
+  dependencias:
+  - A -> B, C
+  - C -> D
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {A}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una parte de una clave?'
+  en: 'The key is {A}. Look at the left-hand side of each dependency: is it a superkey? is it a part of
+    a key?'
+explicacion:
+  es: 'La clave es {A}. No son primas: B, C, D. Ninguna columna no prima depende de una parte de una clave:
+    está en 2FN. Pero en C → D, C no es superclave y D no es prima: no está en 3FN.'
+  en: 'The key is {A}. Non-prime: B, C, D. No non-prime column depends on a part of a key: it is in 2NF.
+    But in C → D, C is not a superkey and D is not prime: it is not in 3NF.'

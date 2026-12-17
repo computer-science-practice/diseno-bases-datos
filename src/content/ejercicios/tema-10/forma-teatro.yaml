@@ -1,0 +1,39 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- averiguar-la-forma-normal
+- segunda-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Entrada|Ticket
+  columnas:
+  - funcion|performance
+  - obra|play
+  - sala|hall
+  - aforo|capacity
+  - butaca|seat
+  - precio|price
+  dependencias:
+  - funcion -> obra, sala
+  - sala -> aforo
+  - funcion, butaca -> precio
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {funcion, butaca}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una
+    parte de una clave?'
+  en: 'The key is {performance, seat}. Look at the left-hand side of each dependency: is it a superkey?
+    is it a part of a key?'
+explicacion:
+  es: 'La clave es {funcion, butaca}. No son primas: obra, sala, aforo, precio. En funcion → obra, sala,
+    la izquierda es solo una parte de la clave {funcion, butaca}, y a la derecha hay algo no primo: obra,
+    sala. No está en 2FN, se queda en 1FN.'
+  en: 'The key is {performance, seat}. Non-prime: play, hall, capacity, price. In performance → play,
+    hall, the left-hand side is only a part of the key {performance, seat}, and on the right there is
+    something non-prime: play, hall. It is not in 2NF, so it stays in 1NF.'

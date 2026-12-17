@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencia-multivaluada
+enunciado:
+  es: Una tabla (jugador, idioma, posicion) guarda los idiomas que habla cada jugador y las posiciones
+    en las que juega, que no tienen relación entre sí. ¿Qué se cumple?
+  en: A table (player, language, position) stores the languages each player speaks and the positions they
+    play in, which have nothing to do with each other. What holds?
+opciones:
+- texto:
+    es: jugador → idioma
+    en: player → language
+  porque:
+    es: Un jugador puede hablar varios.
+    en: A player may speak several.
+- texto:
+    es: idioma →→ jugador
+    en: language →→ player
+  porque:
+    es: Las posiciones sí dependen de qué jugador es.
+    en: The positions do depend on which player it is.
+- texto:
+    es: jugador →→ idioma
+    en: player →→ language
+  correcta: true
+  porque:
+    es: Cada jugador tiene un conjunto de idiomas, independiente de las posiciones.
+    en: Each player has a set of languages, independent of the positions.
+- texto:
+    es: idioma → posicion
+    en: language → position
+  porque:
+    es: No tienen relación.
+    en: They are not related.
+pistas:
+- es: ¿Cada jugador tiene un idioma o un conjunto de idiomas?
+  en: Does each player have one language or a set of languages?
+explicacion:
+  es: Con cada jugador va un conjunto entero de idiomas, que se combina con todas sus posiciones.
+  en: Each player comes with a whole set of languages, combined with all their positions.

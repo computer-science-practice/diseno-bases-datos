@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- forma-normal-de-boyce-codd
+enunciado:
+  es: Una tabla en 1FN solo tiene dependencias funcionales triviales, así que su clave son todas sus columnas.
+    ¿Qué se puede asegurar?
+  en: A table in 1NF only has trivial functional dependencies, so its key is all its columns. What can
+    be guaranteed?
+opciones:
+- texto:
+    es: Que no está en 2FN, por la clave tan larga
+    en: That it is not in 2NF, because the key is so long
+  porque:
+    es: El tamaño de la clave no importa.
+    en: The size of the key does not matter.
+- texto:
+    es: Que está en 3FN, y seguro que no en FNBC
+    en: That it is in 3NF, and certainly not in BCNF
+  porque:
+    es: No hay ninguna izquierda que falle.
+    en: There is no left-hand side that fails.
+- texto:
+    es: Que está en 4FN y en todas las demás
+    en: That it is in 4NF and in all the others
+  porque:
+    es: Podría guardar dos listas independientes.
+    en: It might store two independent lists.
+- texto:
+    es: Que está en FNBC, y quizá no en 4FN
+    en: That it is in BCNF, and perhaps not in 4NF
+  correcta: true
+  porque:
+    es: Ninguna dependencia funcional falla, pero puede haber multivaluadas.
+    en: No functional dependency fails, but there may be multivalued ones.
+pistas:
+- es: Las formas hasta la FNBC solo miran dependencias funcionales.
+  en: The forms up to BCNF only look at functional dependencies.
+explicacion:
+  es: Sin dependencias funcionales que no sean triviales no puede fallar la FNBC. La 4FN mira otras.
+  en: Without non-trivial functional dependencies BCNF cannot fail. 4NF looks at others.

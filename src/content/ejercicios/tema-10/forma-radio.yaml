@@ -1,0 +1,36 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- averiguar-la-forma-normal
+- tercera-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Programa|Programme
+  columnas:
+  - programa|programme
+  - emisora|station
+  - ciudad|city
+  - duracion|length
+  dependencias:
+  - programa -> emisora, duracion
+  - emisora -> ciudad
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {programa}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una parte de
+    una clave?'
+  en: 'The key is {programme}. Look at the left-hand side of each dependency: is it a superkey? is it
+    a part of a key?'
+explicacion:
+  es: 'La clave es {programa}. No son primas: emisora, ciudad, duracion. Ninguna columna no prima depende
+    de una parte de una clave: está en 2FN. Pero en emisora → ciudad, emisora no es superclave y ciudad
+    no es prima: no está en 3FN.'
+  en: 'The key is {programme}. Non-prime: station, city, length. No non-prime column depends on a part
+    of a key: it is in 2NF. But in station → city, station is not a superkey and city is not prime: it
+    is not in 3NF.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segunda-forma-normal
+enunciado:
+  es: ¿Qué prohíbe la 2FN, además de lo que prohíbe la 1FN?
+  en: What does 2NF forbid, besides what 1NF forbids?
+opciones:
+- texto:
+    es: Que haya más de una clave candidata en la tabla
+    en: There being more than one candidate key in the table
+  porque:
+    es: Puede haber las que sean.
+    en: There may be any number.
+- texto:
+    es: Que la clave primaria tenga más de una columna
+    en: The primary key having more than one column
+  porque:
+    es: Las claves compuestas están permitidas.
+    en: Composite keys are allowed.
+- texto:
+    es: Que una columna no prima dependa de otra no prima
+    en: A non-prime column depending on another non-prime one
+  porque:
+    es: De eso se ocupa la 3FN.
+    en: That is what 3NF deals with.
+- texto:
+    es: Que una columna no prima dependa de una parte de una clave
+    en: A non-prime column depending on a part of a key
+  correcta: true
+  porque:
+    es: Es la definición.
+    en: That is the definition.
+pistas:
+- es: Piensa en el nombre del montañero dentro de la tabla de inscripciones.
+  en: Think of the hiker's name in the enrolment table.
+explicacion:
+  es: En 2FN, cada columna no prima necesita la clave entera, sea cual sea la clave candidata que se mire.
+  en: In 2NF, each non-prime column needs the whole key, whichever candidate key you look at.

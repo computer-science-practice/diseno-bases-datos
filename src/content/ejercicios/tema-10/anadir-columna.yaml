@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- segunda-forma-normal
+- averiguar-la-forma-normal
+enunciado:
+  es: Nota(alumno, asignatura, nota), con alumno, asignatura → nota, está en FNBC. Se le añade la columna
+    creditos, con asignatura → creditos. ¿En qué forma queda?
+  en: Mark(student, subject, mark), with student, subject → mark, is in BCNF. The column credits is added,
+    with subject → credits. Which form is it in now?
+opciones:
+- texto:
+    es: En FNBC, como antes
+    en: BCNF, as before
+  porque:
+    es: asignatura determina algo y no es superclave.
+    en: subject determines something and is not a superkey.
+- texto:
+    es: En 2FN
+    en: 2NF
+  porque:
+    es: asignatura es una parte de la clave, y creditos no es prima.
+    en: subject is a part of the key, and credits is not prime.
+- texto:
+    es: En 1FN
+    en: 1NF
+  correcta: true
+  porque:
+    es: creditos depende de una parte de la clave.
+    en: credits depends on a part of the key.
+- texto:
+    es: En 3FN
+    en: 3NF
+  porque:
+    es: creditos no es prima y asignatura no es superclave.
+    en: credits is not prime and subject is not a superkey.
+pistas:
+- es: ¿Cuál es la clave después de añadirla?
+  en: What is the key after adding it?
+explicacion:
+  es: La clave sigue siendo {alumno, asignatura}. Una sola columna mal puesta baja la tabla entera hasta
+    1FN.
+  en: The key is still {student, subject}. A single misplaced column brings the whole table down to 1NF.

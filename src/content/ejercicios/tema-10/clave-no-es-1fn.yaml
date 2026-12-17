@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primera-forma-normal
+enunciado:
+  es: ¿Verdadero o falso? Estar en 1FN es lo mismo que tener clave primaria.
+  en: True or false? Being in 1NF is the same as having a primary key.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Puede una tabla con clave tener una lista en una casilla?
+  en: Can a table with a key have a list in a cell?
+explicacion:
+  es: 'La 1FN habla de lo que cabe en una casilla: un solo valor. Una tabla puede tener clave y, aun así,
+    guardar listas.'
+  en: '1NF is about what fits in a cell: a single value. A table may have a key and still store lists.'

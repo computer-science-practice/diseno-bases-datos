@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- tercera-forma-normal
+- averiguar-la-forma-normal
+enunciado:
+  es: En una tabla, X → A, B, donde X no es superclave, A es prima y B no. ¿Puede estar en 3FN?
+  en: In a table, X → A, B, where X is not a superkey, A is prime and B is not. Can it be in 3NF?
+opciones:
+- texto:
+    es: Sí, si X es una sola columna
+    en: Yes, if X is a single column
+  porque:
+    es: Lo que importa es si es superclave.
+    en: What matters is whether it is a superkey.
+- texto:
+    es: No, por X → B
+    en: No, because of X → B
+  correcta: true
+  porque:
+    es: X no es superclave y B no es prima.
+    en: X is not a superkey and B is not prime.
+- texto:
+    es: No, por X → A
+    en: No, because of X → A
+  porque:
+    es: 'Esa está permitida: A es prima.'
+    en: 'That one is allowed: A is prime.'
+- texto:
+    es: Sí, porque A es prima
+    en: Yes, because A is prime
+  porque:
+    es: Hay que mirar cada columna de la derecha por separado.
+    en: Each column on the right has to be looked at separately.
+pistas:
+- es: Deja una sola columna a la derecha de cada dependencia.
+  en: Leave a single column on the right of each dependency.
+explicacion:
+  es: X → A, B son dos dependencias, y cada una tiene que cumplir la condición.
+  en: X → A, B is two dependencies, and each has to meet the condition.

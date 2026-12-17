@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segunda-forma-normal
+enunciado:
+  es: ¿Verdadero o falso? Todas las claves candidatas de una tabla en 1FN son de una sola columna. Entonces
+    está en 2FN.
+  en: True or false? All the candidate keys of a table in 1NF have a single column. Then it is in 2NF.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+pistas:
+- es: ¿Qué partes tiene una clave de una columna?
+  en: What parts does a one-column key have?
+explicacion:
+  es: Una clave de una columna no tiene partes más pequeñas de las que depender.
+  en: A one-column key has no smaller parts to depend on.

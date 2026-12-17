@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-multivaluada
+enunciado:
+  es: En R(A, B, C) se cumple A →→ B. ¿Qué otra dependencia se cumple seguro?
+  en: In R(A, B, C), A →→ B holds. Which other dependency certainly holds?
+opciones:
+- texto:
+    es: B → C, entre las otras dos
+    en: B → C, between the other two
+  porque:
+    es: Son independientes entre sí.
+    en: They are independent of each other.
+- texto:
+    es: A →→ C, la otra parte de la tabla
+    en: A →→ C, the other part of the table
+  correcta: true
+  porque:
+    es: Siempre van por parejas.
+    en: They always come in pairs.
+- texto:
+    es: B →→ A, la misma del revés
+    en: B →→ A, the same one in reverse
+  porque:
+    es: Del revés no se deduce.
+    en: It cannot be deduced in reverse.
+- texto:
+    es: A → B, con un solo valor cada vez
+    en: A → B, with a single value each time
+  porque:
+    es: Puede haber varios valores de B.
+    en: There may be several values of B.
+pistas:
+- es: Si los B se combinan con todos los C, ¿qué hacen los C?
+  en: If the Bs are combined with all the Cs, what do the Cs do?
+explicacion:
+  es: Combinar todos los B con todos los C es lo mismo que combinar todos los C con todos los B.
+  en: Combining all the Bs with all the Cs is the same as combining all the Cs with all the Bs.

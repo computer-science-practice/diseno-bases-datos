@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primera-forma-normal
+enunciado:
+  es: En la columna alergias de una tabla de pacientes hay valores como "polen, gluten". ¿Qué forma normal
+    no cumple?
+  en: In the allergies column of a table of patients there are values such as "pollen, gluten". Which
+    normal form does it fail?
+opciones:
+- texto:
+    es: La primera
+    en: The first
+  correcta: true
+  porque:
+    es: En una casilla hay una lista.
+    en: There is a list in one cell.
+- texto:
+    es: La segunda, pero sí la primera
+    en: The second, but it does meet the first
+  porque:
+    es: Ya falla la primera.
+    en: The first already fails.
+- texto:
+    es: La tercera, pero sí la segunda
+    en: The third, but it does meet the second
+  porque:
+    es: Ya falla la primera.
+    en: The first already fails.
+- texto:
+    es: 'Ninguna: está en todas'
+    en: 'None: it is in all of them'
+  porque:
+    es: Una casilla con dos valores es un problema.
+    en: A cell with two values is a problem.
+pistas:
+- es: Cuenta los valores que hay en la casilla.
+  en: Count the values in the cell.
+explicacion:
+  es: La 1FN pide un solo valor por casilla. Aquí hay dos en una.
+  en: 1NF asks for a single value per cell. Here there are two in one.

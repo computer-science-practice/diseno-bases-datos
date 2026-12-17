@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- dependencia-multivaluada
+- cuarta-forma-normal
+enunciado:
+  es: Una tabla (cocinero, idioma, especialidad) combina cada idioma de un cocinero con cada una de sus
+    especialidades. Alguien habla 3 idiomas y tiene 4 especialidades. ¿Cuántas filas ocupa así, y cuántas
+    en total si se reparte en dos tablas?
+  en: A table (cook, language, speciality) combines each language of a cook with each of their specialities.
+    Someone speaks 3 languages and has 4 specialities. How many rows do they take up like this, and how
+    many in total if it is split into two tables?
+opciones:
+- texto:
+    es: 12 filas de las dos maneras
+    en: 12 rows either way
+  porque:
+    es: Repartidas no se combinan.
+    en: Split, they are not combined.
+- texto:
+    es: 12 filas juntas y 7 repartidas
+    en: 12 rows together and 7 split
+  correcta: true
+  porque:
+    es: 3 · 4 y 3 + 4.
+    en: 3 · 4 and 3 + 4.
+- texto:
+    es: 4 filas juntas y 7 repartidas
+    en: 4 rows together and 7 split
+  porque:
+    es: Con 4 filas faltarían combinaciones.
+    en: With 4 rows there would be missing combinations.
+- texto:
+    es: 7 filas juntas y 12 repartidas
+    en: 7 rows together and 12 split
+  porque:
+    es: 'Es al revés: juntas hay que combinarlas.'
+    en: 'It is the other way round: together they have to be combined.'
+pistas:
+- es: ¿Cuántas parejas de idioma y especialidad hay?
+  en: How many pairs of language and speciality are there?
+explicacion:
+  es: Juntas se multiplican; separadas se suman.
+  en: Together they are multiplied; separately they are added.

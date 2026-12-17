@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primera-forma-normal
+enunciado:
+  es: Una tabla de pacientes guarda las alergias de cada uno en una lista separada por comas. ¿Cuál es
+    el mejor arreglo?
+  en: A table of patients stores each one's allergies in a comma-separated list. What is the best fix?
+opciones:
+- texto:
+    es: Columnas alergia1, alergia2 y alergia3 en la misma tabla
+    en: Columns allergy1, allergy2 and allergy3 in the same table
+  porque:
+    es: Hay que buscar en tres columnas y la cuarta no cabe.
+    en: You have to search in three columns and the fourth does not fit.
+- texto:
+    es: Una columna más con el número de alergias de la lista
+    en: One more column with the number of allergies in the list
+  porque:
+    es: No arregla la lista y añade un dato que hay que mantener.
+    en: It does not fix the list and adds a value that has to be maintained.
+- texto:
+    es: Una tabla aparte con una fila por paciente y alergia
+    en: A separate table with one row per patient and allergy
+  correcta: true
+  porque:
+    es: Caben las que haga falta y se busca en una sola columna.
+    en: There is room for as many as needed, and you search in a single column.
+- texto:
+    es: Separarlas con punto y coma en vez de con comas
+    en: Separating them with semicolons instead of commas
+  porque:
+    es: Sigue siendo una lista en una casilla.
+    en: It is still a list in a cell.
+pistas:
+- es: ¿Qué pasa si alguien tiene una alergia más de las previstas?
+  en: What happens if someone has one more allergy than expected?
+explicacion:
+  es: Un atributo con varios valores va a su propia tabla, con una fila por valor.
+  en: An attribute with several values goes to its own table, with one row per value.

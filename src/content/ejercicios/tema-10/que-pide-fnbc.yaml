@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal-de-boyce-codd
+enunciado:
+  es: ¿Qué pide la FNBC en cada dependencia no trivial X → A?
+  en: What does BCNF ask of each non-trivial dependency X → A?
+opciones:
+- texto:
+    es: Que X sea una sola columna
+    en: That X be a single column
+  porque:
+    es: Puede ser más de una.
+    en: It may be more than one.
+- texto:
+    es: Que A sea una columna prima
+    en: That A be a prime column
+  porque:
+    es: Esa es la excepción de la 3FN.
+    en: That is the exception in 3NF.
+- texto:
+    es: Que X sea superclave
+    en: That X be a superkey
+  correcta: true
+  porque:
+    es: Solo las claves determinan.
+    en: Only keys determine.
+- texto:
+    es: Que X sea la clave primaria
+    en: That X be the primary key
+  porque:
+    es: Vale cualquier superclave, no solo la primaria.
+    en: Any superkey will do, not only the primary key.
+pistas:
+- es: Es la más fácil de recordar de todas.
+  en: It is the easiest of all to remember.
+explicacion:
+  es: Es la 3FN sin la excepción de las columnas primas.
+  en: It is 3NF without the exception for prime columns.

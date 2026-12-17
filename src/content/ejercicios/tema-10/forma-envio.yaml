@@ -1,0 +1,38 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- averiguar-la-forma-normal
+- tercera-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Envio|Parcel
+  columnas:
+  - envio|parcel
+  - destino|destination
+  - zona|area
+  - peso|weight
+  - precio|price
+  dependencias:
+  - envio -> destino, peso
+  - destino -> zona
+  - zona, peso -> precio
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {envio}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una parte de una
+    clave?'
+  en: 'The key is {parcel}. Look at the left-hand side of each dependency: is it a superkey? is it a part
+    of a key?'
+explicacion:
+  es: 'La clave es {envio}. No son primas: destino, zona, peso, precio. Ninguna columna no prima depende
+    de una parte de una clave: está en 2FN. Pero en destino → zona, destino no es superclave y zona no
+    es prima: no está en 3FN.'
+  en: 'The key is {parcel}. Non-prime: destination, area, weight, price. No non-prime column depends on
+    a part of a key: it is in 2NF. But in destination → area, destination is not a superkey and area is
+    not prime: it is not in 3NF.'

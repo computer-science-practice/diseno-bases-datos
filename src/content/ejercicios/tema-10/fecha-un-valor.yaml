@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- primera-forma-normal
+enunciado:
+  es: ¿Verdadero o falso? Una columna con fechas incumple la 1FN, porque cada fecha contiene día, mes
+    y año.
+  en: True or false? A column with dates fails 1NF, because each date contains a day, a month and a year.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Se usa como una sola cosa o como una lista?
+  en: Is it used as a single thing or as a list?
+explicacion:
+  es: Una fecha se usa como un solo valor. La 1FN prohíbe listas, no valores que tengan partes.
+  en: A date is used as a single value. 1NF forbids lists, not values that have parts.

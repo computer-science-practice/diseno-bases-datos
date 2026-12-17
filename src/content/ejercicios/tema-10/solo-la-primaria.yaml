@@ -1,0 +1,30 @@
+tipo: test
+dificultad: media
+conceptos:
+- segunda-forma-normal
+- averiguar-la-forma-normal
+enunciado:
+  es: ¿Verdadero o falso? Para saber si una tabla está en 2FN basta con mirar la clave primaria.
+  en: True or false? To know whether a table is in 2NF, it is enough to look at the primary key.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Y si hay otra clave candidata compuesta?
+  en: What if there is another composite candidate key?
+explicacion:
+  es: Cuentan todas las claves candidatas. Una columna puede depender de una parte de otra que no se ha
+    elegido como primaria.
+  en: All the candidate keys count. A column may depend on a part of another one that was not chosen as
+    primary.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quinta-forma-normal
+enunciado:
+  es: 'Una tabla (tienda, marca, producto) sigue esta regla: si una tienda vende una marca, la marca fabrica
+    un producto y la tienda vende ese producto, entonces lo vende de esa marca. Están (T1, M1, P1), (T1,
+    M2, P2) y (T2, M1, P2). ¿Qué fila obliga a poner la regla?'
+  en: 'A table (shop, brand, product) follows this rule: if a shop sells a brand, the brand makes a product
+    and the shop sells that product, then it sells it in that brand. (S1, B1, P1), (S1, B2, P2) and (S2,
+    B1, P2) are there. Which row does the rule make necessary?'
+opciones:
+- texto:
+    es: La fila (T1, M1, P2)
+    en: The row (S1, B1, P2)
+  correcta: true
+  porque:
+    es: T1 vende M1, M1 fabrica P2 y T1 vende P2.
+    en: S1 sells B1, B1 makes P2 and S1 sells P2.
+- texto:
+    es: La fila (T2, M2, P2)
+    en: The row (S2, B2, P2)
+  porque:
+    es: No consta que T2 venda M2.
+    en: Nothing says that S2 sells B2.
+- texto:
+    es: La fila (T1, M2, P1)
+    en: The row (S1, B2, P1)
+  porque:
+    es: No consta que M2 fabrique P1.
+    en: Nothing says that B2 makes P1.
+- texto:
+    es: La fila (T2, M1, P1)
+    en: The row (S2, B1, P1)
+  porque:
+    es: No consta que T2 venda P1.
+    en: Nothing says that S2 sells P1.
+pistas:
+- es: Escribe las tres listas de parejas y mira qué trío las cumple las tres.
+  en: Write the three lists of pairs and see which triple meets all three.
+explicacion:
+  es: T1 vende M1 (primera fila), M1 fabrica P2 (tercera) y T1 vende P2 (segunda).
+  en: S1 sells B1 (first row), B1 makes P2 (third) and S1 sells P2 (second).

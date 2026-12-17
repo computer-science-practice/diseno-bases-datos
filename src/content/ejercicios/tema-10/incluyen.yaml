@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- forma-normal
+enunciado:
+  es: Una tabla está en 3FN. ¿En qué otras formas está seguro?
+  en: A table is in 3NF. Which other forms is it certainly in?
+opciones:
+- texto:
+    es: En 1FN y en 2FN
+    en: In 1NF and 2NF
+  correcta: true
+  porque:
+    es: Cada forma exige lo de las anteriores y algo más.
+    en: Each form requires what the earlier ones do, and something else.
+- texto:
+    es: En todas las demás
+    en: In all the others
+  porque:
+    es: Las siguientes piden más y puede no cumplirlas.
+    en: The later ones ask for more, and it may not meet them.
+- texto:
+    es: En FNBC y en 4FN
+    en: In BCNF and 4NF
+  porque:
+    es: Esas exigen más que la 3FN.
+    en: Those require more than 3NF.
+- texto:
+    es: Solo en 3FN
+    en: Only in 3NF
+  porque:
+    es: Para estar en 3FN hay que cumplir también las anteriores.
+    en: To be in 3NF, the earlier ones must be met too.
+pistas:
+- es: ¿Cada forma pide más o menos que la anterior?
+  en: Does each form ask for more or less than the one before?
+explicacion:
+  es: Cada forma normal incluye a las anteriores. Hacia arriba, en cambio, no se sabe.
+  en: Each normal form includes the earlier ones. Upwards, on the other hand, nothing is known.

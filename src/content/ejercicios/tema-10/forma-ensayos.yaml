@@ -1,0 +1,38 @@
+tipo: normalizacion
+dificultad: alta
+conceptos:
+- averiguar-la-forma-normal
+- tercera-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Ensayo|Rehearsal
+  columnas:
+  - ensayo|rehearsal
+  - sala|room
+  - dia|day
+  - coro|choir
+  - director|conductor
+  dependencias:
+  - ensayo -> sala, dia, coro
+  - sala, dia -> ensayo
+  - coro -> director
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'Las claves son {ensayo}, {sala, dia}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es
+    una parte de una clave?'
+  en: 'The keys are {rehearsal}, {room, day}. Look at the left-hand side of each dependency: is it a superkey?
+    is it a part of a key?'
+explicacion:
+  es: 'Las claves son {ensayo} y {sala, dia}. No son primas: coro, director. Ninguna columna no prima
+    depende de una parte de una clave: está en 2FN. Pero en coro → director, coro no es superclave y director
+    no es prima: no está en 3FN.'
+  en: 'The keys are {rehearsal} and {room, day}. Non-prime: choir, conductor. No non-prime column depends
+    on a part of a key: it is in 2NF. But in choir → conductor, choir is not a superkey and conductor
+    is not prime: it is not in 3NF.'

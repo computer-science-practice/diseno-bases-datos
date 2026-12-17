@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- segunda-forma-normal
+- tercera-forma-normal
+enunciado:
+  es: A Matricula(alumno, asignatura, nombreAlumno, nota) se le añade una columna id como clave primaria,
+    y se quita la regla de que {alumno, asignatura} no se repite. Ahora la clave es de una columna. ¿Se
+    ha arreglado la repetición del nombre?
+  en: An id column is added to Enrolment(student, subject, studentName, mark) as primary key, and the
+    rule that {student, subject} is not repeated is removed. Now the key has one column. Has the repetition
+    of the name been fixed?
+opciones:
+- texto:
+    es: 'No: sigue fallando la 2FN, igual que antes'
+    en: 'No: it still fails 2NF, just as before'
+  porque:
+    es: La única clave es id, que no tiene partes.
+    en: The only key is id, which has no parts.
+- texto:
+    es: 'Sí: al tener id ya está en FNBC'
+    en: 'Yes: having an id, it is now in BCNF'
+  porque:
+    es: alumno determina algo y no es superclave.
+    en: student determines something and is not a superkey.
+- texto:
+    es: 'No: ahora falla la 3FN en vez de la 2FN'
+    en: 'No: now it fails 3NF instead of 2NF'
+  correcta: true
+  porque:
+    es: alumno → nombreAlumno sigue ahí, y alumno no es clave.
+    en: student → studentName is still there, and student is not a key.
+- texto:
+    es: 'Sí: ahora está en 3FN, sin repeticiones'
+    en: 'Yes: now it is in 3NF, with no repetitions'
+  porque:
+    es: El nombre se repite en las mismas filas que antes.
+    en: The name is repeated in the same rows as before.
+pistas:
+- es: ¿Cuántas veces se escribe ahora el nombre de cada alumno?
+  en: How many times is each student's name written now?
+explicacion:
+  es: El problema es que la tabla habla de dos cosas. Cambiar la clave solo cambia el nombre del fallo.
+  en: The problem is that the table talks about two things. Changing the key only changes the name of
+    the fault.

@@ -1,0 +1,39 @@
+tipo: normalizacion
+dificultad: media
+conceptos:
+- averiguar-la-forma-normal
+- segunda-forma-normal
+- columna-prima
+enunciado:
+  es: ¿Cuál es la forma normal más alta que cumple, de 1FN a FNBC? Marca también una dependencia que impida
+    pasar a la siguiente, si la hay.
+  en: Which is the highest normal form it meets, from 1NF to BCNF? Mark as well a dependency that prevents
+    it from reaching the next one, if there is one.
+pide: forma
+tabla:
+  nombre: Visita|Visit
+  columnas:
+  - mascota|pet
+  - especie|species
+  - familia|family
+  - telefono|phone
+  - fecha|date
+  - motivo|reason
+  dependencias:
+  - mascota -> especie, familia
+  - familia -> telefono
+  - mascota, fecha -> motivo
+pistas:
+- es: Empieza por encontrar todas las claves candidatas.
+  en: Start by finding all the candidate keys.
+- es: 'La clave es {mascota, fecha}. Mira la izquierda de cada dependencia: ¿es superclave?, ¿es una parte
+    de una clave?'
+  en: 'The key is {pet, date}. Look at the left-hand side of each dependency: is it a superkey? is it
+    a part of a key?'
+explicacion:
+  es: 'La clave es {mascota, fecha}. No son primas: especie, familia, telefono, motivo. En mascota → especie,
+    familia, la izquierda es solo una parte de la clave {mascota, fecha}, y a la derecha hay algo no primo:
+    especie, familia. No está en 2FN, se queda en 1FN.'
+  en: 'The key is {pet, date}. Non-prime: species, family, phone, reason. In pet → species, family, the
+    left-hand side is only a part of the key {pet, date}, and on the right there is something non-prime:
+    species, family. It is not in 2NF, so it stays in 1NF.'

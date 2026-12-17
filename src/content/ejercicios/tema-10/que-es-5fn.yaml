@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- quinta-forma-normal
+enunciado:
+  es: ¿Qué tiene de especial una tabla en 4FN que no está en 5FN?
+  en: What is special about a table in 4NF that is not in 5NF?
+opciones:
+- texto:
+    es: Se puede repartir en tres o más, pero no en dos
+    en: It can be split into three or more, but not into two
+  correcta: true
+  porque:
+    es: Al partirla en dos aparecerían filas que no estaban.
+    en: Splitting it in two would bring in rows that were not there.
+- texto:
+    es: Tiene alguna columna que guarda listas de valores
+    en: It has some column that stores lists of values
+  porque:
+    es: Eso ya impediría la 1FN.
+    en: That would already prevent 1NF.
+- texto:
+    es: No se puede repartir de ninguna manera sin pérdida
+    en: It cannot be split in any way without loss
+  porque:
+    es: Entonces estaría en 5FN.
+    en: Then it would be in 5NF.
+- texto:
+    es: Se puede repartir en dos, pero no en tres o más
+    en: It can be split into two, but not into three or more
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: Recuerda la regla en triángulo del tema.
+  en: Remember the triangular rule in the topic.
+explicacion:
+  es: Hay una regla que hace que la tabla sea siempre la combinación de tres o más, y que no se deduce
+    de las claves.
+  en: There is a rule that makes the table always the combination of three or more, and which is not deduced
+    from the keys.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tercera-forma-normal
+enunciado:
+  es: En una tabla en 2FN, ¿qué impide que esté en 3FN?
+  en: In a table in 2NF, what prevents it from being in 3NF?
+opciones:
+- texto:
+    es: Que una columna prima dependa de otra columna prima
+    en: A prime column depending on another prime column
+  porque:
+    es: La 3FN lo permite.
+    en: 3NF allows it.
+- texto:
+    es: Que la clave primaria sea un número inventado
+    en: The primary key being an invented number
+  porque:
+    es: No tiene nada que ver con las formas normales.
+    en: It has nothing to do with normal forms.
+- texto:
+    es: Que haya una columna con valores repetidos en varias filas
+    en: A column having values repeated in several rows
+  porque:
+    es: 'Repetir un valor no siempre es un fallo: una clave foránea se repite.'
+    en: 'Repeating a value is not always a fault: a foreign key is repeated.'
+- texto:
+    es: Que una columna no prima dependa de algo que no es superclave
+    en: A non-prime column depending on something that is not a superkey
+  correcta: true
+  porque:
+    es: Se sabe algo a través de una columna que no es clave.
+    en: Something is known through a column that is not a key.
+pistas:
+- es: Piensa en la sede del monitor dentro de la tabla de cursos.
+  en: Think of the instructor's base in the table of courses.
+explicacion:
+  es: En cada X → A de la 3FN, X es superclave o A es prima.
+  en: In each X → A in 3NF, X is a superkey or A is prime.

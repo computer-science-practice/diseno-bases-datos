@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- quinta-forma-normal
+enunciado:
+  es: En la tabla (tienda, marca, producto), una tienda puede vender una marca y un producto que esa marca
+    fabrica, y aun así no venderlo de esa marca. No hay ninguna otra regla. ¿Qué se hace?
+  en: In the table (shop, brand, product), a shop may sell a brand and a product which that brand makes,
+    and still not sell it in that brand. There is no other rule. What do you do?
+opciones:
+- texto:
+    es: 'Se deja como está: ya está en 5FN'
+    en: 'Leave it as it is: it is already in 5NF'
+  correcta: true
+  porque:
+    es: Sin la regla, las tres parejas no bastan para saber qué se vende.
+    en: Without the rule, the three pairs are not enough to know what is sold.
+- texto:
+    es: Se reparte en tres tablas de dos columnas
+    en: Split it into three two-column tables
+  porque:
+    es: Al unirlas saldrían ventas que no existen.
+    en: Joining them would give sales that do not exist.
+- texto:
+    es: Se reparte en dos tablas de dos columnas
+    en: Split it into two two-column tables
+  porque:
+    es: También saldrían filas de más.
+    en: Extra rows would appear too.
+- texto:
+    es: Se quita la columna marca, que sobra
+    en: Remove the brand column, which is superfluous
+  porque:
+    es: Se perdería qué marca se vende.
+    en: Which brand is sold would be lost.
+pistas:
+- es: ¿Se puede saber qué vende cada tienda mirando solo las parejas?
+  en: Can you tell what each shop sells by looking only at the pairs?
+explicacion:
+  es: Solo se reparte en tres si la regla se cumple siempre.
+  en: It is only split into three if the rule always holds.
