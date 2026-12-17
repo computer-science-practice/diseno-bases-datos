@@ -56,3 +56,8 @@
 	fill: var(--sl-color-gray-2);
 	font-size: 13px;
 }
+
+.arbol-marcado {
+	stroke: var(--sl-color-accent);
+	stroke-width: 3;
+}

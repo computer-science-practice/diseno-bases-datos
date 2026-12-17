@@ -1,0 +1,18 @@
+---
+// Un árbol, de un índice o de una consulta, de src/content/arboles/<nombre>.yaml.
+import { getEntry } from 'astro:content';
+import { drawTree } from '../arboles/dibujar.js';
+import '../styles/figuras.css';
+
+interface Props {
+	nombre: string;
+}
+
+const { nombre } = Astro.props;
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es';
+const entry = await getEntry('arboles', nombre);
+if (!entry) throw new Error(`No existe el árbol "${nombre}".`);
+const { svg } = drawTree(entry.data, lang);
+---
+
+<figure class="figura not-content" tabindex="0" role="group" aria-label={lang === 'en' ? 'Tree' : 'Árbol'} set:html={svg} />

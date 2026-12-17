@@ -32,12 +32,26 @@ const diagramSchema = z.strictObject({
 	notas: z.array(z.strictObject({ texto: z.string(), en: place, a: z.string().optional() })).optional(),
 });
 
+// Un árbol: cada nodo es una fila de casillas (un índice) o un texto (una consulta).
+interface Nodo {
+	casillas?: (string | number)[];
+	texto?: string;
+	marcado?: boolean;
+	hijos?: Nodo[];
+}
+const nodeSchema: z.ZodType<Nodo> = z.lazy(() =>
+	z.strictObject({ casillas: z.array(z.union([z.string(), z.number()])).optional(), texto: z.string().optional(), marcado: z.boolean().optional(), hijos: z.array(nodeSchema).optional() }),
+);
+const treeSchema = z.strictObject({ raiz: nodeSchema, hojasEnlazadas: z.boolean().optional() });
+
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
 	// Fichas de concepto: un YAML por concepto en src/content/conceptos/.
 	conceptos: defineCollection({ loader: conceptsLoader(), schema: conceptSchema }),
 	// Diagramas UML del temario: src/content/diagramas/<tema>/<nombre>.yaml.
 	diagramas: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/diagramas' }), schema: diagramSchema }),
+	// Árboles de índices y de consultas: src/content/arboles/<tema>/<nombre>.yaml.
+	arboles: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/arboles' }), schema: treeSchema }),
 	// Ejercicios: un YAML por ejercicio en src/content/ejercicios/<tema>/.
 	ejercicios: defineCollection({ loader: exercisesLoader(), schema: exerciseSchema() }),
 	// Configuración de cada tema (cuántos ejercicios de cada nivel se sortean): src/content/temas/.
