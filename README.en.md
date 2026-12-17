@@ -1,0 +1,74 @@
+# Database Design
+
+The Database Design subject of **Computer Science Practice**, a project with study material for the
+Computer Engineering degree: from the problem to UML diagrams, from diagrams to tables, normalisation,
+indexes, query execution, views and permissions. The SQL is PostgreSQL's. The content follows the curricula
+of Spanish universities.
+
+Website: https://computer-science-practice.github.io/diseno-bases-datos/en/
+
+## Content
+
+| Section | What it includes |
+|---|---|
+| Lessons | A full explanation of each topic, with original examples. |
+| Concepts | One card per concept: definitions, techniques, methods… |
+| Summary | A condensed version of each topic, for revision. |
+| References | Where the material comes from, with the subject bibliography. |
+
+Everything is in Spanish and English. Spanish is the reference version. Topics are published one at a
+time.
+
+## Syllabus
+
+Fourteen topics in four blocks:
+
+**From the problem to the diagram**
+
+1. How a database is designed
+2. Entities, attributes and keys
+3. Relationships
+4. Associative and weak entities
+5. Hierarchies and constraints
+
+**From the diagram to the tables**
+
+6. Reviewing the diagram
+7. Turning it into tables
+8. Hierarchies and constraints in tables
+
+**Normalisation**
+
+9. Dependencies and keys
+10. Normal forms
+11. Decomposing without losing anything
+
+**The database at work**
+
+12. Tables and indexes
+13. How a query is executed
+14. Views and permissions
+
+## Structure
+
+```
+src/content/docs/        ← pages in Spanish
+src/content/docs/en/     ← the same pages in English
+src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
+astro.config.mjs         ← subject configuration
+```
+
+The shared configuration, header, footer, formulas and deployment come from the shared
+[toolkit](https://github.com/computer-science-practice/toolkit) repository.
+
+## Deployment
+
+Every change that reaches `main` publishes the site to GitHub Pages automatically.
+
+## Licence
+
+- **Content** (everything in `src/content/`: lessons, concepts, summaries, exercises and
+  exams): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+  ([legal code](LICENSE-CONTENT)). You may share and adapt it with credit to Computer Science
+  Practice, for non-commercial purposes and under the same licence.
+- **Code** (everything else): [MIT licence](LICENSE).
