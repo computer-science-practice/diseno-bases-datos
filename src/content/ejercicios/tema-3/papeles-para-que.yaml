@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- papel-en-una-relacion
+- relacion-reflexiva
+enunciado:
+  es: ¿Qué información se pierde si se quitan los papeles de este diagrama?
+  en: What information is lost if the roles are removed from this diagram?
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+    relaciones:
+    - de: persona
+      a: persona
+      m:
+      - 0..2
+      - 0..*
+      roles:
+      - progenitor|parent
+      - hijo|child
+opciones:
+- texto:
+    es: 'Nada: solo sirven de adorno'
+    en: 'Nothing: they are only decoration'
+  porque:
+    es: Sin ellos no se puede leer.
+    en: It cannot be read without them.
+- texto:
+    es: Cuál de los dos números es de los progenitores
+    en: Which of the two numbers is for the parents
+  correcta: true
+  porque:
+    es: Las dos puntas llegan a la misma caja.
+    en: Both ends go to the same box.
+- texto:
+    es: Que una persona se puede unir con otras personas
+    en: That a person can be joined to other people
+  porque:
+    es: Eso lo dice la línea.
+    en: The line says that.
+- texto:
+    es: Cuántas personas hay guardadas en total
+    en: How many people are stored in total
+  porque:
+    es: El diagrama no lo dice, con papeles o sin ellos.
+    en: The diagram does not say so, with or without roles.
+pistas:
+- es: Tapa los papeles e intenta leer el `0..2`.
+  en: Cover up the roles and try to read `0..2`.
+explicacion:
+  es: 'En una relación reflexiva, los papeles son imprescindibles: los dos extremos son de la misma entidad.'
+  en: 'In a reflexive relationship, roles are essential: both ends belong to the same entity.'

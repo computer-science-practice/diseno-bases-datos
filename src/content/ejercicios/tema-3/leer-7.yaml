@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántas vacunas se une una mascota?
+  en: According to the diagram, how many vaccines is a pet joined to?
+figura:
+  diagrama:
+    entidades:
+      mascota:
+        nombre: Mascota|Pet
+      vacuna:
+        nombre: Vacuna|Vaccine
+    relaciones:
+    - de: mascota
+      a: vacuna
+      m:
+      - 0..*
+      - 0..*
+opciones:
+- texto:
+    es: Las que sean, también ninguna
+    en: Any number, including none
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 0..*.'
+    en: 'It is the number at the other end: 0..*.'
+- texto:
+    es: Exactamente una
+    en: Exactly one
+  porque:
+    es: Se escribiría 1.
+    en: That would be written 1.
+- texto:
+    es: Una o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Se escribiría 1..*.
+    en: That would be written 1..*.
+- texto:
+    es: Una o ninguna
+    en: One or none
+  porque:
+    es: Se escribiría 0..1.
+    en: That would be written 0..1.
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en una mascota y miras el extremo de Vacuna: pone 0..*.'
+  en: 'You stand on a pet and look at the Vaccine end: it says 0..*.'

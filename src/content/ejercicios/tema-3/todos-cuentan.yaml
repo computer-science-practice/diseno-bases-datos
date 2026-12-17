@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clases-de-relacion
+- participacion-obligatoria
+enunciado:
+  es: Hay 12 grupos guardados y se cumple el diagrama. ¿Qué se sabe de los profesores?
+  en: There are 12 groups stored and the diagram holds. What is known about the teachers?
+figura:
+  diagrama:
+    entidades:
+      profesor:
+        nombre: Profesor|Teacher
+      grupo:
+        nombre: Grupo|Group
+    relaciones:
+    - de: profesor
+      a: grupo
+      m:
+      - '1'
+      - 1..*
+opciones:
+- texto:
+    es: Que hay entre 1 y 12
+    en: That there are between 1 and 12
+  correcta: true
+  porque:
+    es: Cada uno tiene algún grupo, y cada grupo, uno solo.
+    en: Each has some group, and each group, only one.
+- texto:
+    es: 'Nada: puede haber cualquier número'
+    en: 'Nothing: there may be any number'
+  porque:
+    es: Ningún profesor puede estar sin grupo.
+    en: No teacher can be without a group.
+- texto:
+    es: Que hay 12 o más
+    en: That there are 12 or more
+  porque:
+    es: Cada profesor necesita un grupo distinto, y solo hay 12.
+    en: Each teacher needs a different group, and there are only 12.
+- texto:
+    es: Que hay exactamente 12
+    en: That there are exactly 12
+  porque:
+    es: Un profesor puede llevar varios.
+    en: A teacher may run several.
+pistas:
+- es: ¿Puede un profesor llevarlos todos? ¿Y puede haber un profesor número 13?
+  en: Can one teacher run them all? And can there be a 13th teacher?
+explicacion:
+  es: 'Un mismo grupo no lo llevan dos profesores, y todos llevan alguno: como mucho hay tantos profesores
+    como grupos.'
+  en: 'The same group is not run by two teachers, and all of them run some: there are at most as many
+    teachers as groups.'

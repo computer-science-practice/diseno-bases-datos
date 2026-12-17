@@ -1,0 +1,47 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion
+enunciado:
+  es: Una relación une Persona y Afición. ¿Puede Ana estar unida dos veces a la afición "ajedrez" por
+    esa relación?
+  en: A relationship joins Person and Hobby. Can Ana be joined twice to the hobby "chess" by that relationship?
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+      aficion:
+        nombre: Afición|Hobby
+    relaciones:
+    - de: persona
+      a: aficion
+      m:
+      - 0..*
+      - 0..*
+opciones:
+- texto:
+    es: 'No: dos ocurrencias están unidas o no lo están'
+    en: 'No: two occurrences are joined or they are not'
+  correcta: true
+  porque:
+    es: No hay dos enlaces iguales.
+    en: There are no two equal links.
+- texto:
+    es: Sí, si se apunta en fechas distintas
+    en: Yes, if she signs up on different dates
+  porque:
+    es: La relación no guarda ninguna fecha.
+    en: The relationship does not store any date.
+- texto:
+    es: Sí, porque el máximo es * en los dos lados
+    en: Yes, because the maximum is * on both sides
+  porque:
+    es: El * cuenta aficiones distintas.
+    en: The * counts different hobbies.
+pistas:
+- es: '¿Qué cuenta el asterisco: veces, o aficiones distintas?'
+  en: 'What does the asterisk count: times, or different hobbies?'
+explicacion:
+  es: Entre dos ocurrencias concretas hay un enlace o no lo hay.
+  en: Between two given occurrences there is a link or there is not.

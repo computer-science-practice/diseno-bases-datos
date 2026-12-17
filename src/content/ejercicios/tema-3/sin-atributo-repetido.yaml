@@ -1,0 +1,51 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion
+enunciado:
+  es: Un coche es de una marca, y Marca ya es una entidad unida a Coche. ¿Hay que poner además un atributo
+    "marca" en Coche?
+  en: A car is of one make, and Make is already an entity joined to Car. Does Car also need a "make" attribute?
+figura:
+  diagrama:
+    entidades:
+      marca:
+        nombre: Marca|Make
+        atributos:
+        - nombre {id}|name {id}
+      coche:
+        nombre: Coche|Car
+        atributos:
+        - matrícula {id}|registration {id}
+    relaciones:
+    - de: marca
+      a: coche
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: 'Sí: es la clave foránea de la tabla'
+    en: 'Yes: it is the foreign key of the table'
+  porque:
+    es: Las claves foráneas llegan con las tablas, no en el diagrama.
+    en: Foreign keys come with the tables, not in the diagram.
+- texto:
+    es: 'Sí: si no, no se sabe la marca de cada coche'
+    en: 'Yes: otherwise the make of each car is unknown'
+  porque:
+    es: Se sabe por la relación.
+    en: It is known through the relationship.
+- texto:
+    es: 'No: la línea ya lo dice'
+    en: 'No: the line already says so'
+  correcta: true
+  porque:
+    es: Sería decirlo dos veces.
+    en: It would be saying it twice.
+pistas:
+- es: ¿Cómo se averigua la marca de un coche mirando el diagrama?
+  en: How do you find out the make of a car by looking at the diagram?
+explicacion:
+  es: En el diagrama conceptual, lo que une dos entidades es la línea.
+  en: In the conceptual diagram, what joins two entities is the line.

@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: Hay 40 pacientes y 5 médicos, y se cumple el diagrama. ¿Qué es seguro?
+  en: There are 40 patients and 5 doctors, and the diagram holds. What is certain?
+figura:
+  diagrama:
+    entidades:
+      medico:
+        nombre: Médico|Doctor
+      paciente:
+        nombre: Paciente|Patient
+    relaciones:
+    - de: medico
+      a: paciente
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: Que algún paciente no tiene médico
+    en: That some patient has no doctor
+  porque:
+    es: Cada paciente tiene exactamente uno.
+    en: Each patient has exactly one.
+- texto:
+    es: Que todos los médicos tienen algún paciente
+    en: That all the doctors have some patient
+  porque:
+    es: El mínimo es 0.
+    en: The minimum is 0.
+- texto:
+    es: Que cada médico tiene 8 pacientes
+    en: That each doctor has 8 patients
+  porque:
+    es: El reparto puede ser desigual.
+    en: The distribution may be uneven.
+- texto:
+    es: Que algún médico tiene 8 pacientes o más
+    en: That some doctor has 8 patients or more
+  correcta: true
+  porque:
+    es: Si todos tuvieran 7 o menos, habría 35 como mucho.
+    en: If they all had 7 or fewer, there would be 35 at most.
+pistas:
+- es: Cada paciente está con un solo médico. ¿Cómo se reparten los 40?
+  en: Each patient is with a single doctor. How are the 40 shared out?
+explicacion:
+  es: El diagrama no reparte por igual, pero los 40 tienen que caber entre 5 médicos.
+  en: The diagram does not share them out evenly, but the 40 have to fit among 5 doctors.

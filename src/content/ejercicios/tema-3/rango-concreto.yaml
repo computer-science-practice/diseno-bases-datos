@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad
+enunciado:
+  es: Una mesa de un restaurante la forman entre 2 y 8 sillas. ¿Qué se escribe junto a Silla?
+  en: A restaurant table has between 2 and 8 chairs. What is written next to Chair?
+opciones:
+- texto:
+    es: El rango `2..8`
+    en: The range `2..8`
+  correcta: true
+  porque:
+    es: Mínimo 2 y máximo 8.
+    en: Minimum 2 and maximum 8.
+- texto:
+    es: El número `8`
+    en: The number `8`
+  porque:
+    es: Obligaría a que todas tuvieran 8.
+    en: It would force them all to have 8.
+- texto:
+    es: El rango `0..8`
+    en: The range `0..8`
+  porque:
+    es: Permitiría una mesa sin sillas.
+    en: It would allow a table without chairs.
+- texto:
+    es: El rango `2..*`
+    en: The range `2..*`
+  porque:
+    es: Permitiría 20 sillas.
+    en: It would allow 20 chairs.
+pistas:
+- es: ¿Cuántas sillas tiene, como poco y como mucho, una mesa?
+  en: What are the fewest and the most chairs a table has?
+explicacion:
+  es: Se escribe el mínimo, dos puntos y el máximo.
+  en: You write the minimum, two dots and the maximum.

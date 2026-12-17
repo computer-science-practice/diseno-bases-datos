@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: ¿Cuáles de estos casos permite el diagrama? Marca todos.
+  en: Which of these cases does the diagram allow? Mark them all.
+figura:
+  diagrama:
+    entidades:
+      lector:
+        nombre: Lector|Reader
+      libro:
+        nombre: Libro|Book
+    relaciones:
+    - de: lector
+      a: libro
+      m:
+      - 0..1
+      - 0..*
+opciones:
+- texto:
+    es: Un lector con dos libros
+    en: A reader with two books
+  correcta: true
+  porque:
+    es: En el extremo de Libro pone 0..*.
+    en: At the Book end it says 0..*.
+- texto:
+    es: Un lector sin ningún libro
+    en: A reader without any book
+  correcta: true
+  porque:
+    es: En el extremo de Libro pone 0..*.
+    en: At the Book end it says 0..*.
+- texto:
+    es: Un libro con dos lectores
+    en: A book with two readers
+  porque:
+    es: En el extremo de Lector pone 0..1.
+    en: At the Reader end it says 0..1.
+- texto:
+    es: Un libro sin ningún lector
+    en: A book without any reader
+  correcta: true
+  porque:
+    es: En el extremo de Lector pone 0..1.
+    en: At the Reader end it says 0..1.
+pistas:
+- es: 'Mira cada caso por separado: ¿en qué extremo está el número que lo decide?'
+  en: 'Look at each case separately: at which end is the number that decides it?'
+- es: El mínimo dice si puede haber cero. El máximo, si puede haber dos.
+  en: The minimum says whether there can be zero. The maximum, whether there can be two.
+explicacion:
+  es: Para un lector cuenta el 0..*, y para un libro, el 0..1. Con mínimo 0 puede no haber ninguno; con
+    máximo * puede haber dos.
+  en: For a reader, 0..* counts, and for a book, 0..1. With a minimum of 0 there may be none; with a maximum
+    of * there may be two.

@@ -1,0 +1,55 @@
+tipo: test
+dificultad: media
+conceptos:
+- relacion-reflexiva
+- participacion-obligatoria
+enunciado:
+  es: Alguien dibuja que todo empleado tiene exactamente un jefe. ¿Qué problema hay?
+  en: Someone draws that every employee has exactly one boss. What is the problem?
+figura:
+  diagrama:
+    entidades:
+      empleado:
+        nombre: Empleado|Employee
+    relaciones:
+    - de: empleado
+      a: empleado
+      m:
+      - '1'
+      - 0..*
+      roles:
+      - jefe|boss
+      - subordinado|report
+opciones:
+- texto:
+    es: Una entidad no puede unirse consigo misma
+    en: An entity cannot be joined to itself
+  porque:
+    es: 'Sí puede: es una relación reflexiva.'
+    en: 'It can: it is a reflexive relationship.'
+- texto:
+    es: Quien está arriba del todo no tiene jefe
+    en: Whoever is at the very top has no boss
+  correcta: true
+  porque:
+    es: El mínimo tiene que ser 0.
+    en: The minimum has to be 0.
+- texto:
+    es: Nadie puede tener más de un subordinado
+    en: Nobody can have more than one report
+  porque:
+    es: Junto a subordinado pone `0..*`.
+    en: It says `0..*` next to report.
+- texto:
+    es: Faltan los papeles, y no se sabe quién es quién
+    en: The roles are missing, so you cannot tell who is who
+  porque:
+    es: Están escritos en los extremos.
+    en: They are written at the ends.
+pistas:
+- es: Sube de jefe en jefe. ¿Dónde acabas?
+  en: Go up from boss to boss. Where do you end up?
+explicacion:
+  es: Con mínimo 1, la cadena de jefes no acabaría nunca, salvo que alguien mandara sobre su propio jefe.
+  en: With a minimum of 1, the chain of bosses would never end, unless someone were the boss of their
+    own boss.

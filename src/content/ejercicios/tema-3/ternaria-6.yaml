@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-ternaria
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: Se fijan un proveedor y una fábrica concretos. ¿Cuántas ocurrencias de Pieza puede haber con esos
+    dos a la vez?
+  en: A supplier and a factory are fixed. How many occurrences of Part can there be with those two at
+    once?
+figura:
+  diagrama:
+    entidades:
+      proveedor:
+        nombre: Proveedor|Supplier
+        en:
+        - 0
+        - 0
+      pieza:
+        nombre: Pieza|Part
+        en:
+        - 2
+        - 0
+      fabrica:
+        nombre: Fábrica|Factory
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: proveedor
+        m: 0..1
+      - entidad: pieza
+        m: 0..*
+      - entidad: fabrica
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: Exactamente una, siempre
+    en: Exactly one, always
+  porque:
+    es: 'El mínimo es 0: esa pareja puede no haberse dado.'
+    en: 'The minimum is 0: that pair may not have occurred.'
+- texto:
+    es: El diagrama no lo dice
+    en: The diagram does not say
+  porque:
+    es: 'Sí: es justo lo que dice el número de ese extremo.'
+    en: 'It does: it is exactly what the number at that end says.'
+- texto:
+    es: Como mucho, una
+    en: At most one
+  porque:
+    es: En el extremo de Pieza pone 0..*.
+    en: The Part end says 0..*.
+- texto:
+    es: Las que sean, o ninguna
+    en: Any number, or none
+  correcta: true
+  porque:
+    es: 'Es lo que pone en el extremo de Pieza: 0..*.'
+    en: 'It is what the Part end says: 0..*.'
+pistas:
+- es: En una relación de tres, cada número se lee con las otras dos ya elegidas.
+  en: In a three-way relationship, each number is read with the other two already chosen.
+explicacion:
+  es: 'Con un proveedor y una fábrica elegidos, se mira el extremo de Pieza: 0..*.'
+  en: 'With a supplier and a factory chosen, look at the Part end: 0..*.'

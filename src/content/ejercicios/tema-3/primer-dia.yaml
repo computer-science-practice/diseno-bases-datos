@@ -1,0 +1,56 @@
+tipo: test
+dificultad: media
+conceptos:
+- participacion-obligatoria
+enunciado:
+  es: Un club pide en el diagrama que todo entrenador lleve al menos un equipo y que todo equipo tenga
+    al menos un entrenador. ¿Qué pasa con un equipo nuevo con un entrenador nuevo?
+  en: A club's diagram requires every coach to run at least one team and every team to have at least one
+    coach. What happens with a new team with a new coach?
+figura:
+  diagrama:
+    entidades:
+      entrenador:
+        nombre: Entrenador|Coach
+      equipo:
+        nombre: Equipo|Team
+    relaciones:
+    - de: entrenador
+      a: equipo
+      m:
+      - 1..*
+      - 1..*
+opciones:
+- texto:
+    es: Se guarda antes el entrenador, porque es una persona
+    en: The coach is stored first, because they are a person
+  porque:
+    es: Un entrenador sin equipo incumple el diagrama.
+    en: A coach without a team breaks the diagram.
+- texto:
+    es: Hay que guardar los dos a la vez, porque ninguno puede estar solo
+    en: Both have to be stored at once, because neither can be alone
+  correcta: true
+  porque:
+    es: Con mínimo 1 en los dos lados, el primero en entrar incumpliría la regla.
+    en: With a minimum of 1 on both sides, the first one in would break the rule.
+- texto:
+    es: Se guarda antes el equipo, que es el que tiene menos datos
+    en: The team is stored first, as it has less data
+  porque:
+    es: Un equipo sin entrenador incumple el diagrama.
+    en: A team without a coach breaks the diagram.
+- texto:
+    es: No se puede hacer de ninguna manera
+    en: It cannot be done in any way
+  porque:
+    es: Sí, si los dos entran a la vez.
+    en: It can, if both go in at once.
+pistas:
+- es: Prueba a guardar uno de los dos primero y mira si el diagrama lo permite.
+  en: Try storing one of them first and see whether the diagram allows it.
+explicacion:
+  es: Un mínimo de 1 es una promesa seria. En los dos lados a la vez, conviene preguntarse si de verdad
+    hace falta.
+  en: A minimum of 1 is a serious promise. On both sides at once, it is worth asking whether it is really
+    needed.

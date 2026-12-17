@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: ¿De qué clase es esta relación?
+  en: What kind of relationship is this?
+figura:
+  diagrama:
+    entidades:
+      ponente:
+        nombre: Ponente|Speaker
+      charla:
+        nombre: Charla|Talk
+    relaciones:
+    - de: ponente
+      a: charla
+      m:
+      - 1..*
+      - 1..*
+opciones:
+- texto:
+    es: De uno a varios
+    en: One to many
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+- texto:
+    es: De varios a varios
+    en: Many to many
+  correcta: true
+  porque:
+    es: Es lo que dicen los dos máximos.
+    en: It is what the two maximums say.
+- texto:
+    es: De uno a uno
+    en: One to one
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+pistas:
+- es: Mira solo el máximo de cada extremo; el mínimo no cuenta aquí.
+  en: Look only at the maximum at each end; the minimum does not count here.
+explicacion:
+  es: Los máximos son * junto a Ponente y * junto a Charla.
+  en: The maximums are * next to Speaker and * next to Talk.

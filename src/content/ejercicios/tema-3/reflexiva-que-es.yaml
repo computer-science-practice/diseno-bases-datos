@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion-reflexiva
+enunciado:
+  es: Una web quiere guardar qué usuarios siguen a qué otros usuarios. ¿Cuántas entidades une esa relación?
+  en: A website wants to store which users follow which other users. How many entities does that relationship
+    join?
+opciones:
+- texto:
+    es: 'Dos: Seguidor y Seguido'
+    en: 'Two: Follower and Followed'
+  porque:
+    es: Son papeles de la misma entidad. La misma persona sería las dos cosas.
+    en: They are roles of the same entity. The same person would be both.
+- texto:
+    es: 'Una: Usuario, consigo misma'
+    en: 'One: User, to itself'
+  correcta: true
+  porque:
+    es: Los dos lados son usuarios.
+    en: Both sides are users.
+- texto:
+    es: 'Tres: Usuario, Seguidor y Seguido'
+    en: 'Three: User, Follower and Followed'
+  porque:
+    es: Seguidor y seguido no tienen datos propios.
+    en: Follower and followed have no data of their own.
+pistas:
+- es: ¿Son cosas distintas quien sigue y quien es seguido?
+  en: Are the one who follows and the one who is followed different things?
+explicacion:
+  es: Es una relación reflexiva, con los papeles "seguidor" y "seguido".
+  en: It is a reflexive relationship, with the roles "follower" and "followed".

@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: ¿De qué clase es esta relación?
+  en: What kind of relationship is this?
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+      pasaporte:
+        nombre: Pasaporte|Passport
+    relaciones:
+    - de: persona
+      a: pasaporte
+      m:
+      - '1'
+      - 0..1
+opciones:
+- texto:
+    es: De uno a varios
+    en: One to many
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+- texto:
+    es: De uno a uno
+    en: One to one
+  correcta: true
+  porque:
+    es: Es lo que dicen los dos máximos.
+    en: It is what the two maximums say.
+- texto:
+    es: De varios a varios
+    en: Many to many
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+pistas:
+- es: Mira solo el máximo de cada extremo; el mínimo no cuenta aquí.
+  en: Look only at the maximum at each end; the minimum does not count here.
+explicacion:
+  es: Los máximos son 1 junto a Persona y 1 junto a Pasaporte.
+  en: The maximums are 1 next to Person and 1 next to Passport.

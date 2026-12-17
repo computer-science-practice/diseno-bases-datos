@@ -10,7 +10,7 @@ Interactive exercises, each linked to the concepts it practises. Besides multipl
 are two kinds: in some you build a diagram, which is drawn as you choose, and in the normalisation ones you work with the
 dependencies of a table: you find its keys, say which normal form it is in or divide it.
 
-The missing topics are in preparation, and topic 3 has only a few exercises for now.
+The missing topics are in preparation.
 
 ## From the problem to the diagram
 

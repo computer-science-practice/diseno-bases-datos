@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: ¿Cuáles de estos casos permite el diagrama? Marca todos.
+  en: Which of these cases does the diagram allow? Mark them all.
+figura:
+  diagrama:
+    entidades:
+      cuadro:
+        nombre: Cuadro|Painting
+      museo:
+        nombre: Museo|Museum
+    relaciones:
+    - de: cuadro
+      a: museo
+      m:
+      - 1..*
+      - '1'
+opciones:
+- texto:
+    es: Un cuadro sin ningún museo
+    en: A painting without any museum
+  porque:
+    es: En el extremo de Museo pone 1.
+    en: At the Museum end it says 1.
+- texto:
+    es: Un museo con dos cuadros
+    en: A museum with two paintings
+  correcta: true
+  porque:
+    es: En el extremo de Cuadro pone 1..*.
+    en: At the Painting end it says 1..*.
+- texto:
+    es: Un museo sin ningún cuadro
+    en: A museum without any painting
+  porque:
+    es: En el extremo de Cuadro pone 1..*.
+    en: At the Painting end it says 1..*.
+- texto:
+    es: Un cuadro con dos museos
+    en: A painting with two museums
+  porque:
+    es: En el extremo de Museo pone 1.
+    en: At the Museum end it says 1.
+pistas:
+- es: 'Mira cada caso por separado: ¿en qué extremo está el número que lo decide?'
+  en: 'Look at each case separately: at which end is the number that decides it?'
+- es: El mínimo dice si puede haber cero. El máximo, si puede haber dos.
+  en: The minimum says whether there can be zero. The maximum, whether there can be two.
+explicacion:
+  es: Para un cuadro cuenta el 1, y para un museo, el 1..*. Con mínimo 0 puede no haber ninguno; con máximo
+    * puede haber dos.
+  en: For a painting, 1 counts, and for a museum, 1..*. With a minimum of 0 there may be none; with a
+    maximum of * there may be two.

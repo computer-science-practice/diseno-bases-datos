@@ -1,0 +1,54 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+enunciado:
+  es: Alguien quería dibujar que cada examen es de una asignatura y que una asignatura puede tener muchos.
+    ¿Está bien?
+  en: Someone wanted to draw that each exam belongs to one subject and that a subject may have many. Is
+    it right?
+figura:
+  diagrama:
+    entidades:
+      asignatura:
+        nombre: Asignatura|Subject
+      examen:
+        nombre: Examen|Exam
+    relaciones:
+    - de: asignatura
+      a: examen
+      m:
+      - 0..*
+      - '1'
+opciones:
+- texto:
+    es: 'No: en los dos extremos tiene que poner `0..*`'
+    en: 'No: both ends must say `0..*`'
+  porque:
+    es: Entonces un examen podría ser de varias.
+    en: Then an exam could belong to several.
+- texto:
+    es: 'Sí: se puede escribir de las dos maneras'
+    en: 'Yes: it can be written either way'
+  porque:
+    es: Cambia por completo lo que dice.
+    en: It changes what it says completely.
+- texto:
+    es: 'No: los dos números están cambiados de sitio'
+    en: 'No: the two numbers have swapped places'
+  correcta: true
+  porque:
+    es: Dice que un examen es de muchas asignaturas.
+    en: It says an exam belongs to many subjects.
+- texto:
+    es: 'Sí: el `0..*` es de las asignaturas, que tienen muchos'
+    en: 'Yes: `0..*` goes with subjects, which have many'
+  porque:
+    es: 'El número se escribe en el extremo de lo que se cuenta: los exámenes.'
+    en: 'The number is written at the end of what is counted: the exams.'
+pistas:
+- es: Léelo en voz alta desde un examen.
+  en: Read it aloud from an exam.
+explicacion:
+  es: Tal como está, una asignatura tiene exactamente un examen y un examen es de muchas asignaturas.
+  en: As it stands, a subject has exactly one exam and an exam belongs to many subjects.

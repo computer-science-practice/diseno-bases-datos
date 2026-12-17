@@ -1,0 +1,72 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: 'Un monitor da una clase de una actividad a una hora. Se añade esta regla: "a una hora, cada actividad
+    la da un solo monitor". ¿Qué número cambia?'
+  en: 'An instructor teaches an activity at a time. This rule is added: "at any given time, each activity
+    is taught by a single instructor". Which number changes?'
+figura:
+  diagrama:
+    entidades:
+      monitor:
+        nombre: Monitor|Instructor
+        en:
+        - 0
+        - 0
+      actividad:
+        nombre: Actividad|Activity
+        en:
+        - 2
+        - 0
+      hora:
+        nombre: Hora|Time
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: monitor
+        m: 0..*
+      - entidad: actividad
+        m: 0..1
+      - entidad: hora
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: El de Monitor, que pasa a ser `0..1`
+    en: Instructor's, which becomes `0..1`
+  correcta: true
+  porque:
+    es: Se fijan actividad y hora, y se cuentan monitores.
+    en: Activity and time are fixed, and instructors are counted.
+- texto:
+    es: El de Monitor, que pasa a ser `1`
+    en: Instructor's, which becomes `1`
+  porque:
+    es: Obligaría a dar todas las actividades a todas las horas.
+    en: It would force all activities to be taught at all times.
+- texto:
+    es: El de Hora, que pasa a ser `0..1`
+    en: Time's, which becomes `0..1`
+  porque:
+    es: Ese cuenta horas para un monitor y una actividad.
+    en: That one counts times for an instructor and an activity.
+- texto:
+    es: El de Actividad, que pasa a ser `1`
+    en: Activity's, which becomes `1`
+  porque:
+    es: Ese cuenta actividades para un monitor y una hora.
+    en: That one counts activities for an instructor and a time.
+pistas:
+- es: En la regla, ¿qué dos cosas están fijas y cuál se cuenta?
+  en: In the rule, which two things are fixed and which one is counted?
+explicacion:
+  es: '"Cada actividad a una hora" son las dos fijas; "un solo monitor" es lo que se cuenta, y puede no
+    haber ninguno.'
+  en: '"Each activity at a time" are the two fixed ones; "a single instructor" is what is counted, and
+    there may be none.'

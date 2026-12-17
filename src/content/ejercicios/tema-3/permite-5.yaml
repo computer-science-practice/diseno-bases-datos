@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: ¿Cuáles de estos casos permite el diagrama? Marca todos.
+  en: Which of these cases does the diagram allow? Mark them all.
+figura:
+  diagrama:
+    entidades:
+      ingrediente:
+        nombre: Ingrediente|Ingredient
+      receta:
+        nombre: Receta|Recipe
+    relaciones:
+    - de: ingrediente
+      a: receta
+      m:
+      - 0..*
+      - 1..*
+opciones:
+- texto:
+    es: Una receta con dos ingredientes
+    en: A recipe with two ingredients
+  correcta: true
+  porque:
+    es: En el extremo de Ingrediente pone 0..*.
+    en: At the Ingredient end it says 0..*.
+- texto:
+    es: Una receta sin ningún ingrediente
+    en: A recipe without any ingredient
+  correcta: true
+  porque:
+    es: En el extremo de Ingrediente pone 0..*.
+    en: At the Ingredient end it says 0..*.
+- texto:
+    es: Un ingrediente sin ninguna receta
+    en: An ingredient without any recipe
+  porque:
+    es: En el extremo de Receta pone 1..*.
+    en: At the Recipe end it says 1..*.
+- texto:
+    es: Un ingrediente con dos recetas
+    en: An ingredient with two recipes
+  correcta: true
+  porque:
+    es: En el extremo de Receta pone 1..*.
+    en: At the Recipe end it says 1..*.
+pistas:
+- es: 'Mira cada caso por separado: ¿en qué extremo está el número que lo decide?'
+  en: 'Look at each case separately: at which end is the number that decides it?'
+- es: El mínimo dice si puede haber cero. El máximo, si puede haber dos.
+  en: The minimum says whether there can be zero. The maximum, whether there can be two.
+explicacion:
+  es: Para un ingrediente cuenta el 1..*, y para una receta, el 0..*. Con mínimo 0 puede no haber ninguno;
+    con máximo * puede haber dos.
+  en: For an ingredient, 1..* counts, and for a recipe, 0..*. With a minimum of 0 there may be none; with
+    a maximum of * there may be two.

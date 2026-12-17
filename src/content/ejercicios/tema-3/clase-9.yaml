@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: ¿De qué clase es esta relación?
+  en: What kind of relationship is this?
+figura:
+  diagrama:
+    entidades:
+      orquesta:
+        nombre: Orquesta|Orchestra
+      gira:
+        nombre: Gira|Tour
+    relaciones:
+    - de: orquesta
+      a: gira
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: De uno a uno
+    en: One to one
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+- texto:
+    es: De uno a varios
+    en: One to many
+  correcta: true
+  porque:
+    es: Es lo que dicen los dos máximos.
+    en: It is what the two maximums say.
+- texto:
+    es: De varios a varios
+    en: Many to many
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+pistas:
+- es: Mira solo el máximo de cada extremo; el mínimo no cuenta aquí.
+  en: Look only at the maximum at each end; the minimum does not count here.
+explicacion:
+  es: Los máximos son 1 junto a Orquesta y * junto a Gira.
+  en: The maximums are 1 next to Orchestra and * next to Tour.

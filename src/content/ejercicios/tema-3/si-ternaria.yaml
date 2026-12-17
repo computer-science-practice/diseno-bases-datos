@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- ternaria-o-binarias
+- relacion-ternaria
+enunciado:
+  es: ¿En cuál de estos casos hace falta una relación de tres?
+  en: In which of these cases is a three-way relationship needed?
+opciones:
+- texto:
+    es: Un piso es de un edificio, que está en una calle
+    en: A flat belongs to a building, which is on a street
+  porque:
+    es: 'La calle es del edificio: son dos de dos.'
+    en: 'The street belongs to the building: they are two two-way ones.'
+- texto:
+    es: Un intérprete traduce en una reunión a un idioma
+    en: An interpreter translates in a meeting into a language
+  correcta: true
+  porque:
+    es: Sin cualquiera de los tres, la frase queda a medias.
+    en: Without any of the three, the sentence is incomplete.
+- texto:
+    es: Un empleado tiene un contrato y un despacho
+    en: An employee has a contract and an office
+  porque:
+    es: El contrato no tiene que ver con el despacho.
+    en: The contract has nothing to do with the office.
+- texto:
+    es: Un coche es de una marca y de un color
+    en: A car is of one make and one colour
+  porque:
+    es: Son dos datos independientes del coche.
+    en: They are two independent pieces of data about the car.
+pistas:
+- es: Busca la frase que se queda coja al quitar cualquiera de las tres cosas.
+  en: Look for the sentence that becomes lame when you remove any of the three things.
+explicacion:
+  es: '"Marta traduce en la reunión del lunes" no dice a qué idioma, y "Marta traduce al danés" no dice
+    dónde.'
+  en: '"Marta translates in Monday''s meeting" does not say into which language, and "Marta translates
+    into Danish" does not say where.'

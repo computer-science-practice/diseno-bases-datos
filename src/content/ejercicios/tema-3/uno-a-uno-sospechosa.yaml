@@ -1,0 +1,52 @@
+tipo: test
+dificultad: media
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: Un diagrama une Cliente y Datos de contacto con un `1` en cada extremo. ¿Qué conviene preguntarse?
+  en: A diagram joins Customer and Contact details with a `1` at each end. What is worth asking?
+figura:
+  diagrama:
+    entidades:
+      cliente:
+        nombre: Cliente|Customer
+      contacto:
+        nombre: Contacto|Contact
+    relaciones:
+    - de: cliente
+      a: contacto
+      m:
+      - '1'
+      - '1'
+opciones:
+- texto:
+    es: Si falta un atributo "cliente" dentro de Contacto
+    en: Whether a "customer" attribute is missing inside Contact
+  porque:
+    es: La línea ya lo dice.
+    en: The line already says so.
+- texto:
+    es: Si son de verdad dos cosas o una sola partida en dos
+    en: Whether they are really two things or a single one split in two
+  correcta: true
+  porque:
+    es: El contacto parece un grupo de atributos del cliente.
+    en: The contact looks like a group of the customer's attributes.
+- texto:
+    es: Si hay que cambiar los números para que haya un `*`
+    en: Whether the numbers should be changed so that there is a `*`
+  porque:
+    es: Los números dicen lo que pasa; no se cambian por gusto.
+    en: The numbers say what happens; they are not changed on a whim.
+- texto:
+    es: 'Nada: las relaciones de uno a uno no existen'
+    en: 'Nothing: one-to-one relationships do not exist'
+  porque:
+    es: Existen, pero son poco frecuentes.
+    en: They do exist, but they are uncommon.
+pistas:
+- es: ¿Existe uno de los dos sin el otro alguna vez?
+  en: Does one of the two ever exist without the other?
+explicacion:
+  es: Con `1` en los dos lados, cada cliente va siempre con su contacto. Suele ser una sola entidad.
+  en: With `1` on both sides, each customer always goes with their contact. It is usually a single entity.

@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion
+enunciado:
+  es: El diagrama dice que un grupo ensaya en un local. ¿Se puede saber con él qué grupos ensayan en un
+    local?
+  en: The diagram says that a band rehearses in a studio. Can you tell from it which bands rehearse in
+    a studio?
+figura:
+  diagrama:
+    entidades:
+      grupo:
+        nombre: Grupo|Band
+      local:
+        nombre: Local|Studio
+    relaciones:
+    - de: grupo
+      a: local
+      m:
+      - 0..*
+      - '1'
+      nombre: ensaya en ▸|rehearses in ▸
+opciones:
+- texto:
+    es: Sí, la línea vale para los dos sentidos
+    en: Yes, the line works both ways
+  correcta: true
+  porque:
+    es: La flechita solo dice cómo se lee el nombre.
+    en: The little arrow only says how to read the name.
+- texto:
+    es: No, la flechita solo va hacia el local
+    en: No, the little arrow only goes towards the studio
+  porque:
+    es: Esa flechita es del nombre, no de la relación.
+    en: That arrow belongs to the name, not to the relationship.
+- texto:
+    es: No, haría falta otra línea de vuelta
+    en: No, another line back would be needed
+  porque:
+    es: Sería la misma relación dibujada dos veces.
+    en: It would be the same relationship drawn twice.
+pistas:
+- es: ¿Qué une la línea, y qué dice la flechita?
+  en: What does the line join, and what does the little arrow say?
+explicacion:
+  es: Una relación une las ocurrencias de las dos, y se puede recorrer desde cualquiera.
+  en: A relationship joins the occurrences of both, and can be followed from either.

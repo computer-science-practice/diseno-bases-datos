@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántas furgonetas se une un conductor?
+  en: According to the diagram, how many vans is a driver joined to?
+figura:
+  diagrama:
+    entidades:
+      conductor:
+        nombre: Conductor|Driver
+      furgoneta:
+        nombre: Furgoneta|Van
+    relaciones:
+    - de: conductor
+      a: furgoneta
+      m:
+      - 0..*
+      - 0..1
+opciones:
+- texto:
+    es: Una o ninguna
+    en: One or none
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 0..1.'
+    en: 'It is the number at the other end: 0..1.'
+- texto:
+    es: Una o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Se escribiría 1..*.
+    en: That would be written 1..*.
+- texto:
+    es: Las que sean, también ninguna
+    en: Any number, including none
+  porque:
+    es: Ese es el número de tu propio extremo, 0..*.
+    en: That is the number at your own end, 0..*.
+- texto:
+    es: Exactamente una
+    en: Exactly one
+  porque:
+    es: Se escribiría 1.
+    en: That would be written 1.
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en un conductor y miras el extremo de Furgoneta: pone 0..1.'
+  en: 'You stand on a driver and look at the Van end: it says 0..1.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántos lectores se une un libro?
+  en: According to the diagram, how many readers is a book joined to?
+figura:
+  diagrama:
+    entidades:
+      libro:
+        nombre: Libro|Book
+      lector:
+        nombre: Lector|Reader
+    relaciones:
+    - de: libro
+      a: lector
+      m:
+      - 0..*
+      - 0..1
+opciones:
+- texto:
+    es: Uno o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Se escribiría 1..*.
+    en: That would be written 1..*.
+- texto:
+    es: Los que sean, también ninguno
+    en: Any number, including none
+  porque:
+    es: Ese es el número de tu propio extremo, 0..*.
+    en: That is the number at your own end, 0..*.
+- texto:
+    es: Exactamente uno
+    en: Exactly one
+  porque:
+    es: Se escribiría 1.
+    en: That would be written 1.
+- texto:
+    es: Uno o ninguno
+    en: One or none
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 0..1.'
+    en: 'It is the number at the other end: 0..1.'
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en un libro y miras el extremo de Lector: pone 0..1.'
+  en: 'You stand on a book and look at the Reader end: it says 0..1.'

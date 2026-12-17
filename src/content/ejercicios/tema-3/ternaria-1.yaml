@@ -1,0 +1,70 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-ternaria
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: Se fijan un cocinero y un turno concretos. ¿Cuántas ocurrencias de Plato puede haber con esos dos
+    a la vez?
+  en: A cook and a shift are fixed. How many occurrences of Dish can there be with those two at once?
+figura:
+  diagrama:
+    entidades:
+      cocinero:
+        nombre: Cocinero|Cook
+        en:
+        - 0
+        - 0
+      plato:
+        nombre: Plato|Dish
+        en:
+        - 2
+        - 0
+      turno:
+        nombre: Turno|Shift
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: cocinero
+        m: 0..*
+      - entidad: plato
+        m: 0..1
+      - entidad: turno
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: Exactamente uno, siempre
+    en: Exactly one, always
+  porque:
+    es: 'El mínimo es 0: esa pareja puede no haberse dado.'
+    en: 'The minimum is 0: that pair may not have occurred.'
+- texto:
+    es: Como mucho, uno
+    en: At most one
+  correcta: true
+  porque:
+    es: 'Es lo que pone en el extremo de Plato: 0..1.'
+    en: 'It is what the Dish end says: 0..1.'
+- texto:
+    es: El diagrama no lo dice
+    en: The diagram does not say
+  porque:
+    es: 'Sí: es justo lo que dice el número de ese extremo.'
+    en: 'It does: it is exactly what the number at that end says.'
+- texto:
+    es: Los que sean, o ninguno
+    en: Any number, or none
+  porque:
+    es: En el extremo de Plato pone 0..1.
+    en: The Dish end says 0..1.
+pistas:
+- es: En una relación de tres, cada número se lee con las otras dos ya elegidas.
+  en: In a three-way relationship, each number is read with the other two already chosen.
+explicacion:
+  es: 'Con un cocinero y un turno elegidos, se mira el extremo de Plato: 0..1.'
+  en: 'With a cook and a shift chosen, look at the Dish end: 0..1.'

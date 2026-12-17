@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántas personas se une un pasaporte?
+  en: According to the diagram, how many people is a passport joined to?
+figura:
+  diagrama:
+    entidades:
+      persona:
+        nombre: Persona|Person
+      pasaporte:
+        nombre: Pasaporte|Passport
+    relaciones:
+    - de: persona
+      a: pasaporte
+      m:
+      - '1'
+      - 0..1
+opciones:
+- texto:
+    es: Exactamente una
+    en: Exactly one
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 1.'
+    en: 'It is the number at the other end: 1.'
+- texto:
+    es: Una o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Se escribiría 1..*.
+    en: That would be written 1..*.
+- texto:
+    es: Una o ninguna
+    en: One or none
+  porque:
+    es: Ese es el número de tu propio extremo, 0..1.
+    en: That is the number at your own end, 0..1.
+- texto:
+    es: Las que sean, también ninguna
+    en: Any number, including none
+  porque:
+    es: Se escribiría 0..*.
+    en: That would be written 0..*.
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en un pasaporte y miras el extremo de Persona: pone 1.'
+  en: 'You stand on a passport and look at the Person end: it says 1.'

@@ -1,0 +1,33 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicidad
+enunciado:
+  es: En un extremo pone solo `*`. ¿Es lo mismo que otra de estas?
+  en: One end just says `*`. Is it the same as another of these?
+opciones:
+- texto:
+    es: Es lo mismo que no saberlo
+    en: It is the same as not knowing
+  porque:
+    es: Dice que puede haber los que sean.
+    en: It says there may be any number.
+- texto:
+    es: Es lo mismo que uno o más
+    en: It is the same as one or more
+  porque:
+    es: Eso es `1..*`.
+    en: That is `1..*`.
+- texto:
+    es: Es lo mismo que cero o más
+    en: It is the same as zero or more
+  correcta: true
+  porque:
+    es: '`*` es una forma corta de `0..*`.'
+    en: '`*` is a short form of `0..*`.'
+pistas:
+- es: Si no se escribe el mínimo, ¿se está exigiendo alguno?
+  en: If the minimum is not written, is any being required?
+explicacion:
+  es: '`*` y `0..*` significan lo mismo.'
+  en: '`*` and `0..*` mean the same.'

@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántos museos se une un cuadro?
+  en: According to the diagram, how many museums is a painting joined to?
+figura:
+  diagrama:
+    entidades:
+      museo:
+        nombre: Museo|Museum
+      cuadro:
+        nombre: Cuadro|Painting
+    relaciones:
+    - de: museo
+      a: cuadro
+      m:
+      - '1'
+      - 1..*
+opciones:
+- texto:
+    es: Uno o ninguno
+    en: One or none
+  porque:
+    es: Se escribiría 0..1.
+    en: That would be written 0..1.
+- texto:
+    es: Uno o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Ese es el número de tu propio extremo, 1..*.
+    en: That is the number at your own end, 1..*.
+- texto:
+    es: Los que sean, también ninguno
+    en: Any number, including none
+  porque:
+    es: Se escribiría 0..*.
+    en: That would be written 0..*.
+- texto:
+    es: Exactamente uno
+    en: Exactly one
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 1.'
+    en: 'It is the number at the other end: 1.'
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en un cuadro y miras el extremo de Museo: pone 1.'
+  en: 'You stand on a painting and look at the Museum end: it says 1.'

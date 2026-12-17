@@ -1,0 +1,70 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-ternaria
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: Se fijan un alumno y una materia concretos. ¿Cuántas ocurrencias de Tutor puede haber con esos dos
+    a la vez?
+  en: A pupil and a subject are fixed. How many occurrences of Tutor can there be with those two at once?
+figura:
+  diagrama:
+    entidades:
+      tutor:
+        nombre: Tutor|Tutor
+        en:
+        - 0
+        - 0
+      alumno:
+        nombre: Alumno|Pupil
+        en:
+        - 2
+        - 0
+      materia:
+        nombre: Materia|Subject
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: tutor
+        m: 0..1
+      - entidad: alumno
+        m: 0..*
+      - entidad: materia
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: Como mucho, uno
+    en: At most one
+  correcta: true
+  porque:
+    es: 'Es lo que pone en el extremo de Tutor: 0..1.'
+    en: 'It is what the Tutor end says: 0..1.'
+- texto:
+    es: El diagrama no lo dice
+    en: The diagram does not say
+  porque:
+    es: 'Sí: es justo lo que dice el número de ese extremo.'
+    en: 'It does: it is exactly what the number at that end says.'
+- texto:
+    es: Los que sean, o ninguno
+    en: Any number, or none
+  porque:
+    es: En el extremo de Tutor pone 0..1.
+    en: The Tutor end says 0..1.
+- texto:
+    es: Exactamente uno, siempre
+    en: Exactly one, always
+  porque:
+    es: 'El mínimo es 0: esa pareja puede no haberse dado.'
+    en: 'The minimum is 0: that pair may not have occurred.'
+pistas:
+- es: En una relación de tres, cada número se lee con las otras dos ya elegidas.
+  en: In a three-way relationship, each number is read with the other two already chosen.
+explicacion:
+  es: 'Con un alumno y una materia elegidos, se mira el extremo de Tutor: 0..1.'
+  en: 'With a pupil and a subject chosen, look at the Tutor end: 0..1.'

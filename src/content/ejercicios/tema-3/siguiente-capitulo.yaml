@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-reflexiva
+enunciado:
+  es: Cada capítulo de un libro tiene un capítulo siguiente, salvo el último. ¿Qué multiplicidades lleva
+    la relación de Capítulo consigo misma?
+  en: Each chapter of a book has a next chapter, except the last. What multiplicities does the relationship
+    from Chapter to itself have?
+opciones:
+- texto:
+    es: '`0..1` en "siguiente" y `0..*` en "anterior"'
+    en: '`0..1` at "next" and `0..*` at "previous"'
+  porque:
+    es: Un capítulo iría detrás de varios.
+    en: A chapter would come after several.
+- texto:
+    es: '`0..1` en "siguiente" y `0..1` en "anterior"'
+    en: '`0..1` at "next" and `0..1` at "previous"'
+  correcta: true
+  porque:
+    es: El último no tiene siguiente y el primero no tiene anterior.
+    en: The last has no next and the first has no previous.
+- texto:
+    es: '`1` en "siguiente" y `1` en "anterior"'
+    en: '`1` at "next" and `1` at "previous"'
+  porque:
+    es: Daría vueltas sin fin.
+    en: It would go round for ever.
+- texto:
+    es: '`0..1` en "siguiente" y `1` en "anterior"'
+    en: '`0..1` at "next" and `1` at "previous"'
+  porque:
+    es: El primero no tiene anterior.
+    en: The first has no previous.
+pistas:
+- es: Mira qué les pasa al primero y al último.
+  en: See what happens to the first and the last.
+explicacion:
+  es: Es de uno a uno, y opcional en los dos sentidos.
+  en: It is one to one, and optional in both directions.

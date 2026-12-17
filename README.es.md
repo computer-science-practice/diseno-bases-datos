@@ -14,7 +14,7 @@ Web: https://computer-science-practice.github.io/diseno-bases-datos/
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, técnicas, métodos… |
 | Resumen | Versión condensada de cada tema, para repasar. |
-| Ejercicios | Con corrección al momento, pistas y solución razonada, y un examen por tema. De momento, temas 3 (unos pocos) y 9 a 11. |
+| Ejercicios | Con corrección al momento, pistas y solución razonada, y un examen por tema. De momento, temas 3 y 9 a 11. |
 | Recursos | Herramientas externas para repasar SQL y dibujar diagramas. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 

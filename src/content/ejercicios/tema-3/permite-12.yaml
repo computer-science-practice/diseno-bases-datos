@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: ¿Cuáles de estos casos permite el diagrama? Marca todos.
+  en: Which of these cases does the diagram allow? Mark them all.
+figura:
+  diagrama:
+    entidades:
+      fiesta:
+        nombre: Fiesta|Festival
+      pueblo:
+        nombre: Pueblo|Village
+    relaciones:
+    - de: fiesta
+      a: pueblo
+      m:
+      - 0..*
+      - 0..1
+opciones:
+- texto:
+    es: Un pueblo sin ninguna fiesta
+    en: A village without any festival
+  correcta: true
+  porque:
+    es: En el extremo de Fiesta pone 0..*.
+    en: At the Festival end it says 0..*.
+- texto:
+    es: Una fiesta con dos pueblos
+    en: A festival with two villages
+  porque:
+    es: En el extremo de Pueblo pone 0..1.
+    en: At the Village end it says 0..1.
+- texto:
+    es: Un pueblo con dos fiestas
+    en: A village with two festivals
+  correcta: true
+  porque:
+    es: En el extremo de Fiesta pone 0..*.
+    en: At the Festival end it says 0..*.
+- texto:
+    es: Una fiesta sin ningún pueblo
+    en: A festival without any village
+  correcta: true
+  porque:
+    es: En el extremo de Pueblo pone 0..1.
+    en: At the Village end it says 0..1.
+pistas:
+- es: 'Mira cada caso por separado: ¿en qué extremo está el número que lo decide?'
+  en: 'Look at each case separately: at which end is the number that decides it?'
+- es: El mínimo dice si puede haber cero. El máximo, si puede haber dos.
+  en: The minimum says whether there can be zero. The maximum, whether there can be two.
+explicacion:
+  es: Para una fiesta cuenta el 0..1, y para un pueblo, el 0..*. Con mínimo 0 puede no haber ninguno;
+    con máximo * puede haber dos.
+  en: For a festival, 0..1 counts, and for a village, 0..*. With a minimum of 0 there may be none; with
+    a maximum of * there may be two.

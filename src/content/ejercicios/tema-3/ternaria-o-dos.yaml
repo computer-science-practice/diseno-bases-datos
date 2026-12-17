@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ternaria-o-binarias
+enunciado:
+  es: '"Cada cuadro está en una sala, y cada sala está en una planta". ¿Cómo se dibuja?'
+  en: '"Each painting is in one room, and each room is on one floor". How is it drawn?'
+opciones:
+- texto:
+    es: 'Con dos relaciones: Cuadro con Sala y Sala con Planta'
+    en: 'With two relationships: Painting with Room and Room with Floor'
+  correcta: true
+  porque:
+    es: La planta depende solo de la sala.
+    en: The floor depends only on the room.
+- texto:
+    es: 'Con dos relaciones: Cuadro con Sala y Cuadro con Planta'
+    en: 'With two relationships: Painting with Room and Painting with Floor'
+  porque:
+    es: Se podría poner el cuadro en una planta que no es la de su sala.
+    en: The painting could be put on a floor other than its room's.
+- texto:
+    es: Con tres relaciones, una por cada pareja
+    en: With three relationships, one for each pair
+  porque:
+    es: La planta del cuadro ya se sabe por la sala.
+    en: The painting's floor is already known through the room.
+- texto:
+    es: 'Con una relación de tres: Cuadro, Sala y Planta'
+    en: 'With one three-way relationship: Painting, Room and Floor'
+  porque:
+    es: La sala está en esa planta haya cuadros o no.
+    en: The room is on that floor whether or not there are paintings.
+pistas:
+- es: Quita una de las tres cosas. ¿Lo que queda sigue teniendo sentido completo?
+  en: Remove one of the three things. Does what is left still make complete sense?
+explicacion:
+  es: '"La sala está en la planta" tiene sentido sin el cuadro: son dos relaciones de dos.'
+  en: '"The room is on the floor" makes sense without the painting: they are two two-way relationships.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- papel-en-una-relacion
+enunciado:
+  es: De cada partido se guarda qué equipo juega en casa y cuál fuera. ¿Por qué se dibujan dos relaciones
+    entre Partido y Equipo, y no una con un 2?
+  en: For each match, which team plays at home and which away is stored. Why are two relationships drawn
+    between Match and Team, rather than one with a 2?
+opciones:
+- texto:
+    es: Porque con una no se sabría cuál es el de casa
+    en: Because with one you could not tell which is the home team
+  correcta: true
+  porque:
+    es: Se sabría que son dos, pero no el papel de cada uno.
+    en: You would know there are two, but not the role of each.
+- texto:
+    es: Porque una relación no admite un 2 como número
+    en: Because a relationship does not accept 2 as a number
+  porque:
+    es: Sí lo admite.
+    en: It does.
+- texto:
+    es: Porque un equipo no puede jugar varios partidos con una sola
+    en: Because a team cannot play several matches with just one
+  porque:
+    es: Sí, con `0..*` junto a Partido.
+    en: It can, with `0..*` next to Match.
+- texto:
+    es: Porque cada línea es para un partido distinto
+    en: Because each line is for a different match
+  porque:
+    es: Cada partido usa las dos.
+    en: Each match uses both.
+pistas:
+- es: Imagina los dos enlaces de un partido con una sola línea.
+  en: Imagine the two links of a match with a single line.
+explicacion:
+  es: Son dos papeles distintos, así que son dos relaciones.
+  en: They are two different roles, so they are two relationships.

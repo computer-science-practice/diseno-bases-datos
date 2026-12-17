@@ -23,7 +23,7 @@ guía docente de tu asignatura.
   ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
 - **[Ejercicios](ejercicios/)**: con corrección al momento, pistas y solución razonada, y un examen por tema.
-  De momento, los de normalización y unos primeros de construir diagramas.
+  De momento, los de relaciones y los de normalización.
 - **[Recursos](recursos/)**: herramientas de fuera de esta web, para repasar SQL y dibujar diagramas.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 

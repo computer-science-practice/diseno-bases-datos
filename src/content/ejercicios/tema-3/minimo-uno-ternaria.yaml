@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplicidad-de-una-ternaria
+- participacion-obligatoria
+enunciado:
+  es: En esta relación, alguien cambia el `0..1` de Destino por un `1`. ¿Qué está exigiendo?
+  en: In this relationship, someone changes Destination's `0..1` to `1`. What are they requiring?
+figura:
+  diagrama:
+    entidades:
+      camion:
+        nombre: Camión|Lorry
+        en:
+        - 0
+        - 0
+      destino:
+        nombre: Destino|Destination
+        en:
+        - 2
+        - 0
+      dia:
+        nombre: Día|Day
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: camion
+        m: 0..*
+      - entidad: destino
+        m: 0..1
+      - entidad: dia
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: Que cada camión vaya siempre al mismo destino
+    en: That each lorry always goes to the same destination
+  porque:
+    es: Puede cambiar de un día a otro.
+    en: It can change from one day to the next.
+- texto:
+    es: Que cada destino reciba al menos un camión
+    en: That each destination receives at least one lorry
+  porque:
+    es: Eso no se lee en el extremo de Destino.
+    en: That is not read at the Destination end.
+- texto:
+    es: Que solo haya un destino en toda la empresa
+    en: That there is only one destination in the whole company
+  porque:
+    es: El número se lee con un camión y un día fijos.
+    en: The number is read with a lorry and a day fixed.
+- texto:
+    es: Que todos los camiones viajen a un destino todos los días
+    en: That every lorry travels to a destination every day
+  correcta: true
+  porque:
+    es: Para cada camión y cada día tiene que haber uno.
+    en: For each lorry and each day there must be one.
+pistas:
+- es: Lee el `1` con un camión cualquiera y un día cualquiera.
+  en: Read the `1` with any lorry and any day.
+explicacion:
+  es: Con mínimo 1, toda pareja de camión y día necesita su destino. Por eso en las ternarias el mínimo
+    es casi siempre 0.
+  en: With a minimum of 1, every pair of lorry and day needs its destination. That is why in ternary relationships
+    the minimum is almost always 0.

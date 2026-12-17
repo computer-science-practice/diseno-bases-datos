@@ -1,0 +1,53 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-las-multiplicidades
+- multiplicidad
+enunciado:
+  es: Según el diagrama, ¿con cuántas calles se une una tienda?
+  en: According to the diagram, how many streets is a shop joined to?
+figura:
+  diagrama:
+    entidades:
+      tienda:
+        nombre: Tienda|Shop
+      calle:
+        nombre: Calle|Street
+    relaciones:
+    - de: tienda
+      a: calle
+      m:
+      - 0..*
+      - '1'
+opciones:
+- texto:
+    es: Exactamente una
+    en: Exactly one
+  correcta: true
+  porque:
+    es: 'Es el número del otro extremo: 1.'
+    en: 'It is the number at the other end: 1.'
+- texto:
+    es: Una o ninguna
+    en: One or none
+  porque:
+    es: Se escribiría 0..1.
+    en: That would be written 0..1.
+- texto:
+    es: Una o más, pero nunca cero
+    en: One or more, but never zero
+  porque:
+    es: Se escribiría 1..*.
+    en: That would be written 1..*.
+- texto:
+    es: Las que sean, también ninguna
+    en: Any number, including none
+  porque:
+    es: Ese es el número de tu propio extremo, 0..*.
+    en: That is the number at your own end, 0..*.
+pistas:
+- es: La respuesta a "¿con cuántas?" está en el extremo al que miras, lejos de donde estás.
+  en: The answer to "how many?" is at the end you are looking at, far from where you stand.
+explicacion:
+  es: 'Te pones en una tienda y miras el extremo de Calle: pone 1.'
+  en: 'You stand on a shop and look at the Street end: it says 1.'

@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-ternaria
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: Se fijan un barrio y una semana concretos. ¿Cuántas ocurrencias de Voluntario puede haber con esos
+    dos a la vez?
+  en: A district and a week are fixed. How many occurrences of Volunteer can there be with those two at
+    once?
+figura:
+  diagrama:
+    entidades:
+      voluntario:
+        nombre: Voluntario|Volunteer
+        en:
+        - 0
+        - 0
+      barrio:
+        nombre: Barrio|District
+        en:
+        - 2
+        - 0
+      semana:
+        nombre: Semana|Week
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: voluntario
+        m: 0..*
+      - entidad: barrio
+        m: 0..1
+      - entidad: semana
+        m: 0..*
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: El diagrama no lo dice
+    en: The diagram does not say
+  porque:
+    es: 'Sí: es justo lo que dice el número de ese extremo.'
+    en: 'It does: it is exactly what the number at that end says.'
+- texto:
+    es: Como mucho, uno
+    en: At most one
+  porque:
+    es: En el extremo de Voluntario pone 0..*.
+    en: The Volunteer end says 0..*.
+- texto:
+    es: Los que sean, o ninguno
+    en: Any number, or none
+  correcta: true
+  porque:
+    es: 'Es lo que pone en el extremo de Voluntario: 0..*.'
+    en: 'It is what the Volunteer end says: 0..*.'
+- texto:
+    es: Exactamente uno, siempre
+    en: Exactly one, always
+  porque:
+    es: 'El mínimo es 0: esa pareja puede no haberse dado.'
+    en: 'The minimum is 0: that pair may not have occurred.'
+pistas:
+- es: En una relación de tres, cada número se lee con las otras dos ya elegidas.
+  en: In a three-way relationship, each number is read with the other two already chosen.
+explicacion:
+  es: 'Con un barrio y una semana elegidos, se mira el extremo de Voluntario: 0..*.'
+  en: 'With a district and a week chosen, look at the Volunteer end: 0..*.'

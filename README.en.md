@@ -14,7 +14,7 @@ Website: https://computer-science-practice.github.io/diseno-bases-datos/en/
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, techniques, methods… |
 | Summary | A condensed version of each topic, for revision. |
-| Exercises | Checked instantly, with hints and worked solutions, and an exam for each topic. For now, topics 3 (a few) and 9 to 11. |
+| Exercises | Checked instantly, with hints and worked solutions, and an exam for each topic. For now, topics 3 and 9 to 11. |
 | Resources | External tools to revise SQL and draw diagrams. |
 | References | Where the material comes from, with the subject bibliography. |
 

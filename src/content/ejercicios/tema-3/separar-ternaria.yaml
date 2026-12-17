@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ternaria-o-binarias
+- relacion-ternaria
+enunciado:
+  es: Se sabe que Eva conduce para la empresa Norte, que Eva hace la línea 3 y que Norte trabaja en la
+    línea 3. Se ha guardado con tres relaciones de dos. ¿Se puede asegurar que Eva hace la línea 3 para
+    Norte?
+  en: It is known that Eva drives for the company Norte, that Eva drives line 3 and that Norte works on
+    line 3. It has been stored with three two-way relationships. Can you be sure that Eva drives line
+    3 for Norte?
+opciones:
+- texto:
+    es: 'No: puede hacerla para otra empresa'
+    en: 'No: she may drive it for another company'
+  correcta: true
+  porque:
+    es: Las parejas sueltas no dicen quién iba con qué.
+    en: The separate pairs do not say who went with what.
+- texto:
+    es: 'No: Eva no puede estar en dos relaciones'
+    en: 'No: Eva cannot be in two relationships'
+  porque:
+    es: Una entidad puede estar en las que haga falta.
+    en: An entity can be in as many as needed.
+- texto:
+    es: Sí, si cada relación tiene mínimo 1
+    en: Yes, if each relationship has a minimum of 1
+  porque:
+    es: El mínimo no dice nada de eso.
+    en: The minimum says nothing about that.
+- texto:
+    es: 'Sí: las tres parejas coinciden'
+    en: 'Yes: the three pairs match'
+  porque:
+    es: Cada una puede venir de un caso distinto.
+    en: Each may come from a different case.
+pistas:
+- es: Busca un caso en el que las tres frases sean ciertas y la conclusión falsa.
+  en: Look for a case in which the three sentences are true and the conclusion false.
+explicacion:
+  es: Eva puede conducir otra línea para Norte, y la 3 para otra empresa, mientras Norte lleva la 3 con
+    otro conductor. Hace falta una relación de tres.
+  en: Eva may drive another line for Norte, and line 3 for another company, while Norte runs line 3 with
+    another driver. A three-way relationship is needed.

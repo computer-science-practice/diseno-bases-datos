@@ -1,0 +1,59 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+enunciado:
+  es: Según este diagrama, ¿puede haber un edificio sin ningún vecino?
+  en: According to this diagram, can there be a building without any residents?
+figura:
+  diagrama:
+    entidades:
+      edificio:
+        nombre: Edificio|Building
+      piso:
+        nombre: Piso|Flat
+      vecino:
+        nombre: Vecino|Resident
+    relaciones:
+    - de: edificio
+      a: piso
+      m:
+      - '1'
+      - 1..*
+    - de: piso
+      a: vecino
+      m:
+      - '1'
+      - 0..*
+opciones:
+- texto:
+    es: No, porque cada vecino vive en un piso
+    en: No, because each resident lives in a flat
+  porque:
+    es: Eso no obliga a que cada piso tenga vecinos.
+    en: That does not force each flat to have residents.
+- texto:
+    es: Sí, si todos sus pisos están vacíos
+    en: Yes, if all its flats are empty
+  correcta: true
+  porque:
+    es: Un edificio tiene algún piso, pero un piso puede no tener vecinos.
+    en: A building has some flat, but a flat may have no residents.
+- texto:
+    es: Sí, si el edificio no tiene ningún piso
+    en: Yes, if the building has no flats
+  porque:
+    es: El mínimo de pisos es 1.
+    en: The minimum of flats is 1.
+- texto:
+    es: No, porque cada edificio tiene al menos un piso
+    en: No, because each building has at least one flat
+  porque:
+    es: El piso puede estar vacío.
+    en: The flat may be empty.
+pistas:
+- es: 'Ve paso a paso: primero del edificio al piso y después del piso al vecino.'
+  en: 'Go step by step: first from the building to the flat and then from the flat to the resident.'
+explicacion:
+  es: Entre Edificio y Piso el mínimo es 1, pero entre Piso y Vecino es 0.
+  en: Between Building and Flat the minimum is 1, but between Flat and Resident it is 0.

@@ -1,0 +1,71 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-ternaria
+- multiplicidad-de-una-ternaria
+enunciado:
+  es: Se fijan un árbitro y un partido concretos. ¿Cuántas ocurrencias de Puesto puede haber con esos
+    dos a la vez?
+  en: A referee and a match are fixed. How many occurrences of Position can there be with those two at
+    once?
+figura:
+  diagrama:
+    entidades:
+      arbitro:
+        nombre: Árbitro|Referee
+        en:
+        - 0
+        - 0
+      partido:
+        nombre: Partido|Match
+        en:
+        - 2
+        - 0
+      puesto:
+        nombre: Puesto|Position
+        en:
+        - 1
+        - 1
+    relaciones:
+    - entre:
+      - entidad: arbitro
+        m: 0..1
+      - entidad: partido
+        m: 0..*
+      - entidad: puesto
+        m: 0..1
+      en:
+      - 1
+      - 0
+opciones:
+- texto:
+    es: Los que sean, o ninguno
+    en: Any number, or none
+  porque:
+    es: En el extremo de Puesto pone 0..1.
+    en: The Position end says 0..1.
+- texto:
+    es: Como mucho, uno
+    en: At most one
+  correcta: true
+  porque:
+    es: 'Es lo que pone en el extremo de Puesto: 0..1.'
+    en: 'It is what the Position end says: 0..1.'
+- texto:
+    es: El diagrama no lo dice
+    en: The diagram does not say
+  porque:
+    es: 'Sí: es justo lo que dice el número de ese extremo.'
+    en: 'It does: it is exactly what the number at that end says.'
+- texto:
+    es: Exactamente uno, siempre
+    en: Exactly one, always
+  porque:
+    es: 'El mínimo es 0: esa pareja puede no haberse dado.'
+    en: 'The minimum is 0: that pair may not have occurred.'
+pistas:
+- es: En una relación de tres, cada número se lee con las otras dos ya elegidas.
+  en: In a three-way relationship, each number is read with the other two already chosen.
+explicacion:
+  es: 'Con un árbitro y un partido elegidos, se mira el extremo de Puesto: 0..1.'
+  en: 'With a referee and a match chosen, look at the Position end: 0..1.'

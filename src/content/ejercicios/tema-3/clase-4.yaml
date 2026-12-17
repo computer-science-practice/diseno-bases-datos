@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clases-de-relacion
+enunciado:
+  es: ¿De qué clase es esta relación?
+  en: What kind of relationship is this?
+figura:
+  diagrama:
+    entidades:
+      receta:
+        nombre: Receta|Recipe
+      ingrediente:
+        nombre: Ingrediente|Ingredient
+    relaciones:
+    - de: receta
+      a: ingrediente
+      m:
+      - 0..*
+      - 1..*
+opciones:
+- texto:
+    es: De uno a uno
+    en: One to one
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+- texto:
+    es: De uno a varios
+    en: One to many
+  porque:
+    es: No coincide con los máximos.
+    en: It does not match the maximums.
+- texto:
+    es: De varios a varios
+    en: Many to many
+  correcta: true
+  porque:
+    es: Es lo que dicen los dos máximos.
+    en: It is what the two maximums say.
+pistas:
+- es: Mira solo el máximo de cada extremo; el mínimo no cuenta aquí.
+  en: Look only at the maximum at each end; the minimum does not count here.
+explicacion:
+  es: Los máximos son * junto a Receta y * junto a Ingrediente.
+  en: The maximums are * next to Recipe and * next to Ingredient.

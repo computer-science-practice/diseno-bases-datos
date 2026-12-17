@@ -23,7 +23,7 @@ compare it with the syllabus of your own course.
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
 - **[Exercises](ejercicios/)**: checked instantly, with hints and worked solutions, and an exam for each topic.
-  For now, the normalisation ones and a first few on building diagrams.
+  For now, the ones on relationships and on normalisation.
 - **[Resources](recursos/)**: tools from outside this site, to revise SQL and draw diagrams.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 

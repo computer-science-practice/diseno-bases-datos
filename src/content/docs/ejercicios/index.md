@@ -10,7 +10,7 @@ Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además d
 dos clases: en unos construyes un diagrama, que se dibuja mientras eliges, y en los de normalización trabajas con las
 dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la divides.
 
-Los temas que faltan están en preparación, y el 3 tiene de momento pocos ejercicios.
+Los temas que faltan están en preparación.
 
 ## Del problema al diagrama
 

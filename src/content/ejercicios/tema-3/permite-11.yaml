@@ -1,0 +1,58 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-las-multiplicidades
+- participacion-obligatoria
+- clases-de-relacion
+enunciado:
+  es: ¿Cuáles de estos casos permite el diagrama? Marca todos.
+  en: Which of these cases does the diagram allow? Mark them all.
+figura:
+  diagrama:
+    entidades:
+      apicultor:
+        nombre: Apicultor|Beekeeper
+      colmena:
+        nombre: Colmena|Hive
+    relaciones:
+    - de: apicultor
+      a: colmena
+      m:
+      - '1'
+      - 1..*
+opciones:
+- texto:
+    es: Un apicultor con dos colmenas
+    en: A beekeeper with two hives
+  correcta: true
+  porque:
+    es: En el extremo de Colmena pone 1..*.
+    en: At the Hive end it says 1..*.
+- texto:
+    es: Una colmena sin ningún apicultor
+    en: A hive without any beekeeper
+  porque:
+    es: En el extremo de Apicultor pone 1.
+    en: At the Beekeeper end it says 1.
+- texto:
+    es: Un apicultor sin ninguna colmena
+    en: A beekeeper without any hive
+  porque:
+    es: En el extremo de Colmena pone 1..*.
+    en: At the Hive end it says 1..*.
+- texto:
+    es: Una colmena con dos apicultores
+    en: A hive with two beekeepers
+  porque:
+    es: En el extremo de Apicultor pone 1.
+    en: At the Beekeeper end it says 1.
+pistas:
+- es: 'Mira cada caso por separado: ¿en qué extremo está el número que lo decide?'
+  en: 'Look at each case separately: at which end is the number that decides it?'
+- es: El mínimo dice si puede haber cero. El máximo, si puede haber dos.
+  en: The minimum says whether there can be zero. The maximum, whether there can be two.
+explicacion:
+  es: Para un apicultor cuenta el 1..*, y para una colmena, el 1. Con mínimo 0 puede no haber ninguno;
+    con máximo * puede haber dos.
+  en: For a beekeeper, 1..* counts, and for a hive, 1. With a minimum of 0 there may be none; with a maximum
+    of * there may be two.
