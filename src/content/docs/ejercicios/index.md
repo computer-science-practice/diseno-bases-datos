@@ -32,3 +32,8 @@ Los temas que faltan están en preparación.
 9. [Dependencias y claves](tema-9/) · [examen](tema-9/examen/)
 10. [Formas normales](tema-10/) · [examen](tema-10/examen/)
 11. [Descomponer sin perder nada](tema-11/) · [examen](tema-11/examen/)
+
+## La base de datos en marcha
+
+12. [Tablas e índices](tema-12/) · [examen](tema-12/examen/)
+13. [Cómo se ejecuta una consulta](tema-13/) · [examen](tema-13/examen/)

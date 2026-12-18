@@ -32,3 +32,8 @@ The missing topics are in preparation.
 9. [Dependencies and keys](tema-9/) · [exam](tema-9/examen/)
 10. [Normal forms](tema-10/) · [exam](tema-10/examen/)
 11. [Decomposing without losing anything](tema-11/) · [exam](tema-11/examen/)
+
+## The database at work
+
+12. [Tables and indexes](tema-12/) · [exam](tema-12/examen/)
+13. [How a query is executed](tema-13/) · [exam](tema-13/examen/)
