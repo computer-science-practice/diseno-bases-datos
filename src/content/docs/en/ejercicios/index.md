@@ -7,11 +7,9 @@ tableOfContents: false
 ---
 
 Interactive exercises, each linked to the concepts it practises. Besides multiple-choice questions, there
-are three kinds: in some you build a diagram, which is drawn as you choose; in others you turn a diagram into
-tables; and in the normalisation ones you work with the dependencies of a table: you find its keys, say which normal form it
-is in or divide it.
-
-The missing topics are in preparation.
+are four kinds: in some you build a diagram, which is drawn as you choose; in others you turn a diagram into
+tables; in the normalisation ones you work with the dependencies of a table: you find its keys, say which normal form it
+is in or divide it; and in those of topics 12 to 14 you write SQL, which runs on a PostgreSQL inside your browser.
 
 ## From the problem to the diagram
 

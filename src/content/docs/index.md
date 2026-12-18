@@ -22,13 +22,18 @@ guía docente de tu asignatura.
 - **Conceptos**: una ficha por definición, técnica o método. Los términos enlazados del texto abren una
   ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
-- **[Ejercicios](ejercicios/)**: con corrección al momento, pistas y solución razonada, y un examen por tema.
-  De momento, los de relaciones y los de normalización.
-- **[Recursos](recursos/)**: herramientas de fuera de esta web, para repasar SQL y dibujar diagramas.
+- **[Ejercicios](ejercicios/)**: de nivel fácil, medio y difícil, con pistas y corrección al momento. Los
+  diagramas se dibujan solos, las tablas se normalizan con la solución calculada y el SQL se ejecuta de
+  verdad, en un PostgreSQL dentro de tu navegador. Cada tema tiene su examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Recursos](recursos/)**: vídeos, apuntes abiertos, la documentación de PostgreSQL y herramientas para
+  repasar SQL, dibujar diagramas y ver cómo trabajan los índices y las consultas.
 - **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
 
-El temario está completo; los ejercicios de los demás temas, en preparación. Cada tema se apoya en los
-anteriores, así que lo mejor es seguir el orden.
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ## Los temas
 
@@ -57,3 +62,6 @@ anteriores, así que lo mejor es seguir el orden.
 12. [Tablas e índices](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
 13. [Cómo se ejecuta una consulta](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 14. [Vistas y permisos](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
+
+Cuando hayas terminado los temas que entran en tu examen, haz el [examen final](examen-final/):
+marca esos temas y comprueba si sabes reconocer qué pide cada pregunta.

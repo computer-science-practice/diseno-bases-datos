@@ -22,13 +22,18 @@ compare it with the syllabus of your own course.
 - **Concepts**: one card per definition, technique or method. Linked terms in the text open a small
   window with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
-- **[Exercises](ejercicios/)**: checked instantly, with hints and worked solutions, and an exam for each topic.
-  For now, the ones on relationships and on normalisation.
-- **[Resources](recursos/)**: tools from outside this site, to revise SQL and draw diagrams.
+- **[Exercises](ejercicios/)**: easy, medium and hard, with hints and instant feedback. Diagrams draw
+  themselves, tables are normalised against a calculated solution, and SQL really runs, on a PostgreSQL
+  inside your browser. Each topic has its own exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten medium and hard questions from the topics you choose, without
+  knowing which topic each one comes from.
+- **[Resources](recursos/)**: videos, open notes, the PostgreSQL documentation and tools to revise SQL,
+  draw diagrams and see how indexes and queries work.
 - **[References](referencias/)**: where the material comes from, with the subject's bibliography.
 
-The syllabus is complete; the exercises for the other topics are in preparation. Each topic builds on the
-previous ones, so it is best to follow the order.
+Each topic builds on the previous ones, so it is best to follow the order.
 
 ## The topics
 
@@ -57,3 +62,6 @@ previous ones, so it is best to follow the order.
 12. [Tables and indexes](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
 13. [How a query is executed](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. [Views and permissions](temario/tema-14/) · [summary](resumen/tema-14/) · [exercises](ejercicios/tema-14/) · [exam](ejercicios/tema-14/examen/)
+
+Once you have finished the topics in your exam, take the [final exam](examen-final/): tick those
+topics and check whether you can recognise what each question asks for.

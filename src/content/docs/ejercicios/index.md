@@ -7,11 +7,9 @@ tableOfContents: false
 ---
 
 Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de preguntas de tipo test, hay
-tres clases: en unos construyes un diagrama, que se dibuja mientras eliges; en otros pasas un diagrama a tablas, y
+cuatro clases: en unos construyes un diagrama, que se dibuja mientras eliges; en otros pasas un diagrama a tablas;
 en los de normalización trabajas con las dependencias de una tabla: buscas sus claves, dices en qué forma normal está o la
-divides.
-
-Los temas que faltan están en preparación.
+divides; y en los de los temas 12 a 14 escribes SQL, que se ejecuta en un PostgreSQL dentro de tu navegador.
 
 ## Del problema al diagrama
 
