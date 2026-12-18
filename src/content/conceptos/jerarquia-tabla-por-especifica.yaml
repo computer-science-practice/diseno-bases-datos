@@ -5,5 +5,5 @@ definicion:
   en: "There is no table for the general one: each specific one repeats the common columns. It only works if the hierarchy is complete and nothing points to the general one."
 relacionados: [jerarquia, elegir-como-pasar-una-jerarquia, completa-o-incompleta]
 errores:
-  - es: "Elegirla cuando otra tabla tiene que apuntar a cualquiera de las específicas."
-    en: "Choosing it when another table has to point to any of the specific ones."
+  - es: "Elegirla cuando otra tabla tiene que apuntar a la general, a una ocurrencia de cualquier tipo."
+    en: "Choosing it when another table has to point to the general one, to an instance of any kind."
