@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+- vista-materializada
+enunciado:
+  es: '¿Conviene una vista normal o una materializada?
+
+
+    Lo que debe cada cliente, que tiene que estar bien en cuanto paga.'
+  en: 'Is an ordinary view or a materialized one advisable?
+
+
+    What each customer owes, which has to be right as soon as they pay.'
+opciones:
+- texto:
+    es: Una vista normal
+    en: An ordinary view
+  correcta: true
+  porque:
+    es: Una materializada daría el saldo del último refresco.
+    en: A materialized one would give the balance as of the last refresh.
+- texto:
+    es: Una vista materializada
+    en: A materialized view
+  porque:
+    es: Tiene que estar al día, o no cuesta nada calcularla.
+    en: It has to be up to date, or it costs nothing to calculate.
+pistas:
+- es: ¿Cuesta mucho calcularla? ¿Tiene que estar al día al segundo?
+  en: Is it expensive to calculate? Does it have to be up to date to the second?
+explicacion:
+  es: Una materializada daría el saldo del último refresco.
+  en: A materialized one would give the balance as of the last refresh.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- vistas-sobre-vistas
+enunciado:
+  es: Un informe usa una vista que usa otra, que usa otra, y así cinco niveles. ¿Qué problema tiene?
+  en: A report uses a view that uses another, which uses another, and so on for five levels. What is the
+    problem?
+opciones:
+- texto:
+    es: Cuesta saber qué consulta se ejecuta de verdad
+    en: It is hard to know which query is really run
+  correcta: true
+  porque:
+    es: Hay que abrir las cinco.
+    en: You have to open all five.
+- texto:
+    es: PostgreSQL no admite más de dos niveles
+    en: PostgreSQL does not allow more than two levels
+  porque:
+    es: Los admite.
+    en: It allows them.
+- texto:
+    es: Los datos del último nivel van con retraso
+    en: The data at the last level lags behind
+  porque:
+    es: Una vista normal está siempre al día.
+    en: An ordinary view is always up to date.
+- texto:
+    es: Cada nivel guarda otra copia de los datos
+    en: Each level stores another copy of the data
+  porque:
+    es: Las vistas normales no guardan datos.
+    en: Ordinary views store no data.
+pistas:
+- es: Para entender el informe, ¿cuántas vistas hay que leer?
+  en: To understand the report, how many views must be read?
+explicacion:
+  es: Dos niveles suelen bastar.
+  en: Two levels are usually enough.

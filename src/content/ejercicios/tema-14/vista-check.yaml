@@ -1,0 +1,63 @@
+tipo: sql
+dificultad: media
+conceptos:
+- with-check-option
+- vista-actualizable
+enunciado:
+  es: Crea la vista `visita_cara`, con todas las columnas de `visita` y solo las visitas de 100 € o más.
+    Por ella no se tiene que poder insertar una visita más barata.
+  en: Create the view `expensive_visit`, with all the columns of `visit` and only the visits of €100 or
+    more. It must not be possible to insert a cheaper visit through it.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE VIEW visita_cara AS
+
+    SELECT *
+
+    FROM visita
+
+    WHERE importe >= 100
+
+    WITH CHECK OPTION;'
+  en: 'CREATE VIEW expensive_visit AS
+
+    SELECT *
+
+    FROM visit
+
+    WHERE amount >= 100
+
+    WITH CHECK OPTION;'
+comprueba:
+- es: INSERT INTO visita_cara VALUES (7, 1, 'Max', 'Mora', '2026-06-01', 20);
+  en: INSERT INTO expensive_visit VALUES (7, 1, 'Max', 'Mora', '2026-06-01', 20);
+- es: INSERT INTO visita_cara VALUES (8, 1, 'Max', 'Mora', '2026-06-01', 120);
+  en: INSERT INTO expensive_visit VALUES (8, 1, 'Max', 'Mora', '2026-06-01', 120);
+- es: SELECT numero FROM visita_cara ORDER BY numero;
+  en: SELECT number FROM expensive_visit ORDER BY number;
+pistas:
+- es: Primero, la vista con su condición.
+  en: First, the view with its condition.
+- es: ¿Qué se añade al final para que lo insertado se tenga que ver en la vista?
+  en: What is added at the end so that what is inserted has to be seen in the view?
+explicacion:
+  es: Sin `WITH CHECK OPTION`, la visita de 20 € se guardaría en la tabla y desaparecería de la vista.
+  en: Without `WITH CHECK OPTION`, the €20 visit would be stored in the table and vanish from the view.

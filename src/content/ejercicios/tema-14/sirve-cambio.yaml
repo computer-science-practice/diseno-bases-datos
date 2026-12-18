@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- para-que-sirve-una-vista
+enunciado:
+  es: La tabla `cliente` se parte en dos, y hay programas que la consultan. ¿Qué evita que fallen?
+  en: The table `customer` is split in two, and there are programs that query it. What stops them from
+    failing?
+opciones:
+- texto:
+    es: Un índice en cada una de las dos tablas
+    en: An index on each of the two tables
+  porque:
+    es: Un índice no cambia qué tablas hay.
+    en: An index does not change which tables exist.
+- texto:
+    es: Una vista llamada `cliente` que junta las dos
+    en: A view called `customer` that puts the two together
+  correcta: true
+  porque:
+    es: Los programas siguen viendo lo mismo.
+    en: The programs keep seeing the same thing.
+- texto:
+    es: 'Nada: el SGBD sigue la pista de los cambios'
+    en: 'Nothing: the DBMS keeps track of the changes'
+  porque:
+    es: No lo hace solo.
+    en: It does not do so by itself.
+- texto:
+    es: Dar a los programas permiso sobre las dos tablas
+    en: Giving the programs permission on both tables
+  porque:
+    es: Seguirían buscando una tabla que ya no existe.
+    en: They would still look for a table that no longer exists.
+pistas:
+- es: ¿Qué nombre buscan los programas?
+  en: Which name do the programs look for?
+explicacion:
+  es: Es la independencia de los datos del tema 1.
+  en: It is the data independence from topic 1.

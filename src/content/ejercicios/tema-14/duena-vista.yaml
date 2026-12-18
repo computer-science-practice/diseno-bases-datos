@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-para-dar-permisos
+enunciado:
+  es: Ana puede leer una vista de `visita`, pero no la tabla. ¿Por qué ve los datos de la vista?
+  en: Ana can read a view of `visit`, but not the table. Why does she see the view's data?
+opciones:
+- texto:
+    es: La vista lee la tabla con los permisos de su dueño
+    en: The view reads the table with its owner's permissions
+  correcta: true
+  porque:
+    es: No con los de Ana.
+    en: Not with Ana's.
+- texto:
+    es: Al leer la vista, Ana recibe permiso sobre la tabla
+    en: When reading the view, Ana gets permission on the table
+  porque:
+    es: Sigue sin poder leerla directamente.
+    en: She still cannot read it directly.
+- texto:
+    es: La vista guarda una copia que no es de la tabla
+    en: The view stores a copy that is not from the table
+  porque:
+    es: Las vistas normales no guardan datos.
+    en: Ordinary views store no data.
+- texto:
+    es: Los permisos no se miran en las vistas
+    en: Permissions are not checked on views
+  porque:
+    es: 'Se miran: ella tiene `SELECT` sobre la vista.'
+    en: 'They are checked: she has `SELECT` on the view.'
+pistas:
+- es: ¿Con los permisos de quién se lee la tabla?
+  en: With whose permissions is the table read?
+explicacion:
+  es: Por eso, antes de dar permiso sobre una vista, hay que mirar qué enseña.
+  en: That is why, before giving permission on a view, you have to check what it shows.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grant-y-revoke
+enunciado:
+  es: Marta crea una tabla y no da ningún permiso. ¿Qué puede hacer con ella Jon?
+  en: Marta creates a table and gives no permissions. What can Jon do with it?
+opciones:
+- texto:
+    es: Añadir filas, pero no borrarlas
+    en: Add rows, but not delete them
+  porque:
+    es: Añadir también es un permiso.
+    en: Adding is a permission too.
+- texto:
+    es: Leerla, pero no cambiarla
+    en: Read it, but not change it
+  porque:
+    es: Leer también es un permiso.
+    en: Reading is a permission too.
+- texto:
+    es: Nada
+    en: Nothing
+  correcta: true
+  porque:
+    es: Hasta que alguien le dé permiso.
+    en: Until someone gives him permission.
+- texto:
+    es: Lo mismo que Marta
+    en: The same as Marta
+  porque:
+    es: Marta es la dueña.
+    en: Marta is the owner.
+pistas:
+- es: ¿Quién puede usar una tabla nueva?
+  en: Who can use a new table?
+explicacion:
+  es: La dueña puede hacer todo; los demás, nada, hasta que reciben un `GRANT`.
+  en: The owner can do everything; the rest, nothing, until they receive a `GRANT`.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vistas-sobre-vistas
+enunciado:
+  es: En PostgreSQL, la vista `b` usa la vista `a`. ¿Qué hace `DROP VIEW a CASCADE`?
+  en: In PostgreSQL, view `b` uses view `a`. What does `DROP VIEW a CASCADE` do?
+opciones:
+- texto:
+    es: Borra `a`, y `b` queda inválida
+    en: Drops `a`, and `b` is left invalid
+  porque:
+    es: Eso pasa en Oracle.
+    en: That happens in Oracle.
+- texto:
+    es: Da un error, porque `b` la usa
+    en: Gives an error, because `b` uses it
+  porque:
+    es: Eso pasa sin `CASCADE`.
+    en: That happens without `CASCADE`.
+- texto:
+    es: Borra `a` y `b`
+    en: Drops `a` and `b`
+  correcta: true
+  porque:
+    es: Se lleva también lo que depende de ella.
+    en: It also takes what depends on it.
+- texto:
+    es: Borra `a` y las filas de sus tablas base
+    en: Drops `a` and the rows of its base tables
+  porque:
+    es: Las tablas no se tocan.
+    en: The tables are not touched.
+pistas:
+- es: ¿Qué significa "en cascada"?
+  en: What does "cascade" mean?
+explicacion:
+  es: Conviene mirar antes qué depende de lo que se borra.
+  en: It is worth checking first what depends on what is dropped.

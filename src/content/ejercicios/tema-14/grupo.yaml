@@ -1,0 +1,63 @@
+tipo: sql
+dificultad: media
+conceptos:
+- rol
+- minimo-privilegio
+enunciado:
+  es: Crea el grupo `veterinarios`, que puede leer y añadir visitas, y el rol `marta`, que se puede conectar
+    y es del grupo. Los permisos se dan al grupo, no a Marta.
+  en: Create the group `vets`, which can read and add visits, and the role `marta`, which can log in and
+    belongs to the group. The permissions are given to the group, not to Marta.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE ROLE veterinarios;
+
+    GRANT SELECT, INSERT ON visita TO veterinarios;
+
+    CREATE ROLE marta LOGIN;
+
+    GRANT veterinarios TO marta;'
+  en: 'CREATE ROLE vets;
+
+    GRANT SELECT, INSERT ON visit TO vets;
+
+    CREATE ROLE marta LOGIN;
+
+    GRANT vets TO marta;'
+comprueba:
+- es: SET ROLE marta; SELECT count(*) FROM visita;
+  en: SET ROLE marta; SELECT count(*) FROM visit;
+- es: SET ROLE marta; INSERT INTO visita VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+  en: SET ROLE marta; INSERT INTO visit VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+- es: SET ROLE marta; DELETE FROM visita WHERE numero = 7;
+  en: SET ROLE marta; DELETE FROM visit WHERE number = 7;
+- es: SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname IN ('marta', 'veterinarios') ORDER BY rolname;
+  en: SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname IN ('marta', 'vets') ORDER BY rolname;
+- es: SELECT count(*) FROM information_schema.role_table_grants WHERE grantee = 'marta';
+  en: SELECT count(*) FROM information_schema.role_table_grants WHERE grantee = 'marta';
+pistas:
+- es: Un grupo es un rol sin `LOGIN`.
+  en: A group is a role without `LOGIN`.
+- es: Para meter a un rol en un grupo, se le da el grupo con `GRANT`.
+  en: To put a role in a group, the group is given to it with `GRANT`.
+explicacion:
+  es: Cuando llegue otro veterinario, bastará con crear su rol y darle el grupo.
+  en: When another vet arrives, it will be enough to create their role and give them the group.

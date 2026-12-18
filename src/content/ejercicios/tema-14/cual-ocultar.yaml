@@ -1,0 +1,34 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+- vista-materializada
+enunciado:
+  es: '¿Conviene una vista normal o una materializada?
+
+
+    Las visitas sin el importe, para que las lea recepción.'
+  en: 'Is an ordinary view or a materialized one advisable?
+
+
+    The visits without the amount, for reception to read.'
+opciones:
+- texto:
+    es: Una vista normal
+    en: An ordinary view
+  correcta: true
+  porque:
+    es: 'Solo oculta una columna: no cuesta nada y está siempre al día.'
+    en: 'It only hides a column: it costs nothing and is always up to date.'
+- texto:
+    es: Una vista materializada
+    en: A materialized view
+  porque:
+    es: Tiene que estar al día, o no cuesta nada calcularla.
+    en: It has to be up to date, or it costs nothing to calculate.
+pistas:
+- es: ¿Cuesta mucho calcularla? ¿Tiene que estar al día al segundo?
+  en: Is it expensive to calculate? Does it have to be up to date to the second?
+explicacion:
+  es: 'Solo oculta una columna: no cuesta nada y está siempre al día.'
+  en: 'It only hides a column: it costs nothing and is always up to date.'

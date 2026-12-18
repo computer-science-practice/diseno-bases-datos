@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-actualizable
+enunciado:
+  es: 'En PostgreSQL, ¿se puede hacer un `UPDATE` directamente en esta vista de `visita`?
+
+
+    `SELECT cliente, sum(importe) AS gasto FROM visita GROUP BY cliente`'
+  en: 'In PostgreSQL, can an `UPDATE` be done directly on this view of `visit`?
+
+
+    `SELECT customer, sum(amount) AS spent FROM visit GROUP BY customer`'
+opciones:
+- texto:
+    es: No, en ninguna de sus columnas
+    en: No, in none of its columns
+  correcta: true
+  porque:
+    es: Cada fila es un grupo de visitas. ¿En cuál se cambiaría el gasto?
+    en: Each row is a group of visits. In which one would the spending be changed?
+- texto:
+    es: Sí, salvo en las columnas calculadas
+    en: Yes, except in the calculated columns
+  porque:
+    es: 'No es cuestión de una columna: o se puede en toda la vista, o en ninguna.'
+    en: 'It is not about one column: either it can be done in the whole view, or in none of it.'
+- texto:
+    es: Sí, en todas las columnas de la vista
+    en: Yes, in all the columns of the view
+  porque:
+    es: Algo de la vista no corresponde a una fila y una columna de la tabla.
+    en: Something in the view does not correspond to a row and a column of the table.
+pistas:
+- es: ¿Sabe el SGBD a qué fila de qué tabla corresponde cada cambio?
+  en: Does the DBMS know which row of which table each change belongs to?
+explicacion:
+  es: Cada fila es un grupo de visitas. ¿En cuál se cambiaría el gasto?
+  en: Each row is a group of visits. In which one would the spending be changed?

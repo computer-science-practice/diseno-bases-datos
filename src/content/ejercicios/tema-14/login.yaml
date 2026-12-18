@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rol
+enunciado:
+  es: ¿Qué diferencia hay entre `CREATE ROLE ana LOGIN` y `CREATE ROLE ana`?
+  en: What is the difference between `CREATE ROLE ana LOGIN` and `CREATE ROLE ana`?
+opciones:
+- texto:
+    es: Solo el primero se puede conectar
+    en: Only the first can log in
+  correcta: true
+  porque:
+    es: El segundo sirve como grupo.
+    en: The second works as a group.
+- texto:
+    es: Solo el primero puede tener permisos
+    en: Only the first can have permissions
+  porque:
+    es: Los dos pueden tenerlos.
+    en: Both can have them.
+- texto:
+    es: 'Ninguna: `LOGIN` es opcional y no cambia nada'
+    en: 'None: `LOGIN` is optional and changes nothing'
+  porque:
+    es: Sin él no se puede conectar.
+    en: Without it, it cannot log in.
+- texto:
+    es: El primero es un usuario y el segundo, una tabla
+    en: The first is a user and the second, a table
+  porque:
+    es: Los dos son roles.
+    en: Both are roles.
+pistas:
+- es: ¿Qué hace falta para conectarse?
+  en: What is needed to log in?
+explicacion:
+  es: Un rol sin `LOGIN` suele ser un grupo.
+  en: A role without `LOGIN` is usually a group.

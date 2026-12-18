@@ -1,0 +1,55 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- vista
+enunciado:
+  es: Crea la vista `veterinario_norte`, con el número y el nombre de los veterinarios de la sede Norte.
+  en: Create the view `north_vet`, with the number and the name of the vets at the North branch.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE VIEW veterinario_norte AS
+
+    SELECT numero, nombre
+
+    FROM veterinario
+
+    WHERE sede = ''Norte'';'
+  en: 'CREATE VIEW north_vet AS
+
+    SELECT number, name
+
+    FROM vet
+
+    WHERE branch = ''North'';'
+comprueba:
+- es: SELECT * FROM veterinario_norte ORDER BY numero;
+  en: SELECT * FROM north_vet ORDER BY number;
+- es: INSERT INTO veterinario VALUES (4, 'Ana Rey', 'Norte');
+  en: INSERT INTO vet VALUES (4, 'Ana Rey', 'North');
+- es: SELECT * FROM veterinario_norte ORDER BY numero;
+  en: SELECT * FROM north_vet ORDER BY number;
+pistas:
+- es: Empieza por `CREATE VIEW nombre AS` y sigue con una consulta normal.
+  en: Start with `CREATE VIEW name AS` and go on with an ordinary query.
+explicacion:
+  es: 'La vista no guarda filas: si llega otro veterinario al Norte, aparece en ella sin hacer nada.'
+  en: 'The view does not store rows: if another vet joins the North branch, they appear in it without
+    doing anything.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-actualizable
+enunciado:
+  es: La vista `SELECT numero, mascota FROM visita` se puede modificar, pero insertar por ella da error.
+    ¿Por qué?
+  en: The view `SELECT number, pet FROM visit` can be modified, but inserting through it gives an error.
+    Why?
+opciones:
+- texto:
+    es: Las vistas no admiten nunca un `INSERT`
+    en: Views never allow an `INSERT`
+  porque:
+    es: Las que se pueden modificar, sí.
+    en: The ones that can be modified do.
+- texto:
+    es: La vista no tiene una clave primaria propia
+    en: The view has no primary key of its own
+  porque:
+    es: '`numero` es la de la tabla.'
+    en: '`number` is the table''s.'
+- texto:
+    es: Hace falta `WITH CHECK OPTION` para insertar
+    en: '`WITH CHECK OPTION` is needed to insert'
+  porque:
+    es: Esa opción restringe, no permite.
+    en: That option restricts, it does not allow.
+- texto:
+    es: Lo que no enseña es `NOT NULL` y sin valor por defecto
+    en: What it does not show is `NOT NULL` with no default
+  correcta: true
+  porque:
+    es: Quedarían vacías.
+    en: They would be left empty.
+pistas:
+- es: ¿Qué valor tomarían el cliente, el día y el importe?
+  en: What value would the customer, the day and the amount take?
+explicacion:
+  es: Para insertar, lo que la vista no enseña tiene que admitir `NULL` o tener un valor por defecto.
+  en: To insert, what the view does not show has to allow `NULL` or have a default value.

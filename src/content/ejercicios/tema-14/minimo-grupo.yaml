@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- minimo-privilegio
+- rol
+enunciado:
+  es: Llega una veterinaria nueva, y los permisos están bien organizados. ¿Qué hay que hacer?
+  en: A new vet arrives, and the permissions are well organised. What has to be done?
+opciones:
+- texto:
+    es: Dar los permisos a `PUBLIC`
+    en: Give the permissions to `PUBLIC`
+  porque:
+    es: Los tendría todo el mundo.
+    en: Everyone would have them.
+- texto:
+    es: Crear su rol y meterla en el grupo de veterinarios
+    en: Create her role and put her in the vets group
+  correcta: true
+  porque:
+    es: Los permisos ya están en el grupo.
+    en: The permissions are already in the group.
+- texto:
+    es: Darle uno a uno los permisos de cada tabla
+    en: Give her the permissions for each table one by one
+  porque:
+    es: Eso es lo que evita el grupo.
+    en: That is what the group avoids.
+- texto:
+    es: Dejar que use el rol de otra veterinaria
+    en: Let her use another vet's role
+  porque:
+    es: No se sabría quién hace cada cosa.
+    en: You would not know who does what.
+pistas:
+- es: ¿A quién se dan los permisos, a personas o a grupos?
+  en: Who are permissions given to, people or groups?
+explicacion:
+  es: Cuando se vaya, basta con sacarla del grupo.
+  en: When she leaves, removing her from the group is enough.

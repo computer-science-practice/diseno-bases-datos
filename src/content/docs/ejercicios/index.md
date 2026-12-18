@@ -37,3 +37,4 @@ Los temas que faltan están en preparación.
 
 12. [Tablas e índices](tema-12/) · [examen](tema-12/examen/)
 13. [Cómo se ejecuta una consulta](tema-13/) · [examen](tema-13/examen/)
+14. [Vistas y permisos](tema-14/) · [examen](tema-14/examen/)

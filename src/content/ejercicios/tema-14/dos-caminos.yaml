@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grant-y-revoke
+- rol
+enunciado:
+  es: Nuria es del grupo `guardia`, que puede leer `visita`, y además tiene `SELECT` por su cuenta. Se
+    hace `REVOKE SELECT ON visita FROM nuria`. ¿Puede leer `visita`?
+  en: Nuria belongs to the group `duty`, which can read `visit`, and she also has `SELECT` on her own.
+    `REVOKE SELECT ON visit FROM nuria` is run. Can she read `visit`?
+opciones:
+- texto:
+    es: Da un error, porque lo tiene dos veces
+    en: It gives an error, because she has it twice
+  porque:
+    es: Se quita sin problema.
+    en: It is removed without trouble.
+- texto:
+    es: No, y el grupo también lo pierde
+    en: No, and the group loses it too
+  porque:
+    es: El grupo no se ha tocado.
+    en: The group has not been touched.
+- texto:
+    es: Sí, por el grupo
+    en: Yes, through the group
+  correcta: true
+  porque:
+    es: Se le ha quitado solo el suyo.
+    en: Only her own has been removed.
+- texto:
+    es: No, se le han quitado los dos
+    en: No, both have been removed
+  porque:
+    es: '`REVOKE` quita solo el que se nombra.'
+    en: '`REVOKE` only removes the one named.'
+pistas:
+- es: ¿Por cuántos caminos tenía el permiso?
+  en: Through how many paths did she have the permission?
+explicacion:
+  es: Quitar un permiso no sirve si se tiene por otro camino.
+  en: Removing a permission is useless if it is held through another path.

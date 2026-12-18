@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vistas-sobre-vistas
+enunciado:
+  es: En Oracle se borra una vista que otra usa. ¿Qué le pasa a la otra?
+  en: In Oracle a view that another uses is dropped. What happens to the other one?
+opciones:
+- texto:
+    es: Se borra también
+    en: It is dropped too
+  porque:
+    es: Eso hace `CASCADE` en PostgreSQL.
+    en: That is what `CASCADE` does in PostgreSQL.
+- texto:
+    es: Se convierte en una tabla con sus últimas filas
+    en: It becomes a table with its latest rows
+  porque:
+    es: Una vista no guarda filas.
+    en: A view does not store rows.
+- texto:
+    es: Oracle no deja borrarla
+    en: Oracle does not allow dropping it
+  porque:
+    es: Eso hace PostgreSQL.
+    en: That is what PostgreSQL does.
+- texto:
+    es: Sigue existiendo, pero da error al usarla
+    en: It still exists, but gives an error when used
+  correcta: true
+  porque:
+    es: Queda inválida hasta que se arregle.
+    en: It is invalid until it is fixed.
+pistas:
+- es: ¿Qué palabra usa Oracle para una vista rota?
+  en: What word does Oracle use for a broken view?
+explicacion:
+  es: Cada SGBD lo trata a su manera.
+  en: Each DBMS handles it its own way.

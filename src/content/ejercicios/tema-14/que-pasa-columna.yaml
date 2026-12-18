@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-check-option
+- grant-y-revoke
+- vistas-sobre-vistas
+- with-grant-option
+- vista-para-dar-permisos
+enunciado:
+  es: 'En PostgreSQL, ¿qué pasa con la última instrucción?
+
+
+    Ana tiene `GRANT SELECT, UPDATE (dia) ON visita`. Ana hace `UPDATE visita SET importe = 0 WHERE numero
+    = 1;`'
+  en: 'In PostgreSQL, what happens with the last statement?
+
+
+    Ana has `GRANT SELECT, UPDATE (day) ON visit`. Ana runs `UPDATE visit SET amount = 0 WHERE number
+    = 1;`'
+opciones:
+- texto:
+    es: 'Falla: la fila no se vería en la vista'
+    en: 'It fails: the row would not be seen in the view'
+  porque:
+    es: No hay ninguna `WITH CHECK OPTION` que lo mire.
+    en: There is no `WITH CHECK OPTION` checking that.
+- texto:
+    es: 'Falla: no tiene permiso'
+    en: 'It fails: no permission'
+  correcta: true
+  porque:
+    es: Su permiso de cambiar es solo para `dia`.
+    en: Her permission to change is only for `day`.
+- texto:
+    es: 'Falla: hay algo que depende de eso'
+    en: 'It fails: something depends on it'
+  porque:
+    es: No se borra ni se quita nada de lo que dependa otra cosa.
+    en: Nothing is dropped or revoked that something else depends on.
+- texto:
+    es: Funciona
+    en: It works
+  porque:
+    es: 'Algo lo impide: un permiso, una condición o algo que depende de ello.'
+    en: 'Something prevents it: a permission, a condition or something that depends on it.'
+pistas:
+- es: ¿Quién la ejecuta, y con qué permisos? ¿Hay algo que la vigile?
+  en: Who runs it, and with which permissions? Is there anything watching over it?
+explicacion:
+  es: Su permiso de cambiar es solo para `dia`.
+  en: Her permission to change is only for `day`.

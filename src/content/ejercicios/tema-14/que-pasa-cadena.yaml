@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-check-option
+- grant-y-revoke
+- vistas-sobre-vistas
+- with-grant-option
+- vista-para-dar-permisos
+enunciado:
+  es: 'En PostgreSQL, ¿qué pasa con la última instrucción?
+
+
+    Ana recibió `SELECT` sobre `visita` `WITH GRANT OPTION`, y se lo dio a Jon. La dueña hace `REVOKE
+    SELECT ON visita FROM ana;`'
+  en: 'In PostgreSQL, what happens with the last statement?
+
+
+    Ana received `SELECT` on `visit` `WITH GRANT OPTION`, and gave it to Jon. The owner runs `REVOKE SELECT
+    ON visit FROM ana;`'
+opciones:
+- texto:
+    es: 'Falla: hay algo que depende de eso'
+    en: 'It fails: something depends on it'
+  correcta: true
+  porque:
+    es: El permiso de Jon depende del de Ana. Haría falta `CASCADE`.
+    en: Jon's permission depends on Ana's. `CASCADE` would be needed.
+- texto:
+    es: 'Falla: no tiene permiso'
+    en: 'It fails: no permission'
+  porque:
+    es: Los permisos no son el problema aquí.
+    en: Permissions are not the problem here.
+- texto:
+    es: Funciona
+    en: It works
+  porque:
+    es: 'Algo lo impide: un permiso, una condición o algo que depende de ello.'
+    en: 'Something prevents it: a permission, a condition or something that depends on it.'
+- texto:
+    es: 'Falla: la fila no se vería en la vista'
+    en: 'It fails: the row would not be seen in the view'
+  porque:
+    es: No hay ninguna `WITH CHECK OPTION` que lo mire.
+    en: There is no `WITH CHECK OPTION` checking that.
+pistas:
+- es: ¿Quién la ejecuta, y con qué permisos? ¿Hay algo que la vigile?
+  en: Who runs it, and with which permissions? Is there anything watching over it?
+explicacion:
+  es: El permiso de Jon depende del de Ana. Haría falta `CASCADE`.
+  en: Jon's permission depends on Ana's. `CASCADE` would be needed.

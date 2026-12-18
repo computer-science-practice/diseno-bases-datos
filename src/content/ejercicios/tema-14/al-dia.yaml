@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista-materializada
+enunciado:
+  es: Una vista materializada se crea el lunes y se refresca el miércoles. El jueves se añade una visita.
+    ¿Qué datos da el jueves?
+  en: A materialized view is created on Monday and refreshed on Wednesday. On Thursday a visit is added.
+    What data does it give on Thursday?
+opciones:
+- texto:
+    es: Ninguno, hasta que se refresque
+    en: None, until it is refreshed
+  porque:
+    es: Sigue teniendo los que guardó.
+    en: It still has the ones it stored.
+- texto:
+    es: Los del jueves, con la visita nueva
+    en: Thursday's, with the new visit
+  porque:
+    es: Eso haría una vista normal.
+    en: An ordinary view would do that.
+- texto:
+    es: Los del miércoles
+    en: Wednesday's
+  correcta: true
+  porque:
+    es: Los del último `REFRESH`.
+    en: Those of the last `REFRESH`.
+- texto:
+    es: Los del lunes
+    en: Monday's
+  porque:
+    es: El miércoles se refrescó.
+    en: It was refreshed on Wednesday.
+pistas:
+- es: ¿Cuándo cambian los datos que guarda?
+  en: When does the data it stores change?
+explicacion:
+  es: En PostgreSQL se refresca entera y solo cuando se pide.
+  en: In PostgreSQL it is refreshed in full and only when asked.

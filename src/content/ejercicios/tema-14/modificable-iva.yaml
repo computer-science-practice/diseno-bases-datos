@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-actualizable
+enunciado:
+  es: 'En PostgreSQL, ¿se puede hacer un `UPDATE` directamente en esta vista de `visita`?
+
+
+    `SELECT numero, mascota, importe * 1.21 AS con_iva FROM visita`'
+  en: 'In PostgreSQL, can an `UPDATE` be done directly on this view of `visit`?
+
+
+    `SELECT number, pet, amount * 1.21 AS with_vat FROM visit`'
+opciones:
+- texto:
+    es: Sí, en todas las columnas de la vista
+    en: Yes, in all the columns of the view
+  porque:
+    es: Algo de la vista no corresponde a una fila y una columna de la tabla.
+    en: Something in the view does not correspond to a row and a column of the table.
+- texto:
+    es: No, en ninguna de sus columnas
+    en: No, in none of its columns
+  porque:
+    es: Cada fila de la vista es una fila concreta de una sola tabla.
+    en: Each row of the view is a specific row of a single table.
+- texto:
+    es: Sí, salvo en las columnas calculadas
+    en: Yes, except in the calculated columns
+  correcta: true
+  porque:
+    es: '`con_iva` es una cuenta y no se puede cambiar; `numero` y `mascota`, sí.'
+    en: '`with_vat` is a calculation and cannot be changed; `number` and `pet` can.'
+pistas:
+- es: ¿Sabe el SGBD a qué fila de qué tabla corresponde cada cambio?
+  en: Does the DBMS know which row of which table each change belongs to?
+explicacion:
+  es: '`con_iva` es una cuenta y no se puede cambiar; `numero` y `mascota`, sí.'
+  en: '`with_vat` is a calculation and cannot be changed; `number` and `pet` can.'

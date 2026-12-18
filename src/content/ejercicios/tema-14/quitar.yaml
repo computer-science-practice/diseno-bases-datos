@@ -1,0 +1,44 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- grant-y-revoke
+enunciado:
+  es: Recepción puede leer, añadir y borrar visitas. Ya no debe poder borrarlas; lo demás, sí.
+  en: Reception can read, add and delete visits. It must no longer be able to delete them; the rest, yes.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);\nCREATE ROLE recepcion;\nGRANT SELECT, INSERT,\
+    \ DELETE ON visita TO recepcion;"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);\nCREATE ROLE reception;\nGRANT SELECT, INSERT, DELETE ON visit TO\
+    \ reception;"
+solucion:
+  es: REVOKE DELETE ON visita FROM recepcion;
+  en: REVOKE DELETE ON visit FROM reception;
+comprueba:
+- es: SET ROLE recepcion; INSERT INTO visita VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+  en: SET ROLE reception; INSERT INTO visit VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+- es: SET ROLE recepcion; DELETE FROM visita WHERE numero = 7;
+  en: SET ROLE reception; DELETE FROM visit WHERE number = 7;
+- es: SELECT count(*) FROM visita;
+  en: SELECT count(*) FROM visit;
+pistas:
+- es: Lo contrario de `GRANT ... TO` es `REVOKE ... FROM`.
+  en: The opposite of `GRANT ... TO` is `REVOKE ... FROM`.
+explicacion:
+  es: Se quita solo el permiso que sobra. Los otros dos siguen.
+  en: Only the permission that is not needed is removed. The other two remain.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rol
+enunciado:
+  es: En Oracle, ¿con qué se crea a alguien que se va a conectar?
+  en: In Oracle, what is used to create someone who is going to log in?
+opciones:
+- texto:
+    es: '`GRANT LOGIN`'
+    en: '`GRANT LOGIN`'
+  porque:
+    es: No es un permiso que se dé así.
+    en: It is not a permission given like that.
+- texto:
+    es: '`CREATE ROLE ... LOGIN`'
+    en: '`CREATE ROLE ... LOGIN`'
+  porque:
+    es: Así es en PostgreSQL.
+    en: That is how it is in PostgreSQL.
+- texto:
+    es: '`CREATE USER`'
+    en: '`CREATE USER`'
+  correcta: true
+  porque:
+    es: En Oracle, usuarios y roles son cosas distintas.
+    en: In Oracle, users and roles are different things.
+- texto:
+    es: '`CREATE GROUP`'
+    en: '`CREATE GROUP`'
+  porque:
+    es: Los grupos se crean con `CREATE ROLE`.
+    en: Groups are created with `CREATE ROLE`.
+pistas:
+- es: ¿Qué separa Oracle que PostgreSQL junta?
+  en: What does Oracle separate that PostgreSQL puts together?
+explicacion:
+  es: En Oracle, `CREATE ROLE` se usa para los grupos.
+  en: In Oracle, `CREATE ROLE` is used for groups.

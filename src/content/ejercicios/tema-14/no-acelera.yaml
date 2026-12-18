@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+enunciado:
+  es: ¿Verdadero o falso? Guardar una consulta lenta como vista hace que vaya más rápida.
+  en: True or false? Saving a slow query as a view makes it faster.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: Cuando se usa la vista, ¿qué ejecuta el SGBD?
+  en: When the view is used, what does the DBMS run?
+explicacion:
+  es: Se ejecuta la misma consulta. Para que vaya más rápida hace falta un índice o una vista materializada.
+  en: The same query is run. To make it faster you need an index or a materialized view.

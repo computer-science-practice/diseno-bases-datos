@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vista-para-dar-permisos
+enunciado:
+  es: Se da permiso a todo el personal sobre una vista con el gasto medio por código postal. ¿Qué riesgo
+    tiene?
+  en: All staff are given permission on a view with the average spending per postcode. What risk does
+    it carry?
+opciones:
+- texto:
+    es: 'Ninguno: una media nunca dice nada de nadie'
+    en: 'None: an average never says anything about anyone'
+  porque:
+    es: Con grupos de uno, sí.
+    en: With groups of one, it does.
+- texto:
+    es: Que el personal puede cambiar las medias a mano
+    en: That staff can change the averages by hand
+  porque:
+    es: Una vista con totales no se puede modificar.
+    en: A view with totals cannot be modified.
+- texto:
+    es: Que la vista va bastante más lenta que la tabla
+    en: That the view is much slower than the table
+  porque:
+    es: Eso no es un riesgo de seguridad.
+    en: That is not a security risk.
+- texto:
+    es: Con un solo cliente en un código, se sabe su gasto
+    en: With one customer in a postcode, their spending is known
+  correcta: true
+  porque:
+    es: La media de uno es su propio dato.
+    en: The average of one is their own data.
+pistas:
+- es: ¿Cuál es la media de un grupo con una sola persona?
+  en: What is the average of a group with only one person?
+explicacion:
+  es: Antes de dar permiso sobre una vista, hay que mirar qué enseña.
+  en: Before giving permission on a view, you have to check what it shows.

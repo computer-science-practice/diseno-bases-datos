@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- with-grant-option
+enunciado:
+  es: ¿Qué añade `WITH GRANT OPTION` a un `GRANT`?
+  en: What does `WITH GRANT OPTION` add to a `GRANT`?
+opciones:
+- texto:
+    es: Que el permiso vale para todas las tablas
+    en: That the permission applies to all tables
+  porque:
+    es: Sigue siendo de una tabla.
+    en: It is still for one table.
+- texto:
+    es: Que no se puede quitar después
+    en: That it cannot be revoked later
+  porque:
+    es: Se puede quitar.
+    en: It can be revoked.
+- texto:
+    es: Que quien lo recibe puede darlo a otros
+    en: That whoever receives it can give it to others
+  correcta: true
+  porque:
+    es: Se forma una cadena.
+    en: A chain is formed.
+- texto:
+    es: Que el rol pasa a ser el dueño de la tabla
+    en: That the role becomes the owner of the table
+  porque:
+    es: El dueño no cambia.
+    en: The owner does not change.
+pistas:
+- es: ¿Qué puede hacer quien lo recibe que antes no podía?
+  en: What can the receiver do that they could not before?
+explicacion:
+  es: Al quitarlo, hay que pensar en toda la cadena.
+  en: When revoking it, the whole chain has to be considered.

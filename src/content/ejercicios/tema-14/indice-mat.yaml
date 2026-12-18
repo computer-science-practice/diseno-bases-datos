@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-materializada
+enunciado:
+  es: ¿A cuál se le puede poner un índice?
+  en: Which one can have an index?
+opciones:
+- texto:
+    es: A una vista normal
+    en: An ordinary view
+  porque:
+    es: No guarda filas que indexar.
+    en: It stores no rows to index.
+- texto:
+    es: A ninguna
+    en: Neither
+  porque:
+    es: La materializada, sí.
+    en: The materialized one can.
+- texto:
+    es: A las dos
+    en: Both
+  porque:
+    es: La normal no guarda nada.
+    en: The ordinary one stores nothing.
+- texto:
+    es: A una vista materializada
+    en: A materialized view
+  correcta: true
+  porque:
+    es: Guarda filas, como una tabla.
+    en: It stores rows, like a table.
+pistas:
+- es: ¿Cuál de las dos guarda filas?
+  en: Which of the two stores rows?
+explicacion:
+  es: Es una forma de desnormalizar en la que el SGBD sabe rehacer la copia.
+  en: It is a way of denormalising in which the DBMS knows how to rebuild the copy.

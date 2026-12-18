@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-actualizable
+enunciado:
+  es: 'En PostgreSQL, ¿se puede hacer un `UPDATE` directamente en esta vista de `visita`?
+
+
+    `SELECT * FROM visita ORDER BY importe DESC LIMIT 3`'
+  en: 'In PostgreSQL, can an `UPDATE` be done directly on this view of `visit`?
+
+
+    `SELECT * FROM visit ORDER BY amount DESC LIMIT 3`'
+opciones:
+- texto:
+    es: Sí, en todas las columnas de la vista
+    en: Yes, in all the columns of the view
+  porque:
+    es: Algo de la vista no corresponde a una fila y una columna de la tabla.
+    en: Something in the view does not correspond to a row and a column of the table.
+- texto:
+    es: Sí, salvo en las columnas calculadas
+    en: Yes, except in the calculated columns
+  porque:
+    es: 'No es cuestión de una columna: o se puede en toda la vista, o en ninguna.'
+    en: 'It is not about one column: either it can be done in the whole view, or in none of it.'
+- texto:
+    es: No, en ninguna de sus columnas
+    en: No, in none of its columns
+  correcta: true
+  porque:
+    es: '`LIMIT` es una de las cosas que lo impiden.'
+    en: '`LIMIT` is one of the things that prevent it.'
+pistas:
+- es: ¿Sabe el SGBD a qué fila de qué tabla corresponde cada cambio?
+  en: Does the DBMS know which row of which table each change belongs to?
+explicacion:
+  es: '`LIMIT` es una de las cosas que lo impiden.'
+  en: '`LIMIT` is one of the things that prevent it.'

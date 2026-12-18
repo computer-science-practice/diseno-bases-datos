@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vista-actualizable
+enunciado:
+  es: ¿Por qué no se puede cambiar el gasto en una vista con `sum(importe)` por cliente?
+  en: Why can the spending not be changed in a view with `sum(amount)` per customer?
+opciones:
+- texto:
+    es: Porque la vista no tiene `WITH CHECK OPTION`
+    en: Because the view does not have `WITH CHECK OPTION`
+  porque:
+    es: Esa opción no hace que se pueda.
+    en: That option does not make it possible.
+- texto:
+    es: No se sabe en qué visitas repartir el cambio
+    en: It is not known over which visits to spread the change
+  correcta: true
+  porque:
+    es: El total sale de muchas filas.
+    en: The total comes from many rows.
+- texto:
+    es: Porque `sum` devuelve un número con decimales
+    en: Because `sum` returns a number with decimals
+  porque:
+    es: El tipo no importa.
+    en: The type does not matter.
+- texto:
+    es: Porque hace falta permiso de `UPDATE` sobre la vista
+    en: Because `UPDATE` permission on the view is needed
+  porque:
+    es: Ni la dueña puede.
+    en: Not even the owner can.
+pistas:
+- es: Si el total pasa de 105 a 120, ¿qué visita cambia?
+  en: If the total goes from 105 to 120, which visit changes?
+explicacion:
+  es: Para estas vistas hay disparadores `INSTEAD OF`, que dicen qué hacer en su lugar.
+  en: For these views there are `INSTEAD OF` triggers, which say what to do instead.

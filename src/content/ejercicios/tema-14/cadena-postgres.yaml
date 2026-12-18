@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-grant-option
+enunciado:
+  es: Ana da `SELECT` a Berta `WITH GRANT OPTION`, y Berta se lo da a Carlos. Ana hace `REVOKE SELECT
+    ON visita FROM berta CASCADE`. En PostgreSQL, ¿qué le pasa a Carlos?
+  en: Ana gives `SELECT` to Berta `WITH GRANT OPTION`, and Berta gives it to Carlos. Ana runs `REVOKE
+    SELECT ON visit FROM berta CASCADE`. In PostgreSQL, what happens to Carlos?
+opciones:
+- texto:
+    es: El `REVOKE` da un error, porque hay alguien detrás
+    en: The `REVOKE` gives an error, because there is someone behind
+  porque:
+    es: Eso pasa sin `CASCADE`.
+    en: That happens without `CASCADE`.
+- texto:
+    es: Lo conserva, porque nadie se lo ha quitado a él
+    en: He keeps it, because nobody revoked it from him
+  porque:
+    es: '`CASCADE` lo quita a toda la cadena.'
+    en: '`CASCADE` removes it from the whole chain.'
+- texto:
+    es: Pasa a tenerlo directamente de Ana
+    en: He now has it directly from Ana
+  porque:
+    es: Ana nunca se lo dio.
+    en: Ana never gave it to him.
+- texto:
+    es: Lo pierde, salvo que alguien más se lo hubiera dado
+    en: He loses it, unless someone else had given it to him
+  correcta: true
+  porque:
+    es: Lo tenía por Berta.
+    en: He had it through Berta.
+pistas:
+- es: ¿Qué hace `CASCADE` con la cadena?
+  en: What does `CASCADE` do with the chain?
+explicacion:
+  es: En Oracle, Carlos lo perdería también sin pedirlo.
+  en: In Oracle, Carlos would lose it too without asking.

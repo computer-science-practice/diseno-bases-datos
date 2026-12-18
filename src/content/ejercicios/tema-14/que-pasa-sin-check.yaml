@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-check-option
+- grant-y-revoke
+- vistas-sobre-vistas
+- with-grant-option
+- vista-para-dar-permisos
+enunciado:
+  es: 'En PostgreSQL, ¿qué pasa con la última instrucción?
+
+
+    La dueña crea `CREATE VIEW cara AS SELECT * FROM visita WHERE importe >= 100;` y hace `INSERT INTO
+    cara VALUES (9, 1, ''Max'', ''Mora'', ''2026-06-01'', 20);`'
+  en: 'In PostgreSQL, what happens with the last statement?
+
+
+    The owner creates `CREATE VIEW dear AS SELECT * FROM visit WHERE amount >= 100;` and runs `INSERT
+    INTO dear VALUES (9, 1, ''Max'', ''Mora'', ''2026-06-01'', 20);`'
+opciones:
+- texto:
+    es: 'Falla: no tiene permiso'
+    en: 'It fails: no permission'
+  porque:
+    es: Los permisos no son el problema aquí.
+    en: Permissions are not the problem here.
+- texto:
+    es: 'Falla: la fila no se vería en la vista'
+    en: 'It fails: the row would not be seen in the view'
+  porque:
+    es: No hay ninguna `WITH CHECK OPTION` que lo mire.
+    en: There is no `WITH CHECK OPTION` checking that.
+- texto:
+    es: Funciona
+    en: It works
+  correcta: true
+  porque:
+    es: Se guarda en `visita`, aunque no se vea en la vista.
+    en: It is stored in `visit`, although it is not seen in the view.
+- texto:
+    es: 'Falla: hay algo que depende de eso'
+    en: 'It fails: something depends on it'
+  porque:
+    es: No se borra ni se quita nada de lo que dependa otra cosa.
+    en: Nothing is dropped or revoked that something else depends on.
+pistas:
+- es: ¿Quién la ejecuta, y con qué permisos? ¿Hay algo que la vigile?
+  en: Who runs it, and with which permissions? Is there anything watching over it?
+explicacion:
+  es: Se guarda en `visita`, aunque no se vea en la vista.
+  en: It is stored in `visit`, although it is not seen in the view.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- minimo-privilegio
+enunciado:
+  es: El programa de la web solo lee y añade pedidos. ¿Con qué rol debe conectarse?
+  en: The web program only reads and adds orders. Which role should it log in with?
+opciones:
+- texto:
+    es: El de la persona que lo programó
+    en: The person who wrote it
+  porque:
+    es: Tendría los permisos de esa persona.
+    en: It would have that person's permissions.
+- texto:
+    es: Uno con todos los permisos sobre pedidos
+    en: One with all permissions on orders
+  porque:
+    es: Podría borrar pedidos sin necesitarlo.
+    en: It could delete orders without needing to.
+- texto:
+    es: Uno propio, con `SELECT` e `INSERT` sobre pedidos
+    en: Its own, with `SELECT` and `INSERT` on orders
+  correcta: true
+  porque:
+    es: Lo que necesita, y nada más.
+    en: What it needs, and nothing more.
+- texto:
+    es: El del dueño de las tablas, que ya funciona
+    en: The owner of the tables, which already works
+  porque:
+    es: Un fallo del programa podría borrar tablas.
+    en: A bug in the program could drop tables.
+pistas:
+- es: ¿Qué pasa si el programa tiene un fallo y lanza un `DROP TABLE`?
+  en: What happens if the program has a bug and runs a `DROP TABLE`?
+explicacion:
+  es: 'Es el mínimo privilegio: cada uno, solo lo que necesita.'
+  en: 'It is least privilege: each one, only what it needs.'

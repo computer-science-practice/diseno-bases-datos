@@ -1,0 +1,36 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+- vista-materializada
+enunciado:
+  es: '¿Conviene una vista normal o una materializada?
+
+
+    Los diez veterinarios con más visitas del año, en una página que se abre cientos de veces por minuto.
+    Valen los datos de anoche.'
+  en: 'Is an ordinary view or a materialized one advisable?
+
+
+    The ten vets with the most visits of the year, on a page opened hundreds of times a minute. Last night''s
+    data is fine.'
+opciones:
+- texto:
+    es: Una vista normal
+    en: An ordinary view
+  porque:
+    es: Calcularla cada vez es caro, y puede ir con algo de retraso.
+    en: Calculating it every time is expensive, and it can lag behind a little.
+- texto:
+    es: Una vista materializada
+    en: A materialized view
+  correcta: true
+  porque:
+    es: La misma cuenta cara, cientos de veces por minuto, y puede ir con retraso.
+    en: The same expensive calculation, hundreds of times a minute, and it can lag behind.
+pistas:
+- es: ¿Cuesta mucho calcularla? ¿Tiene que estar al día al segundo?
+  en: Is it expensive to calculate? Does it have to be up to date to the second?
+explicacion:
+  es: La misma cuenta cara, cientos de veces por minuto, y puede ir con retraso.
+  en: The same expensive calculation, hundreds of times a minute, and it can lag behind.

@@ -1,0 +1,53 @@
+tipo: sql
+dificultad: media
+conceptos:
+- vista
+- para-que-sirve-una-vista
+enunciado:
+  es: Muchas consultas piden cada visita con el nombre de su veterinario. Crea la vista `visita_completa`,
+    con el número de la visita, la mascota, el día y el nombre del veterinario.
+  en: Many queries ask for each visit with the name of its vet. Create the view `full_visit`, with the
+    number of the visit, the pet, the day and the name of the vet.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE VIEW visita_completa AS
+
+    SELECT v.numero, v.mascota, v.dia, e.nombre
+
+    FROM visita v
+
+    JOIN veterinario e ON e.numero = v.veterinario;'
+  en: 'CREATE VIEW full_visit AS
+
+    SELECT v.number, v.pet, v.day, e.name
+
+    FROM visit v
+
+    JOIN vet e ON e.number = v.vet;'
+comprueba:
+- es: SELECT * FROM visita_completa ORDER BY numero;
+  en: SELECT * FROM full_visit ORDER BY number;
+pistas:
+- es: Los datos salen de dos tablas. ¿Por qué columna se unen?
+  en: The data comes from two tables. By which column are they joined?
+explicacion:
+  es: La unión se escribe una vez, en la vista, y cada consulta la usa como si fuera una tabla.
+  en: The join is written once, in the view, and each query uses it as if it were a table.

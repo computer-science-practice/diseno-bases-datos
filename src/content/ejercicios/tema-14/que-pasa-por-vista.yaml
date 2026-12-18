@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-check-option
+- grant-y-revoke
+- vistas-sobre-vistas
+- with-grant-option
+- vista-para-dar-permisos
+enunciado:
+  es: 'En PostgreSQL, ¿qué pasa con la última instrucción?
+
+
+    Ana tiene `SELECT` sobre una vista de `visita`, y ninguno sobre la tabla. Ana hace `SELECT * FROM
+    visita;`'
+  en: 'In PostgreSQL, what happens with the last statement?
+
+
+    Ana has `SELECT` on a view of `visit`, and none on the table. Ana runs `SELECT * FROM visit;`'
+opciones:
+- texto:
+    es: 'Falla: la fila no se vería en la vista'
+    en: 'It fails: the row would not be seen in the view'
+  porque:
+    es: No hay ninguna `WITH CHECK OPTION` que lo mire.
+    en: There is no `WITH CHECK OPTION` checking that.
+- texto:
+    es: Funciona
+    en: It works
+  porque:
+    es: 'Algo lo impide: un permiso, una condición o algo que depende de ello.'
+    en: 'Something prevents it: a permission, a condition or something that depends on it.'
+- texto:
+    es: 'Falla: hay algo que depende de eso'
+    en: 'It fails: something depends on it'
+  porque:
+    es: No se borra ni se quita nada de lo que dependa otra cosa.
+    en: Nothing is dropped or revoked that something else depends on.
+- texto:
+    es: 'Falla: no tiene permiso'
+    en: 'It fails: no permission'
+  correcta: true
+  porque:
+    es: El permiso de la vista no sirve para leer la tabla directamente.
+    en: The permission on the view does not work for reading the table directly.
+pistas:
+- es: ¿Quién la ejecuta, y con qué permisos? ¿Hay algo que la vigile?
+  en: Who runs it, and with which permissions? Is there anything watching over it?
+explicacion:
+  es: El permiso de la vista no sirve para leer la tabla directamente.
+  en: The permission on the view does not work for reading the table directly.

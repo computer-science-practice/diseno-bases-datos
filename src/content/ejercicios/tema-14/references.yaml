@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grant-y-revoke
+enunciado:
+  es: ¿Qué deja hacer el permiso `REFERENCES` sobre una tabla?
+  en: What does the `REFERENCES` permission on a table allow?
+opciones:
+- texto:
+    es: Leer sus filas
+    en: Reading its rows
+  porque:
+    es: Eso es `SELECT`.
+    en: That is `SELECT`.
+- texto:
+    es: Ver qué otras tablas apuntan a ella
+    en: Seeing which other tables point to it
+  porque:
+    es: No es un permiso.
+    en: It is not a permission.
+- texto:
+    es: Crear claves foráneas que apunten a ella
+    en: Creating foreign keys that point to it
+  correcta: true
+  porque:
+    es: Desde otra tabla.
+    en: From another table.
+- texto:
+    es: Crear vistas sobre ella
+    en: Creating views on it
+  porque:
+    es: Para eso basta con leerla.
+    en: Reading it is enough for that.
+pistas:
+- es: ¿Qué se escribe con la palabra `REFERENCES` en un `CREATE TABLE`?
+  en: What is written with the word `REFERENCES` in a `CREATE TABLE`?
+explicacion:
+  es: Una clave foránea impide borrar filas de la otra tabla, y por eso necesita permiso.
+  en: A foreign key prevents rows of the other table from being deleted, and that is why it needs permission.

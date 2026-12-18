@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- para-que-sirve-una-vista
+enunciado:
+  es: La edad de una mascota es un atributo derivado. ¿Dónde conviene calcularla?
+  en: A pet's age is a derived attribute. Where is it best to calculate it?
+opciones:
+- texto:
+    es: En el índice de la fecha de nacimiento
+    en: In the index on the date of birth
+  porque:
+    es: Un índice no calcula nada.
+    en: An index calculates nothing.
+- texto:
+    es: En una vista, a partir de la fecha de nacimiento
+    en: In a view, from the date of birth
+  correcta: true
+  porque:
+    es: Siempre sale bien, sin guardar nada.
+    en: It always comes out right, without storing anything.
+- texto:
+    es: En una vista materializada que no se refresca
+    en: In a materialized view that is not refreshed
+  porque:
+    es: Se quedaría con la edad del día en que se creó.
+    en: It would keep the age of the day it was created.
+- texto:
+    es: En una columna `edad` que se actualiza cada año
+    en: In an `age` column updated every year
+  porque:
+    es: Hay que acordarse, y entre tanto es falsa.
+    en: You have to remember, and in the meantime it is wrong.
+pistas:
+- es: ¿Qué pasa con una edad guardada al cumplir años?
+  en: What happens to a stored age on a birthday?
+explicacion:
+  es: 'Lo derivado no se guarda: se calcula al consultarlo.'
+  en: 'What is derived is not stored: it is calculated when queried.'

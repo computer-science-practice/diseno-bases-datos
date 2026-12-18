@@ -1,0 +1,61 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- vista-materializada
+enunciado:
+  es: Una página enseña cuántas visitas tiene cada veterinario, y basta con que se calcule una vez al
+    día. Crea la vista materializada `visitas_por_veterinario`, con el número del veterinario y cuántas
+    visitas tiene.
+  en: A page shows how many visits each vet has, and it is enough for it to be calculated once a day.
+    Create the materialized view `visits_per_vet`, with the number of the vet and how many visits they
+    have.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE MATERIALIZED VIEW visitas_por_veterinario AS
+
+    SELECT veterinario, count(*) AS visitas
+
+    FROM visita
+
+    GROUP BY veterinario;'
+  en: 'CREATE MATERIALIZED VIEW visits_per_vet AS
+
+    SELECT vet, count(*) AS visits
+
+    FROM visit
+
+    GROUP BY vet;'
+comprueba:
+- es: INSERT INTO visita VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+  en: INSERT INTO visit VALUES (7, 3, 'Max', 'Mora', '2026-06-01', 20);
+- es: SELECT * FROM visitas_por_veterinario ORDER BY 1;
+  en: SELECT * FROM visits_per_vet ORDER BY 1;
+- es: REFRESH MATERIALIZED VIEW visitas_por_veterinario; SELECT * FROM visitas_por_veterinario ORDER BY
+    1;
+  en: REFRESH MATERIALIZED VIEW visits_per_vet; SELECT * FROM visits_per_vet ORDER BY 1;
+pistas:
+- es: Es una consulta con `GROUP BY`.
+  en: It is a query with `GROUP BY`.
+- es: Entre `CREATE` y `VIEW` va una palabra más.
+  en: There is one more word between `CREATE` and `VIEW`.
+explicacion:
+  es: 'Guarda el resultado: una visita nueva no se ve hasta el siguiente `REFRESH MATERIALIZED VIEW`.'
+  en: 'It stores the result: a new visit is not seen until the next `REFRESH MATERIALIZED VIEW`.'

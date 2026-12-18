@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- with-check-option
+- grant-y-revoke
+- vistas-sobre-vistas
+- with-grant-option
+- vista-para-dar-permisos
+enunciado:
+  es: 'En PostgreSQL, ¿qué pasa con la última instrucción?
+
+
+    Hay dos vistas: `a`, sobre `visita`, y `b`, sobre `a`. La dueña hace `DROP VIEW a;`'
+  en: 'In PostgreSQL, what happens with the last statement?
+
+
+    There are two views: `a`, on `visit`, and `b`, on `a`. The owner runs `DROP VIEW a;`'
+opciones:
+- texto:
+    es: 'Falla: la fila no se vería en la vista'
+    en: 'It fails: the row would not be seen in the view'
+  porque:
+    es: No hay ninguna `WITH CHECK OPTION` que lo mire.
+    en: There is no `WITH CHECK OPTION` checking that.
+- texto:
+    es: Funciona
+    en: It works
+  porque:
+    es: 'Algo lo impide: un permiso, una condición o algo que depende de ello.'
+    en: 'Something prevents it: a permission, a condition or something that depends on it.'
+- texto:
+    es: 'Falla: no tiene permiso'
+    en: 'It fails: no permission'
+  porque:
+    es: Los permisos no son el problema aquí.
+    en: Permissions are not the problem here.
+- texto:
+    es: 'Falla: hay algo que depende de eso'
+    en: 'It fails: something depends on it'
+  correcta: true
+  porque:
+    es: '`b` usa `a`. Haría falta `CASCADE`, que borra las dos.'
+    en: '`b` uses `a`. `CASCADE` would be needed, which drops both.'
+pistas:
+- es: ¿Quién la ejecuta, y con qué permisos? ¿Hay algo que la vigile?
+  en: Who runs it, and with which permissions? Is there anything watching over it?
+explicacion:
+  es: '`b` usa `a`. Haría falta `CASCADE`, que borra las dos.'
+  en: '`b` uses `a`. `CASCADE` would be needed, which drops both.'

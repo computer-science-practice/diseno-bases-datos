@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grant-y-revoke
+enunciado:
+  es: ¿A quién da el permiso `GRANT SELECT ON visita TO PUBLIC`?
+  en: Who does `GRANT SELECT ON visit TO PUBLIC` give the permission to?
+opciones:
+- texto:
+    es: A los que pueden conectarse sin contraseña
+    en: To those who can log in without a password
+  porque:
+    es: No tiene nada que ver con contraseñas.
+    en: It has nothing to do with passwords.
+- texto:
+    es: A los grupos, pero no a las personas
+    en: To groups, but not to people
+  porque:
+    es: Vale para todos.
+    en: It applies to everyone.
+- texto:
+    es: A un rol que se llama `public`
+    en: To a role called `public`
+  porque:
+    es: '`PUBLIC` es una palabra especial.'
+    en: '`PUBLIC` is a special word.'
+- texto:
+    es: A todos los roles
+    en: To all roles
+  correcta: true
+  porque:
+    es: También a los que se creen después.
+    en: Also to those created later.
+pistas:
+- es: ¿Qué quiere decir "público"?
+  en: What does "public" mean?
+explicacion:
+  es: Por eso no se da nada a `PUBLIC` sin pensarlo.
+  en: That is why nothing is given to `PUBLIC` without thinking.

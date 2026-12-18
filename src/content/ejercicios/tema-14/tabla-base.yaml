@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+enunciado:
+  es: En `CREATE VIEW cara AS SELECT * FROM visita WHERE importe >= 100`, ¿cuál es la tabla base?
+  en: In `CREATE VIEW dear AS SELECT * FROM visit WHERE amount >= 100`, which is the base table?
+opciones:
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: La vista no es una tabla base.
+    en: The view is not a base table.
+- texto:
+    es: '`cara`'
+    en: '`dear`'
+  porque:
+    es: Esa es la vista.
+    en: That is the view.
+- texto:
+    es: '`visita`'
+    en: '`visit`'
+  correcta: true
+  porque:
+    es: Es de donde salen los datos.
+    en: It is where the data comes from.
+- texto:
+    es: Ninguna, porque es una vista
+    en: Neither, because it is a view
+  porque:
+    es: Toda vista sale de alguna tabla.
+    en: Every view comes from some table.
+pistas:
+- es: ¿De dónde salen las filas?
+  en: Where do the rows come from?
+explicacion:
+  es: Las tablas base son las que guardan las filas que enseña la vista.
+  en: The base tables are the ones storing the rows the view shows.

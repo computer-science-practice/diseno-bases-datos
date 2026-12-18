@@ -1,0 +1,49 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- rol
+- grant-y-revoke
+enunciado:
+  es: Crea el rol `recepcion` y dale permiso para leer las visitas. Nada más.
+  en: Create the role `reception` and give it permission to read the visits. Nothing else.
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);"
+solucion:
+  es: 'CREATE ROLE recepcion;
+
+    GRANT SELECT ON visita TO recepcion;'
+  en: 'CREATE ROLE reception;
+
+    GRANT SELECT ON visit TO reception;'
+comprueba:
+- es: SET ROLE recepcion; SELECT count(*) FROM visita;
+  en: SET ROLE reception; SELECT count(*) FROM visit;
+- es: SET ROLE recepcion; DELETE FROM visita WHERE numero = 1;
+  en: SET ROLE reception; DELETE FROM visit WHERE number = 1;
+- es: SET ROLE recepcion; SELECT count(*) FROM veterinario;
+  en: SET ROLE reception; SELECT count(*) FROM vet;
+pistas:
+- es: 'Son dos instrucciones: crear el rol y darle el permiso.'
+  en: 'There are two statements: create the role and give it the permission.'
+- es: ¿Qué permiso es el de leer?
+  en: Which permission is the one for reading?
+explicacion:
+  es: Con `SELECT` puede leer `visita`, pero no cambiarla ni leer otras tablas.
+  en: With `SELECT` it can read `visit`, but not change it or read other tables.

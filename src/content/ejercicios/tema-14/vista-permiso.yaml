@@ -1,0 +1,64 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- vista-para-dar-permisos
+enunciado:
+  es: 'Marta solo debe ver las visitas del veterinario 2: el número, la mascota y el día, sin el cliente
+    ni el importe. Crea la vista `visita_de_marta` y dale permiso para leerla. Sobre la tabla, ninguno.'
+  en: 'Marta must only see the visits of vet 2: the number, the pet and the day, without the customer
+    or the amount. Create the view `marta_visit` and give her permission to read it. On the table, none.'
+datos:
+  es: "CREATE TABLE veterinario (\n  numero  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n \
+    \ sede    varchar(20) NOT NULL\n);\nCREATE TABLE visita (\n  numero       integer PRIMARY KEY,\n \
+    \ veterinario  integer NOT NULL REFERENCES veterinario (numero),\n  mascota      varchar(30) NOT NULL,\n\
+    \  cliente      varchar(40) NOT NULL,\n  dia          date NOT NULL,\n  importe      numeric(7, 2)\
+    \ NOT NULL CHECK (importe >= 0)\n);\nINSERT INTO veterinario VALUES (1, 'Lucía Prado', 'Centro'),\
+    \ (2, 'Omar Gil', 'Norte'), (3, 'Irene Sanz', 'Norte');\nINSERT INTO visita VALUES\n  (1, 1, 'Luna',\
+    \ 'Ruiz', '2026-03-02', 45.00), (2, 2, 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz',\
+    \ '2026-03-09', 180.50), (4, 3, 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20',\
+    \ 250.00), (6, 2, 'Luna', 'Ruiz', '2026-05-04', 60.00);\nCREATE ROLE marta;"
+  en: "CREATE TABLE vet (\n  number  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  branch   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE visit (\n  number       integer PRIMARY KEY,\n  vet  integer\
+    \ NOT NULL REFERENCES vet (number),\n  pet      varchar(30) NOT NULL,\n  customer      varchar(40)\
+    \ NOT NULL,\n  day          date NOT NULL,\n  amount      numeric(7, 2) NOT NULL CHECK (amount >=\
+    \ 0)\n);\nINSERT INTO vet VALUES (1, 'Lucía Prado', 'Centre'), (2, 'Omar Gil', 'North'), (3, 'Irene\
+    \ Sanz', 'North');\nINSERT INTO visit VALUES\n  (1, 1, 'Luna', 'Ruiz', '2026-03-02', 45.00), (2, 2,\
+    \ 'Toby', 'Vidal', '2026-03-02', 100.00),\n  (3, 2, 'Kira', 'Ruiz', '2026-03-09', 180.50), (4, 3,\
+    \ 'Coco', 'Mora', '2026-04-11', 30.00),\n  (5, 1, 'Nala', 'Vidal', '2026-04-20', 250.00), (6, 2, 'Luna',\
+    \ 'Ruiz', '2026-05-04', 60.00);\nCREATE ROLE marta;"
+solucion:
+  es: 'CREATE VIEW visita_de_marta AS
+
+    SELECT numero, mascota, dia
+
+    FROM visita
+
+    WHERE veterinario = 2;
+
+
+    GRANT SELECT ON visita_de_marta TO marta;'
+  en: 'CREATE VIEW marta_visit AS
+
+    SELECT number, pet, day
+
+    FROM visit
+
+    WHERE vet = 2;
+
+
+    GRANT SELECT ON marta_visit TO marta;'
+comprueba:
+- es: SET ROLE marta; SELECT * FROM visita_de_marta ORDER BY numero;
+  en: SET ROLE marta; SELECT * FROM marta_visit ORDER BY number;
+- es: SET ROLE marta; SELECT count(*) FROM visita;
+  en: SET ROLE marta; SELECT count(*) FROM visit;
+pistas:
+- es: Los permisos son por tablas y columnas, no por filas. ¿Qué elige filas?
+  en: Permissions are per table and column, not per row. What chooses rows?
+- es: La vista elige filas y columnas; después, el permiso es sobre la vista.
+  en: The view chooses rows and columns; then the permission is on the view.
+explicacion:
+  es: La vista lee la tabla con los permisos de su dueño, así que Marta ve lo que la vista enseña y nada
+    más.
+  en: The view reads the table with its owner's permissions, so Marta sees what the view shows and nothing
+    else.

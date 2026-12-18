@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- vista
+enunciado:
+  es: ¿Qué guarda el SGBD de una vista normal?
+  en: What does the DBMS store for an ordinary view?
+opciones:
+- texto:
+    es: Sus filas y un índice para buscarlas
+    en: Its rows and an index to search them
+  porque:
+    es: No guarda filas.
+    en: It does not store rows.
+- texto:
+    es: Solo su consulta
+    en: Only its query
+  correcta: true
+  porque:
+    es: Al usarla, la cambia por esa consulta.
+    en: When it is used, it replaces it with that query.
+- texto:
+    es: 'Nada: hay que escribir la consulta cada vez'
+    en: 'Nothing: the query has to be written every time'
+  porque:
+    es: La consulta queda guardada con su nombre.
+    en: The query is stored with its name.
+- texto:
+    es: Una copia de sus filas
+    en: A copy of its rows
+  porque:
+    es: Eso es una vista materializada.
+    en: That is a materialized view.
+pistas:
+- es: ¿Qué es una vista, en una frase?
+  en: What is a view, in one sentence?
+explicacion:
+  es: Por eso está siempre al día.
+  en: That is why it is always up to date.
