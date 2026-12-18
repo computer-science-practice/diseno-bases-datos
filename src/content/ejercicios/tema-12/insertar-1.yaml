@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- insertar-en-un-arbol-b-mas
+enunciado:
+  es: En este árbol caben 3 claves por nodo. ¿Qué pasa al insertar el 46?
+  en: This tree holds 3 keys per node. What happens when 46 is inserted?
+figura:
+  arbol:
+    raiz:
+      casillas:
+      - 19
+      - 56
+      - 67
+      hijos:
+      - casillas:
+        - 13
+        - 16
+      - casillas:
+        - 19
+        - 30
+      - casillas:
+        - 56
+        - 58
+      - casillas:
+        - 67
+        - 71
+        - 86
+    hojasEnlazadas: true
+opciones:
+- texto:
+    es: La hoja queda [19, 30, 46], y nada más cambia
+    en: The leaf becomes [19, 30, 46], and nothing else changes
+  correcta: true
+  porque:
+    es: Había sitio en su hoja.
+    en: There was room in its leaf.
+- texto:
+    es: La clave 46 se añade también a la raíz
+    en: The key 46 is added to the root too
+  porque:
+    es: La raíz solo cambia si se parte una hoja.
+    en: The root only changes if a leaf is split.
+- texto:
+    es: La hoja se parte en [19] y [30, 46]
+    en: The leaf is split into [19] and [30, 46]
+  porque:
+    es: Solo se parte cuando no cabe, con más de 3 claves.
+    en: It is only split when it does not fit, with more than 3 keys.
+pistas:
+- es: Busca primero la hoja que le toca, y mira si queda sitio.
+  en: First find the leaf it belongs to, and see whether there is room.
+explicacion:
+  es: Primero se busca la hoja. Si está llena se parte, y si arriba tampoco cabe, se parte también el
+    nodo de arriba.
+  en: First the leaf is found. If it is full it is split, and if there is no room above either, the upper
+    node is split too.

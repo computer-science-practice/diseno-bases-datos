@@ -1,0 +1,35 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: Crea la tabla `caja`, con `numero` (entero, clave primaria), `juego` (texto de hasta 60 caracteres,
+    obligatorio) y `cantidad` (entero, obligatorio y mayor que 0).
+  en: Create the table `box`, with `number` (integer, primary key), `game` (text of up to 60 characters,
+    compulsory) and `quantity` (integer, compulsory and greater than 0).
+solucion:
+  es: "CREATE TABLE caja (\n  numero    integer PRIMARY KEY,\n  juego     varchar(60) NOT NULL,\n  cantidad\
+    \  integer NOT NULL CHECK (cantidad > 0)\n);"
+  en: "CREATE TABLE box (\n  number    integer PRIMARY KEY,\n  game     varchar(60) NOT NULL,\n  quantity\
+    \  integer NOT NULL CHECK (quantity > 0)\n);"
+comprueba:
+- es: INSERT INTO caja VALUES (1, 'Hex', 2)
+  en: INSERT INTO box VALUES (1, 'Hex', 2)
+- es: INSERT INTO caja VALUES (1, 'Uno', 2)
+  en: INSERT INTO box VALUES (1, 'Uno', 2)
+- es: INSERT INTO caja VALUES (2, NULL, 2)
+  en: INSERT INTO box VALUES (2, NULL, 2)
+- es: INSERT INTO caja VALUES (3, 'Uno', 0)
+  en: INSERT INTO box VALUES (3, 'Uno', 0)
+- es: INSERT INTO caja VALUES (4, 'Uno', NULL)
+  en: INSERT INTO box VALUES (4, 'Uno', NULL)
+- es: SELECT * FROM caja
+  en: SELECT * FROM box
+pistas:
+- es: Cada columna lleva su nombre, su tipo y sus reglas.
+  en: Each column has its name, its type and its rules.
+- es: 'Son cuatro reglas: una clave, dos obligatorias y una condición.'
+  en: 'There are four rules: a key, two compulsory ones and a condition.'
+explicacion:
+  es: Cada regla se declara junto a su columna, y el SGBD rechaza todo lo que no la cumpla.
+  en: Each rule is declared next to its column, and the DBMS rejects whatever does not meet it.

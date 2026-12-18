@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- indice-hash
+- indice-de-mapa-de-bits
+- indice-agrupado
+- arbol-b-mas
+enunciado:
+  es: '¿Qué índice encaja mejor?
+
+
+    Cien millones de respuestas que se cargan una vez al mes. Se combinan condiciones sobre sexo, tramo
+    de edad y sí o no.'
+  en: 'Which index fits best?
+
+
+    A hundred million answers loaded once a month. Conditions on sex, age band and yes or no are combined.'
+opciones:
+- texto:
+    es: Un índice agrupado
+    en: A clustered index
+  porque:
+    es: Ayuda si se leen muchas filas seguidas, en orden.
+    en: It helps if many consecutive rows are read, in order.
+- texto:
+    es: Un índice hash
+    en: A hash index
+  porque:
+    es: Solo sirve para buscar con `=`.
+    en: It only works for searching with `=`.
+- texto:
+    es: De mapa de bits
+    en: Bitmap
+  correcta: true
+  porque:
+    es: Pocos valores por columna, varias condiciones a la vez y casi ningún cambio.
+    en: Few values per column, several conditions at once and hardly any changes.
+- texto:
+    es: Un árbol B+
+    en: A B+ tree
+  porque:
+    es: Hay otro pensado justo para este caso.
+    en: There is another one designed for exactly this case.
+pistas:
+- es: ¿Se busca con `=` o por intervalos? ¿Hay muchos valores distintos?
+  en: Is the search by `=` or by ranges? Are there many different values?
+explicacion:
+  es: Pocos valores por columna, varias condiciones a la vez y casi ningún cambio.
+  en: Few values per column, several conditions at once and hardly any changes.

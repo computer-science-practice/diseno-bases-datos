@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: '¿Qué tipo de PostgreSQL conviene?
+
+
+    El día en que caduca un yogur.'
+  en: 'Which PostgreSQL type is advisable?
+
+
+    The day a yoghurt expires.'
+opciones:
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  porque:
+    es: No es un número con el que se cuente, o lleva decimales.
+    en: It is not a number used for counting, or it has decimals.
+- texto:
+    es: '`char(5)`'
+    en: '`char(5)`'
+  porque:
+    es: No tiene siempre cinco caracteres.
+    en: It does not always have five characters.
+- texto:
+    es: '`date`'
+    en: '`date`'
+  correcta: true
+  porque:
+    es: Como fecha se puede ordenar y restar, y no existe el 31 de febrero.
+    en: As a date it can be sorted and subtracted, and 31 February does not exist.
+- texto:
+    es: '`numeric(8, 2)`'
+    en: '`numeric(8, 2)`'
+  porque:
+    es: No es una cantidad con dos decimales.
+    en: It is not an amount with two decimals.
+- texto:
+    es: '`varchar(60)`'
+    en: '`varchar(60)`'
+  porque:
+    es: Como texto no se podría calcular ni ordenar bien, o la longitud es siempre la misma.
+    en: As text it could not be calculated or sorted properly, or the length is always the same.
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda valores aproximados.
+    en: It stores approximate values.
+pistas:
+- es: ¿Se suma, se ordena, puede empezar por cero, tiene siempre la misma longitud?
+  en: Is it added up, sorted, can it start with zero, does it always have the same length?
+explicacion:
+  es: Como fecha se puede ordenar y restar, y no existe el 31 de febrero.
+  en: As a date it can be sorted and subtracted, and 31 February does not exist.

@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- indice
+enunciado:
+  es: ¿Verdadero o falso? En PostgreSQL, declarar una clave foránea crea un índice en su columna.
+  en: True or false? In PostgreSQL, declaring a foreign key creates an index on its column.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'Lee la explicación: es al revés.'
+    en: 'Read the explanation: it is the other way round.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Así es.
+    en: That is right.
+pistas:
+- es: ¿Qué declaraciones crean índice solas?
+  en: Which declarations create an index by themselves?
+explicacion:
+  es: Solo lo crean `PRIMARY KEY` y `UNIQUE`. En una clave foránea hay que crearlo aparte.
+  en: Only `PRIMARY KEY` and `UNIQUE` create one. For a foreign key it has to be created separately.

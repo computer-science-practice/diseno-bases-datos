@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-poner-un-indice
+enunciado:
+  es: '¿Conviene crear un índice nuevo en esta columna?
+
+
+    `dni`, que es la clave primaria de una tabla de 200 000 personas.'
+  en: 'Is it advisable to create a new index on this column?
+
+
+    `idCard`, which is the primary key of a table of 200 000 people.'
+opciones:
+- texto:
+    es: No, porque salen demasiadas filas
+    en: No, because too many rows come out
+  porque:
+    es: Cada valor selecciona pocas filas.
+    en: Each value selects few rows.
+- texto:
+    es: No, porque ya hay uno que sirve
+    en: No, because there is already one that works
+  correcta: true
+  porque:
+    es: La clave primaria crea su índice sola.
+    en: The primary key creates its own index.
+- texto:
+    es: Sí
+    en: 'Yes'
+  porque:
+    es: Aquí no ayudaría, o ya hay uno.
+    en: Here it would not help, or there is already one.
+- texto:
+    es: No, porque la tabla es muy pequeña
+    en: No, because the table is very small
+  porque:
+    es: La tabla es grande.
+    en: The table is large.
+pistas:
+- es: ¿Cuántas filas tiene la tabla, cuántas salen y qué índices hay ya?
+  en: How many rows does the table have, how many come out and which indexes are there already?
+explicacion:
+  es: La clave primaria crea su índice sola.
+  en: The primary key creates its own index.

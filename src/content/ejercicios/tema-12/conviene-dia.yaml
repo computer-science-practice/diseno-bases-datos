@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-poner-un-indice
+enunciado:
+  es: '¿Conviene crear un índice nuevo en esta columna?
+
+
+    `dia`, en una tabla de 300 000 entradas que tiene un índice por (sala, dia). Se buscan mucho las de
+    un día, unas 200.'
+  en: 'Is it advisable to create a new index on this column?
+
+
+    `day`, in a table of 300 000 tickets that has an index on (room, day). Those of one day, about 200,
+    are searched a lot.'
+opciones:
+- texto:
+    es: Sí
+    en: 'Yes'
+  correcta: true
+  porque:
+    es: El índice que hay empieza por la sala, y para buscar solo por día ayuda poco.
+    en: The existing index starts with the room, and is of little help for searching by day alone.
+- texto:
+    es: No, porque ya hay uno que sirve
+    en: No, because there is already one that works
+  porque:
+    es: No hay ninguno para esta columna.
+    en: There is none for this column.
+- texto:
+    es: No, porque la tabla es muy pequeña
+    en: No, because the table is very small
+  porque:
+    es: La tabla es grande.
+    en: The table is large.
+- texto:
+    es: No, porque salen demasiadas filas
+    en: No, because too many rows come out
+  porque:
+    es: Cada valor selecciona pocas filas.
+    en: Each value selects few rows.
+pistas:
+- es: ¿Cuántas filas tiene la tabla, cuántas salen y qué índices hay ya?
+  en: How many rows does the table have, how many come out and which indexes are there already?
+explicacion:
+  es: El índice que hay empieza por la sala, y para buscar solo por día ayuda poco.
+  en: The existing index starts with the room, and is of little help for searching by day alone.

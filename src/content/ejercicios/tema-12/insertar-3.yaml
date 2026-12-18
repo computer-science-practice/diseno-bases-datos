@@ -1,0 +1,60 @@
+tipo: test
+dificultad: media
+conceptos:
+- insertar-en-un-arbol-b-mas
+enunciado:
+  es: En este árbol caben 3 claves por nodo. ¿Qué pasa al insertar el 56?
+  en: This tree holds 3 keys per node. What happens when 56 is inserted?
+figura:
+  arbol:
+    raiz:
+      casillas:
+      - 35
+      - 86
+      hijos:
+      - casillas:
+        - 12
+        - 26
+      - casillas:
+        - 35
+        - 47
+        - 48
+      - casillas:
+        - 86
+        - 90
+        - 94
+    hojasEnlazadas: true
+opciones:
+- texto:
+    es: La hoja se parte en [35, 47] y [48, 56], y la raíz no cambia
+    en: The leaf is split into [35, 47] and [48, 56], and the root does not change
+  porque:
+    es: Sin una clave arriba no se podría llegar a la hoja nueva.
+    en: Without a key above, the new leaf could not be reached.
+- texto:
+    es: La hoja queda [35, 47, 48, 56], y nada más cambia
+    en: The leaf becomes [35, 47, 48, 56], and nothing else changes
+  porque:
+    es: Son cuatro claves, y caben tres.
+    en: That is four keys, and three fit.
+- texto:
+    es: La hoja se parte en [35, 47] y [48, 56], y el 35 se copia en la raíz
+    en: The leaf is split into [35, 47] and [48, 56], and 35 is copied into the root
+  porque:
+    es: La que guía es la primera de la segunda hoja.
+    en: The one that guides is the first of the second leaf.
+- texto:
+    es: La hoja se parte en [35, 47] y [48, 56], y el 48 se copia en la raíz
+    en: The leaf is split into [35, 47] and [48, 56], and 48 is copied into the root
+  correcta: true
+  porque:
+    es: Se parte por la mitad, y arriba va la primera de la segunda hoja.
+    en: It is split in half, and the first of the second leaf goes up.
+pistas:
+- es: Busca primero la hoja que le toca, y mira si queda sitio.
+  en: First find the leaf it belongs to, and see whether there is room.
+explicacion:
+  es: Primero se busca la hoja. Si está llena se parte, y si arriba tampoco cabe, se parte también el
+    nodo de arriba.
+  en: First the leaf is found. If it is full it is split, and if there is no room above either, the upper
+    node is split too.

@@ -1,0 +1,30 @@
+tipo: sql
+dificultad: media
+conceptos:
+- indice-compuesto
+enunciado:
+  es: La consulta más frecuente es "préstamos de un juego a partir de una fecha de salida". Crea **un
+    solo** índice en `prestamo` que ayude con las dos condiciones.
+  en: The most frequent query is "loans of a game from a given date taken". Create **a single** index
+    on `loan` that helps with both conditions.
+datos:
+  es: "CREATE TABLE prestamo (\n  numero  integer PRIMARY KEY,\n  juego   char(4) NOT NULL,\n  socia \
+    \  integer NOT NULL,\n  salida  date NOT NULL,\n  vuelta  date\n);"
+  en: "CREATE TABLE loan (\n  number  integer PRIMARY KEY,\n  game   char(4) NOT NULL,\n  member   integer\
+    \ NOT NULL,\n  taken_on  date NOT NULL,\n  returned_on  date\n);"
+solucion:
+  es: CREATE INDEX prestamo_juego_salida ON prestamo (juego, salida);
+  en: CREATE INDEX prestamo_juego_salida ON loan (game, taken_on);
+comprueba:
+- es: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'prestamo' AND indexdef LIKE '%(juego, salida)'
+  en: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'loan' AND indexdef LIKE '%(game, taken_on)'
+pistas:
+- es: El orden de las columnas importa.
+  en: The order of the columns matters.
+- es: ¿Qué condición es un `=` y cuál, un intervalo?
+  en: Which condition is an `=` and which, a range?
+explicacion:
+  es: Primero la que se compara con `=` y después la del intervalo. Al revés, las fechas de todos los
+    juegos estarían mezcladas.
+  en: First the one compared with `=` and then the range one. The other way round, the dates of all the
+    games would be mixed.

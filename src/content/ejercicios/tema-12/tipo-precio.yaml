@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: '¿Qué tipo de PostgreSQL conviene?
+
+
+    El importe de una factura.'
+  en: 'Which PostgreSQL type is advisable?
+
+
+    The amount of an invoice.'
+opciones:
+- texto:
+    es: '`numeric(8, 2)`'
+    en: '`numeric(8, 2)`'
+  correcta: true
+  porque:
+    es: 'Es dinero: tiene que ser exacto.'
+    en: 'It is money: it has to be exact.'
+- texto:
+    es: '`char(5)`'
+    en: '`char(5)`'
+  porque:
+    es: No tiene siempre cinco caracteres.
+    en: It does not always have five characters.
+- texto:
+    es: '`date`'
+    en: '`date`'
+  porque:
+    es: No es un día.
+    en: It is not a day.
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda valores aproximados.
+    en: It stores approximate values.
+- texto:
+    es: '`varchar(60)`'
+    en: '`varchar(60)`'
+  porque:
+    es: Como texto no se podría calcular ni ordenar bien, o la longitud es siempre la misma.
+    en: As text it could not be calculated or sorted properly, or the length is always the same.
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  porque:
+    es: No es un número con el que se cuente, o lleva decimales.
+    en: It is not a number used for counting, or it has decimals.
+pistas:
+- es: ¿Se suma, se ordena, puede empezar por cero, tiene siempre la misma longitud?
+  en: Is it added up, sorted, can it start with zero, does it always have the same length?
+explicacion:
+  es: 'Es dinero: tiene que ser exacto.'
+  en: 'It is money: it has to be exact.'

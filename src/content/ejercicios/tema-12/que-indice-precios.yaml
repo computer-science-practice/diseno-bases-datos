@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- indice-hash
+- indice-de-mapa-de-bits
+- indice-agrupado
+- arbol-b-mas
+enunciado:
+  es: '¿Qué índice encaja mejor?
+
+
+    Se buscan productos entre dos precios, y salen unos pocos.'
+  en: 'Which index fits best?
+
+
+    Products between two prices are searched, and a few come out.'
+opciones:
+- texto:
+    es: Un índice hash
+    en: A hash index
+  porque:
+    es: Solo sirve para buscar con `=`.
+    en: It only works for searching with `=`.
+- texto:
+    es: Un índice agrupado
+    en: A clustered index
+  porque:
+    es: Ayuda si se leen muchas filas seguidas, en orden.
+    en: It helps if many consecutive rows are read, in order.
+- texto:
+    es: Un árbol B+
+    en: A B+ tree
+  correcta: true
+  porque:
+    es: Un árbol B+ está ordenado, y sirve para intervalos.
+    en: A B+ tree is sorted, and works for ranges.
+- texto:
+    es: De mapa de bits
+    en: Bitmap
+  porque:
+    es: Es para columnas con pocos valores, en datos que casi no cambian.
+    en: It is for columns with few values, in data that hardly changes.
+pistas:
+- es: ¿Se busca con `=` o por intervalos? ¿Hay muchos valores distintos?
+  en: Is the search by `=` or by ranges? Are there many different values?
+explicacion:
+  es: Un árbol B+ está ordenado, y sirve para intervalos.
+  en: A B+ tree is sorted, and works for ranges.

@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: '¿Qué tipo de PostgreSQL conviene?
+
+
+    Un código postal español, como 08001.'
+  en: 'Which PostgreSQL type is advisable?
+
+
+    A Spanish postcode, such as 08001.'
+opciones:
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda valores aproximados.
+    en: It stores approximate values.
+- texto:
+    es: '`char(5)`'
+    en: '`char(5)`'
+  correcta: true
+  porque:
+    es: Son siempre cinco, y el cero de delante no se puede perder.
+    en: There are always five, and the leading zero must not be lost.
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  porque:
+    es: No es un número con el que se cuente, o lleva decimales.
+    en: It is not a number used for counting, or it has decimals.
+- texto:
+    es: '`varchar(60)`'
+    en: '`varchar(60)`'
+  porque:
+    es: Como texto no se podría calcular ni ordenar bien, o la longitud es siempre la misma.
+    en: As text it could not be calculated or sorted properly, or the length is always the same.
+- texto:
+    es: '`numeric(8, 2)`'
+    en: '`numeric(8, 2)`'
+  porque:
+    es: No es una cantidad con dos decimales.
+    en: It is not an amount with two decimals.
+- texto:
+    es: '`date`'
+    en: '`date`'
+  porque:
+    es: No es un día.
+    en: It is not a day.
+pistas:
+- es: ¿Se suma, se ordena, puede empezar por cero, tiene siempre la misma longitud?
+  en: Is it added up, sorted, can it start with zero, does it always have the same length?
+explicacion:
+  es: Son siempre cinco, y el cero de delante no se puede perder.
+  en: There are always five, and the leading zero must not be lost.

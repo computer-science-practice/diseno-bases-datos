@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-inventada-en-sql
+enunciado:
+  es: Las facturas tienen que numerarse seguidas, sin huecos. ¿Por qué no sirve `GENERATED ALWAYS AS IDENTITY`?
+  en: Invoices have to be numbered consecutively, with no gaps. Why is `GENERATED ALWAYS AS IDENTITY`
+    not suitable?
+opciones:
+- texto:
+    es: Porque los números salen desordenados a propósito
+    en: Because the numbers come out in a random order on purpose
+  porque:
+    es: Da el siguiente cada vez.
+    en: It gives the next one each time.
+- texto:
+    es: Porque no puede ser clave primaria
+    en: Because it cannot be a primary key
+  porque:
+    es: Es su uso más habitual.
+    en: That is its most common use.
+- texto:
+    es: Porque dos facturas pueden recibir el mismo
+    en: Because two invoices can receive the same one
+  porque:
+    es: Nunca lo repite.
+    en: It never repeats it.
+- texto:
+    es: Porque una inserción anulada gasta su número
+    en: Because a cancelled insertion uses up its number
+  correcta: true
+  porque:
+    es: Queda un hueco que no se rellena.
+    en: A gap is left that is never filled.
+pistas:
+- es: ¿Qué pasa con el número si se deshace la inserción?
+  en: What happens to the number if the insertion is undone?
+explicacion:
+  es: Asegura que sean distintos, no que sean seguidos.
+  en: It guarantees they are different, not that they are consecutive.

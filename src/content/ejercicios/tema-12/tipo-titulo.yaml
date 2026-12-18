@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: '¿Qué tipo de PostgreSQL conviene?
+
+
+    El título de una canción.'
+  en: 'Which PostgreSQL type is advisable?
+
+
+    The title of a song.'
+opciones:
+- texto:
+    es: '`date`'
+    en: '`date`'
+  porque:
+    es: No es un día.
+    en: It is not a day.
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda valores aproximados.
+    en: It stores approximate values.
+- texto:
+    es: '`varchar(60)`'
+    en: '`varchar(60)`'
+  correcta: true
+  porque:
+    es: Es un texto de longitud variable.
+    en: It is text of variable length.
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  porque:
+    es: No es un número con el que se cuente, o lleva decimales.
+    en: It is not a number used for counting, or it has decimals.
+- texto:
+    es: '`numeric(8, 2)`'
+    en: '`numeric(8, 2)`'
+  porque:
+    es: No es una cantidad con dos decimales.
+    en: It is not an amount with two decimals.
+- texto:
+    es: '`char(5)`'
+    en: '`char(5)`'
+  porque:
+    es: No tiene siempre cinco caracteres.
+    en: It does not always have five characters.
+pistas:
+- es: ¿Se suma, se ordena, puede empezar por cero, tiene siempre la misma longitud?
+  en: Is it added up, sorted, can it start with zero, does it always have the same length?
+explicacion:
+  es: Es un texto de longitud variable.
+  en: It is text of variable length.

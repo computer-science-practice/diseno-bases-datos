@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-poner-un-indice
+enunciado:
+  es: Una tabla tiene 6 índices y solo se usan 2. ¿Qué se gana al borrar los otros?
+  en: A table has 6 indexes and only 2 are used. What is gained by deleting the others?
+opciones:
+- texto:
+    es: 'Nada: un índice sin usar no cuesta'
+    en: 'Nothing: an unused index costs nothing'
+  porque:
+    es: Hay que mantenerlo en cada cambio.
+    en: It has to be maintained with every change.
+- texto:
+    es: Las consultas devuelven menos filas
+    en: Queries return fewer rows
+  porque:
+    es: Un índice no cambia ningún resultado.
+    en: An index does not change any result.
+- texto:
+    es: Los dos que quedan tienen menos niveles
+    en: The two that remain have fewer levels
+  porque:
+    es: Cada índice es independiente.
+    en: Each index is independent.
+- texto:
+    es: Las inserciones son más rápidas
+    en: Insertions are faster
+  correcta: true
+  porque:
+    es: Cada una tenía que actualizar los seis.
+    en: Each one had to update all six.
+pistas:
+- es: ¿Qué hay que hacer con cada índice al guardar una fila?
+  en: What has to be done with each index when a row is stored?
+explicacion:
+  es: También se libera espacio en el disco.
+  en: Disk space is freed too.

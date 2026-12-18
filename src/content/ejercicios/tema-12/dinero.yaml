@@ -1,0 +1,33 @@
+tipo: sql
+dificultad: media
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: Crea la tabla `compra`, con `numero` (entero, clave primaria) y `precio` (obligatorio, en euros
+    y céntimos, hasta 9999,99). Al sumar diez compras de 0,10 € tiene que salir 1 € exacto.
+  en: Create the table `purchase`, with `number` (integer, primary key) and `price` (compulsory, in euros
+    and cents, up to 9999.99). Adding ten purchases of €0.10 has to give exactly €1.
+solucion:
+  es: "CREATE TABLE compra (\n  numero  integer PRIMARY KEY,\n  precio  numeric(6, 2) NOT NULL\n);"
+  en: "CREATE TABLE purchase (\n  number  integer PRIMARY KEY,\n  price  numeric(6, 2) NOT NULL\n);"
+comprueba:
+- es: INSERT INTO compra SELECT n, 0.10 FROM generate_series(1, 10) n
+  en: INSERT INTO purchase SELECT n, 0.10 FROM generate_series(1, 10) n
+- es: SELECT sum(precio) = 1 FROM compra
+  en: SELECT sum(price) = 1 FROM purchase
+- es: INSERT INTO compra VALUES (11, 9999.99)
+  en: INSERT INTO purchase VALUES (11, 9999.99)
+- es: INSERT INTO compra VALUES (12, 10000)
+  en: INSERT INTO purchase VALUES (12, 10000)
+- es: INSERT INTO compra VALUES (13, NULL)
+  en: INSERT INTO purchase VALUES (13, NULL)
+- es: SELECT precio * 100 = 999999 FROM compra WHERE numero = 11
+  en: SELECT price * 100 = 999999 FROM purchase WHERE number = 11
+pistas:
+- es: Hay tipos que guardan valores aproximados.
+  en: Some types store approximate values.
+- es: 'Cuenta las cifras: las de antes de la coma y las de después.'
+  en: 'Count the digits: those before the decimal point and those after.'
+explicacion:
+  es: '`numeric(6, 2)` guarda seis cifras, dos de ellas decimales, y es exacto.'
+  en: '`numeric(6, 2)` stores six digits, two of them decimal, and is exact.'

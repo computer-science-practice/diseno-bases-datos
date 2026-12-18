@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-b-mas
+enunciado:
+  es: ¿Qué nodos se leen para buscar la clave 49?
+  en: Which nodes are read to search for the key 49?
+figura:
+  arbol:
+    raiz:
+      casillas:
+      - 49
+      hijos:
+      - casillas:
+        - 11
+        - 22
+        - 28
+        hijos:
+        - casillas:
+          - 4
+          - 9
+        - casillas:
+          - 11
+          - 13
+        - casillas:
+          - 22
+          - 27
+        - casillas:
+          - 28
+          - 45
+      - casillas:
+        - 67
+        hijos:
+        - casillas:
+          - 49
+          - 53
+          - 58
+        - casillas:
+          - 67
+          - 75
+          - 89
+    hojasEnlazadas: true
+opciones:
+- texto:
+    es: Los nodos [49], después [67], después [49, 53, 58]
+    en: The nodes [49], then [67], then [49, 53, 58]
+  correcta: true
+  porque:
+    es: Igual o mayor que la clave de arriba, por su derecha.
+    en: Equal to or greater than the key above, to its right.
+- texto:
+    es: Los nodos [49], después [67], después [28, 45]
+    en: The nodes [49], then [67], then [28, 45]
+  porque:
+    es: En un nodo de arriba, si es igual se va por la derecha.
+    en: In an upper node, if it is equal you go to the right.
+- texto:
+    es: Los nodos [49], después [67]
+    en: The nodes [49], then [67]
+  porque:
+    es: 'Los de arriba solo guían: hay que llegar a la hoja.'
+    en: 'The upper ones only guide: you have to reach the leaf.'
+- texto:
+    es: Los nodos [49], después [67], después [4, 9]
+    en: The nodes [49], then [67], then [4, 9]
+  porque:
+    es: Esa hoja no tiene la clave.
+    en: That leaf does not have the key.
+pistas:
+- es: 'Empieza por la raíz y compara con cada clave: menor, por la izquierda; igual o mayor, por la derecha.'
+  en: 'Start at the root and compare with each key: smaller, to the left; equal or greater, to the right.'
+explicacion:
+  es: El dato de dónde está la fila solo está en las hojas, así que siempre se baja hasta una.
+  en: Where the row is can only be found in the leaves, so you always go down to one.

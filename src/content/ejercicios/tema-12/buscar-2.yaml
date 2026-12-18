@@ -1,0 +1,62 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbol-b-mas
+enunciado:
+  es: ¿Qué nodos se leen para buscar la clave 60?
+  en: Which nodes are read to search for the key 60?
+figura:
+  arbol:
+    raiz:
+      casillas:
+      - 60
+      - 78
+      - 84
+      hijos:
+      - casillas:
+        - 2
+        - 31
+        - 37
+      - casillas:
+        - 60
+        - 73
+      - casillas:
+        - 78
+        - 81
+      - casillas:
+        - 84
+        - 86
+        - 90
+    hojasEnlazadas: true
+opciones:
+- texto:
+    es: Los nodos [60, 78, 84], después [60, 73]
+    en: The nodes [60, 78, 84], then [60, 73]
+  correcta: true
+  porque:
+    es: Igual o mayor que la clave de arriba, por su derecha.
+    en: Equal to or greater than the key above, to its right.
+- texto:
+    es: Los nodos [60, 78, 84], después [2, 31, 37]
+    en: The nodes [60, 78, 84], then [2, 31, 37]
+  porque:
+    es: En un nodo de arriba, si es igual se va por la derecha.
+    en: In an upper node, if it is equal you go to the right.
+- texto:
+    es: Los nodos [60, 78, 84], después [78, 81]
+    en: The nodes [60, 78, 84], then [78, 81]
+  porque:
+    es: Esa hoja no tiene la clave.
+    en: That leaf does not have the key.
+- texto:
+    es: Solo el nodo [60, 78, 84]
+    en: Only the node [60, 78, 84]
+  porque:
+    es: 'Los de arriba solo guían: hay que llegar a la hoja.'
+    en: 'The upper ones only guide: you have to reach the leaf.'
+pistas:
+- es: 'Empieza por la raíz y compara con cada clave: menor, por la izquierda; igual o mayor, por la derecha.'
+  en: 'Start at the root and compare with each key: smaller, to the left; equal or greater, to the right.'
+explicacion:
+  es: El dato de dónde está la fila solo está en las hojas, así que siempre se baja hasta una.
+  en: Where the row is can only be found in the leaves, so you always go down to one.

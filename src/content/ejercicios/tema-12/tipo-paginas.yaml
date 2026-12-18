@@ -1,0 +1,57 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-los-tipos
+enunciado:
+  es: '¿Qué tipo de PostgreSQL conviene?
+
+
+    El número de páginas de un libro.'
+  en: 'Which PostgreSQL type is advisable?
+
+
+    The number of pages of a book.'
+opciones:
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda valores aproximados.
+    en: It stores approximate values.
+- texto:
+    es: '`date`'
+    en: '`date`'
+  porque:
+    es: No es un día.
+    en: It is not a day.
+- texto:
+    es: '`char(5)`'
+    en: '`char(5)`'
+  porque:
+    es: No tiene siempre cinco caracteres.
+    en: It does not always have five characters.
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  correcta: true
+  porque:
+    es: Es un entero con el que se puede calcular.
+    en: It is a whole number you can calculate with.
+- texto:
+    es: '`varchar(60)`'
+    en: '`varchar(60)`'
+  porque:
+    es: Como texto no se podría calcular ni ordenar bien, o la longitud es siempre la misma.
+    en: As text it could not be calculated or sorted properly, or the length is always the same.
+- texto:
+    es: '`numeric(8, 2)`'
+    en: '`numeric(8, 2)`'
+  porque:
+    es: No es una cantidad con dos decimales.
+    en: It is not an amount with two decimals.
+pistas:
+- es: ¿Se suma, se ordena, puede empezar por cero, tiene siempre la misma longitud?
+  en: Is it added up, sorted, can it start with zero, does it always have the same length?
+explicacion:
+  es: Es un entero con el que se puede calcular.
+  en: It is a whole number you can calculate with.

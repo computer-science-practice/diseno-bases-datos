@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-intermedia
+enunciado:
+  es: Una consulta tarda 800 ms, y repetida justo después, 60 ms. ¿Por qué?
+  en: A query takes 800 ms, and repeated right afterwards, 60 ms. Why?
+opciones:
+- texto:
+    es: Porque el SGBD ha creado un índice para ella
+    en: Because the DBMS has created an index for it
+  porque:
+    es: No crea índices por su cuenta.
+    en: It does not create indexes on its own.
+- texto:
+    es: Porque el resultado se ha guardado en una tabla
+    en: Because the result has been stored in a table
+  porque:
+    es: No se guarda nada.
+    en: Nothing is stored.
+- texto:
+    es: Porque sus páginas ya están en la memoria intermedia
+    en: Because its pages are already in the buffer
+  correcta: true
+  porque:
+    es: No hay que volver al disco.
+    en: There is no need to go back to disk.
+- texto:
+    es: Porque la segunda vez no comprueba los permisos
+    en: Because the second time it does not check permissions
+  porque:
+    es: Los comprueba siempre.
+    en: It always checks them.
+pistas:
+- es: ¿Qué queda en la memoria después de la primera?
+  en: What is left in memory after the first one?
+explicacion:
+  es: Al medir, conviene repetir la consulta varias veces.
+  en: When measuring, it is advisable to repeat the query several times.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- indice-compuesto
+- cuando-poner-un-indice
+enunciado:
+  es: Se busca mucho por `sala`, por `sala` y `dia`, y por `dia`, siempre con pocas filas. ¿Qué índices
+    bastan?
+  en: Searches are often made by `room`, by `room` and `day`, and by `day`, always with few rows. Which
+    indexes are enough?
+opciones:
+- texto:
+    es: Uno por (sala, dia)
+    en: One on (room, day)
+  porque:
+    es: Para buscar solo por día ayuda poco.
+    en: It is of little help for searching by day alone.
+- texto:
+    es: Uno por (sala, dia) y otro por (dia)
+    en: One on (room, day) and another on (day)
+  correcta: true
+  porque:
+    es: El primero sirve para las dos búsquedas con sala.
+    en: The first works for both searches with room.
+- texto:
+    es: Uno por (dia, sala)
+    en: One on (day, room)
+  porque:
+    es: Para buscar solo por sala ayuda poco.
+    en: It is of little help for searching by room alone.
+- texto:
+    es: Uno por (sala), otro por (dia) y otro por (sala, dia)
+    en: One on (room), another on (day) and another on (room, day)
+  porque:
+    es: El de (sala) sobra.
+    en: The one on (room) is unnecessary.
+pistas:
+- es: Un índice compuesto sirve para lo que empieza por su primera columna.
+  en: A composite index works for whatever starts with its first column.
+explicacion:
+  es: Cada índice de más hace más lenta cada inserción, así que se buscan los mínimos.
+  en: Each extra index makes each insertion slower, so you look for the minimum.

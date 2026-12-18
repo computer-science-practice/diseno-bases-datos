@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-poner-un-indice
+enunciado:
+  es: '¿Conviene crear un índice nuevo en esta columna?
+
+
+    `sala`, en una tabla de 300 000 entradas que ya tiene un índice por (sala, dia).'
+  en: 'Is it advisable to create a new index on this column?
+
+
+    `room`, in a table of 300 000 tickets that already has an index on (room, day).'
+opciones:
+- texto:
+    es: No, porque salen demasiadas filas
+    en: No, because too many rows come out
+  porque:
+    es: Cada valor selecciona pocas filas.
+    en: Each value selects few rows.
+- texto:
+    es: No, porque la tabla es muy pequeña
+    en: No, because the table is very small
+  porque:
+    es: La tabla es grande.
+    en: The table is large.
+- texto:
+    es: Sí
+    en: 'Yes'
+  porque:
+    es: Aquí no ayudaría, o ya hay uno.
+    en: Here it would not help, or there is already one.
+- texto:
+    es: No, porque ya hay uno que sirve
+    en: No, because there is already one that works
+  correcta: true
+  porque:
+    es: Un índice compuesto sirve también para su primera columna.
+    en: A composite index also works for its first column.
+pistas:
+- es: ¿Cuántas filas tiene la tabla, cuántas salen y qué índices hay ya?
+  en: How many rows does the table have, how many come out and which indexes are there already?
+explicacion:
+  es: Un índice compuesto sirve también para su primera columna.
+  en: A composite index also works for its first column.

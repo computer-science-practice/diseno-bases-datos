@@ -1,0 +1,48 @@
+tipo: test
+dificultad: media
+conceptos:
+- indice-hash
+- indice-de-mapa-de-bits
+- indice-agrupado
+- arbol-b-mas
+enunciado:
+  es: '¿Qué índice encaja mejor?
+
+
+    Una tabla enorme de temperaturas de la que casi siempre se leen días enteros, seguidos.'
+  en: 'Which index fits best?
+
+
+    A huge table of temperatures from which whole consecutive days are almost always read.'
+opciones:
+- texto:
+    es: De mapa de bits
+    en: Bitmap
+  porque:
+    es: Es para columnas con pocos valores, en datos que casi no cambian.
+    en: It is for columns with few values, in data that hardly changes.
+- texto:
+    es: Un índice agrupado
+    en: A clustered index
+  correcta: true
+  porque:
+    es: Con las filas guardadas por fecha, cada día está en unas pocas páginas seguidas.
+    en: With the rows stored by date, each day is in a few consecutive pages.
+- texto:
+    es: Un árbol B+
+    en: A B+ tree
+  porque:
+    es: Hay otro pensado justo para este caso.
+    en: There is another one designed for exactly this case.
+- texto:
+    es: Un índice hash
+    en: A hash index
+  porque:
+    es: Solo sirve para buscar con `=`.
+    en: It only works for searching with `=`.
+pistas:
+- es: ¿Se busca con `=` o por intervalos? ¿Hay muchos valores distintos?
+  en: Is the search by `=` or by ranges? Are there many different values?
+explicacion:
+  es: Con las filas guardadas por fecha, cada día está en unas pocas páginas seguidas.
+  en: With the rows stored by date, each day is in a few consecutive pages.

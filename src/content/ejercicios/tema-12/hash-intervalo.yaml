@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- indice-hash
+enunciado:
+  es: ¿Para qué condición sirve un índice hash en `precio`?
+  en: For which condition does a hash index on `price` work?
+opciones:
+- texto:
+    es: '`precio > 20`'
+    en: '`price > 20`'
+  porque:
+    es: Los valores parecidos están en cubos distintos.
+    en: Similar values are in different buckets.
+- texto:
+    es: '`ORDER BY precio`'
+    en: '`ORDER BY price`'
+  porque:
+    es: Los cubos no están ordenados.
+    en: The buckets are not sorted.
+- texto:
+    es: '`precio BETWEEN 20 AND 30`'
+    en: '`price BETWEEN 20 AND 30`'
+  porque:
+    es: No hay orden que seguir.
+    en: There is no order to follow.
+- texto:
+    es: '`precio = 20`'
+    en: '`price = 20`'
+  correcta: true
+  porque:
+    es: Va directo al cubo.
+    en: It goes straight to the bucket.
+pistas:
+- es: ¿Cómo se encuentra el cubo de un valor?
+  en: How is a value's bucket found?
+explicacion:
+  es: Hace falta el valor exacto para repetir la cuenta.
+  en: You need the exact value to repeat the calculation.

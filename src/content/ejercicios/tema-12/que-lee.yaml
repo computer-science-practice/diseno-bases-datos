@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pagina
+enunciado:
+  es: Para leer una fila de 90 bytes, ¿qué trae del disco PostgreSQL?
+  en: To read a 90-byte row, what does PostgreSQL fetch from disk?
+opciones:
+- texto:
+    es: El espacio de tablas
+    en: The tablespace
+  porque:
+    es: Es un lugar del disco con muchas tablas.
+    en: It is a place on disk with many tables.
+- texto:
+    es: La tabla entera
+    en: The whole table
+  porque:
+    es: Solo si hay que recorrerla.
+    en: Only if it has to be scanned.
+- texto:
+    es: Los 90 bytes de la fila
+    en: The 90 bytes of the row
+  porque:
+    es: No se leen filas sueltas.
+    en: Single rows are not read.
+- texto:
+    es: La página entera, de 8 KB
+    en: The whole page, of 8 KB
+  correcta: true
+  porque:
+    es: Es lo mínimo que se lee.
+    en: It is the minimum that is read.
+pistas:
+- es: ¿Cuál es la unidad de lectura?
+  en: What is the unit of reading?
+explicacion:
+  es: Por eso el coste se cuenta en páginas.
+  en: That is why the cost is counted in pages.

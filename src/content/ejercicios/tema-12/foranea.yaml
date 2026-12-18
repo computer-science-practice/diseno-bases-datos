@@ -1,0 +1,43 @@
+tipo: sql
+dificultad: media
+conceptos:
+- indice
+- cuando-poner-un-indice
+enunciado:
+  es: Los préstamos apuntan a un juego, pero no se ha declarado. Declara la clave foránea en `prestamo`,
+    y crea un índice para ella. No hace falta rehacer la tabla.
+  en: Loans point to a game, but this has not been declared. Declare the foreign key in `loan`, and create
+    an index for it. There is no need to create the table again.
+datos:
+  es: "CREATE TABLE juego (\n  codigo     char(4) PRIMARY KEY,\n  nombre     varchar(60) NOT NULL,\n \
+    \ categoria  varchar(20) NOT NULL\n);\nINSERT INTO juego VALUES ('J001', 'Hex', 'estrategia'), ('J002',\
+    \ 'Uno', 'cartas');\nCREATE TABLE prestamo (\n  numero  integer PRIMARY KEY,\n  juego   char(4) NOT\
+    \ NULL,\n  socia   integer NOT NULL,\n  salida  date NOT NULL,\n  vuelta  date\n);"
+  en: "CREATE TABLE game (\n  code     char(4) PRIMARY KEY,\n  name     varchar(60) NOT NULL,\n  category\
+    \  varchar(20) NOT NULL\n);\nINSERT INTO game VALUES ('J001', 'Hex', 'strategy'), ('J002', 'Uno',\
+    \ 'cards');\nCREATE TABLE loan (\n  number  integer PRIMARY KEY,\n  game   char(4) NOT NULL,\n  member\
+    \   integer NOT NULL,\n  taken_on  date NOT NULL,\n  returned_on  date\n);"
+solucion:
+  es: 'ALTER TABLE prestamo ADD FOREIGN KEY (juego) REFERENCES juego (codigo);
+
+    CREATE INDEX prestamo_juego ON prestamo (juego);'
+  en: 'ALTER TABLE loan ADD FOREIGN KEY (game) REFERENCES game (code);
+
+    CREATE INDEX prestamo_juego ON loan (game);'
+comprueba:
+- es: INSERT INTO prestamo VALUES (1, 'J001', 7, '2026-05-02', NULL)
+  en: INSERT INTO loan VALUES (1, 'J001', 7, '2026-05-02', NULL)
+- es: INSERT INTO prestamo VALUES (2, 'J999', 7, '2026-05-02', NULL)
+  en: INSERT INTO loan VALUES (2, 'J999', 7, '2026-05-02', NULL)
+- es: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'prestamo' AND indexdef LIKE '%(juego)'
+  en: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'loan' AND indexdef LIKE '%(game)'
+pistas:
+- es: ¿Con qué instrucción se cambia una tabla que ya existe?
+  en: Which statement changes a table that already exists?
+- es: La clave foránea no crea su índice.
+  en: The foreign key does not create its index.
+explicacion:
+  es: 'Una clave foránea no trae índice, ni en PostgreSQL ni en Oracle: si se va a unir por ella, hay
+    que ponerlo.'
+  en: 'A foreign key does not bring an index, neither in PostgreSQL nor in Oracle: if you are going to
+    join by it, you have to add one.'

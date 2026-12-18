@@ -1,0 +1,66 @@
+tipo: test
+dificultad: alta
+conceptos:
+- insertar-en-un-arbol-b-mas
+enunciado:
+  es: En este árbol caben 3 claves por nodo. ¿Qué pasa al insertar el 4?
+  en: This tree holds 3 keys per node. What happens when 4 is inserted?
+figura:
+  arbol:
+    raiz:
+      casillas:
+      - 46
+      - 53
+      - 76
+      hijos:
+      - casillas:
+        - 13
+        - 22
+        - 27
+      - casillas:
+        - 46
+        - 49
+        - 51
+      - casillas:
+        - 53
+        - 73
+        - 74
+      - casillas:
+        - 76
+        - 83
+        - 96
+    hojasEnlazadas: true
+opciones:
+- texto:
+    es: La hoja queda [4, 13, 22, 27], y nada más cambia
+    en: The leaf becomes [4, 13, 22, 27], and nothing else changes
+  porque:
+    es: Son cuatro claves, y caben tres.
+    en: That is four keys, and three fit.
+- texto:
+    es: Se parte la hoja, y la raíz queda [22, 46, 53, 76]
+    en: The leaf is split, and the root becomes [22, 46, 53, 76]
+  porque:
+    es: Son cuatro claves, y caben tres.
+    en: That is four keys, and three fit.
+- texto:
+    es: También se parte la raíz, y encima queda una nueva, [53]
+    en: The root is split too, and a new one is left on top, [53]
+  correcta: true
+  porque:
+    es: La clave del medio sube, y el árbol gana un nivel.
+    en: The middle key goes up, and the tree gains a level.
+- texto:
+    es: Se parte la hoja, y a la nueva le cuelga otro nivel debajo
+    en: The leaf is split, and another level hangs below the new one
+  porque:
+    es: El árbol crece por arriba, para que todas las hojas sigan a la misma profundidad.
+    en: The tree grows at the top, so that all the leaves stay at the same depth.
+pistas:
+- es: Busca primero la hoja que le toca, y mira si queda sitio.
+  en: First find the leaf it belongs to, and see whether there is room.
+explicacion:
+  es: Primero se busca la hoja. Si está llena se parte, y si arriba tampoco cabe, se parte también el
+    nodo de arriba.
+  en: First the leaf is found. If it is full it is split, and if there is no room above either, the upper
+    node is split too.

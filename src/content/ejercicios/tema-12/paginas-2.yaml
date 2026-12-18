@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrido-completo
+- indice
+- pagina
+enunciado:
+  es: Una tabla tiene 90 000 filas, y caben 45 por página. ¿Cuántas páginas se leen para encontrar una
+    fila por su clave, sin índice y con un árbol B+ de 2 niveles?
+  en: A table has 90 000 rows, and 45 fit on a page. How many pages are read to find a row by its key,
+    without an index and with a B+ tree of 2 levels?
+opciones:
+- texto:
+    es: Hasta 2 000 sin índice y 1 000 con él
+    en: Up to 2 000 without an index and 1 000 with it
+  porque:
+    es: De cada nivel se lee una sola página.
+    en: Only one page is read at each level.
+- texto:
+    es: Hasta 2 000 sin índice y 3 con él
+    en: Up to 2 000 without an index and 3 with it
+  correcta: true
+  porque:
+    es: 90 000 / 45 páginas, o 2 del índice y una de la tabla.
+    en: 90 000 / 45 pages, or 2 of the index and one of the table.
+- texto:
+    es: Hasta 90 000 sin índice y 3 con él
+    en: Up to 90 000 without an index and 3 with it
+  porque:
+    es: Se leen páginas, no filas.
+    en: Pages are read, not rows.
+- texto:
+    es: Hasta 2 000 sin índice y 2 con él
+    en: Up to 2 000 without an index and 2 with it
+  porque:
+    es: Falta ir a la tabla a por la fila.
+    en: You still have to go to the table for the row.
+pistas:
+- es: ¿Cuántas páginas ocupa la tabla? ¿Y cuántas se leen en cada nivel del árbol?
+  en: How many pages does the table take up? And how many are read at each level of the tree?
+explicacion:
+  es: La tabla ocupa 90 000 / 45 = 2 000 páginas. Con el índice, una página por nivel y una de la tabla.
+  en: The table takes up 90 000 / 45 = 2 000 pages. With the index, one page per level and one from the
+    table.

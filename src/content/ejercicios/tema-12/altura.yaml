@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- altura-del-arbol
+enunciado:
+  es: En un índice caben 200 claves por página. ¿Cuántos niveles hacen falta, como mínimo, para 5 000
+    000 de filas?
+  en: An index holds 200 keys per page. How many levels are needed, at least, for 5 000 000 rows?
+opciones:
+- texto:
+    es: Tres niveles
+    en: Three levels
+  correcta: true
+  porque:
+    es: 200 · 200 · 200 = 8 000 000.
+    en: 200 · 200 · 200 = 8 000 000.
+- texto:
+    es: Dos niveles
+    en: Two levels
+  porque:
+    es: 200 · 200 = 40 000.
+    en: 200 · 200 = 40 000.
+- texto:
+    es: Unos 25 000 niveles
+    en: About 25 000 levels
+  porque:
+    es: 'Eso son las hojas: 5 000 000 / 200.'
+    en: 'Those are the leaves: 5 000 000 / 200.'
+- texto:
+    es: Cuatro niveles
+    en: Four levels
+  porque:
+    es: Con tres ya caben.
+    en: Three are already enough.
+pistas:
+- es: Multiplica por 200 en cada nivel.
+  en: Multiply by 200 at each level.
+explicacion:
+  es: Por eso un árbol B+ necesita muy pocas lecturas, aunque la tabla sea enorme.
+  en: That is why a B+ tree needs very few reads, even if the table is huge.

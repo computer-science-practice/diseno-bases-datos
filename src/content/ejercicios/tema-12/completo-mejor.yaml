@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrido-completo
+- cuando-poner-un-indice
+enunciado:
+  es: Una tabla de 1 000 000 de filas ocupa 10 000 páginas. Una condición la cumplen 300 000 filas, repartidas
+    por toda la tabla. ¿Qué hará el SGBD, aunque haya un índice?
+  en: A table of 1 000 000 rows takes up 10 000 pages. 300 000 rows, spread over the whole table, meet
+    a condition. What will the DBMS do, even if there is an index?
+opciones:
+- texto:
+    es: Crear otro índice más pequeño solo para esa consulta
+    en: Create another, smaller index just for that query
+  porque:
+    es: No crea índices por su cuenta.
+    en: It does not create indexes on its own.
+- texto:
+    es: Usar el índice, porque 300 000 filas son menos que 1 000 000
+    en: Use the index, because 300 000 rows are fewer than 1 000 000
+  porque:
+    es: Cuentan las páginas, no las filas.
+    en: Pages matter, not rows.
+- texto:
+    es: Recorrer la tabla, porque con el índice leería casi todas las páginas igualmente
+    en: Scan the table, because with the index it would read almost all the pages anyway
+  correcta: true
+  porque:
+    es: En cada página hay unas 30 filas que cumplen.
+    en: There are about 30 matching rows on each page.
+- texto:
+    es: Usar el índice, porque siempre que hay uno es más rápido que recorrer la tabla
+    en: Use the index, because whenever there is one it is faster than scanning the table
+  porque:
+    es: Solo si salen pocas filas.
+    en: Only if few rows come out.
+pistas:
+- es: ¿En cuántas de las 10 000 páginas habrá alguna fila de esas?
+  en: On how many of the 10 000 pages will there be one of those rows?
+explicacion:
+  es: Un índice compensa cuando evita leer la mayoría de las páginas.
+  en: An index pays off when it avoids reading most of the pages.

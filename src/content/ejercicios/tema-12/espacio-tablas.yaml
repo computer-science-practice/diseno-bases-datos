@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- espacio-de-tablas
+enunciado:
+  es: Las ventas de hace diez años casi no se consultan, y las de este año, a todas horas. ¿Qué permite
+    un espacio de tablas?
+  en: Sales from ten years ago are hardly ever queried, and this year's, all the time. What does a tablespace
+    allow?
+opciones:
+- texto:
+    es: 'Guardar cada tabla en un disco distinto: la de este año, en el rápido'
+    en: 'Storing each table on a different disk: this year''s, on the fast one'
+  correcta: true
+  porque:
+    es: Es un lugar del disco con nombre, y se elige al crear la tabla.
+    en: It is a named place on disk, chosen when creating the table.
+- texto:
+    es: Que las consultas de las ventas viejas no lean páginas
+    en: Queries on the old sales not reading pages
+  porque:
+    es: Siempre se leen páginas, estén donde estén.
+    en: Pages are always read, wherever they are.
+- texto:
+    es: Borrar solo las ventas viejas cuando se llene el disco
+    en: Deleting only the old sales when the disk fills up
+  porque:
+    es: El SGBD no borra datos por su cuenta.
+    en: The DBMS does not delete data on its own.
+- texto:
+    es: Que las dos tablas compartan un índice
+    en: Both tables sharing an index
+  porque:
+    es: Cada índice es de una sola tabla.
+    en: Each index belongs to a single table.
+pistas:
+- es: ¿Qué es un espacio de tablas?
+  en: What is a tablespace?
+explicacion:
+  es: Lo que más se usa, en el disco rápido; lo viejo, en el barato. Sin decir nada, todo va al que hay
+    por defecto.
+  en: What is used most, on the fast disk; the old data, on the cheap one. If nothing is said, everything
+    goes to the default one.

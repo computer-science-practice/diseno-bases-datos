@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-poner-un-indice
+enunciado:
+  es: '¿Conviene crear un índice nuevo en esta columna?
+
+
+    `pagado`, en una tabla de un millón de recibos. Está pagada la mitad, y se buscan los pagados.'
+  en: 'Is it advisable to create a new index on this column?
+
+
+    `paid`, in a table of a million receipts. Half are paid, and the paid ones are searched.'
+opciones:
+- texto:
+    es: No, porque ya hay uno que sirve
+    en: No, because there is already one that works
+  porque:
+    es: No hay ninguno para esta columna.
+    en: There is none for this column.
+- texto:
+    es: Sí
+    en: 'Yes'
+  porque:
+    es: Aquí no ayudaría, o ya hay uno.
+    en: Here it would not help, or there is already one.
+- texto:
+    es: No, porque la tabla es muy pequeña
+    en: No, because the table is very small
+  porque:
+    es: La tabla es grande.
+    en: The table is large.
+- texto:
+    es: No, porque salen demasiadas filas
+    en: No, because too many rows come out
+  correcta: true
+  porque:
+    es: 'Habría que ir a por medio millón de filas: es más barato leerlo todo.'
+    en: 'You would have to fetch half a million rows: reading everything is cheaper.'
+pistas:
+- es: ¿Cuántas filas tiene la tabla, cuántas salen y qué índices hay ya?
+  en: How many rows does the table have, how many come out and which indexes are there already?
+explicacion:
+  es: 'Habría que ir a por medio millón de filas: es más barato leerlo todo.'
+  en: 'You would have to fetch half a million rows: reading everything is cheaper.'

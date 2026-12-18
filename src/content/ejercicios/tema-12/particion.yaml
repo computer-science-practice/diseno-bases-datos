@@ -1,0 +1,35 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- particion
+enunciado:
+  es: Crea la tabla `entrada`, con `numero` (entero) y `dia` (fecha), partida por rangos de `dia`, y una
+    partición para cada año, 2025 y 2026. La clave primaria es `numero` junto con `dia`.
+  en: Create the table `entry`, with `number` (integer) and `day` (date), partitioned by ranges of `day`,
+    and one partition for each year, 2025 and 2026. The primary key is `number` together with `day`.
+solucion:
+  es: "CREATE TABLE entrada (\n  numero  integer,\n  dia     date,\n  PRIMARY KEY (numero, dia)\n) PARTITION\
+    \ BY RANGE (dia);\n\nCREATE TABLE entrada_2025 PARTITION OF entrada\n  FOR VALUES FROM ('2025-01-01')\
+    \ TO ('2026-01-01');\n\nCREATE TABLE entrada_2026 PARTITION OF entrada\n  FOR VALUES FROM ('2026-01-01')\
+    \ TO ('2027-01-01');"
+  en: "CREATE TABLE entry (\n  number  integer,\n  day     date,\n  PRIMARY KEY (number, day)\n) PARTITION\
+    \ BY RANGE (day);\n\nCREATE TABLE entrada_2025 PARTITION OF entry\n  FOR VALUES FROM ('2025-01-01')\
+    \ TO ('2026-01-01');\n\nCREATE TABLE entrada_2026 PARTITION OF entry\n  FOR VALUES FROM ('2026-01-01')\
+    \ TO ('2027-01-01');"
+comprueba:
+- es: INSERT INTO entrada VALUES (1, '2025-01-01'), (2, '2025-12-31'), (3, '2026-01-01'), (4, '2026-12-31')
+  en: INSERT INTO entry VALUES (1, '2025-01-01'), (2, '2025-12-31'), (3, '2026-01-01'), (4, '2026-12-31')
+- es: INSERT INTO entrada VALUES (5, '2027-01-01')
+  en: INSERT INTO entry VALUES (5, '2027-01-01')
+- es: INSERT INTO entrada VALUES (1, '2025-01-01')
+  en: INSERT INTO entry VALUES (1, '2025-01-01')
+- es: SELECT count(DISTINCT tableoid) FROM entrada
+  en: SELECT count(DISTINCT tableoid) FROM entry
+pistas:
+- es: 'Son tres instrucciones: la tabla y sus dos trozos.'
+  en: 'There are three statements: the table and its two pieces.'
+- es: El límite de arriba no se incluye. ¿Dónde cae el 31 de diciembre?
+  en: The upper limit is not included. Where does 31 December fall?
+explicacion:
+  es: El límite de arriba queda fuera, así que cada año acaba en el 1 de enero del siguiente.
+  en: The upper limit is left out, so each year ends on 1 January of the next.

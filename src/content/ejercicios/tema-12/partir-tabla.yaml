@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- particion
+enunciado:
+  es: Una tabla de registros está partida por meses. ¿Qué operación mejora más?
+  en: A table of logs is partitioned by month. Which operation improves the most?
+opciones:
+- texto:
+    es: Insertar un registro de hoy
+    en: Inserting a log from today
+  porque:
+    es: Cuesta casi lo mismo.
+    en: It costs almost the same.
+- texto:
+    es: Leer la tabla entera
+    en: Reading the whole table
+  porque:
+    es: Se leen los mismos datos.
+    en: The same data is read.
+- texto:
+    es: Buscar un registro sin decir la fecha
+    en: Searching for a log without giving the date
+  porque:
+    es: Hay que mirar en todos los trozos.
+    en: All the pieces have to be looked at.
+- texto:
+    es: Borrar todos los registros de un mes antiguo
+    en: Deleting all the logs of an old month
+  correcta: true
+  porque:
+    es: Es quitar un trozo, no millones de filas.
+    en: It is removing a piece, not millions of rows.
+pistas:
+- es: ¿En qué operación hace falta solo un trozo entero?
+  en: Which operation needs only one whole piece?
+explicacion:
+  es: Partir ayuda cuando las consultas o los borrados se quedan en pocos trozos.
+  en: Partitioning helps when queries or deletions stay within a few pieces.

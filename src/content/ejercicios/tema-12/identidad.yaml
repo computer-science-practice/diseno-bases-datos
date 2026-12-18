@@ -1,0 +1,31 @@
+tipo: sql
+dificultad: media
+conceptos:
+- clave-inventada-en-sql
+enunciado:
+  es: Crea la tabla `resena`, con un `id` entero que ponga solo el SGBD y sea la clave primaria, `juego`
+    de tipo `char(4)` y `texto` de hasta 200 caracteres, los dos obligatorios.
+  en: Create the table `review`, with an integer `id` that the DBMS fills in by itself and is the primary
+    key, `game` of type `char(4)` and `body` of up to 200 characters, both compulsory.
+solucion:
+  es: "CREATE TABLE resena (\n  id     integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  juego  char(4)\
+    \ NOT NULL,\n  texto  varchar(200) NOT NULL\n);"
+  en: "CREATE TABLE review (\n  id     integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  game  char(4)\
+    \ NOT NULL,\n  body  varchar(200) NOT NULL\n);"
+comprueba:
+- es: INSERT INTO resena (juego, texto) VALUES ('J001', 'x'), ('J001', 'x')
+  en: INSERT INTO review (game, body) VALUES ('J001', 'x'), ('J001', 'x')
+- es: SELECT count(DISTINCT id) FROM resena
+  en: SELECT count(DISTINCT id) FROM review
+- es: INSERT INTO resena (juego) VALUES ('J001')
+  en: INSERT INTO review (game) VALUES ('J001')
+- es: SELECT count(*) FROM pg_indexes WHERE tablename = 'resena' AND indexdef LIKE '%UNIQUE%(id)'
+  en: SELECT count(*) FROM pg_indexes WHERE tablename = 'review' AND indexdef LIKE '%UNIQUE%(id)'
+pistas:
+- es: Al insertar no se dará el `id`. ¿Quién lo pone?
+  en: The `id` will not be given when inserting. Who fills it in?
+- es: Busca en el tema `GENERATED`.
+  en: Look for `GENERATED` in the topic.
+explicacion:
+  es: Con `GENERATED ALWAYS AS IDENTITY`, cada fila nueva recibe el siguiente número.
+  en: With `GENERATED ALWAYS AS IDENTITY`, each new row receives the next number.

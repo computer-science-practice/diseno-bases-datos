@@ -1,0 +1,27 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- indice
+- cuando-poner-un-indice
+enunciado:
+  es: Se busca muy a menudo qué préstamos tiene una socia. Crea el índice que hace falta en `prestamo`.
+    Ponle el nombre que quieras.
+  en: The loans a member has are looked up very often. Create the index needed on `loan`. Give it any
+    name you like.
+datos:
+  es: "CREATE TABLE prestamo (\n  numero  integer PRIMARY KEY,\n  juego   char(4) NOT NULL,\n  socia \
+    \  integer NOT NULL,\n  salida  date NOT NULL,\n  vuelta  date\n);"
+  en: "CREATE TABLE loan (\n  number  integer PRIMARY KEY,\n  game   char(4) NOT NULL,\n  member   integer\
+    \ NOT NULL,\n  taken_on  date NOT NULL,\n  returned_on  date\n);"
+solucion:
+  es: CREATE INDEX prestamo_socia ON prestamo (socia);
+  en: CREATE INDEX prestamo_socia ON loan (member);
+comprueba:
+- es: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'prestamo' AND indexdef LIKE '%(socia)'
+  en: SELECT count(*) > 0 FROM pg_indexes WHERE tablename = 'loan' AND indexdef LIKE '%(member)'
+pistas:
+- es: ¿Qué columna está en la condición de esa búsqueda?
+  en: Which column is in the condition of that search?
+explicacion:
+  es: 'La condición es sobre `socia`, y cada socia tiene pocos préstamos: es justo donde un índice ayuda.'
+  en: 'The condition is on `member`, and each member has few loans: exactly where an index helps.'

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrido-completo
+- indice
+- pagina
+enunciado:
+  es: Una tabla tiene 2 500 000 filas, y caben 125 por página. ¿Cuántas páginas se leen para encontrar
+    una fila por su clave, sin índice y con un árbol B+ de 3 niveles?
+  en: A table has 2 500 000 rows, and 125 fit on a page. How many pages are read to find a row by its
+    key, without an index and with a B+ tree of 3 levels?
+opciones:
+- texto:
+    es: Hasta 20 000 sin índice y 6 666 con él
+    en: Up to 20 000 without an index and 6 666 with it
+  porque:
+    es: De cada nivel se lee una sola página.
+    en: Only one page is read at each level.
+- texto:
+    es: Hasta 20 000 sin índice y 4 con él
+    en: Up to 20 000 without an index and 4 with it
+  correcta: true
+  porque:
+    es: 2 500 000 / 125 páginas, o 3 del índice y una de la tabla.
+    en: 2 500 000 / 125 pages, or 3 of the index and one of the table.
+- texto:
+    es: Hasta 2 500 000 sin índice y 4 con él
+    en: Up to 2 500 000 without an index and 4 with it
+  porque:
+    es: Se leen páginas, no filas.
+    en: Pages are read, not rows.
+- texto:
+    es: Hasta 20 000 sin índice y 3 con él
+    en: Up to 20 000 without an index and 3 with it
+  porque:
+    es: Falta ir a la tabla a por la fila.
+    en: You still have to go to the table for the row.
+pistas:
+- es: ¿Cuántas páginas ocupa la tabla? ¿Y cuántas se leen en cada nivel del árbol?
+  en: How many pages does the table take up? And how many are read at each level of the tree?
+explicacion:
+  es: La tabla ocupa 2 500 000 / 125 = 20 000 páginas. Con el índice, una página por nivel y una de la
+    tabla.
+  en: The table takes up 2 500 000 / 125 = 20 000 pages. With the index, one page per level and one from
+    the table.
