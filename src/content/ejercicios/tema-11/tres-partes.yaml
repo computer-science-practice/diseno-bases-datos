@@ -29,8 +29,10 @@ opciones:
     es: 'No: basta con que las tres compartan alguna columna'
     en: 'No: it is enough for the three to share some column'
   porque:
-    es: Además, lo compartido tiene que ser clave de una parte en cada paso.
-    en: What is shared must also be a key of one part at each step.
+    es: No basta. Lo que asegura que no hay pérdida es que, en cada paso, lo compartido sea clave de una
+      parte.
+    en: It is not enough. What ensures there is no loss is that, at each step, what is shared is a key
+      of one part.
 pistas:
 - es: 'Ve de dos en dos: ¿qué corte fue el primero?'
   en: 'Go two at a time: which cut came first?'
