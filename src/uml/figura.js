@@ -1,6 +1,7 @@
 // @ts-check
-// Figura de un ejercicio: `figura: { diagrama: … }`, escrito igual que los del temario. Si las entidades no
-// llevan su sitio (`en`), se reparten solas.
+// Figura de un ejercicio: `figura: { diagrama: … }` o `figura: { arbol: … }`, escritos igual que los del temario.
+// Si las entidades de un diagrama no llevan su sitio (`en`), se reparten solas.
+import { drawTree } from '../arboles/dibujar.js';
 import { colocar } from './colocar.js';
 import { drawDiagram } from './dibujar.js';
 
@@ -17,7 +18,9 @@ export function conSitio(diagrama) {
 }
 
 /** @param {any} figura @param {{ lang: 'es' | 'en'; where: string }} contexto */
-export default function figura({ diagrama }, { lang, where }) {
-	if (!diagrama) throw new Error(`${where}: la figura no es un diagrama.`);
-	return `<div class="figura" tabindex="0" role="group" aria-label="${lang === 'en' ? 'Diagram' : 'Diagrama'}">${drawDiagram(conSitio(diagrama), lang).svg}</div>`;
+export default function figura({ diagrama, arbol }, { lang, where }) {
+	if (!diagrama && !arbol) throw new Error(`${where}: la figura no es un diagrama ni un árbol.`);
+	const nombre = arbol ? (lang === 'en' ? 'Tree' : 'Árbol') : lang === 'en' ? 'Diagram' : 'Diagrama';
+	const { svg } = arbol ? drawTree(arbol, lang) : drawDiagram(conSitio(diagrama), lang);
+	return `<div class="figura" tabindex="0" role="group" aria-label="${nombre}">${svg}</div>`;
 }
