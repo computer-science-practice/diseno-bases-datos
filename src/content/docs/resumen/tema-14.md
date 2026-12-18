@@ -10,7 +10,7 @@ sidebar:
 
 - [[vista|Vista]]: una consulta con nombre. No guarda datos.
 - [[para-que-sirve-una-vista|Sirve]] para simplificar, ocultar, aislar los programas de los cambios y calcular lo derivado.
-- [[vista-actualizable|Se puede modificar]] si sale de una sola tabla, sin agrupar, sin `DISTINCT` y sin totales.
+- [[vista-actualizable|Se puede modificar]], en PostgreSQL, si sale de una sola tabla, sin agrupar, sin `DISTINCT` y sin totales.
 - [[with-check-option|`WITH CHECK OPTION`]]: lo que se cambia por la vista tiene que seguir viéndose en ella.
 - [[vistas-sobre-vistas|Borrar una vista]] que otra usa: PostgreSQL pide `CASCADE`; Oracle deja la otra inválida.
 - [[vista-materializada|Materializada]]: guarda el resultado hasta el siguiente `REFRESH`.

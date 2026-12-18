@@ -1,8 +1,8 @@
 nombre: { es: "Vista que se puede modificar", en: "Updatable view" }
 tipo: regla
 definicion:
-  es: "Aquella en la que cada fila corresponde a una fila de una sola tabla. Sin `GROUP BY`, `DISTINCT`, totales ni operaciones como `UNION`."
-  en: "One in which each row corresponds to a row of a single table. Without `GROUP BY`, `DISTINCT`, totals or operations such as `UNION`."
+  es: "Aquella en la que cada fila corresponde a una fila de una tabla. En PostgreSQL, sale de una sola tabla, sin `GROUP BY`, `DISTINCT`, totales ni operaciones como `UNION`."
+  en: "One in which each row corresponds to a row of a table. In PostgreSQL, it comes from a single table, without `GROUP BY`, `DISTINCT`, totals or operations such as `UNION`."
 ejemplo:
   es: "Los refugios de un valle, sí. El total de personas por refugio, no."
   en: "The huts of a valley, yes. The total of people per hut, no."

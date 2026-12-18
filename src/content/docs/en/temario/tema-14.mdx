@@ -215,7 +215,7 @@ WHERE hut = 'R001';
 GRANT SELECT ON r001_booking TO elena;
 ```
 
-Elena sees the bookings of hut R001, without the licence of whoever books, and cannot read the table. It works because the view reads the table with the permissions of **its owner**, not with Elena's.
+Elena sees the bookings of hut R001, without the licence of whoever books, even though Elena cannot read the table. It works because the view reads the table with the permissions of **its owner**, not with Elena's own.
 
 It is convenient and also a door: before giving permission on a view, look at what it shows. A view of totals can give somebody away, if there is a single person in a group.
 

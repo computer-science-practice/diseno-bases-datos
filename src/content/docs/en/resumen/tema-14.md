@@ -10,7 +10,7 @@ sidebar:
 
 - [[vista|View]]: a query with a name. It does not store data.
 - [[para-que-sirve-una-vista|It is useful]] for simplifying, hiding, isolating programs from changes and calculating what is derived.
-- [[vista-actualizable|It can be modified]] if it comes from a single table, without grouping, without `DISTINCT` and without totals.
+- [[vista-actualizable|It can be modified]], in PostgreSQL, if it comes from a single table, without grouping, without `DISTINCT` and without totals.
 - [[with-check-option|`WITH CHECK OPTION`]]: what is changed through the view has to remain visible in it.
 - [[vistas-sobre-vistas|Deleting a view]] that another uses: PostgreSQL asks for `CASCADE`; Oracle leaves the other one invalid.
 - [[vista-materializada|Materialised]]: it stores the result until the next `REFRESH`.
