@@ -14,6 +14,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
     "@computer-science-practice/toolkit": "github:computer-science-practice/toolkit",
+    "@electric-sql/pglite": "^0.6.3",
     "astro": "^7.4.14"
   }
 }

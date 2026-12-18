@@ -14,7 +14,12 @@ export default defineSubject({
 		diagrama: './src/components/exercises/Constructor.astro',
 		normalizacion: './src/components/exercises/Normalizacion.astro',
 		tablas: './src/components/exercises/Tablas.astro',
+		sql: './src/components/exercises/Sql.astro',
 	},
+	// Hay que pulsar "Ejecutar", y descarga PostgreSQL: no sale en los exámenes.
+	notInExams: ['sql'],
+	// PGlite busca sus ficheros al lado del suyo: Vite no tiene que juntarlo.
+	astro: { vite: { optimizeDeps: { exclude: ['@electric-sql/pglite'] } } },
 	figures: './src/uml/figura.js',
 	starlight: { customCss: ['./src/styles/diseno-bases-datos.css', './src/styles/figuras.css'] },
 	description: {
