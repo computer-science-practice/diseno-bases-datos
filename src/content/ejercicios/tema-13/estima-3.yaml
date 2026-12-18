@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- estadisticas
+enunciado:
+  es: Una tabla tiene 240 000 filas, y una columna, 12 valores distintos repartidos por igual. ¿Cuántas
+    filas estimará el SGBD para una condición de igualdad?
+  en: A table has 240 000 rows, and one column, 12 different values evenly distributed. How many rows
+    will the DBMS estimate for an equality condition?
+opciones:
+- texto:
+    es: Las 240 000 filas
+    en: All 240 000 rows
+  porque:
+    es: Solo si hubiera un único valor.
+    en: Only if there were a single value.
+- texto:
+    es: Unas 12 filas
+    en: About 12 rows
+  porque:
+    es: Eso es cuántos valores hay, no cuántas filas tiene cada uno.
+    en: That is how many values there are, not how many rows each has.
+- texto:
+    es: Una sola fila
+    en: A single row
+  porque:
+    es: Solo si no se repitiera ningún valor.
+    en: Only if no value were repeated.
+- texto:
+    es: Unas 20 000 filas
+    en: About 20 000 rows
+  correcta: true
+  porque:
+    es: 240 000 / 12 = 20 000.
+    en: 240 000 / 12 = 20 000.
+pistas:
+- es: Si los valores están repartidos por igual, ¿cuántas filas le tocan a cada uno?
+  en: If the values are evenly distributed, how many rows does each one get?
+explicacion:
+  es: Se dividen las filas entre los valores distintos. Si la estimación falla mucho, el plan puede ser
+    malo.
+  en: The rows are divided by the different values. If the estimate is far off, the plan may be bad.

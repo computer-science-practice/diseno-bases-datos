@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-consulta
+enunciado:
+  es: '¿En qué paso ocurre esto?
+
+
+    Se traen páginas del disco.'
+  en: 'At which step does this happen?
+
+
+    Pages are fetched from disk.'
+opciones:
+- texto:
+    es: Al traducir
+    en: When translating
+  porque:
+    es: Ahí se pasa a operaciones sobre tablas.
+    en: That is where it is turned into operations on tables.
+- texto:
+    es: Al ejecutar
+    en: When executing
+  correcta: true
+  porque:
+    es: Solo entonces se tocan los datos.
+    en: Only then is the data touched.
+- texto:
+    es: Al optimizar
+    en: When optimising
+  porque:
+    es: Ahí se elige el plan.
+    en: That is where the plan is chosen.
+- texto:
+    es: Al analizar
+    en: When analysing
+  porque:
+    es: Ahí se mira si está bien escrita y si lo que nombra existe.
+    en: That is where it is checked whether it is well written and what it names exists.
+pistas:
+- es: 'Los pasos son cuatro, en orden: analizar, traducir, optimizar y ejecutar.'
+  en: 'There are four steps, in order: analyse, translate, optimise and execute.'
+explicacion:
+  es: Solo entonces se tocan los datos.
+  en: Only then is the data touched.

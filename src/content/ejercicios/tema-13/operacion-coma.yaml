@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-relacional
+enunciado:
+  es: '¿Qué operación del álgebra hace este trozo de SQL?
+
+
+    El `FROM cancion, grupo`, sin ningún `WHERE`.'
+  en: 'Which operation of the algebra does this piece of SQL perform?
+
+
+    The `FROM song, band`, without any `WHERE`.'
+opciones:
+- texto:
+    es: Una selección, σ
+    en: A selection, σ
+  porque:
+    es: Elige filas con una condición.
+    en: It chooses rows with a condition.
+- texto:
+    es: Una reunión, ⋈
+    en: A join, ⋈
+  porque:
+    es: Hace las parejas que cumplen una condición.
+    en: It makes the pairs that meet a condition.
+- texto:
+    es: Una proyección, π
+    en: A projection, π
+  porque:
+    es: Elige columnas.
+    en: It chooses columns.
+- texto:
+    es: Un producto, ×
+    en: A product, ×
+  correcta: true
+  porque:
+    es: Sin condición salen todas las parejas.
+    en: Without a condition, all the pairs come out.
+pistas:
+- es: ¿Elige filas, elige columnas o junta tablas?
+  en: Does it choose rows, choose columns or put tables together?
+explicacion:
+  es: Sin condición salen todas las parejas.
+  en: Without a condition, all the pairs come out.

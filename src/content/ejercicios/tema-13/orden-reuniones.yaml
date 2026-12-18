@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- optimizacion-heuristica
+- optimizacion-por-costes
+enunciado:
+  es: Se unen Cliente, Pedido y Producto. La condición deja 2 productos, que salen en 40 pedidos. Hay
+    9000 clientes y 80 000 pedidos. ¿Por dónde conviene empezar?
+  en: Customer, Order and Product are joined. The condition leaves 2 products, which appear in 40 orders.
+    There are 9000 customers and 80 000 orders. Where is it best to start?
+opciones:
+- texto:
+    es: Por Cliente y Producto, y unir después con Pedido
+    en: With Customer and Product, and then join with Order
+  porque:
+    es: 'No tienen una condición en común: sería un producto.'
+    en: 'They have no condition in common: it would be a product.'
+- texto:
+    es: Por Cliente y Pedido, y unir después los 80 000 con Producto
+    en: With Customer and Order, and then join the 80 000 with Product
+  porque:
+    es: Se hacen 80 000 filas para tirar casi todas.
+    en: 80 000 rows are made only to throw almost all away.
+- texto:
+    es: Por Producto y Pedido, y unir después los 40 con Cliente
+    en: With Product and Order, and then join the 40 with Customer
+  correcta: true
+  porque:
+    es: Las filas de en medio son muy pocas.
+    en: There are very few rows in between.
+- texto:
+    es: Da igual, porque el resultado es el mismo
+    en: It does not matter, because the result is the same
+  porque:
+    es: El resultado, sí; lo que cuesta, no.
+    en: The result is; the cost is not.
+pistas:
+- es: ¿Con qué orden pasan menos filas de una reunión a la siguiente?
+  en: Which order passes fewer rows from one join to the next?
+explicacion:
+  es: El optimizador lo calcula con las estadísticas, y por eso importa que estén al día.
+  en: The optimiser works it out with the statistics, which is why it matters that they are up to date.

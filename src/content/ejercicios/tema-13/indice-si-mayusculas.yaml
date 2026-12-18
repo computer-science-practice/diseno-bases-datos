@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-que-no-usa-el-indice
+enunciado:
+  es: 'Hay un índice normal en la columna `precio` y otro en `nombre`, y cada condición deja pocas filas.
+    ¿Puede usar esta su índice?
+
+
+    `upper(nombre) = ''ANA''`'
+  en: 'There is an ordinary index on the `price` column and another on `name`, and each condition leaves
+    few rows. Can this one use its index?
+
+
+    `upper(name) = ''ANA''`'
+opciones:
+- texto:
+    es: Sí, la columna está sola
+    en: Yes, the column is alone
+  porque:
+    es: La columna está dentro de una cuenta o de una función, o el texto empieza por cualquier cosa.
+    en: The column is inside a calculation or a function, or the text starts with anything.
+- texto:
+    es: No, porque no se sabe el principio del texto
+    en: No, because the beginning of the text is not known
+  porque:
+    es: Aquí no se busca un texto por el final.
+    en: Here a text is not being searched by its end.
+- texto:
+    es: No, porque la columna está dentro de una cuenta o función
+    en: No, because the column is inside a calculation or function
+  correcta: true
+  porque:
+    es: El índice tiene los nombres como se escribieron.
+    en: The index holds the names as they were written.
+pistas:
+- es: El índice está ordenado por el valor de la columna, tal cual.
+  en: The index is sorted by the value of the column, as it is.
+explicacion:
+  es: El índice tiene los nombres como se escribieron.
+  en: The index holds the names as they were written.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-relacional
+enunciado:
+  es: '¿Qué operación del álgebra hace este trozo de SQL?
+
+
+    El `WHERE pais = ''Italia''` de una consulta sobre una sola tabla.'
+  en: 'Which operation of the algebra does this piece of SQL perform?
+
+
+    The `WHERE country = ''Italy''` of a query on a single table.'
+opciones:
+- texto:
+    es: Una proyección, π
+    en: A projection, π
+  porque:
+    es: Elige columnas.
+    en: It chooses columns.
+- texto:
+    es: Una selección, σ
+    en: A selection, σ
+  correcta: true
+  porque:
+    es: Se queda con las filas de Italia.
+    en: It keeps the rows for Italy.
+- texto:
+    es: Una reunión, ⋈
+    en: A join, ⋈
+  porque:
+    es: Hace las parejas que cumplen una condición.
+    en: It makes the pairs that meet a condition.
+- texto:
+    es: Un producto, ×
+    en: A product, ×
+  porque:
+    es: Hace todas las parejas de filas.
+    en: It makes all the pairs of rows.
+pistas:
+- es: ¿Elige filas, elige columnas o junta tablas?
+  en: Does it choose rows, choose columns or put tables together?
+explicacion:
+  es: Se queda con las filas de Italia.
+  en: It keeps the rows for Italy.

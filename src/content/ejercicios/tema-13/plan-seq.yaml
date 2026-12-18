@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plan-de-ejecucion
+enunciado:
+  es: "```text\nSeq Scan on pedido  (cost=0.00..4120.00 rows=12 width=40)\n  Filter: (cliente = 77)\n\
+    ```\n\n¿Qué dice este plan?"
+  en: "```text\nSeq Scan on orders  (cost=0.00..4120.00 rows=12 width=40)\n  Filter: (customer = 77)\n\
+    ```\n\nWhat does this plan say?"
+opciones:
+- texto:
+    es: Que tardará 4120 milisegundos en dar 12 filas
+    en: That it will take 4120 milliseconds to give 12 rows
+  porque:
+    es: '`cost` no es tiempo.'
+    en: '`cost` is not time.'
+- texto:
+    es: Que ha leído la tabla y han salido 12 filas
+    en: That it has read the table and 12 rows came out
+  porque:
+    es: '`EXPLAIN` solo no ejecuta nada.'
+    en: '`EXPLAIN` alone does not run anything.'
+- texto:
+    es: Que busca en un índice por cliente y salen 12 filas
+    en: That it looks in an index by customer and 12 rows come out
+  porque:
+    es: Diría `Index Scan`.
+    en: It would say `Index Scan`.
+- texto:
+    es: Que recorre la tabla entera y espera unas 12 filas
+    en: That it scans the whole table and expects about 12 rows
+  correcta: true
+  porque:
+    es: '`Seq Scan` es un recorrido completo, y `rows`, la estimación.'
+    en: '`Seq Scan` is a full scan, and `rows`, the estimate.'
+pistas:
+- es: ¿Qué significa `Seq Scan`? ¿Se ha ejecutado ya?
+  en: What does `Seq Scan` mean? Has it been run yet?
+explicacion:
+  es: Esperar 12 filas y leerlo todo pide un índice por cliente.
+  en: Expecting 12 rows and reading everything calls for an index by customer.

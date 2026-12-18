@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-consulta
+enunciado:
+  es: '¿En qué paso ocurre esto?
+
+
+    Sale un error porque una columna está mal escrita.'
+  en: 'At which step does this happen?
+
+
+    An error comes up because a column is misspelt.'
+opciones:
+- texto:
+    es: Al analizar
+    en: When analysing
+  correcta: true
+  porque:
+    es: Se comprueba que existen las tablas y las columnas.
+    en: It is checked that the tables and columns exist.
+- texto:
+    es: Al traducir
+    en: When translating
+  porque:
+    es: Ahí se pasa a operaciones sobre tablas.
+    en: That is where it is turned into operations on tables.
+- texto:
+    es: Al optimizar
+    en: When optimising
+  porque:
+    es: Ahí se elige el plan.
+    en: That is where the plan is chosen.
+- texto:
+    es: Al ejecutar
+    en: When executing
+  porque:
+    es: Ahí se leen los datos.
+    en: That is where the data is read.
+pistas:
+- es: 'Los pasos son cuatro, en orden: analizar, traducir, optimizar y ejecutar.'
+  en: 'There are four steps, in order: analyse, translate, optimise and execute.'
+explicacion:
+  es: Se comprueba que existen las tablas y las columnas.
+  en: It is checked that the tables and columns exist.

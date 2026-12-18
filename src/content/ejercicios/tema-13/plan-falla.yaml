@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- plan-de-ejecucion
+- estadisticas
+enunciado:
+  es: "Una consulta va muy lenta. Esto dice `EXPLAIN ANALYZE`, resumido:\n\n```text\nNested Loop  (cost=0.29..58.10\
+    \ rows=6 width=30) (actual rows=90000 loops=1)\n  ->  Seq Scan on zona z  (cost=0.00..1.25 rows=1\
+    \ width=8) (actual rows=1 loops=1)\n  ->  Index Scan using venta_zona on venta v  (cost=0.29..56.80\
+    \ rows=6 width=26) (actual rows=90000 loops=1)\n```\n\n¿Qué es lo primero que hay que hacer?"
+  en: "A query is very slow. This is what `EXPLAIN ANALYZE` says, abridged:\n\n```text\nNested Loop  (cost=0.29..58.10\
+    \ rows=6 width=30) (actual rows=90000 loops=1)\n  ->  Seq Scan on area a  (cost=0.00..1.25 rows=1\
+    \ width=8) (actual rows=1 loops=1)\n  ->  Index Scan using sale_area on sale s  (cost=0.29..56.80\
+    \ rows=6 width=26) (actual rows=90000 loops=1)\n```\n\nWhat is the first thing to do?"
+opciones:
+- texto:
+    es: Actualizar las estadísticas con `ANALYZE`
+    en: Update the statistics with `ANALYZE`
+  correcta: true
+  porque:
+    es: 'Esperaba 6 filas y han salido 90 000: elige con datos viejos.'
+    en: 'It expected 6 rows and 90 000 came out: it is choosing with old data.'
+- texto:
+    es: Escribir la consulta con comas en vez de `JOIN`
+    en: Write the query with commas instead of `JOIN`
+  porque:
+    es: Al optimizador le da igual.
+    en: It is all the same to the optimiser.
+- texto:
+    es: Crear un índice en `venta` por zona
+    en: Create an index on `sale` by area
+  porque:
+    es: Ya lo hay, y lo está usando.
+    en: There is already one, and it is using it.
+- texto:
+    es: 'Nada: un coste de 58 es muy bajo'
+    en: 'Nothing: a cost of 58 is very low'
+  porque:
+    es: Es una estimación, y está equivocada.
+    en: It is an estimate, and it is wrong.
+pistas:
+- es: Compara las filas que esperaba con las que han salido.
+  en: Compare the rows it expected with those that came out.
+explicacion:
+  es: Con 90 000 filas habría elegido otro método. Lo estimado y lo real tienen que parecerse.
+  en: With 90 000 rows it would have chosen another method. The estimate and reality have to be similar.

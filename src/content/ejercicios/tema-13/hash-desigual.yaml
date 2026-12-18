@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reunion-por-hash
+enunciado:
+  es: ¿Por qué no se puede hacer una reunión por hash con la condición `a.inicio < b.fin`?
+  en: Why can a hash join not be done with the condition `a.start < b.end`?
+opciones:
+- texto:
+    es: Porque las fechas no se pueden pasar por una función hash
+    en: Because dates cannot be passed through a hash function
+  porque:
+    es: Se puede con cualquier tipo.
+    en: Any type can.
+- texto:
+    es: Porque haría falta un índice en cada una de las tablas
+    en: Because an index would be needed on each of the tables
+  porque:
+    es: El hash no usa índices.
+    en: A hash join does not use indexes.
+- texto:
+    es: Porque los valores menores están repartidos por todos los cubos
+    en: Because the smaller values are spread over all the buckets
+  correcta: true
+  porque:
+    es: El hash solo junta los iguales.
+    en: Hashing only brings equal ones together.
+- texto:
+    es: Porque las dos columnas se llaman de forma distinta
+    en: Because the two columns have different names
+  porque:
+    es: El nombre no importa.
+    en: The name does not matter.
+pistas:
+- es: ¿En qué cubo buscarías "los menores que 8"?
+  en: In which bucket would you look for "those less than 8"?
+explicacion:
+  es: Para desigualdades queda el bucle anidado.
+  en: For inequalities there is the nested loop.

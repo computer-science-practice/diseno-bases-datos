@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-consulta
+enunciado:
+  es: ¿Quién decide si una consulta usa un índice?
+  en: Who decides whether a query uses an index?
+opciones:
+- texto:
+    es: Quien creó el índice
+    en: Whoever created the index
+  porque:
+    es: Creó la posibilidad.
+    en: They created the possibility.
+- texto:
+    es: El optimizador del SGBD
+    en: The DBMS's optimiser
+  correcta: true
+  porque:
+    es: En SQL se dice qué se quiere, no cómo.
+    en: In SQL you say what you want, not how.
+- texto:
+    es: Quien escribe la consulta, con el `WHERE`
+    en: Whoever writes the query, with the `WHERE`
+  porque:
+    es: Puede permitirlo o impedirlo, pero no decidirlo.
+    en: They can allow it or prevent it, but not decide it.
+- texto:
+    es: El rol con el que se conecta
+    en: The role used to connect
+  porque:
+    es: Los roles deciden los permisos.
+    en: Roles decide permissions.
+pistas:
+- es: ¿Se nombra el índice en algún sitio de la consulta?
+  en: Is the index named anywhere in the query?
+explicacion:
+  es: Compara los costes de cada plan y se queda con el más barato.
+  en: It compares the costs of each plan and keeps the cheapest.

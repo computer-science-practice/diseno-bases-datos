@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- optimizacion-heuristica
+enunciado:
+  es: Al bajar las proyecciones, ¿qué columna **no** se puede quitar antes de una reunión, aunque no se
+    pida en el resultado?
+  en: When pushing projections down, which column can **not** be removed before a join, even if it is
+    not asked for in the result?
+opciones:
+- texto:
+    es: La que se usa para unir las tablas
+    en: The one used to join the tables
+  correcta: true
+  porque:
+    es: Sin ella no se sabría con qué unir.
+    en: Without it you would not know what to join with.
+- texto:
+    es: La que ya se ha usado en una selección anterior
+    en: The one already used in an earlier selection
+  porque:
+    es: Después ya no hace falta.
+    en: It is no longer needed afterwards.
+- texto:
+    es: La que tiene más valores distintos
+    en: The one with the most different values
+  porque:
+    es: No importa si nadie la usa.
+    en: It does not matter if nobody uses it.
+- texto:
+    es: La que es la clave primaria de su tabla
+    en: The one that is its table's primary key
+  porque:
+    es: Solo si se usa para unir o para el resultado.
+    en: Only if it is used for joining or for the result.
+pistas:
+- es: ¿Qué necesita la operación de arriba para hacer su trabajo?
+  en: What does the operation above need to do its job?
+explicacion:
+  es: 'Se queda lo que hace falta más arriba: para unir o para el resultado.'
+  en: 'What is needed further up stays: for joining or for the result.'

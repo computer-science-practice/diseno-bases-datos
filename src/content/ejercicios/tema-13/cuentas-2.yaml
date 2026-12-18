@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-anidado
+- reunion-por-hash
+enunciado:
+  es: La tabla A tiene 1 200 filas en 20 páginas, y la B ocupa 3 000 páginas. ¿Cuántas páginas lee cada
+    método, sin índices y con A en memoria si hace falta?
+  en: Table A has 1 200 rows in 20 pages, and B takes up 3 000 pages. How many pages does each method
+    read, without indexes and with A fitting in memory if needed?
+opciones:
+- texto:
+    es: Bucle anidado, 61 220; hash, 3 020
+    en: Nested loop, 61 220; hash, 3 020
+  porque:
+    es: B se recorre una vez por cada **fila** de A.
+    en: B is scanned once for each **row** of A.
+- texto:
+    es: Bucle anidado, 3 600 020; hash, 3 020
+    en: Nested loop, 3 600 020; hash, 3 020
+  correcta: true
+  porque:
+    es: 20 + 1 200 · 3 000, y 20 + 3 000.
+    en: 20 + 1 200 · 3 000, and 20 + 3 000.
+- texto:
+    es: Los dos, 3 020
+    en: Both, 3 020
+  porque:
+    es: Sin índice, el bucle recorre B muchas veces.
+    en: Without an index, the loop scans B many times.
+- texto:
+    es: Bucle anidado, 3 020; hash, 3 600 020
+    en: Nested loop, 3 020; hash, 3 600 020
+  porque:
+    es: 'Están cambiados: el hash lee cada tabla una vez.'
+    en: 'They are swapped: the hash join reads each table once.'
+pistas:
+- es: ¿Cuántas veces se recorre B en cada método?
+  en: How many times is B scanned in each method?
+explicacion:
+  es: 'El bucle lee A una vez y B una vez por cada fila de A: 20 + 1 200 · 3 000 = 3 600 020. El hash
+    lee las dos una vez: 3 020.'
+  en: 'The loop reads A once and B once for each row of A: 20 + 1 200 · 3 000 = 3 600 020. The hash join
+    reads both once: 3 020.'

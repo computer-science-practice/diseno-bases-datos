@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-anidado
+- reunion-por-hash
+- reunion-por-mezcla
+enunciado:
+  es: '¿Qué método de unir dos tablas encaja mejor?
+
+
+    Todos los pedidos con su cliente, sin índices que sirvan. La tabla de clientes cabe en memoria.'
+  en: 'Which method of joining two tables fits best?
+
+
+    All the orders with their customer, with no useful indexes. The customers table fits in memory.'
+opciones:
+- texto:
+    es: Una reunión por hash
+    en: A hash join
+  correcta: true
+  porque:
+    es: Cada tabla se lee una sola vez.
+    en: Each table is read only once.
+- texto:
+    es: Una reunión por mezcla
+    en: A merge join
+  porque:
+    es: Habría que ordenar antes las dos tablas.
+    en: Both tables would have to be sorted first.
+- texto:
+    es: Un bucle anidado
+    en: A nested loop
+  porque:
+    es: Hay demasiadas filas en la primera, o no hay índice en la segunda.
+    en: There are too many rows in the first one, or there is no index on the second.
+pistas:
+- es: ¿Cuántas filas hay por cada lado, qué índices hay y con qué signo se comparan?
+  en: How many rows are there on each side, which indexes are there and which sign are they compared with?
+explicacion:
+  es: Cada tabla se lee una sola vez.
+  en: Each table is read only once.

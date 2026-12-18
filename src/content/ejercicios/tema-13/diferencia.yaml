@@ -1,0 +1,51 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- algebra-relacional
+enunciado:
+  es: 'Escribe una consulta que dé los códigos de los grupos que **no** tienen ningún concierto. Es una
+    diferencia: π codigo (grupo) − π grupo (concierto).'
+  en: 'Write a query that gives the codes of the bands that have **no** concerts. It is a difference:
+    π code (band) − π band (concert).'
+datos:
+  es: "CREATE TABLE grupo (\n  codigo  integer PRIMARY KEY,\n  nombre  varchar(40) NOT NULL,\n  pais \
+    \   varchar(20) NOT NULL\n);\nCREATE TABLE cancion (\n  numero     integer PRIMARY KEY,\n  grupo \
+    \     integer NOT NULL REFERENCES grupo (codigo),\n  titulo     varchar(40) NOT NULL,\n  publicado\
+    \  date NOT NULL,\n  precio     numeric(6, 2) NOT NULL\n);\nCREATE TABLE concierto (\n  numero   \
+    \   integer PRIMARY KEY,\n  grupo       integer NOT NULL REFERENCES grupo (codigo),\n  dia       \
+    \  date NOT NULL,\n  asistentes  integer NOT NULL\n);\nINSERT INTO grupo VALUES (1, 'Faro', 'España'),\
+    \ (2, 'Brume', 'Francia'), (3, 'Nido', 'España'), (4, 'Onda', 'Italia');\nINSERT INTO cancion VALUES\n\
+    \  (10, 1, 'Marea', '2025-12-31', 0.99), (11, 1, 'Sal', '2026-01-01', 1.29), (12, 2, 'Pluie', '2026-06-15',\
+    \ 1.00),\n  (13, 3, 'Rama', '2026-12-31', 1.50), (14, 3, 'Hoja', '2027-01-01', 0.79), (15, 2, 'Nuit',\
+    \ '2024-03-02', 1.21);\nINSERT INTO concierto VALUES\n  (1, 1, '2026-05-01', 300), (2, 1, '2026-05-02',\
+    \ 450), (3, 2, '2026-05-02', 80), (4, 4, '2026-07-09', 1200);"
+  en: "CREATE TABLE band (\n  code  integer PRIMARY KEY,\n  name  varchar(40) NOT NULL,\n  country   \
+    \ varchar(20) NOT NULL\n);\nCREATE TABLE song (\n  number     integer PRIMARY KEY,\n  band      integer\
+    \ NOT NULL REFERENCES band (code),\n  title     varchar(40) NOT NULL,\n  released  date NOT NULL,\n\
+    \  price     numeric(6, 2) NOT NULL\n);\nCREATE TABLE concert (\n  number      integer PRIMARY KEY,\n\
+    \  band       integer NOT NULL REFERENCES band (code),\n  day         date NOT NULL,\n  attendees\
+    \  integer NOT NULL\n);\nINSERT INTO band VALUES (1, 'Faro', 'Spain'), (2, 'Brume', 'France'), (3,\
+    \ 'Nido', 'Spain'), (4, 'Onda', 'Italy');\nINSERT INTO song VALUES\n  (10, 1, 'Marea', '2025-12-31',\
+    \ 0.99), (11, 1, 'Sal', '2026-01-01', 1.29), (12, 2, 'Pluie', '2026-06-15', 1.00),\n  (13, 3, 'Rama',\
+    \ '2026-12-31', 1.50), (14, 3, 'Hoja', '2027-01-01', 0.79), (15, 2, 'Nuit', '2024-03-02', 1.21);\n\
+    INSERT INTO concert VALUES\n  (1, 1, '2026-05-01', 300), (2, 1, '2026-05-02', 450), (3, 2, '2026-05-02',\
+    \ 80), (4, 4, '2026-07-09', 1200);"
+solucion:
+  es: 'SELECT codigo FROM grupo
+
+    EXCEPT
+
+    SELECT grupo FROM concierto;'
+  en: 'SELECT code FROM band
+
+    EXCEPT
+
+    SELECT band FROM concert;'
+pistas:
+- es: Son dos consultas de una columna.
+  en: They are two single-column queries.
+- es: Busca en la tabla del tema qué palabra de SQL es la diferencia.
+  en: Look in the topic's table for the SQL word for difference.
+explicacion:
+  es: 'También vale con `NOT IN` o `NOT EXISTS`: se compara el resultado, no cómo se ha escrito.'
+  en: '`NOT IN` or `NOT EXISTS` are fine too: the result is compared, not how it was written.'

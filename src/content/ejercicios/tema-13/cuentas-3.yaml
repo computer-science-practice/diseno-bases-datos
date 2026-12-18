@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bucle-anidado
+- reunion-por-hash
+enunciado:
+  es: La tabla A tiene 50 filas en 1 página, y la B ocupa 400 páginas. ¿Cuántas páginas lee cada método,
+    sin índices y con A en memoria si hace falta?
+  en: Table A has 50 rows in 1 page, and B takes up 400 pages. How many pages does each method read, without
+    indexes and with A fitting in memory if needed?
+opciones:
+- texto:
+    es: Los dos, 401
+    en: Both, 401
+  porque:
+    es: Sin índice, el bucle recorre B muchas veces.
+    en: Without an index, the loop scans B many times.
+- texto:
+    es: Bucle anidado, 401; hash, 20 001
+    en: Nested loop, 401; hash, 20 001
+  porque:
+    es: 'Están cambiados: el hash lee cada tabla una vez.'
+    en: 'They are swapped: the hash join reads each table once.'
+- texto:
+    es: Bucle anidado, 20 001; hash, 401
+    en: Nested loop, 20 001; hash, 401
+  correcta: true
+  porque:
+    es: 1 + 50 · 400, y 1 + 400.
+    en: 1 + 50 · 400, and 1 + 400.
+- texto:
+    es: Bucle anidado, 451; hash, 401
+    en: Nested loop, 451; hash, 401
+  porque:
+    es: B se recorre una vez por cada **fila** de A.
+    en: B is scanned once for each **row** of A.
+pistas:
+- es: ¿Cuántas veces se recorre B en cada método?
+  en: How many times is B scanned in each method?
+explicacion:
+  es: 'El bucle lee A una vez y B una vez por cada fila de A: 1 + 50 · 400 = 20 001. El hash lee las dos
+    una vez: 401.'
+  en: 'The loop reads A once and B once for each row of A: 1 + 50 · 400 = 20 001. The hash join reads
+    both once: 401.'

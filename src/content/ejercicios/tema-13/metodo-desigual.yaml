@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- bucle-anidado
+- reunion-por-hash
+- reunion-por-mezcla
+enunciado:
+  es: '¿Qué método de unir dos tablas encaja mejor?
+
+
+    Cada oferta con los precios menores que ella: la condición es `a.valor > b.valor`.'
+  en: 'Which method of joining two tables fits best?
+
+
+    Each offer with the prices lower than it: the condition is `a.value > b.value`.'
+opciones:
+- texto:
+    es: Una reunión por mezcla
+    en: A merge join
+  porque:
+    es: Habría que ordenar antes las dos tablas.
+    en: Both tables would have to be sorted first.
+- texto:
+    es: Un bucle anidado
+    en: A nested loop
+  correcta: true
+  porque:
+    es: Es la única que sirve para cualquier condición.
+    en: It is the only one that works for any condition.
+- texto:
+    es: Una reunión por hash
+    en: A hash join
+  porque:
+    es: No se juntan muchas filas con `=`, o hay algo que lo hace innecesario.
+    en: It is not a case of joining many rows with `=`, or something makes it unnecessary.
+pistas:
+- es: ¿Cuántas filas hay por cada lado, qué índices hay y con qué signo se comparan?
+  en: How many rows are there on each side, which indexes are there and which sign are they compared with?
+explicacion:
+  es: Es la única que sirve para cualquier condición.
+  en: It is the only one that works for any condition.

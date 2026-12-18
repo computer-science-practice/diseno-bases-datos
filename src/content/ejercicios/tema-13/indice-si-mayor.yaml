@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicion-que-no-usa-el-indice
+enunciado:
+  es: 'Hay un índice normal en la columna `precio` y otro en `nombre`, y cada condición deja pocas filas.
+    ¿Puede usar esta su índice?
+
+
+    `precio > 100 * 1.21`'
+  en: 'There is an ordinary index on the `price` column and another on `name`, and each condition leaves
+    few rows. Can this one use its index?
+
+
+    `price > 100 * 1.21`'
+opciones:
+- texto:
+    es: No, porque la columna está dentro de una cuenta o función
+    en: No, because the column is inside a calculation or function
+  porque:
+    es: La columna no está dentro de nada.
+    en: The column is not inside anything.
+- texto:
+    es: No, porque no se sabe el principio del texto
+    en: No, because the beginning of the text is not known
+  porque:
+    es: Aquí no se busca un texto por el final.
+    en: Here a text is not being searched by its end.
+- texto:
+    es: Sí, la columna está sola
+    en: Yes, the column is alone
+  correcta: true
+  porque:
+    es: La cuenta está al otro lado, y se hace una vez.
+    en: The calculation is on the other side, and is done once.
+pistas:
+- es: El índice está ordenado por el valor de la columna, tal cual.
+  en: The index is sorted by the value of the column, as it is.
+explicacion:
+  es: La cuenta está al otro lado, y se hace una vez.
+  en: The calculation is on the other side, and is done once.

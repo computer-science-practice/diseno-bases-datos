@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- plan-de-ejecucion
+enunciado:
+  es: ¿Qué diferencia hay entre `EXPLAIN` y `EXPLAIN ANALYZE`?
+  en: What is the difference between `EXPLAIN` and `EXPLAIN ANALYZE`?
+opciones:
+- texto:
+    es: El segundo es más preciso al estimar
+    en: The second estimates more accurately
+  porque:
+    es: La estimación es la misma.
+    en: The estimate is the same.
+- texto:
+    es: El segundo actualiza las estadísticas
+    en: The second updates the statistics
+  porque:
+    es: Eso es `ANALYZE` a secas.
+    en: That is plain `ANALYZE`.
+- texto:
+    es: El segundo crea los índices que faltan
+    en: The second creates the missing indexes
+  porque:
+    es: No crea nada.
+    en: It creates nothing.
+- texto:
+    es: El segundo ejecuta la consulta
+    en: The second runs the query
+  correcta: true
+  porque:
+    es: Por eso da el tiempo y las filas reales.
+    en: That is why it gives the actual time and rows.
+pistas:
+- es: ¿Cuál sabe cuánto ha tardado?
+  en: Which one knows how long it took?
+explicacion:
+  es: 'Cuidado: con un `DELETE`, borra de verdad.'
+  en: 'Careful: with a `DELETE`, it really deletes.'

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-consulta
+enunciado:
+  es: '¿En qué paso ocurre esto?
+
+
+    Se decide usar un índice en vez de recorrer la tabla.'
+  en: 'At which step does this happen?
+
+
+    It is decided to use an index instead of scanning the table.'
+opciones:
+- texto:
+    es: Al ejecutar
+    en: When executing
+  porque:
+    es: Ahí se leen los datos.
+    en: That is where the data is read.
+- texto:
+    es: Al analizar
+    en: When analysing
+  porque:
+    es: Ahí se mira si está bien escrita y si lo que nombra existe.
+    en: That is where it is checked whether it is well written and what it names exists.
+- texto:
+    es: Al traducir
+    en: When translating
+  porque:
+    es: Ahí se pasa a operaciones sobre tablas.
+    en: That is where it is turned into operations on tables.
+- texto:
+    es: Al optimizar
+    en: When optimising
+  correcta: true
+  porque:
+    es: Se comparan los costes de los planes.
+    en: The costs of the plans are compared.
+pistas:
+- es: 'Los pasos son cuatro, en orden: analizar, traducir, optimizar y ejecutar.'
+  en: 'There are four steps, in order: analyse, translate, optimise and execute.'
+explicacion:
+  es: Se comparan los costes de los planes.
+  en: The costs of the plans are compared.

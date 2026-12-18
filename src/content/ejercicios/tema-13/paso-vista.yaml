@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasos-de-una-consulta
+enunciado:
+  es: '¿En qué paso ocurre esto?
+
+
+    Una vista se cambia por la consulta que significa.'
+  en: 'At which step does this happen?
+
+
+    A view is replaced by the query it stands for.'
+opciones:
+- texto:
+    es: Al analizar
+    en: When analysing
+  porque:
+    es: Ahí se mira si está bien escrita y si lo que nombra existe.
+    en: That is where it is checked whether it is well written and what it names exists.
+- texto:
+    es: Al traducir
+    en: When translating
+  correcta: true
+  porque:
+    es: Es parte de pasarla a operaciones sobre tablas.
+    en: It is part of turning it into operations on tables.
+- texto:
+    es: Al ejecutar
+    en: When executing
+  porque:
+    es: Ahí se leen los datos.
+    en: That is where the data is read.
+- texto:
+    es: Al optimizar
+    en: When optimising
+  porque:
+    es: Ahí se elige el plan.
+    en: That is where the plan is chosen.
+pistas:
+- es: 'Los pasos son cuatro, en orden: analizar, traducir, optimizar y ejecutar.'
+  en: 'There are four steps, in order: analyse, translate, optimise and execute.'
+explicacion:
+  es: Es parte de pasarla a operaciones sobre tablas.
+  en: It is part of turning it into operations on tables.

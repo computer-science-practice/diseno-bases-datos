@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbol-de-una-consulta
+- algebra-relacional
+enunciado:
+  es: Se escribe `FROM alumno, curso` sin ninguna condición. Hay 500 alumnos y 40 cursos. ¿Cuántas filas
+    salen?
+  en: '`FROM student, course` is written without any condition. There are 500 students and 40 courses.
+    How many rows come out?'
+opciones:
+- texto:
+    es: 540 filas
+    en: 540 rows
+  porque:
+    es: 'No se suman: se hacen parejas.'
+    en: 'They are not added: pairs are made.'
+- texto:
+    es: 500 filas
+    en: 500 rows
+  porque:
+    es: Haría falta una condición.
+    en: A condition would be needed.
+- texto:
+    es: 40 filas
+    en: 40 rows
+  porque:
+    es: Haría falta una condición.
+    en: A condition would be needed.
+- texto:
+    es: 20 000 filas
+    en: 20 000 rows
+  correcta: true
+  porque:
+    es: 'Cada alumno con cada curso: 500 · 40.'
+    en: 'Each student with each course: 500 · 40.'
+pistas:
+- es: Sin condición, ¿con cuántos cursos se une cada alumno?
+  en: Without a condition, how many courses is each student joined to?
+explicacion:
+  es: Olvidar la condición de unión es un error clásico.
+  en: Forgetting the join condition is a classic mistake.

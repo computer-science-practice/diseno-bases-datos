@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-indices-para-las-consultas
+enunciado:
+  es: Con 30 filas de prueba, `EXPLAIN` dice `Seq Scan` aunque se acaba de crear un índice. ¿Qué significa?
+  en: With 30 test rows, `EXPLAIN` says `Seq Scan` even though an index has just been created. What does
+    it mean?
+opciones:
+- texto:
+    es: Que hay que nombrar el índice en la consulta
+    en: That the index has to be named in the query
+  porque:
+    es: No se nombra nunca.
+    en: It is never named.
+- texto:
+    es: Que el índice está mal creado
+    en: That the index is badly created
+  porque:
+    es: Con más filas lo usaría.
+    en: With more rows it would use it.
+- texto:
+    es: Que leer la tabla entera es lo más barato
+    en: That reading the whole table is cheapest
+  correcta: true
+  porque:
+    es: Cabe en una página. Hay que probar con un tamaño real.
+    en: It fits on one page. You have to test with a real size.
+- texto:
+    es: Que hay que reiniciar el SGBD
+    en: That the DBMS has to be restarted
+  porque:
+    es: El índice ya está disponible.
+    en: The index is already available.
+pistas:
+- es: ¿Cuántas páginas ocupan 30 filas?
+  en: How many pages do 30 rows take up?
+explicacion:
+  es: Los índices se miden con muchos datos, parecidos a los de verdad.
+  en: Indexes are measured with a lot of data, similar to the real thing.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-relacional
+enunciado:
+  es: '¿Qué operación del álgebra hace este trozo de SQL?
+
+
+    El `JOIN ... ON c.grupo = g.codigo`.'
+  en: 'Which operation of the algebra does this piece of SQL perform?
+
+
+    The `JOIN ... ON s.band = b.code`.'
+opciones:
+- texto:
+    es: Un producto, ×
+    en: A product, ×
+  porque:
+    es: Hace todas las parejas de filas.
+    en: It makes all the pairs of rows.
+- texto:
+    es: Una reunión, ⋈
+    en: A join, ⋈
+  correcta: true
+  porque:
+    es: Une cada fila con las que tienen el mismo código.
+    en: It joins each row with those that have the same code.
+- texto:
+    es: Una selección, σ
+    en: A selection, σ
+  porque:
+    es: Elige filas con una condición.
+    en: It chooses rows with a condition.
+- texto:
+    es: Una proyección, π
+    en: A projection, π
+  porque:
+    es: Elige columnas.
+    en: It chooses columns.
+pistas:
+- es: ¿Elige filas, elige columnas o junta tablas?
+  en: Does it choose rows, choose columns or put tables together?
+explicacion:
+  es: Une cada fila con las que tienen el mismo código.
+  en: It joins each row with those that have the same code.

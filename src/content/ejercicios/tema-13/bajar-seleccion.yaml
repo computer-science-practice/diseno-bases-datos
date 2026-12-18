@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- optimizacion-heuristica
+enunciado:
+  es: Hay 400 clientes, 10 de Soria, y 50 000 pedidos. Se piden los pedidos de los clientes de Soria.
+    ¿Qué gana bajar la selección?
+  en: There are 400 customers, 10 from Soria, and 50 000 orders. The orders of the customers from Soria
+    are asked for. What is gained by pushing the selection down?
+opciones:
+- texto:
+    es: Se leen menos pedidos del disco en cualquier caso
+    en: Fewer orders are read from disk in any case
+  porque:
+    es: Sin un índice, se leen todos igualmente.
+    en: Without an index, they are all read anyway.
+- texto:
+    es: Ya no hace falta unir las dos tablas
+    en: There is no longer any need to join the two tables
+  porque:
+    es: Sigue haciendo falta.
+    en: It is still needed.
+- texto:
+    es: Se unen 10 clientes con sus pedidos, en vez de los 400
+    en: 10 customers are joined to their orders, instead of all 400
+  correcta: true
+  porque:
+    es: Suben menos filas a la reunión.
+    en: Fewer rows go up to the join.
+- texto:
+    es: El resultado tiene menos filas que antes
+    en: The result has fewer rows than before
+  porque:
+    es: El resultado es el mismo.
+    en: The result is the same.
+pistas:
+- es: ¿Cuántas filas llegan a la reunión en cada caso?
+  en: How many rows reach the join in each case?
+explicacion:
+  es: Las reglas no cambian el resultado, solo lo que se trabaja por el camino.
+  en: The rules do not change the result, only the work done along the way.
