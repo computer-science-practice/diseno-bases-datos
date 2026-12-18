@@ -82,7 +82,7 @@ It is the index that is created if nothing else is said. It is a tree in which e
 <Arbol nombre="tema-12/buscar" />
 
 - The **leaves** have all the keys, in order, and next to each one, where its row is. Each leaf knows which is the next.
-- The **nodes above** are only there to guide. Between every two keys there is a path.
+- The **nodes above** are only there to guide. Each node has one more path than keys: one before the first, one between every two and one after the last.
 - All the leaves are at the **same depth**.
 
 To **search for 24** we start at the root. 24 is between 21 and 30, so we go down the third path, and there it is in the leaf. The rule: less than the key, to its left; equal or greater, to its right.

@@ -82,7 +82,7 @@ Es el índice que se crea si no se dice otra cosa. Es un árbol en el que cada n
 <Arbol nombre="tema-12/buscar" />
 
 - Las **hojas** tienen todas las claves, en orden, y junto a cada una, dónde está su fila. Cada hoja sabe cuál es la siguiente.
-- Los **nodos de arriba** solo sirven para guiar. Entre cada dos claves hay un camino.
+- Los **nodos de arriba** solo sirven para guiar. Cada nodo tiene un camino más que claves: uno antes de la primera, uno entre cada dos y uno después de la última.
 - Todas las hojas están a la **misma profundidad**.
 
 Para **buscar 24** se empieza por la raíz. 24 está entre 21 y 30, así que se baja por el tercer camino, y en la hoja está. La regla: menor que la clave, por su izquierda; igual o mayor, por su derecha.
