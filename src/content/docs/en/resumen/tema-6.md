@@ -18,7 +18,7 @@ sidebar:
 | [[trampa-del-corte\|Chasm]] | A minimum 0 in the middle of the path | By drawing the direct relationship |
 | [[relacion-derivada\|Derived relationship]] | Another path always arrives, at a single one and with the same meaning | By removing it |
 | [[ternaria-partida\|Split ternary]] | Three entities joined in pairs | With the ternary relationship |
-| [[ternaria-que-sobra\|Unnecessary ternary]] | A `1` that depends on only one of the others | With two relationships of two |
+| [[ternaria-que-sobra\|Unnecessary ternary]] | A maximum of 1 that depends on only one of the others | With two relationships of two |
 | [[dato-fuera-de-su-sitio\|Data out of place]] | "Which is it?" "It depends" | By taking it to what does determine it |
 
 - [[relacion-que-falta|Two different facts]] are both drawn. If they have to match, the constraint is written.

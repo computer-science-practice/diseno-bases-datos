@@ -117,13 +117,13 @@ El error contrario es meter en una ternaria algo que no le toca:
 
 <Diagrama nombre="tema-6/ternaria-sobra" />
 
-Sale de leer "los guías llevan rutas de distintos niveles". El aviso es ese `1` junto a Nivel. Fijados un guía y una ruta, hay un solo nivel. Pero si cambias de guía, ¿cambia el nivel? No. **Depende solo de la ruta**, así que es una relación entre dos:
+Sale de leer "los guías llevan rutas de distintos niveles". El aviso es ese `0..1` junto a Nivel: fijados un guía y una ruta, hay como mucho un nivel. Pero si cambias de guía, ¿cambia el nivel? No. **Depende solo de la ruta**, así que es una relación entre dos:
 
 <Diagrama nombre="tema-6/ternaria-arreglada" />
 
 Con la ternaria, el nivel de Los Lagos se repetiría con cada guía. Y una ruta que todavía no lleva nadie no podría tener nivel.
 
-Un `1` en una ternaria no siempre está mal. Si cada guía llevara cada ruta con un equipo distinto, el equipo dependería de los dos. La pregunta es siempre la misma: ¿depende de las otras dos, o solo de una?
+Un máximo de 1 en una ternaria no siempre está mal. Si cada guía llevara cada ruta con un equipo distinto, el equipo dependería de los dos. La pregunta es siempre la misma: ¿depende de las otras dos, o solo de una?
 
 </Explica>
 
@@ -164,7 +164,7 @@ Para comparar dos diseños no importa cuál se parece más al tuyo. Importa si c
 | Un camino con un mínimo 0 | ¿Qué pasa con los que no tienen ese enlace? |
 | Un ciclo de relaciones | ¿Sobra una, o son hechos distintos que tienen que coincidir? |
 | Tres entidades unidas por parejas | ¿Se sabe quién iba con qué? |
-| Una ternaria con un `1` | ¿Depende de las otras dos, o de una? |
+| Una ternaria con un máximo de 1 | ¿Depende de las otras dos, o de una? |
 | Cada atributo | ¿La frase entera tiene una sola respuesta? |
 
 Cuando pase la revisión, el diagrama está listo para convertirse en tablas.

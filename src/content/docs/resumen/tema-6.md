@@ -18,7 +18,7 @@ sidebar:
 | [[trampa-del-corte\|Corte]] | Un mínimo 0 en mitad del camino | Dibujando la relación directa |
 | [[relacion-derivada\|Relación derivada]] | Otro camino llega siempre, a uno solo y con el mismo significado | Quitándola |
 | [[ternaria-partida\|Ternaria partida]] | Tres entidades unidas por parejas | Con la ternaria |
-| [[ternaria-que-sobra\|Ternaria que sobra]] | Un `1` que depende solo de una de las otras | Con dos relaciones de dos |
+| [[ternaria-que-sobra\|Ternaria que sobra]] | Un máximo de 1 que depende solo de una de las otras | Con dos relaciones de dos |
 | [[dato-fuera-de-su-sitio\|Dato fuera de su sitio]] | "¿Cuál es?" "Depende" | Llevándolo a lo que sí lo determina |
 
 - [[relacion-que-falta|Dos hechos distintos]] se dibujan los dos. Si tienen que coincidir, se escribe la restricción.

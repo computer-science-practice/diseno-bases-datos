@@ -36,7 +36,7 @@ figura:
       - entidad: mesa
         m: 0..*
       - entidad: zona
-        m: '1'
+        m: 0..1
       en:
       - 1
       - 0
@@ -61,14 +61,15 @@ opciones:
     es: Basta con la mesa.
     en: The table is enough.
 - texto:
-    es: El 1 tendría que ser `0..*`, porque hay muchas zonas
-    en: The 1 should be `0..*`, because there are many areas
+    es: El `0..1` tendría que ser `0..*`, porque hay muchas zonas
+    en: The `0..1` should be `0..*`, because there are many areas
   porque:
-    es: Para una camarera y una mesa hay una sola.
-    en: For one waitress and one table there is only one.
+    es: Para una camarera y una mesa hay como mucho una.
+    en: For one waitress and one table there is at most one.
 pistas:
 - es: Cambia de camarera sin cambiar de mesa. ¿Cambia la zona?
   en: Change the waitress without changing the table. Does the area change?
 explicacion:
-  es: 'Un `1` en una ternaria avisa: puede depender de las otras dos, o solo de una.'
-  en: 'A `1` in a ternary relationship is a warning: it may depend on the other two, or on only one.'
+  es: 'Un máximo de 1 en una ternaria avisa: puede depender de las otras dos, o solo de una.'
+  en: 'A maximum of 1 in a ternary relationship is a warning: it may depend on the other two, or on only
+    one.'

@@ -4,10 +4,10 @@ conceptos:
 - ternaria-que-sobra
 - ternaria-partida
 enunciado:
-  es: En una ternaria de dentista, paciente y tratamiento hay un `1` junto a Tratamiento. ¿En qué caso
+  es: En una ternaria de dentista, paciente y tratamiento hay un `0..1` junto a Tratamiento. ¿En qué caso
     está bien la ternaria?
-  en: In a ternary relationship of dentist, patient and treatment there is a `1` next to Treatment. In
-    which case is the ternary relationship right?
+  en: In a ternary relationship of dentist, patient and treatment there is a `0..1` next to Treatment.
+    In which case is the ternary relationship right?
 opciones:
 - texto:
     es: Cada dentista hace siempre el mismo tratamiento, sea quien sea el paciente
@@ -38,5 +38,6 @@ pistas:
 - es: ¿De quién depende el tratamiento en cada caso?
   en: Who does the treatment depend on in each case?
 explicacion:
-  es: Un `1` en una ternaria está bien si depende de las otras dos, y no de una sola.
-  en: A `1` in a ternary relationship is right if it depends on the other two, and not on just one.
+  es: Un máximo de 1 en una ternaria está bien si depende de las otras dos, y no de una sola.
+  en: A maximum of 1 in a ternary relationship is right if it depends on the other two, and not on just
+    one.

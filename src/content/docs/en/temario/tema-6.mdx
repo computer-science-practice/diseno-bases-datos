@@ -117,13 +117,13 @@ The opposite error is putting in a ternary relationship something that does not 
 
 <Diagrama nombre="tema-6/ternaria-sobra" />
 
-It comes from reading "guides lead routes of different levels". The warning is that `1` next to Level. With a guide and a route fixed, there is a single level. But if you change the guide, does the level change? No. **It depends only on the route**, so it is a relationship between two:
+It comes from reading "guides lead routes of different levels". The warning is that `0..1` next to Level: with a guide and a route fixed, there is at most one level. But if you change the guide, does the level change? No. **It depends only on the route**, so it is a relationship between two:
 
 <Diagrama nombre="tema-6/ternaria-arreglada" />
 
 With the ternary one, the level of Los Lagos would be repeated with each guide. And a route that nobody leads yet could not have a level.
 
-A `1` in a ternary relationship is not always wrong. If each guide led each route with different equipment, the equipment would depend on both. The question is always the same: does it depend on the other two, or on only one?
+A maximum of 1 in a ternary relationship is not always wrong. If each guide led each route with different equipment, the equipment would depend on both. The question is always the same: does it depend on the other two, or on only one?
 
 </Explica>
 
@@ -164,7 +164,7 @@ To compare two designs, it does not matter which one looks more like yours. What
 | A path with a minimum 0 | What happens with those that do not have that link? |
 | A cycle of relationships | Is one unnecessary, or are they different facts that have to match? |
 | Three entities joined in pairs | Do we know who went with what? |
-| A ternary relationship with a `1` | Does it depend on the other two, or on one? |
+| A ternary relationship with a maximum of 1 | Does it depend on the other two, or on one? |
 | Each attribute | Does the full sentence have a single answer? |
 
 Once it passes the review, the diagram is ready to become tables.
