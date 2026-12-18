@@ -123,5 +123,7 @@
   "dbd.sql.error.2BP03": "No se puede borrar: hay otra cosa que depende de eso.",
   "dbd.sql.error.44000": "Lo impide el WITH CHECK OPTION: la fila no se vería en la vista.",
   "dbd.sql.error.55000": "Eso no se puede hacer así. Si es una vista, no se puede modificar a través de ella.",
+  "dbd.sql.error.42809": "Eso no se puede hacer con ese tipo de objeto: por ejemplo, cambiar las filas de una vista materializada o poner un índice en una vista normal.",
+  "dbd.sql.error.0A000": "PostgreSQL no admite eso. Si es una columna calculada de una vista, no se puede cambiar.",
   "dbd.sql.error.25P02": "Una instrucción anterior de la misma transacción ha fallado, y ya no se acepta nada hasta el ROLLBACK."
 }

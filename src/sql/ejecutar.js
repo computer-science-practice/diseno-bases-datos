@@ -98,7 +98,7 @@ export async function ejecuta(db, ejercicio, lang, sql) {
 }
 
 /** Los errores más comunes, para explicarlos en el idioma de la página. El resto enseña solo el mensaje de PostgreSQL. */
-export const ERRORES = ['42601', '42P01', '42703', '42P07', '42710', '42704', '42883', '42803', '42804', '42830', '42501', '23502', '23503', '23505', '23514', '22P02', '22001', '2BP01', '2BP03', '44000', '55000', '25P02'];
+export const ERRORES = ['42601', '42P01', '42703', '42P07', '42710', '42704', '42883', '42803', '42804', '42830', '42501', '23502', '23503', '23505', '23514', '22P02', '22001', '2BP01', '2BP03', '44000', '55000', '42809', '0A000', '25P02'];
 
 /**
  * La solución se acepta y los fallos, no. `null` si todo está bien. @param {any} db @param {Ejercicio} ejercicio @param {Texto[]} [mal]

@@ -123,5 +123,7 @@
   "dbd.sql.error.2BP03": "It cannot be deleted: something else depends on it.",
   "dbd.sql.error.44000": "The WITH CHECK OPTION prevents it: the row would not be seen in the view.",
   "dbd.sql.error.55000": "That cannot be done like this. If it is a view, it cannot be modified through it.",
+  "dbd.sql.error.42809": "That cannot be done with that kind of object: for example, changing the rows of a materialized view or putting an index on an ordinary view.",
+  "dbd.sql.error.0A000": "PostgreSQL does not support that. If it is a calculated column of a view, it cannot be changed.",
   "dbd.sql.error.25P02": "An earlier statement in the same transaction failed, and nothing is accepted until the ROLLBACK."
 }
