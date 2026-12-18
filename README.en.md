@@ -14,12 +14,13 @@ Website: https://computer-science-practice.github.io/diseno-bases-datos/en/
 | Lessons | A full explanation of each topic, with original examples. |
 | Concepts | One card per concept: definitions, techniques, methods… |
 | Summary | A condensed version of each topic, for revision. |
-| Exercises | Checked instantly, with hints and worked solutions, and an exam for each topic. For now, topics 3 and 9 to 11. |
-| Resources | External tools to revise SQL and draw diagrams. |
+| Exercises | Checked instantly, with hints and worked solutions, and an exam for each topic: building diagrams, turning them into tables, normalising and writing SQL, which runs on PostgreSQL inside the browser. |
+| Quick practice | Random exercises one at a time, from the topics and levels you choose. |
+| Final exam | Ten random questions from the topics you choose. |
+| Resources | Videos, open notes, PostgreSQL documentation and external tools. |
 | References | Where the material comes from, with the subject bibliography. |
 
-Everything is in Spanish and English. Spanish is the reference version. The exercises for the
-other topics are in preparation.
+Everything is in Spanish and English. Spanish is the reference version.
 
 ## Syllabus
 
@@ -57,9 +58,13 @@ Fourteen topics in four blocks:
 src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
-src/content/ejercicios/  ← exercise bank (one YAML file each, in both languages)
+src/content/ejercicios/  ← exercise bank (one YAML file each, in a folder per topic)
+src/uml/, src/arboles/   ← drawing of the UML diagrams and the trees, from data
 src/constructor/         ← checking of the diagram-building exercises
+src/tablas/              ← checking of the turning-into-tables exercises
 src/normalizacion/       ← calculation and checking of the normalisation exercises
+src/sql/                 ← running and checking of the SQL exercises, with PGlite
+test/                    ← tests
 astro.config.mjs         ← subject configuration
 ```
 

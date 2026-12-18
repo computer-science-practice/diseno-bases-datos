@@ -14,12 +14,13 @@ Web: https://computer-science-practice.github.io/diseno-bases-datos/
 | Temario | Explicación completa de cada tema, con ejemplos propios. |
 | Conceptos | Una ficha por concepto: definiciones, técnicas, métodos… |
 | Resumen | Versión condensada de cada tema, para repasar. |
-| Ejercicios | Con corrección al momento, pistas y solución razonada, y un examen por tema. De momento, temas 3 y 9 a 11. |
-| Recursos | Herramientas externas para repasar SQL y dibujar diagramas. |
+| Ejercicios | Con corrección al momento, pistas y solución razonada, y un examen por tema: construir diagramas, pasarlos a tablas, normalizar y escribir SQL, que se ejecuta en PostgreSQL dentro del navegador. |
+| Práctica rápida | Ejercicios al azar de uno en uno, de los temas y niveles que elijas. |
+| Examen final | Diez preguntas al azar de los temas que elijas. |
+| Recursos | Vídeos, apuntes abiertos, documentación de PostgreSQL y herramientas externas. |
 | Referencias | De dónde sale el material, con la bibliografía de la asignatura. |
 
-Todo está en español y en inglés. El español es la versión de referencia. Los ejercicios de los
-demás temas están en preparación.
+Todo está en español y en inglés. El español es la versión de referencia.
 
 ## Temario
 
@@ -57,9 +58,13 @@ Catorce temas en cuatro bloques:
 src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
-src/content/ejercicios/  ← banco de ejercicios (uno por archivo YAML, en los dos idiomas)
+src/content/ejercicios/  ← banco de ejercicios (uno por archivo YAML, en una carpeta por tema)
+src/uml/, src/arboles/   ← dibujo de los diagramas UML y de los árboles, a partir de datos
 src/constructor/         ← corrección de los ejercicios de construir diagramas
+src/tablas/              ← corrección de los ejercicios de pasar a tablas
 src/normalizacion/       ← cálculo y corrección de los ejercicios de normalización
+src/sql/                 ← ejecución y corrección de los ejercicios de SQL, con PGlite
+test/                    ← pruebas
 astro.config.mjs         ← configuración de la asignatura
 ```
 
