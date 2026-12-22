@@ -28,29 +28,29 @@ Catorce temas en cuatro bloques:
 
 **Del problema al diagrama**
 
-1. Cómo se diseña una base de datos
-2. Entidades, atributos y claves
-3. Relaciones
-4. Entidades asociativas y débiles
-5. Jerarquías y restricciones
+1. [Cómo se diseña una base de datos](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-1/)
+2. [Entidades, atributos y claves](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-2/)
+3. [Relaciones](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-3/)
+4. [Entidades asociativas y débiles](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-4/)
+5. [Jerarquías y restricciones](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-5/)
 
 **Del diagrama a las tablas**
 
-6. Revisar el diagrama
-7. Pasar a tablas
-8. Jerarquías y restricciones en tablas
+6. [Revisar el diagrama](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-6/)
+7. [Pasar a tablas](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-7/)
+8. [Jerarquías y restricciones en tablas](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-8/)
 
 **Normalización**
 
-9. Dependencias y claves
-10. Formas normales
-11. Descomponer sin perder nada
+9. [Dependencias y claves](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-9/)
+10. [Formas normales](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-10/)
+11. [Descomponer sin perder nada](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-11/)
 
 **La base de datos en marcha**
 
-12. Tablas e índices
-13. Cómo se ejecuta una consulta
-14. Vistas y permisos
+12. [Tablas e índices](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-12/)
+13. [Cómo se ejecuta una consulta](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-13/)
+14. [Vistas y permisos](https://computer-science-practice.github.io/diseno-bases-datos/temario/tema-14/)
 
 ## Estructura
 

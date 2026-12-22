@@ -28,29 +28,29 @@ Fourteen topics in four blocks:
 
 **From the problem to the diagram**
 
-1. How a database is designed
-2. Entities, attributes and keys
-3. Relationships
-4. Associative and weak entities
-5. Hierarchies and constraints
+1. [How a database is designed](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-1/)
+2. [Entities, attributes and keys](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-2/)
+3. [Relationships](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-3/)
+4. [Associative and weak entities](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-4/)
+5. [Hierarchies and constraints](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-5/)
 
 **From the diagram to the tables**
 
-6. Reviewing the diagram
-7. Turning it into tables
-8. Hierarchies and constraints in tables
+6. [Reviewing the diagram](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-6/)
+7. [Turning it into tables](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-7/)
+8. [Hierarchies and constraints in tables](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-8/)
 
 **Normalisation**
 
-9. Dependencies and keys
-10. Normal forms
-11. Decomposing without losing anything
+9. [Dependencies and keys](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-9/)
+10. [Normal forms](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-10/)
+11. [Decomposing without losing anything](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-11/)
 
 **The database at work**
 
-12. Tables and indexes
-13. How a query is executed
-14. Views and permissions
+12. [Tables and indexes](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-12/)
+13. [How a query is executed](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-13/)
+14. [Views and permissions](https://computer-science-practice.github.io/diseno-bases-datos/en/temario/tema-14/)
 
 ## Structure
 
