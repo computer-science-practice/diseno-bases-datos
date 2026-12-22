@@ -2,9 +2,8 @@
 // Respuesta de un ejercicio de construir un diagrama: qué es cada palabra del enunciado y cómo se unen las
 // entidades, con listas desplegables. El diagrama se dibuja solo. Corrige `src/constructor/diagrama.js`.
 import { comoRespuesta, dibujo, MULTIPLICIDADES } from '../../constructor/diagrama.js';
-import { drawDiagram } from '../../uml/dibujar.js';
-import { pick } from '../../uml/medir.js';
-import '../../styles/figuras.css';
+import { drawDiagram, pick } from '@computer-science-practice/toolkit/figures/uml';
+import '@computer-science-practice/toolkit/styles/uml.css';
 
 interface Props {
 	exercise: any;
@@ -107,8 +106,8 @@ const entidades = Object.keys(solucion.entidades);
 
 <script>
 	import { comoRespuesta, corregir, dibujo } from '../../constructor/diagrama.js';
-	import { drawDiagram } from '../../uml/dibujar.js';
-	import { pick } from '../../uml/medir.js';
+	import { drawDiagram } from '@computer-science-practice/toolkit/figures/uml/classes.js';
+	import { pick } from '@computer-science-practice/toolkit/figures/uml/text.js';
 
 	type Papel = { es: string; clave?: boolean };
 	type Relacion = { de: string; a: string; m: string[]; composicion?: boolean };

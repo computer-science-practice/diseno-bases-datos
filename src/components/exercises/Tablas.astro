@@ -2,7 +2,7 @@
 // Respuesta de un ejercicio de pasar un diagrama a tablas. Cada entidad ya es una tabla: se añaden claves
 // foráneas, datos y tablas, y se marca cada columna. El esquema se escribe solo. Corrige `src/tablas/corregir.js`.
 import { enHtml, esquema, inicio, nombreTabla } from '../../tablas/corregir.js';
-import { pick } from '../../uml/medir.js';
+import { pick } from '@computer-science-practice/toolkit/figures/uml';
 
 interface Props {
 	exercise: any;
@@ -77,7 +77,7 @@ const marcas = ['pk', 'alt', 'nulo'];
 
 <script>
 	import { comoRespuesta, corregir, enHtml, esquema, nombreTabla } from '../../tablas/corregir.js';
-	import { pick } from '../../uml/medir.js';
+	import { pick } from '@computer-science-practice/toolkit/figures/uml/text.js';
 
 	type Columna = { que: string; pk?: boolean; alt?: boolean; nulo?: boolean };
 

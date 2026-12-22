@@ -2,8 +2,8 @@
 // Un diagrama de clases de UML, de src/content/diagramas/<nombre>.yaml. Si es más ancho que la
 // página, se desplaza de lado.
 import { getEntry } from 'astro:content';
-import { drawDiagram } from '../uml/dibujar.js';
-import '../styles/figuras.css';
+import { drawDiagram } from '@computer-science-practice/toolkit/figures/uml';
+import '@computer-science-practice/toolkit/styles/uml.css';
 
 interface Props {
 	nombre: string;
