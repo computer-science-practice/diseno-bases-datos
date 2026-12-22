@@ -2,8 +2,10 @@
 // Figura de un ejercicio: `figura: { diagrama: … }` o `figura: { arbol: … }`, escritos igual que los del temario.
 // Si las entidades de un diagrama no llevan su sitio (`en`), se reparten solas.
 import { drawTree } from '../arboles/dibujar.js';
-import { colocar } from './colocar.js';
-import { drawDiagram } from './dibujar.js';
+import { colocar, drawDiagram } from '@computer-science-practice/toolkit/figures/uml';
+
+// Para los generadores, que no ven los paquetes de la asignatura.
+export { drawDiagram };
 
 /** @param {any} diagrama */
 export function conSitio(diagrama) {

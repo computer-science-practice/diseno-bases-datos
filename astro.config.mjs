@@ -21,7 +21,7 @@ export default defineSubject({
 	// PGlite busca sus ficheros al lado del suyo: Vite no tiene que juntarlo.
 	astro: { vite: { optimizeDeps: { exclude: ['@electric-sql/pglite'] } } },
 	figures: './src/uml/figura.js',
-	starlight: { customCss: ['./src/styles/diseno-bases-datos.css', './src/styles/figuras.css'] },
+	starlight: { customCss: ['./src/styles/diseno-bases-datos.css', '@computer-science-practice/toolkit/styles/uml.css', './src/styles/figuras.css'] },
 	description: {
 		es: 'Del problema a una base de datos que funciona: diagramas UML, paso a tablas, normalización, índices, consultas, vistas y permisos.',
 		en: 'From the problem to a working database: UML diagrams, turning them into tables, normalisation, indexes, queries, views and permissions.',

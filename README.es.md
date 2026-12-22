@@ -59,7 +59,7 @@ src/content/docs/        ← páginas en español
 src/content/docs/en/     ← las mismas páginas en inglés
 src/content/conceptos/   ← fichas de concepto (una por archivo YAML, en los dos idiomas)
 src/content/ejercicios/  ← banco de ejercicios (uno por archivo YAML, en una carpeta por tema)
-src/uml/, src/arboles/   ← dibujo de los diagramas UML y de los árboles, a partir de datos
+src/uml/, src/arboles/   ← figuras de los ejercicios y dibujo de los árboles (los diagramas UML los dibuja toolkit)
 src/constructor/         ← corrección de los ejercicios de construir diagramas
 src/tablas/              ← corrección de los ejercicios de pasar a tablas
 src/normalizacion/       ← cálculo y corrección de los ejercicios de normalización

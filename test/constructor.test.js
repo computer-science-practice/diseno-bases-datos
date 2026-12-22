@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { comoRespuesta, corregir, dibujo, problema } from '../src/constructor/diagrama.js';
-import { colocar } from '../src/uml/colocar.js';
-import { drawDiagram } from '../src/uml/dibujar.js';
+import { colocar, drawDiagram } from '@computer-science-practice/toolkit/figures/uml';
 
 const club = {
 	palabras: { socio: 'socio|member', numero: 'número|number', nombre: 'nombre|name', pista: 'pista|court', letra: 'letra|letter', club: 'club' },

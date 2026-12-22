@@ -7,7 +7,7 @@
 //   relaciones: ["socio 0..* - 1 club", "club 1 <>- 1..* pista"] con <>-, la primera es el todo de una composición
 // La respuesta: { palabras: { socio: { es: 'entidad' }, numero: { es: 'socio', clave: true }, ciudad: { es: 'nada' } },
 //                 relaciones: [{ de, a, m: [m1, m2], composicion }] }
-import { colocar } from '../uml/colocar.js';
+import { colocar } from '@computer-science-practice/toolkit/figures/uml/layout.js';
 
 /** @typedef {{ de: string; a: string; m: string[]; composicion?: boolean }} Relacion */
 /** @typedef {{ es: string; clave?: boolean }} Papel */

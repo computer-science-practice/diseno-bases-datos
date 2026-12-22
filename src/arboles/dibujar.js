@@ -1,6 +1,6 @@
 // Dibuja un árbol: un índice (cada nodo, una fila de casillas) o una consulta (cada nodo, un texto).
 // Los textos van en los dos idiomas, "español|inglés"; un salto de línea parte el texto en dos.
-import { escape, pick, textWidth } from '../uml/medir.js';
+import { escape, pick, textWidth } from '@computer-science-practice/toolkit/figures/uml/text.js';
 
 const LINE = 19;
 const PAD = 12;

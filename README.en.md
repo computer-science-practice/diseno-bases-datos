@@ -59,7 +59,7 @@ src/content/docs/        ← pages in Spanish
 src/content/docs/en/     ← the same pages in English
 src/content/conceptos/   ← concept cards (one YAML file each, in both languages)
 src/content/ejercicios/  ← exercise bank (one YAML file each, in a folder per topic)
-src/uml/, src/arboles/   ← drawing of the UML diagrams and the trees, from data
+src/uml/, src/arboles/   ← exercise figures and tree drawing (toolkit draws the UML diagrams)
 src/constructor/         ← checking of the diagram-building exercises
 src/tablas/              ← checking of the turning-into-tables exercises
 src/normalizacion/       ← calculation and checking of the normalisation exercises
