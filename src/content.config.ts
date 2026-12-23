@@ -10,8 +10,8 @@ import {
 	topicSchema,
 	topicsLoader,
 } from '@computer-science-practice/toolkit/exercises';
+import { diagrama } from '@computer-science-practice/toolkit/builder';
 import { diagramSchema } from '@computer-science-practice/toolkit/figures/uml';
-import { diagrama } from './exercises/diagrama.js';
 import { normalizacion } from './exercises/normalizacion.js';
 import { sql } from './exercises/sql.js';
 import { tablas } from './exercises/tablas.js';

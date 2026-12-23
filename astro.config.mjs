@@ -11,7 +11,7 @@ export default defineSubject({
 	],
 	name: { es: 'Diseño de Bases de Datos', en: 'Database Design' },
 	exerciseTypes: {
-		diagrama: './src/components/exercises/Constructor.astro',
+		diagrama: '@computer-science-practice/toolkit/builder/Builder.astro',
 		normalizacion: './src/components/exercises/Normalizacion.astro',
 		tablas: './src/components/exercises/Tablas.astro',
 		sql: './src/components/exercises/Sql.astro',
